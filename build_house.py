@@ -19,9 +19,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from house import courtyard, layout, materials, openings, render, roofs, stairs, walls  # noqa: E402
+from house import courtyard, layout, materials, objects, openings, render, roofs, stairs, walls  # noqa: E402
 
-MAX_STAGE = 6   # stages implemented so far
+MAX_STAGE = 7   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
 TEX = os.path.join(ROOT, "textures")
 
@@ -267,6 +267,44 @@ def render_stage6(params, scene):
                            os.path.join(OUT, f"stage6_{name}.png"), shadows=True)
 
 
+# ----------------------------------------------------------------- stage 7
+
+STAGE7_SHOW = STAGE5_SHOW | {"objects"}
+
+
+def build_stage7(params, scene, segs, seed):
+    """Room floors and the household objects, each one an instance."""
+    col = new_collection(scene, "objects")
+    lib, counts, missed = objects.build_objects(params, segs, col, seed, scene)
+    n = sum(1 for o in bpy.data.objects if "model" in o.keys())
+    print(f"[stage7] {len(lib.meshes)} models, {n} instances; per room {counts}; missed {len(missed)}")
+
+
+def render_stage7(params, scene):
+    """Room 1 from inside, and the object sheet."""
+    cfg = params["render"]["stage7"]
+    render.setup_eevee_preview(scene, params["render"]["preview"], keep_materials=True)
+    show_only(scene, STAGE7_SHOW)
+    c = cfg["interior"]
+    hidden = [bpy.data.objects[n] for n in c.get("hide", [])]
+    for o in hidden:
+        o.hide_render = True
+    render.render_view(scene, render.look_camera(scene, "cam_interior", c), c["resolution"],
+                       os.path.join(OUT, "stage7_interior.png"), shadows=True)
+    for o in hidden:
+        o.hide_render = False
+    # The sheet: its own collection, far from the house, rendered alone.
+    sheet = new_collection(scene, "sheet")
+    lib = objects.library(params, 0, scene)
+    centre, size = objects.object_sheet(params, scene, lib, sheet)
+    materials.apply_scene(scene, params, 0, only=sheet.all_objects)
+    show_only(scene, {"sheet"})
+    s = cfg["sheet"]
+    render.ortho_view(scene, "cam_sheet", centre, size, s["camera_tilt_deg"], s["resolution"],
+                      os.path.join(OUT, "stage7_objects.png"))
+    bpy.data.collections.remove(sheet)
+
+
 def main():
     args = parse_args()
     if not 1 <= args.stage <= MAX_STAGE:
@@ -286,6 +324,8 @@ def main():
         build_stage4(params, scene, segs, args.seed)
     if args.stage >= 5:
         build_stage5(params, scene, segs, args.seed)
+    if args.stage >= 7:
+        build_stage7(params, scene, segs, args.seed)
     if args.stage >= 6:
         build_stage6(params, scene, args.seed)
 
@@ -300,10 +340,12 @@ def main():
             render_stage4(params, scene)
         elif args.stage == 5:
             render_stage5(params, scene)
-        else:
+        elif args.stage == 6:
             render_stage6(params, scene)
+        else:
+            render_stage7(params, scene)
     # The saved file shows the newest geometry: high-detail walls once they exist.
-    show_only(scene, STAGE5_SHOW if args.stage >= 5 else STAGE4_SHOW if args.stage >= 4 else
+    show_only(scene, STAGE7_SHOW if args.stage >= 7 else STAGE5_SHOW if args.stage >= 5 else STAGE4_SHOW if args.stage >= 4 else
               {"site", "walls_stone", "roofs", "stairs"} if args.stage >= 3 else
               {"site", "walls_stone"} if args.stage >= 2 else {"site", "walls_lowpoly"})
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, f"house_stage{args.stage}.blend"))

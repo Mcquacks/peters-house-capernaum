@@ -299,6 +299,10 @@ def build_material(mat, name, cfg, mode, seed):
         col, rough = _top_soot(nb, r["top_soot"], mode, col, rough, vec, w)
     if mode == "scene":
         col = nb.scale_col(col, nb.math("MINIMUM", nb.math("MAXIMUM", _var(nb), 0.55), 1.6))
+        # Instances share one mesh: vary each one's brightness a little.
+        iv = cfg.get("instance_variation", 0.0)
+        rnd = nb.node("ShaderNodeObjectInfo").outputs["Random"]
+        col = nb.scale_col(col, nb.math("ADD", 1.0 - iv / 2, nb.math("MULTIPLY", rnd, iv)))
         col, rough = _grime(nb, cfg["grime"], col, rough, vec, w)
 
     bump = nb.node("ShaderNodeBump")
@@ -410,19 +414,27 @@ def _by_name(name, cfg):
     return None
 
 
-def apply_scene(scene, params, seed):
+def apply_scene(scene, params, seed, only=None):
     """Build every scene material and put it on every mesh. Objects whose
     parts were tagged while building (roofs, openings, courtyard) already
     have empty slots named mat_<recipe>; the rest are matched by name."""
     cfg = params["materials"]
     cfg["grime"]["oven_at"] = params["court"]["oven"]["at"]   # soot centres on the oven
+    if only is not None:           # just these objects; the materials exist already
+        for obj in only:
+            if obj.type == "MESH" and not obj.data.materials:
+                m = _by_name(obj.name, cfg)
+                if m:
+                    obj.data.materials.append(bpy.data.materials[f"mat_{m}"])
+        return []
     for name in cfg["recipes"]:
         mat = bpy.data.materials.get(f"mat_{name}") or bpy.data.materials.new(f"mat_{name}")
         build_material(mat, name, cfg, "scene", seed)
-    missing = []
+    missing, done = [], set()
     for obj in scene.objects:
-        if obj.type != "MESH":
+        if obj.type != "MESH" or obj.data.name in done:
             continue
+        done.add(obj.data.name)       # instances share their mesh: once each
         if not obj.data.materials:
             m = _by_name(obj.name, cfg)
             if m is None:

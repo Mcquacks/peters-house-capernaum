@@ -108,7 +108,8 @@ def cooking_pot(c, rng):
 def rotary_quern(c, rng):
     """A rotary hand mill of basalt: a fixed lower stone with a low cone
     on top and an upper stone with a feed hole, turned by a wooden peg.
-    Returns (stone parts, wooden peg) as two (V, F)."""
+    Returns (lower stone, upper stone, wooden peg), each (V, F), all in
+    the quern's frame (peg on +x; turn the instances to set it)."""
     R, l, u, h = c["radius"], c["lower"], c["upper"], c["hole"]
     cone = c["cone"]
     zt = lambda r: l + cone * (1 - r / R)          # top of the lower stone
@@ -118,11 +119,9 @@ def rotary_quern(c, rng):
     upper = lathe([(h, zt(h) + g), (R, zt(R) + g), (R * 1.0, zt(R) + g + u),
                    (R * 0.92, zt(R) + g + u + 0.01), (h * 1.8, zt(0) + u * 0.85), (h, zt(0) + u * 0.75)],
                   c["segments"], closed=True)
-    stone = merge(lower, upper)
-    ang = rng.uniform(0, 2 * math.pi)
-    p = np.array([math.cos(ang), math.sin(ang), 0.0]) * R * 0.78
+    p = np.array([1.0, 0.0, 0.0]) * R * 0.78
     peg = tube([p + [0, 0, zt(R) + u * 0.6], p + [0, 0, zt(R) + u + c["peg"]]], c["peg_radius"], 7)
-    return stone, peg
+    return lower, upper, peg
 
 
 def loom_weight(c):
@@ -145,3 +144,283 @@ def fish(c, rng):
     tail = np.array([(0, 0, zt), (L * 0.16, 0, L * 1.02), (0, 0, L * 0.96), (-L * 0.16, 0, L * 1.02)])
     TF = np.array([(0, 1, 2), (0, 2, 3), (0, 2, 1), (0, 3, 2)]) + len(V)
     return np.concatenate([V, tail]), np.concatenate([F, TF])
+
+
+# ------------------------------------------------------------ stage 7 models
+# Each returns (V, F) in its own frame: z up, base at z = 0, centred on the
+# z axis, front (for wall-standing things) toward +y.
+
+def _box(sx, sy, sz, cx=0.0, cy=0.0, z0=0.0):
+    """An axis-aligned box: sizes, centre (cx, cy), bottom at z0."""
+    x0, x1, y0, y1, z1 = cx - sx / 2, cx + sx / 2, cy - sy / 2, cy + sy / 2, z0 + sz
+    V = np.array([(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
+                  (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], float)
+    Q = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+    return V, np.array([t for q in Q for t in ((q[0], q[1], q[2]), (q[0], q[2], q[3]))], np.int64)
+
+
+def casserole(c, rng):
+    """A wide, low cooking casserole: rounded base, sharp shoulder
+    (carination), short upright rim, two small horizontal handles."""
+    H, R, m, w = c["height"], c["radius"], c["mouth"], c["wall"]
+    out = [(0.0, 0.0), (R * 0.6, H * 0.08), (R * 0.95, H * 0.45), (R, H * 0.62), (m, H * 0.8),
+           (m, H), (m + w, H)]
+    inner = [(m - w * 0.2, H), (m - w, H * 0.78), (R * 0.9, H * 0.55), (R * 0.55, H * 0.15), (0.0, H * 0.12)]
+    V, F = lathe(inner + out[::-1], c["segments"])
+    parts = [(V, F)]
+    for k in (0, 1):
+        u = np.array([math.cos(math.pi * k), math.sin(math.pi * k), 0.0])
+        v = np.array([-u[1], u[0], 0.0])
+        z = H * 0.62
+        pts = [u * R * 0.98 + v * 0.03 + [0, 0, z], u * (R + 0.025) + v * 0.02 + [0, 0, z + 0.008],
+               u * (R + 0.03) + [0, 0, z + 0.01], u * (R + 0.025) - v * 0.02 + [0, 0, z + 0.008],
+               u * R * 0.98 - v * 0.03 + [0, 0, z]]
+        parts.append(tube(pts, 0.007, 6))
+    return merge(*parts)
+
+
+def wine_jug(c, rng):
+    """A jug: ring base, round body, narrow neck with a flared rim and one
+    handle from the rim to the shoulder (at the back, -y)."""
+    H, R, n, w = c["height"], c["radius"], c["neck"], c["wall"]
+    out = [(0.0, 0.0), (R * 0.45, 0.0), (R * 0.42, 0.012), (R * 0.85, H * 0.15), (R, H * 0.38),
+           (R * 0.85, H * 0.6), (n * 1.1, H * 0.75), (n, H * 0.9), (n * 1.35, H), (n * 1.4, H)]
+    inner = [(n * 1.3, H + 0.002), (n - w, H * 0.9), (n - w, H * 0.75)]
+    V, F = lathe(inner + out[::-1], c["segments"])
+    ang = -math.pi / 2
+    return merge((V, F), _handle(c, n * 1.2, R * 0.85, H * 0.95, H * 0.58, ang, 0.009, 0.05))
+
+
+def cup(c, rng):
+    """A small drinking cup / juglet-cup: flat base, rounded wall."""
+    H, R, w = c["height"], c["radius"], c["wall"]
+    out = [(0.0, 0.0), (R * 0.55, 0.0), (R * 0.85, H * 0.3), (R, H * 0.75), (R, H)]
+    inner = [(R - w, H), (R - w, H * 0.75), (R * 0.8 - w, H * 0.3), (0.0, w * 1.5)]
+    return lathe(inner + out[::-1], c["segments"])
+
+
+def bowl(c, rng):
+    """An open bowl on a low ring base, with a slightly incurved rim."""
+    H, R, w = c["height"], c["radius"], c["wall"]
+    out = [(0.0, H * 0.06), (R * 0.4, H * 0.06), (R * 0.42, 0.0), (R * 0.5, 0.0), (R * 0.85, H * 0.45),
+           (R, H * 0.85), (R * 0.97, H)]
+    inner = [(R * 0.97 - w, H), (R - w * 1.2, H * 0.82), (R * 0.82 - w, H * 0.45), (0.0, H * 0.12)]
+    return lathe(inner + out[::-1], c["segments"])
+
+
+def stone_mug(c, rng):
+    """A chalkstone mug ('measuring cup'): cut with a knife, so its sides
+    are flat facets; thick walls; one squared handle."""
+    H, R, w, f = c["height"], c["radius"], c["wall"], c["facets"]
+    out = [(0.0, 0.0), (R * 0.92, 0.0), (R, H * 0.08), (R * 1.05, H), (R * 1.05 - w * 0.3, H)]
+    inner = [(R * 1.05 - w, H), (R - w, H * 0.2), (0.0, w)]
+    V, F = lathe(inner + out[::-1], f)
+    hx = R * 1.05 + c["handle"] / 2 - 0.004
+    a = _box(c["handle"], c["handle"] * 0.7, H * 0.7, cx=hx, z0=H * 0.15)
+    hole = c["handle"] * 0.45
+    # Two bars and the grip leave a square hole, like the carved originals.
+    top = _box(c["handle"], c["handle"] * 0.7, H * 0.16, cx=hx, z0=H * 0.69)
+    bot = _box(c["handle"], c["handle"] * 0.7, H * 0.16, cx=hx, z0=H * 0.15)
+    grip = _box(c["handle"] - hole, c["handle"] * 0.7, H * 0.7, cx=hx + hole / 2, z0=H * 0.15)
+    return merge((V, F), top, bot, grip)
+
+
+def stone_jug(c, rng):
+    """A lathe-turned chalkstone jug: pedestal foot, turned grooves on the
+    body, short neck and one carved handle."""
+    H, R, n, w = c["height"], c["radius"], c["neck"], c["wall"]
+    out = [(0.0, 0.0), (R * 0.55, 0.0), (R * 0.55, H * 0.05), (R * 0.4, H * 0.1), (R * 0.85, H * 0.2),
+           (R, H * 0.4), (R * 0.985, H * 0.42), (R, H * 0.44), (R * 0.93, H * 0.62), (R * 0.915, H * 0.64),
+           (R * 0.9, H * 0.66), (n * 1.1, H * 0.85), (n, H * 0.92), (n * 1.25, H), (n * 1.3, H)]
+    inner = [(n * 1.2, H), (n - w * 0.6, H * 0.92), (n - w * 0.6, H * 0.8)]
+    V, F = lathe(inner + out[::-1], c["segments"])
+    return merge((V, F), _handle(c, n * 1.1, R * 0.92, H * 0.94, H * 0.6, -math.pi / 2, 0.016, 0.055))
+
+
+def herodian_lamp(c, rng):
+    """A 'Herodian' oil lamp: wheel-made round body with a filling hole in
+    a sunken top, and a separate nozzle pared with a knife: flat top,
+    concave sides, splayed spade-shaped end with the wick hole. Nozzle
+    toward +x."""
+    R, H, L = c["radius"], c["height"], c["nozzle"]
+    body = lathe([(c["hole"], H * 0.78), (R * 0.55, H * 0.85), (R * 0.75, H), (R * 0.95, H * 0.8),
+                  (R, H * 0.5), (R * 0.8, H * 0.1), (R * 0.45, 0.0), (0.0, 0.0)], c["segments"])
+    # The nozzle: a loft of rounded-rectangle sections from the body out.
+    secs = []
+    # Narrow at the waist, then splayed into a spade: the knife-pared
+    # concave sides of the Herodian nozzle.
+    for t, half_w, top, bot in ((0.0, R * 0.42, H * 0.72, H * 0.12), (0.4, R * 0.24, H * 0.62, H * 0.15),
+                                (0.8, R * 0.42, H * 0.58, H * 0.15), (1.0, R * 0.5, H * 0.56, H * 0.17)):
+        x = R * 0.8 + L * t
+        secs.append([(x, -half_w, bot), (x, half_w, bot), (x, half_w * 1.05, (bot + top) / 2),
+                     (x, half_w, top), (x, -half_w, top), (x, -half_w * 1.05, (bot + top) / 2)])
+    n = 6
+    V = [p for s in secs for p in s]
+    F = []
+    for i in range(len(secs) - 1):
+        for k in range(n):
+            a, b = i * n + k, i * n + (k + 1) % n
+            F += [(a, b, b + n), (a, b + n, a + n)]
+    e = (len(secs) - 1) * n
+    F += [(e, e + 2, e + 1), (e, e + 3, e + 2), (e, e + 5, e + 3), (e + 5, e + 4, e + 3)]
+    return merge(body, (np.array(V, float), np.array(F, np.int64)))
+
+
+def basket(c, rng):
+    """A coiled/woven basket: straight flaring wall, thick rim. The weave
+    itself is in the reed material."""
+    H, R, rb, w = c["height"], c["radius"], c["base"], c["wall"]
+    out = [(0.0, 0.0), (rb, 0.0), (rb + 0.01, 0.012), (R * c.get("belly", 1.0), H * 0.55), (R, H)]
+    inner = [(R - w, H), (R * c.get("belly", 1.0) - w, H * 0.55), (rb - w, w * 1.2), (0.0, w * 1.2)]
+    V, F = lathe(inner + out[::-1], c["segments"])
+    ring = [(R * math.cos(2 * math.pi * k / 24) - 0.0, R * math.sin(2 * math.pi * k / 24), H)
+            for k in range(25)]
+    rim = tube([np.array(p) - [w / 2 * math.cos(2 * math.pi * k / 24), w / 2 * math.sin(2 * math.pi * k / 24), 0]
+                for k, p in enumerate(ring)], w * 0.9, 5)
+    return merge((V, F), rim)
+
+
+def flat_mat(c, rng):
+    """A woven reed mat lying flat: a thin slab, its edges a little wavy."""
+    L, W, T = c["length"], c["width"], c["thickness"]
+    nx, ny = 12, 6
+    V, F = [], []
+    for k, z in enumerate((0.0, T)):
+        for i in range(nx + 1):
+            for j in range(ny + 1):
+                x = -L / 2 + L * i / nx
+                y = -W / 2 + W * j / ny
+                if i in (0, nx) or j in (0, ny):
+                    x += rng.uniform(-0.01, 0.01)
+                    y += rng.uniform(-0.01, 0.01)
+                V.append((x, y, z + (0.003 * math.sin(i * 1.3 + j) if k else 0.0)))
+    idx = lambda k, i, j: k * (nx + 1) * (ny + 1) + i * (ny + 1) + j
+    for i in range(nx):
+        for j in range(ny):
+            F += [(idx(1, i, j), idx(1, i + 1, j), idx(1, i + 1, j + 1)), (idx(1, i, j), idx(1, i + 1, j + 1), idx(1, i, j + 1))]
+            F += [(idx(0, i, j), idx(0, i + 1, j + 1), idx(0, i + 1, j)), (idx(0, i, j), idx(0, i, j + 1), idx(0, i + 1, j + 1))]
+    edge = [(i, 0) for i in range(nx)] + [(nx, j) for j in range(ny)] + \
+           [(i, ny) for i in range(nx, 0, -1)] + [(0, j) for j in range(ny, 0, -1)]
+    for a, b in zip(edge, edge[1:] + edge[:1]):
+        F += [(idx(0, *a), idx(0, *b), idx(1, *b)), (idx(0, *a), idx(1, *b), idx(1, *a))]
+    return np.array(V, float), np.array(F, np.int64)
+
+
+def blanket(c, rng):
+    """A folded wool blanket: a soft slab with rounded long edges."""
+    sx, sy, sz = c["blanket"]
+    V, F = [], []
+    # An extruded rounded section along x.
+    sec = [(-sy / 2 + 0.01, 0.0), (sy / 2 - 0.01, 0.0), (sy / 2, sz * 0.5), (sy / 2 - 0.01, sz),
+           (-sy / 2 + 0.01, sz), (-sy / 2, sz * 0.5)]
+    n = len(sec)
+    for x in (-sx / 2, sx / 2):
+        V += [(x, y, z) for y, z in sec]
+    for k in range(n):
+        a, b = k, (k + 1) % n
+        F += [(a, b, b + n), (a, b + n, a + n)]
+    F += [(0, 2, 1), (0, 3, 2), (0, 4, 3), (0, 5, 4)]
+    F += [(n, n + 1, n + 2), (n, n + 2, n + 3), (n, n + 3, n + 4), (n, n + 4, n + 5)]
+    return np.array(V, float), np.array(F, np.int64)
+
+
+def rolled_mat(c, rng):
+    """A sleeping mat rolled up for the day: a reed cylinder lying along x,
+    and (second part) two cords round it."""
+    L, r = c["length"], c["radius"]
+    V, F = lathe([(0.0, -L / 2), (r, -L / 2), (r, L / 2), (0.0, L / 2)], 12)
+    V = V[:, [2, 0, 1]] + [0, 0, r]
+    cords = []
+    for x in (-L * 0.3, L * 0.3):
+        pts = [(x, (r + 0.003) * math.sin(2 * math.pi * k / 12), r + (r + 0.003) * math.cos(2 * math.pi * k / 12))
+               for k in range(13)]
+        cords.append(tube(pts, 0.004, 4))
+    return (V, F), merge(*cords)
+
+
+def low_table(c, rng):
+    """A low wooden table: a plank top on four square legs. Each leg and
+    the top are separate pieces, so the wood grain runs along each."""
+    L, W, H, t, lg = c["length"], c["width"], c["height"], c["top"], c["leg"]
+    parts = [_box(L, W, t, z0=H - t)]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            parts.append(_box(lg, lg, H - t + 0.002, cx=sx * (L / 2 - lg * 1.5), cy=sy * (W / 2 - lg * 1.5)))
+    # Two stretchers along the length, under the top.
+    for sy in (-1, 1):
+        parts.append(_box(L - lg * 3, lg * 0.7, lg * 0.8, cy=sy * (W / 2 - lg * 1.5), z0=H * 0.35))
+    return merge(*parts)
+
+
+def net_pile(c, rng):
+    """A fishing net heaped in a pile: a lumpy low mound."""
+    R, H = c["radius"], c["height"]
+    seg, rings = 16, 6
+    V = [(0.0, 0.0, H * 0.95)]
+    for i in range(1, rings + 1):
+        t = i / rings
+        for j in range(seg):
+            a = 2 * math.pi * j / seg
+            rr = R * math.sin(t * math.pi / 2) * (1 + rng.uniform(-0.12, 0.12)) * (1.15 if j % 5 == 0 else 1)
+            V.append((rr * math.cos(a) * 1.3, rr * math.sin(a), max(0.0, H * math.cos(t * math.pi / 2) *
+                                                                    (1 + rng.uniform(-0.15, 0.15)))))
+    F = []
+    for j in range(seg):
+        F.append((0, 1 + j, 1 + (j + 1) % seg))
+    for i in range(rings - 1):
+        for j in range(seg):
+            a, b = 1 + i * seg + j, 1 + i * seg + (j + 1) % seg
+            F += [(a, a + seg, b + seg), (a, b + seg, b)]
+    last = 1 + (rings - 1) * seg
+    c0 = len(V)
+    V.append((0.0, 0.0, 0.0))
+    for j in range(seg):
+        F.append((c0, last + (j + 1) % seg, last + j))
+    return np.array(V, float), np.array(F, np.int64)
+
+
+def stone_sinker(c, rng):
+    """A net sinker: a flattish oval pebble with a groove round its waist
+    for the cord."""
+    L, W, T = c["size"]
+    prof = [(0.0, 0.0), (0.55, 0.06), (0.9, 0.2), (1.0, 0.42), (0.86, 0.5), (1.0, 0.58), (0.9, 0.8),
+            (0.55, 0.94), (0.0, 1.0)]
+    V, F = lathe([(r * W / 2, z * L) for r, z in prof], 10)
+    V[:, 1] *= T / W
+    # Lie it down: long axis along x, flat side down.
+    return V[:, [2, 0, 1]] - [L / 2, 0, 0] + [0, 0, T / 2], F
+
+
+def lead_sinker(c, rng):
+    """A lead net weight: a sheet of lead rolled into a short tube."""
+    L, r = c["length"], c["radius"]
+    out = lathe([(r * 0.45, -L / 2), (r, -L / 2), (r, L / 2), (r * 0.45, L / 2)], 8, closed=True)
+    V, F = out
+    return V[:, [2, 0, 1]] + [0, 0, r], F
+
+
+def fish_hook(c, rng):
+    """A bronze fish hook: shank with an eye, bend and barbless point,
+    lying on its side."""
+    L, r = c["length"], c["wire"]
+    pts = [(0.0, 0.0, L)]
+    for k in range(1, 9):
+        pts.append((0.0, 0.0, L - L * 0.7 * k / 8))
+    for k in range(1, 10):
+        a = math.pi * k / 9
+        pts.append((L * 0.18 * (1 - math.cos(a)), 0.0, L * 0.3 - L * 0.18 * math.sin(a)))
+    pts.append((L * 0.36, 0.0, L * 0.48))
+    V, F = tube(pts, r, 5)
+    return V[:, [2, 0, 1]] * [1, 1, 1] + [-L / 2, 0, r], F
+
+
+def stone_anchor(c, rng):
+    """A stone anchor: a rough basalt slab pierced with one hole for the
+    rope, lying flat."""
+    R, h, T = c["radius"], c["hole"], c["thickness"]
+    seg = 14
+    prof = [(h, -T * 0.4), (R * 0.85, -T / 2), (R, 0.0), (R * 0.85, T / 2), (h, T * 0.4)]
+    V, F = lathe(prof, seg, closed=True)
+    V[:, 0] *= c["oval"]
+    V = V * (1 + np.array([rng.uniform(-0.04, 0.04) for _ in range(len(V))]))[:, None]
+    return V + [0, 0, T / 2], F

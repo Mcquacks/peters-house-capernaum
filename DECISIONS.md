@@ -289,3 +289,56 @@ These effects depend on where a surface is in the house, so they are in the scen
 **D68. Stage 6 check renders.**
 - *Views:* the three Stage 5 eye-level views again (`stage6_north`, `stage6_oven`, `stage6_south`). They are still lit with the simple Eevee sun; real lighting comes in Stage 8.
 - *Swatch sheet:* `stage6_swatches.png` shows each material twice: as a flat square using its baked maps, which checks the bake, and as a sphere using the live procedural material.
+
+## Stage 7: Objects
+
+**D69. One model, many instances.** Every object is modelled once (`house/props.py`) as a mesh in the hidden `assets` collection. Each placement is its own object sharing that mesh (a linked duplicate), with its pivot at its base centre and a `model` property naming its model.
+- *Stage 5 props:* the courtyard's jars and cooking pots, quern stones, peg, loom weights and drying fish now work the same way. This carries out D62: every movable thing is a separate object.
+- *Scale:* the setting has 27 models and 173 room placements, plus 52 in the courtyards.
+- *Variety:* each placement is scaled a little (±5%, jars slightly taller or wider). The material varies each instance's brightness by up to ±7.5% (Object Info → Random, `materials.instance_variation`).
+
+**D70. The models.** All are low-poly, plain and local; there is no imported fine ware.
+- *Pottery:*
+  - storage jar (D57);
+  - cooking pot and casserole: the wide, low, carinated cooking pan with two small handles;
+  - wine jug with one handle;
+  - small cup;
+  - bowl on a low ring base.
+
+  Cooking vessels use a new `cookware` material: darker, and sooty in patches.
+- *Stone vessels (chalkstone):*
+  - a knife-pared mug with flat facets and a squared, carved handle, the "measuring cup" type;
+  - a lathe-turned jug with a pedestal foot, turned grooves and one handle.
+- *Lamp:* a Herodian oil lamp, about 11 cm long. It has a wheel-made round body with a filling hole in a sunken top, and a knife-pared nozzle: narrow waist and splayed, spade-shaped end. Lamps stand on the floor or the table; there are no lamp stands or wall niches.
+- *Fishing gear:*
+  - a net heaped in a pile;
+  - stone anchors: rough basalt slabs pierced for the rope;
+  - grooved stone net sinkers;
+  - rolled-lead net weights;
+  - bronze fish hooks (new `bronze` and `lead` materials);
+  - tall narrow-mouthed fish baskets.
+- *Furniture and bedding:*
+  - shallow baskets;
+  - woven reed floor mats;
+  - sleeping mats with a folded wool blanket;
+  - sleeping mats rolled up for the day;
+  - one kind of low table (0.3 m high). There's no other furniture, as the evidence says.
+
+**D71. Room floors.** The rooms had no floor until now. Each roofed room gets a packed-earth floor, uneven by ±1 cm, darker and more trodden than the courtyards (`floor` material). The spec allows basalt cobbles indoors, but earth is the plainer choice for rooms people sleep on mats in.
+
+**D72. What each room is for.** The evidence doesn't say, so these are household guesses (`params.json` → `furnish.rooms`):
+- *Living and sleeping:* Room 1, North room W, North room middle and W2. They have sleeping mats laid out and rolled, lamps, a jar or two and baskets. Room 1 also has a floor mat with the low table set with bowls, cups and a lamp. Each living room has a chalkstone jug or mug for handwashing, the marker of a Jewish household.
+- *Cooking and eating:* the central room, next to the oven court. It has cooking pots and casseroles, and a floor mat with bowls, cups and a lamp.
+- *Stores:* North room E, W1, W3a and SE room S, the south room the spec names as storage. They hold storage jars, baskets and jugs.
+- *Fishing gear:* W3b and SE room N. They hold net piles, anchors, fish baskets, a basket of sinkers, and a bowl of hooks.
+
+**D73. How things are placed.** A small placer stands each item:
+- *Against a wall:* back to the wall, facing in. Round-based storage jars lean 6° toward the wall and are set 4 cm into the floor.
+- *In the open floor:* mats and the table are squared to the room.
+- *On another item:* on the table, on a mat, in a basket or in a bowl.
+
+Nothing goes within 0.85 m of a doorway, inside a wall, or over another item. Each room draws from its own random generator seeded from `--seed`. With seed 1 every item finds a place.
+
+**D74. Stage 7 check renders.**
+- *`stage7_interior.png`:* Room 1 from its south-east corner at eye level. Its roof is hidden so the room is lit, as in D52.
+- *`stage7_objects.png`:* the object sheet. Every model has its own cell, scaled to fit, and its label gives its real size.

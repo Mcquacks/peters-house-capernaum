@@ -367,3 +367,24 @@ def swatch_sheet(scene, cfg, entries, path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     bpy.ops.render.render(write_still=True)
     print(f"[render] wrote {path}")
+
+
+def ortho_view(scene, name, centre, size, tilt_deg, resolution, path):
+    """A tilted orthographic view looking north onto a flat sheet laid out
+    round centre (x, y) with extent size (w, h)."""
+    cam = _camera(scene, name)
+    cam.data.type = "ORTHO"
+    tilt = math.radians(tilt_deg)
+    cam.rotation_euler = (tilt, 0, 0)
+    W, H = size
+    cam.location = (centre[0], centre[1] - 30 * math.sin(tilt), 30 * math.cos(tilt))
+    rx, ry = resolution
+    cam.data.ortho_scale = max(W + 0.3, (H * math.cos(tilt) + 0.6) * rx / ry)
+    cam.data.clip_end = 100
+    scene.camera = cam
+    scene.render.resolution_x, scene.render.resolution_y = rx, ry
+    scene.render.resolution_percentage = 100
+    scene.render.filepath = path
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    bpy.ops.render.render(write_still=True)
+    print(f"[render] wrote {path}")

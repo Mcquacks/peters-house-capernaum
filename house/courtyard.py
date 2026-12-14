@@ -253,7 +253,7 @@ def _ash(m, cfg, rng):
 
 # ------------------------------------------------------------ loom
 
-def _loom(m, cfg, walls, courts, rng):
+def _loom(m, cfg, walls, courts, rng, inst):
     """A warp-weighted loom leaning against a wall: two posts, the cloth
     beam across their tops with the woven cloth below it, a heddle bar
     on pegs, and the warp threads hanging to two rows of clay weights."""
@@ -290,7 +290,6 @@ def _loom(m, cfg, walls, courts, rng):
     _prism(m, F.p(x0 - 0.08, plane(zs, 0.05), zs), F.p(x1 + 0.08, plane(zs, 0.05), zs), 0.02, 8, wood, rng)
     # Warps and weights: back warps hang straight, front warps run out
     # over the heddle bar; each bundle ends at one weight.
-    wt = props.loom_weight(cfg["weight"])
     n = int((x1 - x0) / cfg["weight_spacing"])
     zw = cfg["weight_z"]
     for row, out in ((0, 0.04), (1, cfg["heddle_out"] + 0.03)):
@@ -299,8 +298,9 @@ def _loom(m, cfg, walls, courts, rng):
             pw = F.p(s, plane(zw, out), zw)
             top_w = pw + np.array([0, 0, cfg["weight"]["radius"]])
             M = np.column_stack([F.U, F.V, [0, 0, 1.0]])
-            m.mat = "terracotta"
-            _add(m, wt, M @ _rotz(rng.uniform(-0.3, 0.3)), pw, _shade(clay, 0.12, rng))
+            # Each weight is an instance of the one loom-weight model.
+            inst.append(("loom_weight", M @ _rotz(rng.uniform(-0.3, 0.3)), pw))
+            _shade(clay, 0.12, rng)          # keeps the random stream as before
             m.mat = "wool"
             for k in range(cfg["threads"]):
                 sx = s + (k - (cfg["threads"] - 1) / 2) * 0.012
@@ -363,7 +363,7 @@ def _tree(m, cfg, rng):
 
 # ------------------------------------------------------------ drying rack
 
-def _rack(m, cfg, rng):
+def _rack(m, cfg, rng, inst):
     """A drying rack: crossed poles at each end carrying a ridge pole, a
     fishing net hung over one part to dry, split fish hung in pairs over
     the rest."""
@@ -412,12 +412,13 @@ def _rack(m, cfg, rng):
     fc = cfg["fish"]
     for s in np.arange(s1 + 0.15, L / 2 - 0.1, fc["step"]):
         for side in (-1, 1):
-            fm = props.fish(fc, rng)
-            Lf = fm[0][:, 2].max()
-            M = np.column_stack([u, v, Z]) @ _rotz(rng.uniform(-0.3, 0.3))
+            # One fish model, instanced; each a little longer or shorter.
+            k = rng.uniform(0.85, 1.15)
+            Lf = fc["length"] * k * 1.02
+            M = np.column_stack([u, v, Z]) @ _rotz(rng.uniform(-0.3, 0.3)) * k
             base = c + u * s + v * side * 0.035 + Z * (top - 0.04 - Lf)
-            m.mat = "fish"
-            _add(m, fm, M, base, _shade(fc["color"], 0.12, rng))
+            inst.append(("fish", M, base))
+            _shade(fc["color"], 0.12, rng)
         path = [c + u * s - v * 0.035 + Z * (top - 0.04), c + u * s + Z * (top + 0.003),
                 c + u * s + v * 0.035 + Z * (top - 0.04)]
         m.mat = "twine"
@@ -452,6 +453,9 @@ def pen_walls(params):
 
 
 def build_courtyards(params, walls, collection, seed):
+    from .objects import library
+    lib = library(params, seed, bpy.context.scene)
+    inst = []
     """Stage 5: cobbles and packed earth in both courtyards, the oven,
     querns, jars and pots, loom, animal pen, fig tree and drying rack.
     The stone steps to a roof were built with the roofs (D45)."""
@@ -499,24 +503,25 @@ def build_courtyards(params, walls, collection, seed):
         qc = cc["quern"][q["type"]]
         M = _rotz(math.radians(q.get("rot", 0)))
         t = np.array([*q["at"], cc["earth"]["z"]])
+        # Quern parts are instances (D62): the stones that move can be
+        # picked up on their own.
         if q["type"] == "rotary":
-            stone, peg = props.rotary_quern(qc, rng)
-            sm.add(stone, M, t, 1.0)
-            pm = _Mesh()
-            pm.mat = "wood"
-            _add(pm, peg, M, t, cc["wood"])
-            pm.to_object(f"quern_peg_{len(counts)}", collection)
+            Mp = M @ _rotz(rng.uniform(0, 2 * math.pi))     # where the peg stands
+            for part in ("quern_lower", "quern_upper", "quern_peg"):
+                inst.append((part, M if part == "quern_lower" else Mp, t))
         else:
             slab = _make_prototypes(1, cb["shape"], rng)[0]
             V = slab[0].copy()
             # Hollowed along its length by grinding.
             V[:, 1] -= qc["dish"] * (1 - (2 * V[:, 0]) ** 2) * (V[:, 1] > 0)
             R0 = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0.0]])
-            sm.add((V, slab[1]), M @ np.diag(qc["size"]) @ R0, t + [0, 0, qc["size"][2] / 2 - 0.02], 1.1)
             rub = _make_prototypes(1, cb["shape"], rng)[0]
-            sm.add(rub, M @ _rotz(0.3) @ np.diag(qc["rubber"]) @ R0,
-                   t + M @ np.array([0.05, 0, qc["size"][2] - qc["dish"] * qc["size"][2] + qc["rubber"][2] / 2]),
-                   0.95)
+            if "saddle_quern" not in lib.meshes:
+                lib.define("saddle_quern", [((V @ (np.diag(qc["size"]) @ R0).T, slab[1]), "basalt")])
+                lib.define("rubbing_stone", [((rub[0] @ (np.diag(qc["rubber"]) @ R0).T, rub[1]), "basalt")])
+            inst.append(("saddle_quern", M, t + [0, 0, qc["size"][2] / 2 - 0.02]))
+            inst.append(("rubbing_stone", M @ _rotz(0.3),
+                         t + M @ np.array([0.05, 0, qc["size"][2] - qc["dish"] * qc["size"][2] + qc["rubber"][2] / 2])))
     counts["querns"] = len(cc["querns"])
     sm.to_object("wall_stones_court", cc["basalt"], collection)
 
@@ -530,27 +535,30 @@ def build_courtyards(params, walls, collection, seed):
     _ash(m, dict(ov, _earth_z=cc["earth"]["z"]), rng)
     m.to_object("oven_ash", collection)
 
-    # Pottery.
-    m = _Mesh()
-    m.mat = "terracotta"
+    # Pottery: instances of the one storage-jar and cooking-pot models,
+    # each a little taller or wider than the model.
     for j in cc["jars"]:
         pc = cc["pottery"][j["kind"]]
-        vf = props.storage_jar(pc, rng) if j["kind"] == "storage" else props.cooking_pot(pc, rng)
+        kh, kr = rng.uniform(0.94, 1.06), rng.uniform(0.94, 1.06)    # height, width
         tilt = j.get("lean", [0.0, 0.0])
         M = _rotz(rng.uniform(0, 2 * math.pi))
         if tilt[0]:
             M = _rot_axis([-tilt[1], tilt[0], 0.0], math.radians(np.hypot(*tilt))) @ M
-        _add(m, vf, M, np.array([*j["at"], cc["earth"]["z"] - pc["sink"]]), _shade(pc["color"], 0.1, rng))
-    m.to_object("pottery", collection)
+        _shade(pc["color"], 0.1, rng)
+        inst.append(("storage_jar" if j["kind"] == "storage" else "cooking_pot", M @ np.diag([kr, kr, kh]),
+                     np.array([*j["at"], cc["earth"]["z"] - pc["sink"]])))
     counts["pots"] = len(cc["jars"])
 
     # Loom, tree, rack, pen gate.
-    for name, fn in (("loom", lambda m: _loom(m, cc["loom"], walls, courts, rng)),
+    for name, fn in (("loom", lambda m: _loom(m, cc["loom"], walls, courts, rng, inst)),
                      ("fig_tree", lambda m: _tree(m, cc["tree"], rng)),
-                     ("drying_rack", lambda m: _rack(m, cc["rack"], rng)),
+                     ("drying_rack", lambda m: _rack(m, cc["rack"], rng, inst)),
                      ("pen_gate", lambda m: _gate(m, cc["pen"]["gate"], rng))):
         m = _Mesh()
         m.mat = "wood"
         fn(m)
         m.to_object(name, collection)
+    for name, M, t in inst:
+        lib.place(name, M, t, collection, f"court_{name}")
+    counts["instances"] = len(inst)
     return counts
