@@ -453,7 +453,7 @@ def _beams(m, R, cfg, z, rng, clip=None):
                        _shade(col["timber"], col["variation"], rng), rng,
                        wobble=cfg["beam_wobble"], rjit=cfg["beam_radius_jitter"], rings=rings)
             out.append((pos, D))
-        pos += rng.uniform(*cfg["beam_spacing"])
+        pos += rng.uniform(*R.spec.get("beam_spacing", cfg["beam_spacing"]))
     return u, nrm, out
 
 
@@ -745,6 +745,7 @@ def build_roof(R, cfg, z, seed, spec, dug=False, clip=None, roller=False):
     from --seed and the room id, so the dug variant and the cutaway get
     exactly the same beams as the roof they stand in for."""
     m = _Mesh()
+    R.spec = spec
     rng = random.Random(f"{seed}:{R.id}")
     u, nrm, beams = _beams(m, R, cfg, z, rng, clip)
     hole = _hole_outline(R, cfg, random.Random(f"{seed}:{R.id}:dug"), u, nrm, beams) if dug else None

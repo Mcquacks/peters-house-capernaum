@@ -206,7 +206,7 @@
   "stairs": [
     {"id": "room1_west", "roof": "central", "foot": [11.6, 18.37], "dir": [0.0, -1.0], "out": [-1.0, 0.0], "width": 0.9, "risers": 12, "tread": 0.26, "parapet_gap": [0.1, 0.0]}
   ],
-  "stair_stones": {"prototypes": 24, "gap": 0.012, "sink": 0.04, "tread_tail": [0.04, 0.12], "length": [0.3, 0.55], "min_len": 0.15, "core_inset": 0.04},
+  "stair_stones": {"_comment": "Treads: a row of large and medium cut stones across each step (widths in m), top-flush, height a share of the riser. The open side is laid like the walls, with stone_walls settings.", "sink": 0.04, "nosing": [0.0, 0.03], "large_share": 0.6, "tread_large": [0.4, 0.75], "tread_medium": [0.18, 0.36], "tread_height": [0.82, 0.97], "joint_chink": 0.7, "core_inset": 0.04},
 
   "roofs": {
     "_comment": "Stage 3 flat roofs. Outlines are wall centrelines (x, y); an edge two rooms both have is a shared wall (no parapet, roofs meet over it). Beams span each room's short direction. See DECISIONS.md D36-D41.",
@@ -252,7 +252,7 @@
       {"id": "w3a", "label": "W3a", "outline": [[1.23, 15.75], [1.27, 12.0], [5.05, 12.0], [5.05, 15.75]]},
       {"id": "w3b", "label": "W3b", "outline": [[1.27, 12.0], [1.3, 7.65], [5.05, 7.65], [5.05, 12.0]]},
       {"id": "central", "label": "Central room", "outline": [[8.3, 14.9], [8.3, 7.65], [11.9, 7.65], [11.9, 11.3], [11.9, 14.9]]},
-      {"id": "room1", "label": "Room 1", "outline": [[11.9, 18.6], [11.9, 14.9], [11.9, 11.3], [16.5, 11.44], [18.6, 11.5], [18.35, 18.3]]},
+      {"id": "room1", "label": "Room 1", "beam_spacing": [0.7, 0.82], "outline": [[11.9, 18.6], [11.9, 14.9], [11.9, 11.3], [16.5, 11.44], [18.6, 11.5], [18.35, 18.3]]},
       {"id": "se_n", "label": "SE room N", "outline": [[16.5, 11.44], [16.5, 8.1], [15.3, 8.1], [15.3, 6.25], [19.79, 6.25], [20.1, 11.55], [18.6, 11.5]]},
       {"id": "se_s", "label": "SE room S", "outline": [[15.3, 6.25], [15.3, 0.4], [19.45, 0.4], [19.79, 6.25]]}
     ]
@@ -287,7 +287,7 @@
     "stage3": {
       "aerial": {"target": [10.0, 14.0, 2.5], "tilt_deg": 50.0, "heading_deg": 35.0, "distance": 70.0, "ortho_scale": 31.0, "resolution": [1920, 1400]},
       "cutaway": {"location": [14.3, 13.1, 2.25], "target": [15.0, 14.6, 3.1], "lens": 22.0, "resolution": [1600, 1200]},
-      "dug": {"location": [16.9, 17.4, 7.6], "target": [15.14, 14.87, 2.9], "lens": 30.0, "resolution": [1600, 1200]}
+      "dug": {"location": [16.9, 16.5, 7.6], "target": [15.15, 13.95, 2.9], "lens": 30.0, "resolution": [1600, 1200]}
     },
     "stage2": {
       "corner": { "location": [21.4, -1.7, 1.65], "target": [19.2, 0.75, 1.25], "lens": 32.0,
