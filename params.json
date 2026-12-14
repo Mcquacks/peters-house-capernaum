@@ -110,6 +110,42 @@
     }
   ],
 
+  "_stone_comment": "Stage 2 stone walls. Ranges are [min, max] in metres unless noted. All randomness comes from --seed.",
+  "stone_walls": {
+    "course_height": [0.2, 0.46],
+    "min_course": 0.14,
+    "stone_length": [0.22, 0.6],
+    "min_stone": 0.15,
+    "stone_depth": [0.2, 0.3],
+    "through_length": [0.42, 0.7],
+    "joint_gap": [0.015, 0.045],
+    "height_shrink": [0.0, 0.24],
+    "z_jitter": 0.035,
+    "bulge": [-0.015, 0.035],
+    "roll_deg": 7.0,
+    "tilt_deg": 4.0,
+    "prototypes": 24,
+    "prototype_subdiv": 2,
+    "roundness": 0.38,
+    "shape_jitter": 0.2,
+    "top_course_through": true,
+    "pebble_chance": 0.55,
+    "pebble_size": [0.04, 0.09],
+    "pebble_recess": 0.012,
+    "end_overhang": [0.02, 0.05],
+    "pebble_subdiv": 1,
+    "pebble_roundness": 0.3,
+    "pebble_flatten": 0.55,
+    "mud_inset": 0.06,
+    "mud_top_inset": 0.03,
+    "junction_tolerance": 0.05,
+    "colors": {
+      "basalt": [0.075, 0.075, 0.08],
+      "basalt_variation": 0.45,
+      "mud": [0.42, 0.34, 0.25]
+    }
+  },
+
   "ground": { "x": [-14.0, 34.0], "y": [-14.0, 42.0] },
 
   "render": {
@@ -124,6 +160,12 @@
       "legend_at": [19.5, -1.2],
       "label_size": 0.42,
       "coord_label_size": 0.5
+    },
+    "stage2": {
+      "corner": { "location": [21.4, -1.7, 1.65], "target": [19.2, 0.75, 1.25], "lens": 32.0,
+                  "resolution": [1600, 1200] },
+      "full":   { "target": [9.8, 14.0, 1.2], "tilt_deg": 58.0, "heading_deg": 40.0,
+                  "distance": 70.0, "ortho_scale": 33.0, "resolution": [1920, 1400] }
     }
   }
 }

@@ -73,6 +73,36 @@ All doors are 1.85 m high. Windows are not shown on any plan, so I placed 7 smal
 
 **D25. North room W's south wall is continuous, with a proper doorway.** In the first measured version, the gap at x 4.2–5.0 was two wall ends that didn't line up. The north range's south wall now starts at W1's east wall (x 3.95). The gap is now a real doorway in that wall, 0.8 m wide and centred at x 4.7, opening from North room W onto the north courtyard, as the user confirmed.
 
+## Stage 2: Stone walls
+
+**D26. Method: individual stones, not a displaced surface.** The spec offers two methods. Every wall is built stone by stone in rough courses, with two independent faces, as it would have been laid. A displaced Voronoi surface can't show real joints or corner bonding, so I didn't use it. Settings are in `params.json` → `stone_walls`.
+
+**D27. Stone sizes.** These sit inside the spec's "0.2–0.6 m across":
+- *Face stones:* 0.22–0.6 m long, in courses 0.2–0.46 m high, 0.2–0.3 m deep into the wall.
+- *Larger stones:* corner, wall-end and jamb stones are 0.42–0.7 m long and run the full wall thickness, which matches "corners use somewhat larger stones". Spanning the wall ties the two faces together, which is common in two-face fieldstone walls.
+- *Shape:* rounded and lumpy, from 24 seeded prototype shapes. Each stone gets a slight random roll and tilt and bulges 0–3.5 cm out of the face.
+
+**D28. Courses and corners.**
+- *Courses:* all walls share one set of course heights. Near doors and windows, courses are forced to break at the sill and the head.
+- *Corners:* the two walls take turns, course by course, laying the corner stone, so corners interlock.
+- *T-junctions:* where one wall meets the side of another, it butts against that wall's face.
+
+The spec does not describe the bonding pattern. Alternating corner stones is the plainest way to tie two fieldstone walls together.
+
+**D29. Mud and pebbles.**
+- *Mud core:* the rubble-and-mud core is a box set back 6 cm from each face, from each end and from every opening, and 3 cm below the top. Mud therefore shows in every joint, as the spec requires, without poking into doors or windows.
+- *Pebbles:* small flat chinking stones, 4–9 cm, are pushed into about 55% of the vertical joints. That's "small stones and pebbles packed into the gaps".
+- *Wall top:* the top course of every wall is a bond course of through-stones, so wall tops are stone. Stage 3 puts the roofs on top of it.
+
+**D30. The tops of door and window openings are left as plain mud for now.** Stage 4 adds the wooden lintels and thresholds. Window sills and the window's splayed inner sides also come in stage 4.
+
+**D31. High-detail and low-poly versions.**
+- *High-detail:* collection `walls_stone`, about 7,300 stones and 484,000 faces in total.
+- *Low-poly:* collection `walls_lowpoly`, the clean stage 1 box walls with 462 faces. In stage 9 they get normal maps baked from the high-detail walls, and their clean geometry suits Unreal's Nanite.
+- *Colours:* the Stage 2 renders use flat display colours. The real basalt and mud materials come in stage 6.
+
+**D32. Deterministic.** All randomness comes from one `random.Random(--seed)`. Two builds with seed 1 give identical stone geometry (checked by hashing every vertex position), and seed 2 gives a different wall.
+
 ### Superseded
 
 D1–D12 described the first Stage 1 layout, built from the spec's default table before any references were supplied. That layout was replaced by D13–D18 and is preserved in git history (commit "Stage 1: box-wall layout from default spec table").

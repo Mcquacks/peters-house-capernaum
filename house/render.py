@@ -209,6 +209,29 @@ def iso_camera(scene, cfg):
     return cam
 
 
+def look_camera(scene, name, cfg):
+    """Perspective camera at cfg['location'] aimed at cfg['target']."""
+    cam = _camera(scene, name)
+    cam.location = cfg["location"]
+    direction = Vector(cfg["target"]) - Vector(cfg["location"])
+    cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+    cam.data.lens = cfg["lens"]
+    cam.data.clip_start = 0.05
+    cam.data.clip_end = 300.0
+    return cam
+
+
+def use_vertex_colors(scene):
+    """Switch Workbench to per-vertex colours. Meshes without a colour
+    attribute get one filled with their object colour, so they still show."""
+    import numpy as np
+    from .walls import set_point_colors
+    scene.display.shading.color_type = "VERTEX"
+    for obj in scene.objects:
+        if obj.type == "MESH" and not obj.data.color_attributes:
+            set_point_colors(obj.data, np.tile(np.array(obj.color), (len(obj.data.vertices), 1)))
+
+
 def render_view(scene, cam, resolution, path, shadows, flat=False):
     """flat=True: unlit object colours (for the plan), else studio light."""
     scene.camera = cam

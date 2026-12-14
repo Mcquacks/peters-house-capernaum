@@ -41,7 +41,13 @@ class Wall:
     b: tuple           # end of the centreline, after end extension
     thickness: float
     height: float
+    ext: float = 0.0   # how far a and b were pushed out past the measured ends
     openings: list = field(default_factory=list)
+
+    @property
+    def ends(self):
+        """The measured (unextended) end points, start then end."""
+        return self.point(self.ext), self.point(self.length - self.ext)
 
     @property
     def length(self):
@@ -91,7 +97,7 @@ def _make_wall(params, w):
     e = w.get("extend", t / 2)
     a = (ax - ux * e, ay - uy * e)
     b = (bx + ux * e, by + uy * e)
-    return Wall(w["id"], w["group"], w["kind"], a, b, t, h)
+    return Wall(w["id"], w["group"], w["kind"], a, b, t, h, e)
 
 
 def build_layout(params):

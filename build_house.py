@@ -21,7 +21,8 @@ if ROOT not in sys.path:
 
 from house import courtyard, layout, render, walls  # noqa: E402
 
-MAX_STAGE = 1   # stages implemented so far
+MAX_STAGE = 2   # stages implemented so far
+OUT = os.path.join(ROOT, "renders")
 
 
 def parse_args():
@@ -45,61 +46,95 @@ def reset_scene():
     return bpy.context.scene
 
 
-def stage1(params, scene, do_render):
-    """Layout: box walls with door/window gaps, ground, courtyard outline."""
-    segs = layout.build_layout(params)
+def show_only(scene, visible):
+    """Render only the named top-level collections."""
+    for col in scene.collection.children:
+        col.hide_render = col.name not in visible
 
+
+# ----------------------------------------------------------------- stage 1
+
+def build_stage1(params, scene):
+    """Layout: box walls with door/window gaps, ground, courtyard outline.
+    The box walls are kept in later stages as the low-poly walls."""
+    segs = layout.build_layout(params)
     site = new_collection(scene, "site")
     courtyard.build_ground(params, site)
     courtyard.build_courtyard_outline(params, site)
+    walls.build_box_walls(segs, new_collection(scene, "walls_lowpoly"))
+    print(f"[stage1] {len(segs)} walls, {sum(len(s.openings) for s in segs)} openings")
+    return segs
 
-    walls_col = new_collection(scene, "walls_boxes")
-    walls.build_box_walls(segs, walls_col)
 
-    # Plan section: the same walls cut off at plan_cut_height, so door gaps
-    # read from above. Shown only in the plan render.
+def render_stage1(params, scene, segs):
+    """Plan (section cut at plan_cut_height, grid, labels) and SE isometric."""
     cfg = params["render"]["stage1"]
     cut = cfg["plan_cut_height"]
-    cut_col = new_collection(scene, "walls_plan_cut")
-    walls.build_box_walls(segs, cut_col, cap=cut, suffix="_cut")
-    cut_col.hide_viewport = True
-
+    # The same walls cut off at plan height, so door gaps read from above.
+    walls.build_box_walls(segs, new_collection(scene, "walls_plan_cut"), cap=cut, suffix="_cut")
     overlay = new_collection(scene, "plan_overlay")
     render.build_grid(cfg, overlay)
     render.build_labels(params, segs, overlay, cut)
     render.build_north_arrow(*cfg["north_arrow_at"], overlay)
 
     render.setup_workbench(scene)
-    plan_cam = render.plan_camera(scene, cfg["plan"])
-    iso_cam = render.iso_camera(scene, cfg["iso"])
+    show_only(scene, {"site", "walls_plan_cut", "plan_overlay"})
+    render.render_view(scene, render.plan_camera(scene, cfg["plan"]), cfg["plan"]["resolution"],
+                       os.path.join(OUT, "stage1_plan.png"), shadows=False, flat=True)
+    show_only(scene, {"site", "walls_lowpoly"})
+    render.render_view(scene, render.iso_camera(scene, cfg["iso"]), cfg["iso"]["resolution"],
+                       os.path.join(OUT, "stage1_iso_se.png"), shadows=True)
 
-    if do_render:
-        out = os.path.join(ROOT, "renders")
-        # Plan: section walls + overlays.
-        overlay.hide_render, cut_col.hide_render, walls_col.hide_render = False, False, True
-        render.render_view(scene, plan_cam, cfg["plan"]["resolution"],
-                           os.path.join(out, "stage1_plan.png"), shadows=False, flat=True)
-        # Isometric: full-height walls, no overlays.
-        overlay.hide_render, cut_col.hide_render, walls_col.hide_render = True, True, False
-        render.render_view(scene, iso_cam, cfg["iso"]["resolution"],
-                           os.path.join(out, "stage1_iso_se.png"), shadows=True)
-    # Leave the saved file showing the full walls.
-    overlay.hide_render, cut_col.hide_render, walls_col.hide_render = False, True, False
 
-    print(f"[stage1] {len(segs)} walls, "
-          f"{sum(len(s.openings) for s in segs)} openings")
+# ----------------------------------------------------------------- stage 2
+
+def build_stage2(params, scene, segs, rng):
+    """High-detail stone walls (stones, pebbles, mud core) beside the low-poly boxes."""
+    col = new_collection(scene, "walls_stone")
+    groups, count = walls.build_stone_walls(segs, params, col, rng)
+    faces = sum(len(o.data.polygons) for pair in groups.values() for o in pair)
+    low = sum(len(o.data.polygons) for o in bpy.data.collections["walls_lowpoly"].objects)
+    verts = sum(len(o.data.vertices) for pair in groups.values() for o in pair)
+    print(f"[stage2] {count} stones; high-detail {faces} faces / {verts} verts; "
+          f"low-poly {low} faces")
+
+
+def render_stage2(params, scene):
+    """Close-up of a wall corner, the full view, and the low-poly set."""
+    cfg = params["render"]["stage2"]
+    render.setup_workbench(scene)
+    render.use_vertex_colors(scene)
+    show_only(scene, {"site", "walls_stone"})
+    c = cfg["corner"]
+    render.render_view(scene, render.look_camera(scene, "cam_corner", c), c["resolution"],
+                       os.path.join(OUT, "stage2_corner.png"), shadows=True)
+    f = cfg["full"]
+    render.render_view(scene, render.iso_camera(scene, f), f["resolution"],
+                       os.path.join(OUT, "stage2_full.png"), shadows=True)
+    show_only(scene, {"site", "walls_lowpoly"})
+    render.render_view(scene, scene.camera, f["resolution"],
+                       os.path.join(OUT, "stage2_lowpoly.png"), shadows=True)
 
 
 def main():
     args = parse_args()
     if not 1 <= args.stage <= MAX_STAGE:
         raise SystemExit(f"stage {args.stage} not implemented yet (have 1..{MAX_STAGE})")
-    random.seed(args.seed)          # later stages draw all randomness from here
+    rng = random.Random(args.seed)   # every random choice in the build comes from here
 
     params = layout.load_params(ROOT)
     scene = reset_scene()
-    stage1(params, scene, not args.no_render)
+    segs = build_stage1(params, scene)
+    if args.stage >= 2:
+        build_stage2(params, scene, segs, rng)
 
+    if not args.no_render:
+        if args.stage == 1:
+            render_stage1(params, scene, segs)
+        else:
+            render_stage2(params, scene)
+    # The saved file shows the newest geometry: high-detail walls once they exist.
+    show_only(scene, {"site", "walls_stone"} if args.stage >= 2 else {"site", "walls_lowpoly"})
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, f"house_stage{args.stage}.blend"))
 
 
