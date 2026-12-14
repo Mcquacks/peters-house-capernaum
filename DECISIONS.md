@@ -77,8 +77,10 @@ All doors are 1.85 m high. Windows are not shown on any plan, so I placed 7 smal
 
 **D26. Method: loose, rounded fieldstones, matched to the excavation photo.** Every wall is built stone by stone in rough courses, with two independent faces, as it would have been laid. The look follows the user's excavation photo of the site (`reference/capernaum_excavation_photo.jpg`, used only for character, not traced). There, the 1st-century walls are rounded-to-lumpy basalt boulders of very mixed size, in uneven courses, with mud and small stones packed between them. The big squared limestone blocks in that photo belong to the later octagonal church, so they are not used here. Settings are in `params.json` → `stone_walls`.
 - *Stone shapes:* each is the convex hull of points on a lumpy, slightly boxy sphere (superellipsoid), with the outward side a little flatter, the way a builder turns a stone. The shape is then subdivided and smoothed. 48 seeded shapes are used, scaled and turned at random (roll up to 12°, tilt up to 6°).
-- *Voids:* stones are up to 15% shorter than their course and sit up to 3 cm off-centre, so courses wander. The voids this leaves above stones and in the joints are packed with chinking stones of 4–11 cm.
-- *Mud:* it sits 9 cm back from the face, a dark earth colour, so it reads as deep joints in shadow.
+- *Big stones, not in neat rows:* courses are 0.16–0.55 m high. Each stone is up to 30% shorter than its slot and sits anywhere in it, low, high or middle, and turned up to 16°. About 30% of slots hold two smaller stones, one above the other.
+- *Filling the gaps:* once every wall is laid, a fill pass maps the mud still showing on each face and packs it with stones of many sizes. It works biggest first (about 18 cm down to 5 cm across), so only thin mud joints remain, as the user's photo shows. Filler stones sit 0–3.5 cm behind the faces of the big stones. The pass reaches right into corners: stones of the meeting wall count as taken, and no filler goes inside another wall. Settings are in `stone_walls.fill`.
+- *Mud:* it sits 9 cm back from the face, a dark earth colour, and shows only as thin joints.
+- *Wall tops:* the top course is spaced through-stones with mud between them. Stage 3's roofs cover most of these; the open courtyard walls show them.
 
 *Rejected:* soft "pillow" stones (first try), separate faceted blocks, and stones cut to fit with tight joints. All three looked too regular or too dressed for this site.
 
@@ -98,10 +100,12 @@ All doors are 1.85 m high. Windows are not shown on any plan, so I placed 7 smal
 **D30. The tops of door and window openings are left as plain mud for now.** Stage 4 adds the wooden lintels and thresholds. Window sills and the window's splayed inner sides also come in stage 4.
 
 **D31. High-detail and low-poly versions.**
-- *High-detail:* collection `walls_stone`, about 6,900 stones plus chinking stones, 1.1 million triangles.
+- *High-detail:* collection `walls_stone`, about 59,000 stones (big stones plus fillers), 3.15 million triangles. That's heavy, but it's only the source for baking.
 - *Low-poly:* collection `walls_lowpoly`, the stage 1 box walls with 462 faces. In stage 9 they get normal maps baked from the high-detail walls.
 
 **D32. Preview renders.** The Stage 2 checks render in Eevee with one sun, a sky colour and a matte, slightly bumpy stone material that uses each stone's colour (`render.preview` in params). This shows shapes honestly; Workbench made everything look like plastic. The real basalt and mud materials come in stage 6.
+
+**D34. `.blend` files are not kept in git.** The Stage 2 file is 75 MB, close to GitHub's limit, and the script rebuilds it exactly from the seed. Run `blender --background --python build_house.py -- --stage N` to regenerate it.
 
 **D33. Deterministic.** All randomness comes from one `random.Random(--seed)`. Two builds with seed 1 give identical stone geometry (checked by hashing every vertex position).
 

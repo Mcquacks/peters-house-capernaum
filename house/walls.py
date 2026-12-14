@@ -282,6 +282,7 @@ def build_stone_walls(walls, params, collection, rng):
     # Corner, end and jamb stones span the wall: bigger, blockier stones,
     # flattened on both faces.
     bigs = _make_prototypes(sw["prototypes"] // 2, sw["through_shape"], rng)
+    fillers = _make_prototypes(sw["prototypes"] // 2, sw["fill"]["shape"], rng)
     # Face stones on the -n side are turned 180 degrees about z, so their
     # flatter (+y) side faces out of the wall on that side too.
     flip = np.diag([-1.0, -1.0, 1.0])
@@ -301,12 +302,25 @@ def build_stone_walls(walls, params, collection, rng):
         return Rz @ Rx @ Ry
 
     groups, count = {}, 0
+    # Every big stone laid, per group, as (x, y, z, ux, uy, half-length,
+    # half-depth, half-height, wall id): lets the fill pass on one wall see the
+    # corner stones of the wall it meets.
+    boxes = {}
+    by_group = {}
     for w in walls:
+        by_group.setdefault(w.group, []).append(w)
+
+    def build_wall(w):
+        nonlocal count
         sm = groups.setdefault(w.group, _StoneMesh())
         ux, uy = w.u
         nx, ny = w.n
         frame = np.array([[ux, nx, 0.0], [uy, ny, 0.0], [0.0, 0.0, 1.0]])
         t = w.thickness
+        # What each face shows, for the gap-filling pass: stone outlines
+        # (s, z, half-length, half-height) and the areas to fill.
+        laid = {-1: [], 1: []}
+        areas = []
 
         def place(s0, s1, z0, z1, side, pebble=True, top=False):
             """One stone filling s0..s1, z0..z1. side = -1/+1 face, 0 through-stone.
@@ -325,7 +339,11 @@ def build_stone_walls(walls, params, collection, rng):
             if top:
                 zc = w.height - H / 2               # bond course: flush with the top
             else:
-                zc = (z0 + z1) / 2 + rng.uniform(-sw["z_jitter"], sw["z_jitter"])
+                # Seat the stone anywhere in its slot (low, high or middle),
+                # so courses don't read as neat rows.
+                slack = max(0.0, (z1 - z0) - H - gap)
+                zc = z0 + gap / 2 + H / 2 + rng.uniform(0, slack)
+                zc += rng.uniform(-sw["z_jitter"], sw["z_jitter"])
                 zc = min(zc, w.height - H / 2)      # never poke above the wall top
             R = rot(rad(rng.uniform(-sw["roll_deg"], sw["roll_deg"])),
                     rad(rng.uniform(-sw["tilt_deg"], sw["tilt_deg"])),
@@ -338,6 +356,10 @@ def build_stone_walls(walls, params, collection, rng):
             sm.add(pool[rng.randrange(len(pool))], mat, center,
                    1 + var * rng.uniform(-1, 1))
             count += 1
+            for sd in ((-1, 1) if side == 0 else (side,)):
+                laid[sd].append((sc, zc, L / 2, H / 2))
+            boxes.setdefault(w.group, []).append(
+                (center[0], center[1], zc, ux, uy, L / 2, D / 2, H / 2, w.id))
             if not pebble:
                 return
             for sd in ((-1, 1) if side == 0 else (side,)):
@@ -362,16 +384,132 @@ def build_stone_walls(walls, params, collection, rng):
                 np.diag([ps, ps * sw["pebble_flatten"], ps * rng.uniform(0.6, 1.0)])
             sm.add(pebbles[rng.randrange(len(pebbles))], pm, pc,
                    1.25 + var * rng.uniform(-1, 1))
+            laid[side].append((sc, zc, ps / 2, ps * 0.4))
 
-        def run(a, b, z0, z1, side, top=False):
-            """Fill a..b with stones of random length on one side (or through)."""
-            pos, lmin, lmax = a, sw["min_stone"], sw["stone_length"][1]
+        def fill(side):
+            """Pack the mud still showing on one face with stones of many
+            sizes, biggest gaps first: map the face on a grid, then for each
+            size (large to small) find every spot where a stone that size
+            fits clear of its neighbours and set one there."""
+            nonlocal count
+            f = sw["fill"]
+            res, g = f["cell"], f["gap"]
+            if not areas:
+                return
+            s_min = min(a for a, _, _, _ in areas)
+            s_max = max(b for _, b, _, _ in areas)
+            ns = int(math.ceil((s_max - s_min) / res)) + 1
+            nz = int(math.ceil(w.height / res)) + 1
+            S = s_min + np.arange(ns) * res
+            Z = np.arange(nz) * res
+            free = np.zeros((ns, nz), bool)
+            for a, b, z0, z1 in areas:
+                i0, i1 = np.searchsorted(S, a), np.searchsorted(S, b, "right")
+                j0, j1 = np.searchsorted(Z, z0), np.searchsorted(Z, z1, "right")
+                free[i0:i1, j0:j1] = True
+            p = f["outline_power"]
+            for sc, zc, hl, hh in laid[side]:
+                hl, hh = hl * f["outline_scale"] + g, hh * f["outline_scale"] + g
+                i0, i1 = np.searchsorted(S, sc - hl), np.searchsorted(S, sc + hl, "right")
+                j0, j1 = np.searchsorted(Z, zc - hh), np.searchsorted(Z, zc + hh, "right")
+                if i1 <= i0 or j1 <= j0:
+                    continue
+                ds = np.abs(S[i0:i1, None] - sc) / hl
+                dz = np.abs(Z[None, j0:j1] - zc) / hh
+                free[i0:i1, j0:j1] &= ds ** p + dz ** p > 1
+            # The other walls of this house: their stones that reach this face
+            # (corner stones) are taken, and no filler may sit inside them.
+            P0 = np.array(w.point(0.0, side * t / 2))
+            U, N = np.array(w.u), np.array(w.n)
+            cells = P0[None, None, :] + S[:, None, None] * U[None, None, :]
+            for B in by_group[w.group]:
+                if B is w:
+                    continue
+                Ub, Nb = np.array(B.u), np.array(B.n)
+                rel = cells - np.array(B.a)[None, None, :]
+                along, across = rel @ Ub, rel @ Nb
+                inside = (np.abs(across) < B.thickness / 2 - 0.02) & \
+                         (along > 0.02) & (along < B.length - 0.02)
+                free &= ~(inside[:, :1] & (Z[None, :] < B.height))
+            for x, y, zc, bux, buy, hl, hd, hh, wid in boxes.get(w.group, []):
+                if wid == w.id:
+                    continue
+                cu, cn = np.array([bux, buy]), np.array([-buy, bux])
+                corners = np.array([[x, y]]) + np.array(
+                    [a * hl * cu + b * hd * cn for a in (-1, 1) for b in (-1, 1)])
+                ss = (corners - P0) @ U
+                nn = (corners - P0) @ N * side          # >0: in front of the face
+                if nn.max() < -0.12 or nn.min() > 0.05:
+                    continue                             # doesn't reach this face
+                i0, i1 = np.searchsorted(S, ss.min() - g), np.searchsorted(S, ss.max() + g, "right")
+                j0, j1 = np.searchsorted(Z, zc - hh - g), np.searchsorted(Z, zc + hh + g, "right")
+                free[i0:i1, j0:j1] = False
+            nrng = np.random.default_rng(rng.randrange(2 ** 31))
+
+            def disk(r):
+                k = int(math.ceil(r / res))
+                return [(di, dj) for di in range(-k, k + 1) for dj in range(-k, k + 1)
+                        if (di * di + dj * dj) * res * res <= r * r]
+
+            def shifted(m, di, dj):
+                out = np.zeros_like(m)
+                a0, a1 = max(0, -di), ns - max(0, di)
+                b0, b1 = max(0, -dj), nz - max(0, dj)
+                out[a0:a1, b0:b1] = m[a0 + di:a1 + di, b0 + dj:b1 + dj]
+                return out
+
+            for r in f["radii"]:
+                ok = free.copy()
+                for di, dj in disk(r):
+                    ok &= shifted(free, di, dj)
+                cand = np.argwhere(ok)
+                if not len(cand):
+                    continue
+                for ci in nrng.permutation(len(cand)):
+                    i, j = cand[ci]
+                    if not ok[i, j]:
+                        continue
+                    hl = r * rng.uniform(0.8, 1.05)
+                    hh = r * rng.uniform(0.65, 1.0)
+                    sc, zc = S[i], Z[j]
+                    D = max(2 * hl, f["min_depth"]) * rng.uniform(1.0, 1.4)
+                    off = side * (t / 2 - D / 2 + rng.uniform(*f["proud"]))
+                    R = rot(rad(rng.uniform(-30, 30)), rad(rng.uniform(-4, 4)),
+                            rad(rng.uniform(-4, 4)))
+                    turn = flip if side < 0 else np.eye(3)
+                    mat = frame @ R @ turn @ np.diag([2 * hl, D, 2 * hh])
+                    pool = fillers if r >= f["simple_below"] else pebbles
+                    sm.add(pool[rng.randrange(len(pool))], mat,
+                           np.array([*w.point(sc, off), zc]),
+                           1 + var * rng.uniform(-1, 1))
+                    count += 1
+                    # This spot is taken: clear it from the free map, and
+                    # from every spot whose stone would overlap it.
+                    k = int(math.ceil((2 * r + g) / res))
+                    a0, a1, b0, b1 = max(0, i - k), min(ns, i + k + 1), max(0, j - k), min(nz, j + k + 1)
+                    d2 = ((np.arange(a0, a1)[:, None] - i) ** 2 +
+                          (np.arange(b0, b1)[None, :] - j) ** 2) * res * res
+                    ok[a0:a1, b0:b1] &= d2 > (2 * r + g) ** 2
+                    free[a0:a1, b0:b1] &= d2 > (r + g) ** 2
+
+        def run(a, b, z0, z1, side, top=False, lengths=None):
+            """Fill a..b with stones of random length on one side (or through).
+            Now and then a slot holds two smaller stones, one on the other."""
+            lengths = lengths or sw["stone_length"]
+            pos, lmin, lmax = a, sw["min_stone"] * 0.7, lengths[1]
             while b - pos > 1e-3:
                 rem = b - pos
-                l = rng.uniform(*sw["stone_length"])
+                l = rng.uniform(*lengths)
                 if rem - l < lmin:                   # don't leave a sliver
                     l = rem if rem <= lmax * 1.3 else rem / 2
-                place(pos, pos + l, z0, z1, side, top=top)
+                h = z1 - z0
+                if (not top and side != 0 and lengths is sw["stone_length"]
+                        and h >= sw["stack_min_course"] and rng.random() < sw["stack_chance"]):
+                    zm = z0 + h * rng.uniform(0.38, 0.62)
+                    run(pos, pos + l, z0, zm, side, lengths=sw["stack_length"])
+                    run(pos, pos + l, zm, z1, side, lengths=sw["stack_length"])
+                else:
+                    place(pos, pos + l, z0, z1, side, top=top)
                 pos += l
 
         courses = _wall_courses(w, levels, sw)
@@ -406,6 +544,21 @@ def build_stone_walls(walls, params, collection, rng):
                 span = b - a
                 if span < sw["min_stone"] * 0.5:
                     continue
+                # Fill over the mud core, which stops short of free ends and
+                # openings; at a wall junction it runs on to the corner edge
+                # (the other wall's stones and body are masked off in fill).
+                ins = sw["mud_inset"]
+
+                def fill_end(i, pos, kind):
+                    if kind != "jamb":
+                        j = junctions[(w.id, i)]
+                        if j and j[0].height >= z1 - 0.01:
+                            return 0.0 if i == 0 else w.length
+                    return pos + ins * 0.5 if i == 0 else pos - ins * 0.5
+
+                fa = fill_end(0, max(a, ins) if ea != "jamb" else a, ea)
+                fb = fill_end(1, min(b, w.length - ins) if eb != "jamb" else b, eb)
+                areas.append((fa, fb, z0, min(z1, w.height - sw["mud_top_inset"])))
                 if ci == top_k and sw["top_course_through"]:
                     run(a, b, z0, z1, 0, top=True)   # bond course caps the wall top
                     continue
@@ -425,6 +578,13 @@ def build_stone_walls(walls, params, collection, rng):
                 if b - a > 1e-3:
                     for side in (-1, 1):             # the two independent faces
                         run(a, b, z0, z1, side)
+
+        return fill
+
+    fills = [build_wall(w) for w in walls]       # lay every wall first,
+    for fill in fills:                           # then fill all the gaps
+        for side in (-1, 1):
+            fill(side)
 
     basalt = sw["colors"]["basalt"]
     mud_rgb = sw["colors"]["mud"]
