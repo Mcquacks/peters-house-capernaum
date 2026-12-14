@@ -1,0 +1,120 @@
+{
+  "_comment": "All sizes in metres. Origin = south-west corner of the block, x east, y north, z up. Room footprints are OUTER wall faces; walls are built inward from them (see DECISIONS.md D1).",
+
+  "walls": {
+    "thickness": 0.6,
+    "room_height": 2.8,
+    "inner_court_height": 2.2,
+    "enclosure_height": 2.4,
+    "plastered_interior": false
+  },
+
+  "doors": { "width": 0.95, "height": 1.85 },
+  "windows": { "width": 0.3, "height": 0.5, "sill": 1.9 },
+
+  "rooms": [
+    {
+      "id": "north_range", "label": "North range",
+      "x": [3.0, 17.0], "y": [15.5, 20.0],
+      "kind": "room", "roofed": true,
+      "cross_walls": [ { "axis": "x", "at": 10.0 } ],
+      "sub_labels": ["North room W", "North room E"]
+    },
+    {
+      "id": "room1", "label": "Room 1\n(largest)",
+      "x": [10.0, 16.5], "y": [8.0, 13.5],
+      "kind": "room", "roofed": true,
+      "cross_walls": []
+    },
+    {
+      "id": "inner_court", "label": "Inner court\n(unroofed)",
+      "x": [0.4, 8.2], "y": [7.8, 14.0],
+      "kind": "inner_court", "roofed": false,
+      "cross_walls": []
+    },
+    {
+      "id": "east_range", "label": "East range",
+      "x": [18.5, 23.6], "y": [3.0, 15.0],
+      "kind": "room", "roofed": true,
+      "cross_walls": [ { "axis": "y", "at": 9.0 } ],
+      "sub_labels": ["East room S", "East room N"]
+    },
+    {
+      "id": "sw_range", "label": "South-west range",
+      "x": [0.4, 12.0], "y": [0.0, 6.0],
+      "kind": "room", "roofed": true,
+      "cross_walls": [ { "axis": "x", "at": 6.2 } ],
+      "sub_labels": ["SW room W", "SW room E"]
+    },
+    {
+      "id": "south_room", "label": "South room\n(storage)",
+      "x": [12.4, 17.2], "y": [0.0, 5.0],
+      "kind": "room", "roofed": true,
+      "cross_walls": []
+    }
+  ],
+
+  "_enclosure_comment": "Courtyard boundary walls that close the gaps between ranges so the street entrance is the only way in (DECISIONS.md D3). 'along' = direction the wall runs; 'run' = its extent along that axis; 'span' = its thickness extent on the other axis.",
+  "enclosure_walls": [
+    { "id": "encl_north_e", "along": "x", "run": [17.0, 23.6], "span": [19.4, 20.0] },
+    { "id": "encl_east_n",  "along": "y", "run": [15.0, 19.4], "span": [23.0, 23.6] },
+    { "id": "encl_north_w", "along": "x", "run": [0.4, 3.0],   "span": [19.4, 20.0] },
+    { "id": "encl_west_n",  "along": "y", "run": [14.0, 19.4], "span": [0.4, 1.0] },
+    { "id": "encl_west_m",  "along": "y", "run": [6.0, 7.8],   "span": [0.4, 1.0] },
+    { "id": "encl_south_m", "along": "x", "run": [12.0, 12.4], "span": [0.0, 0.6] },
+    { "id": "encl_south_e", "along": "x", "run": [17.2, 23.6], "span": [0.0, 0.6] },
+    { "id": "encl_east_s",  "along": "y", "run": [0.6, 3.0],   "span": [23.0, 23.6] }
+  ],
+
+  "_openings_comment": "'wall' = '<room id>.<north|south|east|west>' or an enclosure wall id. 'center' is the absolute x (for walls along x) or y (for walls along y). Width/height/sill default to the doors/windows blocks above.",
+  "openings": [
+    { "id": "street_entrance", "wall": "encl_north_e", "kind": "door", "center": 20.1, "width": 1.8, "label": "Street entrance" },
+
+    { "id": "door_north_w",  "wall": "north_range.south", "kind": "door", "center": 6.5 },
+    { "id": "door_north_e",  "wall": "north_range.south", "kind": "door", "center": 13.5 },
+    { "id": "door_room1",    "wall": "room1.south",       "kind": "door", "center": 13.25 },
+    { "id": "door_inner",    "wall": "inner_court.south", "kind": "door", "center": 4.3 },
+    { "id": "door_east_s",   "wall": "east_range.west",   "kind": "door", "center": 6.0 },
+    { "id": "door_east_n",   "wall": "east_range.west",   "kind": "door", "center": 12.0 },
+    { "id": "door_sw_w",     "wall": "sw_range.north",    "kind": "door", "center": 3.3 },
+    { "id": "door_sw_e",     "wall": "sw_range.north",    "kind": "door", "center": 9.1 },
+    { "id": "door_south",    "wall": "south_room.north",  "kind": "door", "center": 14.8 },
+
+    { "id": "win_north_w",   "wall": "north_range.south", "kind": "window", "center": 8.6 },
+    { "id": "win_north_e",   "wall": "north_range.south", "kind": "window", "center": 15.6 },
+    { "id": "win_room1_e",   "wall": "room1.east",        "kind": "window", "center": 11.0 },
+    { "id": "win_room1_w",   "wall": "room1.west",        "kind": "window", "center": 11.0 },
+    { "id": "win_east_s",    "wall": "east_range.west",   "kind": "window", "center": 7.6 },
+    { "id": "win_east_n",    "wall": "east_range.west",   "kind": "window", "center": 13.6 },
+    { "id": "win_sw_w",      "wall": "sw_range.north",    "kind": "window", "center": 1.7 },
+    { "id": "win_sw_e",      "wall": "sw_range.north",    "kind": "window", "center": 10.8 },
+    { "id": "win_south",     "wall": "south_room.north",  "kind": "window", "center": 16.3 }
+  ],
+
+  "_courtyard_comment": "Open ground inside the enclosure (room 1 stands inside it as an island). Polygon, counter-clockwise, x/y pairs.",
+  "courtyard": {
+    "outline": [
+      [0.4, 6.0], [12.0, 6.0], [12.0, 5.0], [17.2, 5.0], [17.2, 0.0], [23.6, 0.0],
+      [23.6, 3.0], [18.5, 3.0], [18.5, 15.0], [23.6, 15.0], [23.6, 20.0], [17.0, 20.0],
+      [17.0, 15.5], [3.0, 15.5], [3.0, 20.0], [0.4, 20.0], [0.4, 14.0], [8.2, 14.0],
+      [8.2, 7.8], [0.4, 7.8]
+    ],
+    "label": "Courtyard",
+    "label_at": [17.4, 14.2]
+  },
+
+  "ground": { "x": [-12.0, 36.0], "y": [-12.0, 32.0] },
+
+  "render": {
+    "stage1": {
+      "plan_cut_height": 1.2,
+      "grid": { "x": [-3, 27], "y": [-3, 23], "minor": 1.0, "major": 5.0,
+                "minor_width": 0.025, "major_width": 0.06 },
+      "plan": { "center": [12.0, 9.8], "ortho_scale": 32.0, "resolution": [1600, 1500] },
+      "iso":  { "target": [11.8, 10.0, 1.2], "tilt_deg": 60.0, "heading_deg": 45.0,
+                "distance": 60.0, "ortho_scale": 33.0, "resolution": [1920, 1200] },
+      "label_size": 0.42,
+      "coord_label_size": 0.5
+    }
+  }
+}
