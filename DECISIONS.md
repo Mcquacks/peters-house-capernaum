@@ -76,8 +76,8 @@ All doors are 1.85 m high. Windows are not shown on any plan, so I placed 7 smal
 ## Stage 2: Stone walls
 
 **D26. Method: loose, rounded fieldstones, matched to the excavation photo.** Every wall is built stone by stone in rough courses, with two independent faces, as it would have been laid. The look follows the user's excavation photo of the site (`reference/capernaum_excavation_photo.jpg`, used only for character, not traced). There, the 1st-century walls are rounded-to-lumpy basalt boulders of very mixed size, in uneven courses, with mud and small stones packed between them. The big squared limestone blocks in that photo belong to the later octagonal church, so they are not used here. Settings are in `params.json` → `stone_walls`.
-- *Stone shapes:* each is the convex hull of points on a lumpy, boxy superellipsoid, with the outward side a little flatter, the way a builder turns a stone. It is subdivided and lightly smoothed, giving rounded fieldstones with fairly square outlines that pack closely. Seeded shapes are reused at random scales and turns.
-- *Big stones, packed close but not in neat rows:* courses are 0.16–0.55 m high, with joints of 0.8–2.5 cm. Each stone fills its slot to within 14% and sits low, high or in the middle of it, turned up to 16°. About 30% of slots hold two smaller stones, one above the other. About 20% of face slots are left open, so medium stones have room.
+- *Stone shapes:* each big stone has a face outline drawn from a mix of rectangles, trapezoids (often a little lopsided) and irregular 5–7-sided polygons. All have knocked-off corners, rounded edges and a slightly domed face, and narrow a little toward the back. Big stones are never oval or round. Medium fill stones use the same mix plus the odd oval. Only the tiny stones are round. Because these outlines fill their spaces better than round stones, they fit close, as if roughly trimmed to suit their neighbours.
+- *Big stones, packed close but not in neat rows:* courses are 0.16–0.55 m high, with joints of 0.5–1.6 cm. Each stone fills its slot to within 10% and sits low, high or in the middle of it, turned only a few degrees. About 30% of slots hold two smaller stones, one above the other. About 20% of face slots are left open, so medium stones have room.
 - *Medium stones fitted to their gaps:* once every wall is laid, a fill pass maps the mud still showing on each face. It sets medium stones, largest first, each started in a clear spot and then grown sideways and up or down until it nearly touches its neighbours (up to 42 × 30 cm). So each one roughly fits its gap, the way a builder picks a stone for a hole, without tight cut joints. Stones are made about 16% larger than the gap kept for them, so the joints close up.
 - *Tiny stones only here and there:* afterwards, only about a quarter of the gaps still big enough for a 5 × 4 cm stone get one, set back from the face.
 - *Corners:* the fill reaches into corners. Stones of the meeting wall count as taken, judged by their rounded outline, and no filler goes inside another wall. Settings are in `stone_walls.fill`.
@@ -97,12 +97,14 @@ All doors are 1.85 m high. Windows are not shown on any plan, so I placed 7 smal
 - *Three walls at one point* (the street-entrance corner, where the courtyard wall meets the north range's corner): the third wall's end is laid as a free end, so it is always covered in stone.
 - *Corner edges:* because the stones are rounded, short stretches of mud still show here and there along a corner edge.
 
+**D35. Door and window sides.** Each side of every door and window is built of squared blocks, with edges only softened. The blocks run through the wall, flush with the opening edge, and alternate long (0.5–0.62 m) and short (0.28–0.36 m) course by course, the usual way stone door and window sides are bonded into rubble walls. Each window sits on one solid sill stone that runs 14 cm past the window on each side. The opening tops stay for the Stage 4 lintels.
+
 **D29. Mud core.** The rubble-and-mud core is a box set back 9 cm from each face, from each end and from every opening, and 3 cm below the top. The top course of every wall is through-stones, so wall tops are stone for the roofs in Stage 3.
 
 **D30. The tops of door and window openings are left as plain mud for now.** Stage 4 adds the wooden lintels and thresholds. Window sills and the window's splayed inner sides also come in stage 4.
 
 **D31. High-detail and low-poly versions.**
-- *High-detail:* collection `walls_stone`, about 18,000 stones (big, medium and a few small), 2.1 million triangles. That's heavy, but it's only the source for baking.
+- *High-detail:* collection `walls_stone`, about 14,000 stones (big, medium and a few small), 2.2 million triangles. That's heavy, but it's only the source for baking.
 - *Low-poly:* collection `walls_lowpoly`, the stage 1 box walls with 462 faces. In stage 9 they get normal maps baked from the high-detail walls.
 
 **D32. Preview renders.** The Stage 2 checks render in Eevee with one sun, a sky colour and a matte, slightly bumpy stone material that uses each stone's colour (`render.preview` in params). This shows shapes honestly; Workbench made everything look like plastic. The real basalt and mud materials come in stage 6.

@@ -141,6 +141,80 @@ def _make_prototypes(count, cfg, rng):
     return out
 
 
+def _outline_2d(kind, rng, jit):
+    """A stone's face outline in [-1, 1]^2 (x along the wall, z up)."""
+    if kind == "rect":
+        c = rng.uniform(0.12, 0.3)                       # knocked-off corners
+        pts = [(1, -1 + c), (1, 1 - c), (1 - c, 1), (-1 + c, 1),
+               (-1, 1 - c), (-1, -1 + c), (-1 + c, -1), (1 - c, -1)]
+    elif kind == "trapezoid":
+        k = rng.uniform(0.55, 0.85)
+        top, bot = (k, 1.0) if rng.random() < 0.6 else (1.0, k)
+        sk = rng.uniform(-0.15, 0.15)                    # a little lopsided
+        c = rng.uniform(0.1, 0.22)
+        pts = [(bot, -1 + c), (top + sk, 1 - c), (top + sk - c, 1), (-top + sk + c, 1),
+               (-top + sk, 1 - c), (-bot, -1 + c), (-bot + c, -1), (bot - c, -1)]
+    elif kind == "polygon":
+        n = rng.randint(5, 7)
+        a0 = rng.uniform(0, 2 * math.pi)
+        pts = []
+        for i in range(n):
+            a = a0 + 2 * math.pi * (i + rng.uniform(-0.2, 0.2)) / n
+            ca, sa = math.cos(a), math.sin(a)
+            r = 1 / max(abs(ca), abs(sa)) ** 0.6       # pushed out toward the box
+            pts.append((ca * r, sa * r))
+    else:                                                # oval
+        pts = [(math.cos(a), math.sin(a)) for a in np.linspace(0, 2 * math.pi, 11)[:-1]]
+    return [(x + rng.uniform(-jit, jit), z + rng.uniform(-jit, jit)) for x, z in pts]
+
+
+def _make_cut_prototypes(count, cfg, rng):
+    """Roughly shaped fieldstones that fit together: a face outline drawn
+    from a mix of kinds (rectangle, trapezoid, irregular polygon, oval, each
+    with knocked-off corners), carried back into the wall and narrowing a
+    little toward the back, with a slightly domed face. Subdivided and
+    lightly smoothed, so every edge is rounded but the outline stays close to
+    its box. Fits [-0.5, 0.5]^3; +y is the face. Returns [(verts, tris)].
+
+    cfg: kinds {kind: weight}, jitter, face_inset, back_scale, dome,
+    symmetric (both faces shaped alike, for through-stones), smooth."""
+    kinds = list(cfg["kinds"].items())
+    total = sum(w for _, w in kinds)
+    out = []
+    for _ in range(count):
+        r, kind = rng.uniform(0, total), kinds[-1][0]
+        for k, wgt in kinds:
+            if r < wgt:
+                kind = k
+                break
+            r -= wgt
+        O = _outline_2d(kind, rng, cfg["jitter"])
+        fi, bs = cfg["face_inset"], cfg["back_scale"]
+        rings = [(1.0, 1 - fi), (0.6, 1.0)]
+        rings += [(-0.6, 1.0), (-1.0, 1 - fi)] if cfg.get("symmetric") else [(-1.0, bs)]
+        bm = bmesh.new()
+        for y, k in rings:
+            for x, z in O:
+                bm.verts.new((x * k, y + rng.uniform(-0.04, 0.04), z * k))
+        bm.verts.new((rng.uniform(-0.2, 0.2), 1 + cfg["dome"], rng.uniform(-0.2, 0.2)))
+        if cfg.get("symmetric"):
+            bm.verts.new((rng.uniform(-0.2, 0.2), -1 - cfg["dome"], rng.uniform(-0.2, 0.2)))
+        bmesh.ops.convex_hull(bm, input=bm.verts[:], use_existing_faces=False)
+        for v in [v for v in bm.verts if not v.link_faces]:
+            bm.verts.remove(v)
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=1,
+                                  smooth=cfg["smooth"], use_grid_fill=True)
+        bmesh.ops.triangulate(bm, faces=bm.faces[:])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        bm.verts.index_update()
+        V = np.array([v.co[:] for v in bm.verts], float)
+        F = np.array([[v.index for v in f.verts] for f in bm.faces], np.int64)
+        bm.free()
+        lo, hi = V.min(axis=0), V.max(axis=0)
+        out.append(((V - (lo + hi) / 2) / (hi - lo), F))
+    return out
+
+
 def _seg_dist(p, a, b):
     """Distance from point p to segment a-b."""
     ax, ay = a
@@ -277,11 +351,17 @@ def build_stone_walls(walls, params, collection, rng):
     """High-detail walls: stones + pebbles per group, plus a mud core per group.
     Returns {group: (stone_obj, mud_obj)} and the stone count."""
     sw = params["stone_walls"]
-    protos = _make_prototypes(sw["prototypes"], sw["stone_shape"], rng)
+    protos = _make_cut_prototypes(sw["prototypes"], sw["cut_shape"], rng)
     pebbles = _make_prototypes(sw["pebble_prototypes"], sw["pebble_shape"], rng)
     # Corner, end and jamb stones span the wall: bigger, blockier stones,
     # flattened on both faces.
-    bigs = _make_prototypes(sw["prototypes"] // 2, sw["through_shape"], rng)
+    bigs = _make_cut_prototypes(sw["prototypes"] // 2,
+                                dict(sw["cut_shape"], symmetric=True), rng)
+    # Door and window jambs and sills: squared blocks, edges just softened.
+    dressed = _make_cut_prototypes(sw["prototypes"] // 3, sw["dressed_shape"], rng)
+    # Medium fill stones: the same rough shapes, plus the odd oval (big
+    # stones are never oval). Tiny stones stay round.
+    mediums = _make_cut_prototypes(sw["prototypes"], sw["fill"]["medium_shape"], rng)
     fillers = _make_prototypes(sw["prototypes"] // 2, sw["fill"]["shape"], rng)
     # Face stones on the -n side are turned 180 degrees about z, so their
     # flatter (+y) side faces out of the wall on that side too.
@@ -322,14 +402,16 @@ def build_stone_walls(walls, params, collection, rng):
         laid = {-1: [], 1: []}
         areas = []
 
-        def place(s0, s1, z0, z1, side, pebble=True, top=False):
+        def place(s0, s1, z0, z1, side, pebble=True, top=False, dressed_block=False):
             """One stone filling s0..s1, z0..z1. side = -1/+1 face, 0 through-stone.
-            top=True seats the stone flush with the wall top."""
+            top=True seats the stone flush with the wall top. dressed_block:
+            a squared jamb or sill block, square to the opening and full height."""
             nonlocal count
             gap = rng.uniform(*sw["joint_gap"])
             L = max(s1 - s0 - gap, 0.04)
-            H = max((z1 - z0) * (1 - rng.uniform(*sw["height_shrink"])) - gap, 0.04)
-            bulge = rng.uniform(*sw["bulge"])
+            shrink = 0.0 if dressed_block else rng.uniform(*sw["height_shrink"])
+            H = max((z1 - z0) * (1 - shrink) - gap, 0.04)
+            bulge = 0.0 if dressed_block else rng.uniform(*sw["bulge"])
             if side == 0:
                 D = t + 2 * max(bulge, 0.0)
                 off = rng.uniform(-0.01, 0.01)
@@ -345,14 +427,17 @@ def build_stone_walls(walls, params, collection, rng):
                 zc = z0 + gap / 2 + H / 2 + rng.uniform(0, slack)
                 zc += rng.uniform(-sw["z_jitter"], sw["z_jitter"])
                 zc = min(zc, w.height - H / 2)      # never poke above the wall top
-            R = rot(rad(rng.uniform(-sw["roll_deg"], sw["roll_deg"])),
-                    rad(rng.uniform(-sw["tilt_deg"], sw["tilt_deg"])),
-                    rad(rng.uniform(-sw["tilt_deg"], sw["tilt_deg"])))
+            jr = 0.15 if dressed_block else 1.0
+            R = rot(rad(rng.uniform(-sw["roll_deg"], sw["roll_deg"]) * jr),
+                    rad(rng.uniform(-sw["tilt_deg"], sw["tilt_deg"]) * jr),
+                    rad(rng.uniform(-sw["tilt_deg"], sw["tilt_deg"]) * jr))
             turn = flip if side < 0 else np.eye(3)
             mat = frame @ R @ turn @ np.diag([L, D, H])
             sc = (s0 + s1) / 2
+            if dressed_block:
+                zc = (z0 + z1) / 2
             center = np.array([*w.point(sc, off), zc])
-            pool = bigs if side == 0 else protos
+            pool = dressed if dressed_block else (bigs if side == 0 else protos)
             sm.add(pool[rng.randrange(len(pool))], mat, center,
                    1 + var * rng.uniform(-1, 1))
             count += 1
@@ -517,7 +602,7 @@ def build_stone_walls(walls, params, collection, rng):
                     if i0 < 0 or j0 < 0 or i1 > ns or j1 > nz or not free[i0:i1, j0:j1].all():
                         continue
                     i0, i1, j0, j1 = grow(i0, i1, j0, j1, *f["max_size"])
-                    pool = protos if max(i1 - i0, j1 - j0) * res >= 2 * f["medium_from"] else fillers
+                    pool = mediums
                     set_stone(i0, i1, j0, j1, pool, 1 + var * rng.uniform(-1, 1), f["proud"])
             # Then just the odd small stone, in gaps that are still open.
             tx, tz = f["small_size"]
@@ -563,15 +648,23 @@ def build_stone_walls(walls, params, collection, rng):
             s_lo, ka = _end_limit(w, 0, k, z1, junctions)
             s_hi, kb = _end_limit(w, 1, k, z1, junctions)
             # Split the course at openings that cut through it.
-            cuts = sorted((op.lo, op.hi) for op in w.openings
-                          if op.sill < z1 - 1e-6 and op.sill + op.height > z0 + 1e-6)
-            # 'jamb' ends get through-stones like free ends, but sit flush
-            # with the opening instead of overhanging into it.
+            cuts = [(op.lo, op.hi, "jamb") for op in w.openings
+                    if op.sill < z1 - 1e-6 and op.sill + op.height > z0 + 1e-6]
+            # A window sits on one solid sill stone, a little wider than the
+            # window, in the course just below it.
+            se = sw["sill_extend"]
+            for op in w.openings:
+                if op.sill > 0.05 and abs(op.sill - z1) < 1e-4:
+                    lo, hi = max(op.lo - se, s_lo), min(op.hi + se, s_hi)
+                    place(lo, hi, z0, z1, 0, pebble=False, dressed_block=True)
+                    cuts.append((lo, hi, "plain"))
+            cuts.sort()
+            # 'jamb' ends get squared blocks, flush with the opening.
             spans, a, kind_a = [], s_lo, ka
-            for lo, hi in cuts:
+            for lo, hi, kind in cuts:
                 if lo > a:
-                    spans.append((a, min(lo, s_hi), kind_a, "jamb"))
-                a, kind_a = max(a, hi), "jamb"
+                    spans.append((a, min(lo, s_hi), kind_a, kind))
+                a, kind_a = max(a, hi), kind
             if s_hi > a:
                 spans.append((a, s_hi, kind_a, kb))
 
@@ -609,16 +702,24 @@ def build_stone_walls(walls, params, collection, rng):
                     continue
                 tl = sw["through_length"]
                 big_a, big_b = ea in ("through", "jamb"), eb in ("through", "jamb")
+                # Jambs: long and short blocks in turn, course by course.
+                long_short = sw["jamb_long"], sw["jamb_short"]
+
+                def end_len(kind, parity):
+                    if kind == "jamb":
+                        return rng.uniform(*long_short[parity % 2])
+                    return rng.uniform(*tl)
+
                 if big_a and big_b and span < 2 * tl[0]:
-                    place(a, b, z0, z1, 0)
+                    place(a, b, z0, z1, 0, dressed_block="jamb" in (ea, eb))
                     continue
                 if big_a:
-                    l = min(rng.uniform(*tl), span / 2)
-                    place(a, a + l, z0, z1, 0)
+                    l = min(end_len(ea, ci), span / 2)
+                    place(a, a + l, z0, z1, 0, dressed_block=ea == "jamb")
                     a += l
                 if big_b:
-                    l = min(rng.uniform(*tl), b - a)
-                    place(b - l, b, z0, z1, 0, pebble=False)
+                    l = min(end_len(eb, ci + 1), b - a)
+                    place(b - l, b, z0, z1, 0, pebble=False, dressed_block=eb == "jamb")
                     b -= l
                 if b - a > 1e-3:
                     for side in (-1, 1):             # the two independent faces
