@@ -172,3 +172,30 @@ Both rest 20–28 cm on the stonework at each side, and the courses break at the
 ### Superseded
 
 D1–D12 described the first Stage 1 layout, built from the spec's default table before any references were supplied. That layout was replaced by D13–D18 and is preserved in git history (commit "Stage 1: box-wall layout from default spec table").
+
+## Stage 4: Openings
+
+**D46. Jambs and lintels come from Stage 2.** The spec lists jambs and lintels under Stage 4, but they were built with the walls (D30, D35), because an opening without its lintel cannot stand. Stage 4 adds what fills the openings. Which fitting each opening gets is set per opening in `params.json` (`fit`); sizes are in `fittings`.
+
+**D47. Thresholds.** Every doorway has a rough basalt slab sunk 12 cm into the ground, with its top 6 cm (±1.2 cm) above it. The slab runs through the wall and stands 3 cm proud of both faces. Doorways over 1.05 m wide get two slabs. Wear comes with the materials in Stage 6.
+
+**D48. Which doors have plank doors.** The spec gives plank doors with a bar lock to exterior doors, and a mat or curtain to most inner rooms. I read "exterior" as any doorway that leads outdoors from the household:
+- *Plank doors (3):* the street entrance, W3b's door onto the south courtyard, and the south-east building's entrance. The south courtyard is open toward the shore (D20), so those two doors are outside doors too.
+- *Curtains (3) and reed mats (2):* the rooms opening off the walled north courtyard. Room 1's and the central room's curtains are drawn aside and tied. North room W's mat is half rolled up.
+- *Nothing (4):* doorways between two rooms are left open. That is the plainest option, and the evidence says nothing either way.
+
+**D49. How the plank doors are made and hung.** No iron hinges are allowed, so each door turns on wooden pivots: the hung edge has a pin at its foot in a socket in the threshold, and one at its head in the timber lintel. That was the usual way to hang a door in the region.
+- *Leaf:* vertical planks 18–28 cm wide and 4 cm thick, with two battens and a diagonal brace on the inside. The brace runs from the lower batten at the free edge up to the upper batten at the hung edge, so the leaf cannot sag.
+- *Position:* the leaf sits in the opening, 13 cm in from the inside face, and swings inward.
+- *Bar lock:* a wooden bar slides through two keepers on the inside of the leaf. When the door is shut, the bar goes 7 cm into a socket in the jamb stone. When it is open, the bar is drawn back.
+- *As built:* the street door is shown shut. The other two stand open, at 70° and 35°.
+
+**D50. Curtains, mats and shutters.**
+- *Curtains and mats:* each hangs from a wooden rod just under the lintel, on the room side, with the rod's ends set into the jamb stones. Curtains are undyed or brown cloth in soft folds, darker toward the hem. Mats are reed, rolled up from the foot and held by two cords.
+- *Shutters:* the spec says "some have wooden shutters," so 3 of the 7 windows have one. Each is a small board shutter on the inside of the window's narrow throat. The central room's is shut, on pivots into the sill and lintel. North room middle's and SE room S's are open, lying back against the splayed side.
+
+**D51. Splayed windows.** For 25 cm in from the outside face, each window is its full 0.3 m wide. From there to the room face, both sides slant out 12 cm, so the window is 0.54 m wide on the inside and spreads light into the room. The stones are cut back flat on the slant, as a mason dresses a reveal, and the mud core follows the slant. The cut is done when the walls are built, and only from Stage 4 on, so Stage 2 and 3 builds are unchanged. The low-poly walls keep straight window sides for now; Stage 9 will decide whether they need the splay.
+
+**D52. Stage 4 check renders.** Besides the two the spec asks for (`stage4_street.png` and `stage4_courtyard.png`), there are two more:
+- `stage4_entrance_inside.png` shows the bar lock;
+- `stage4_window_inside.png` shows a splayed window. Room 1's roof is hidden for that view, because Eevee's preview lighting leaves the closed room too dark to read.

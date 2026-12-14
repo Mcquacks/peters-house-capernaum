@@ -360,9 +360,10 @@ def set_point_colors(mesh, rgba):
     mesh.color_attributes.render_color_index = mesh.color_attributes.active_color_index
 
 
-def build_stone_walls(walls, params, collection, rng):
+def build_stone_walls(walls, params, collection, rng, splay=False):
     """High-detail walls: stones + pebbles per group, plus a mud core per group.
-    Returns {group: (stone_obj, mud_obj)} and the stone count."""
+    With splay (Stage 4 on), window sides widen toward the room (see
+    _splay_windows). Returns {group: (stone_obj, mud_obj)} and the stone count."""
     sw = params["stone_walls"]
     protos = _make_cut_prototypes(sw["prototypes"], sw["cut_shape"], rng)
     pebbles = _make_prototypes(sw["pebble_prototypes"], sw["pebble_shape"], rng)
@@ -809,6 +810,12 @@ def build_stone_walls(walls, params, collection, rng):
         beams = [b for b in timbers if b[0].group == group]
         if beams:
             _clear_beams(sm, beams, sw)
+    splays = {}
+    if splay:
+        splays = window_splays(walls, params)
+        for group, sm in groups.items():
+            _splay_windows(sm, [x for x in splays.values() if x[0].group == group],
+                           params["fittings"]["window_splay"])
 
     basalt = sw["colors"]["basalt"]
     mud_rgb = sw["colors"]["mud"]
@@ -816,7 +823,8 @@ def build_stone_walls(walls, params, collection, rng):
     for group, sm in groups.items():
         stones = sm.to_object(f"wall_stones_{group}", basalt, collection)
         mud = _build_mud_core([w for w in walls if w.group == group], sw,
-                              collection, f"wall_mud_{group}", mud_rgb)
+                              collection, f"wall_mud_{group}", mud_rgb,
+                              splays, params.get("fittings", {}).get("window_splay"))
         parts = [stones, mud]
         beams = [b for b in timbers if b[0].group == group]
         if beams:
@@ -902,20 +910,109 @@ def _build_lintel_beams(beams, sw, collection, name, rng):
     return obj
 
 
-def _build_mud_core(walls, sw, collection, name, rgb):
+def window_splays(walls, params):
+    """{window id: (wall, opening, inside sign)} for every window with a
+    room on one side: its sides widen toward that side."""
+    from .layout import opening_sides
+    out = {}
+    for w in walls:
+        for op in w.openings:
+            if op.kind == "window":
+                sign = opening_sides(params, w, op)[2]
+                if sign:
+                    out[op.id] = (w, op, sign)
+    return out
+
+
+def _splay_box(w, op, sign, cfg):
+    """A window's splay in its wall's frame: depth of the throat (from the
+    wall centre, positive toward the room side) and the widening per metre
+    of depth past it."""
+    d0 = -w.thickness / 2 + cfg["throat"]
+    return d0, cfg["splay"] / (w.thickness / 2 - d0)
+
+
+def _splay_windows(sm, splays, cfg):
+    """Splayed windows: past the throat (cfg['throat'] in from the outer
+    face) each side of the window slants out, cfg['splay'] wider at the
+    inner face, so more light spreads into the room. Stones are cut back
+    flat on the slant, as a mason dresses a reveal; a stone almost wholly
+    in the way, or cut down to a sliver, is taken out."""
+    g = cfg["gap"]
+    for w, op, sign in splays:
+        a, u, n = np.array(w.a), np.array(w.u), np.array(w.n)
+        d0, k = _splay_box(w, op, sign, cfg)
+        z0, z1 = op.sill + 1e-3, op.sill + op.height - 1e-3
+        reach = cfg["splay"] * 2 + 0.1
+        for i, V in enumerate(sm.verts):
+            if V is None:
+                continue
+            rel = V[:, :2] - a
+            S, D, Z = rel @ u, sign * (rel @ n), V[:, 2]
+            if S.max() < op.lo - reach or S.min() > op.hi + reach or Z.max() < z0 or Z.min() > z1:
+                continue
+            w_ = k * np.maximum(D - d0, 0.0)
+            lo_b, hi_b = op.lo - w_ - g, op.hi + w_ + g
+            inv = (D > d0) & (S > lo_b) & (S < hi_b) & (Z > z0) & (Z < z1)
+            if not inv.any():
+                continue
+            if inv.mean() > cfg["remove_share"]:
+                sm.verts[i] = None
+                continue
+            left = S < op.s
+            newS = np.where(left, lo_b, hi_b)
+            V = V.copy()
+            V[inv, :2] += np.outer(newS[inv] - S[inv], u)
+            S2 = (V[:, :2] - a) @ u
+            if S2.max() - S2.min() < cfg["min_keep"]:
+                sm.verts[i] = None
+                continue
+            sm.verts[i] = V
+
+
+def _build_mud_core(walls, sw, collection, name, rgb, splays=None, scfg=None):
     """The rubble-and-mud core: the box wall, pulled in from both faces, from
     both ends and the top, and with every opening widened, so that it shows
-    only in the joints between stones and never pokes into a door or window."""
+    only in the joints between stones and never pokes into a door or window.
+    A splayed window's core follows the slant of its sides."""
     bm = bmesh.new()
     inset = sw["mud_inset"]
+    splays = splays or {}
     for w in walls:
-        ops = [dataclasses.replace(o, width=o.width + 2 * inset) for o in w.openings]
+        sp = scfg["splay"] if scfg else 0.0
+        ops = [dataclasses.replace(o, width=o.width + 2 * inset + (2 * sp if o.id in splays else 0.0))
+               for o in w.openings]
         core = dataclasses.replace(w, thickness=w.thickness - 2 * inset, openings=ops)
         top = w.height - sw["mud_top_inset"]
         for s0, s1, z0, z1 in wall_pieces(core):
             s0, s1, z1 = max(s0, inset), min(s1, w.length - inset), min(z1, top)
             if z1 > z0 and s1 > s0:
                 _add_box(bm, core, s0, s1, z0, z1)
+        # Wedges that bring the core back out to the slanted window sides.
+        tc = w.thickness / 2 - inset
+        for op in w.openings:
+            if op.id not in splays:
+                continue
+            sign = splays[op.id][2]
+            d0, k = _splay_box(w, op, sign, scfg)
+            for side in (-1, 1):
+                edge = op.lo - inset if side < 0 else op.hi + inset
+                e_out = edge + side * scfg["splay"]
+                poly = [(e_out, -tc), (edge, -tc)]
+                if -tc < d0 < tc:
+                    poly.append((edge, d0))
+                poly += [(edge + side * k * (tc - d0), tc), (e_out, tc)]
+                if side > 0:
+                    poly.reverse()
+                vs = []
+                for zz in (op.sill, op.sill + op.height):
+                    vs.append([bm.verts.new((*w.point(S, sign * D), zz)) for S, D in poly])
+                bm.faces.new(vs[0][::-1])
+                bm.faces.new(vs[1])
+                for i in range(len(poly)):
+                    j = (i + 1) % len(poly)
+                    bm.faces.new((vs[0][i], vs[0][j], vs[1][j], vs[1][i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()

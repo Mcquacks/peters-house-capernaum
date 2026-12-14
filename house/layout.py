@@ -133,3 +133,32 @@ def build_layout(params):
             if p.hi > q.lo:
                 raise ValueError(f"openings {p.id} and {q.id} overlap in {wall.id}")
     return walls
+
+
+def _inside_poly(poly, p):
+    """Even-odd point-in-polygon test (plan coordinates)."""
+    x, y = p
+    c = False
+    for i in range(len(poly)):
+        (x1, y1), (x2, y2) = poly[i], poly[i - 1]
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            c = not c
+    return c
+
+
+def opening_sides(params, wall, op, probe=0.5):
+    """What lies on each side of an opening: (name on the +n side, name on
+    the -n side, inside sign). A roofed room counts as more 'inside' than a
+    courtyard, and a courtyard more than the street; the inside sign is +1
+    or -1 for the more inside side, or 0 when both sides are rooms (a
+    doorway between two rooms)."""
+    areas = [(r["id"], r["outline"], 2) for r in params["roofs"]["rooms"]]
+    areas += [(c["id"], c["outline"], 1) for c in params["courtyards"]]
+    found = []
+    for off in (probe, -probe):
+        pt = wall.point(op.s, off)
+        found.append(next(((n, rank) for n, poly, rank in areas if _inside_poly(poly, pt)),
+                          ("outside", 0)))
+    (na, ra), (nb, rb) = found
+    sign = 0 if ra == rb else (1 if ra > rb else -1)
+    return na, nb, sign

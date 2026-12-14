@@ -19,9 +19,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from house import courtyard, layout, render, roofs, stairs, walls  # noqa: E402
+from house import courtyard, layout, openings, render, roofs, stairs, walls  # noqa: E402
 
-MAX_STAGE = 3   # stages implemented so far
+MAX_STAGE = 4   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
 
 
@@ -88,10 +88,11 @@ def render_stage1(params, scene, segs):
 
 # ----------------------------------------------------------------- stage 2
 
-def build_stage2(params, scene, segs, rng):
-    """High-detail stone walls (stones, pebbles, mud core) beside the low-poly boxes."""
+def build_stage2(params, scene, segs, rng, splay=False):
+    """High-detail stone walls (stones, pebbles, mud core) beside the low-poly
+    boxes. From Stage 4 on, the windows' sides are splayed."""
     col = new_collection(scene, "walls_stone")
-    groups, count = walls.build_stone_walls(segs, params, col, rng)
+    groups, count = walls.build_stone_walls(segs, params, col, rng, splay=splay)
     faces = sum(len(o.data.polygons) for pair in groups.values() for o in pair)
     low = sum(len(o.data.polygons) for o in bpy.data.collections["walls_lowpoly"].objects)
     verts = sum(len(o.data.vertices) for pair in groups.values() for o in pair)
@@ -159,6 +160,39 @@ def render_stage3(params, scene, objs, seed):
     main_roof.hide_render, dug.hide_render = False, True
 
 
+# ----------------------------------------------------------------- stage 4
+
+def build_stage4(params, scene, segs, seed):
+    """Thresholds, plank doors with bar locks, curtains and mats, shutters
+    (the splayed window sides are cut in build_stage2)."""
+    col = new_collection(scene, "openings")
+    objs, counts = openings.build_openings(params, segs, col, random.Random(f"{seed}:openings"))
+    faces = sum(len(o.data.polygons) for o in objs.values())
+    print(f"[stage4] {counts}; {faces} faces")
+    return objs
+
+
+def render_stage4(params, scene):
+    """Street entrance from outside, the courtyard toward room 1, and two
+    extra checks: the entrance's bar from inside, a splayed window."""
+    cfg = params["render"]["stage4"]
+    render.setup_eevee_preview(scene, params["render"]["preview"])
+    show_only(scene, STAGE4_SHOW)
+    for name in ("street", "courtyard", "entrance_inside"):
+        c = cfg[name]
+        render.render_view(scene, render.look_camera(scene, f"cam_{name}", c), c["resolution"],
+                           os.path.join(OUT, f"stage4_{name}.png"), shadows=True)
+    roof = bpy.data.objects["roof_room1"]
+    roof.hide_render = True
+    c = cfg["window_inside"]
+    render.render_view(scene, render.look_camera(scene, "cam_window", c), c["resolution"],
+                       os.path.join(OUT, "stage4_window_inside.png"), shadows=True)
+    roof.hide_render = False
+
+
+STAGE4_SHOW = {"site", "walls_stone", "roofs", "stairs", "openings"}
+
+
 def main():
     args = parse_args()
     if not 1 <= args.stage <= MAX_STAGE:
@@ -169,19 +203,24 @@ def main():
     scene = reset_scene()
     segs = build_stage1(params, scene)
     if args.stage >= 2:
-        build_stage2(params, scene, segs, rng)
+        build_stage2(params, scene, segs, rng, splay=args.stage >= 4)
     if args.stage >= 3:
         roof_objs = build_stage3(params, scene, args.seed)
+    if args.stage >= 4:
+        build_stage4(params, scene, segs, args.seed)
 
     if not args.no_render:
         if args.stage == 1:
             render_stage1(params, scene, segs)
         elif args.stage == 2:
             render_stage2(params, scene)
-        else:
+        elif args.stage == 3:
             render_stage3(params, scene, roof_objs, args.seed)
+        else:
+            render_stage4(params, scene)
     # The saved file shows the newest geometry: high-detail walls once they exist.
-    show_only(scene, {"site", "walls_stone", "roofs", "stairs"} if args.stage >= 3 else
+    show_only(scene, STAGE4_SHOW if args.stage >= 4 else
+              {"site", "walls_stone", "roofs", "stairs"} if args.stage >= 3 else
               {"site", "walls_stone"} if args.stage >= 2 else {"site", "walls_lowpoly"})
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, f"house_stage{args.stage}.blend"))
 

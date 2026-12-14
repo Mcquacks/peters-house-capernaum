@@ -1,0 +1,330 @@
+"""Stage 4: what fills the door and window openings.
+
+The stone jambs and the lintels (timber over doors, basalt slabs over
+windows) are part of the walls (Stage 2, D30, D35). This module adds:
+
+- a basalt threshold slab in every doorway;
+- plank doors on the doorways that lead outdoors, hung on wooden pivots
+  (a pin at the top in the lintel and one at the foot in the threshold:
+  no iron hinges), with a sliding wooden bar on the inside;
+- a curtain or a reed mat on a wooden rod inside the other doors that
+  lead from a courtyard into a room;
+- wooden shutters on some windows (the windows' splayed sides are cut
+  into the stonework by walls._splay_windows).
+
+Doorways between two rooms are left open. Which fitting an opening gets
+is set per opening in params.json ('closure', 'shutter'); sizes are in
+params.json -> fittings. Distances along a wall are 's', across it 'd'
+(positive toward the inside of the opening, see layout.opening_sides).
+"""
+
+import math
+
+import bmesh
+import bpy
+import numpy as np
+
+from .layout import opening_sides
+from .roofs import _Mesh, _prism, _shade
+from .walls import _splay_box, set_point_colors
+
+
+class _Frame:
+    """An opening's frame: along the wall (u), across toward the inside (v), up."""
+
+    def __init__(self, wall, sign):
+        self.a = np.array(wall.a, float)
+        self.u = np.array(wall.u, float)
+        self.v = np.array(wall.n, float) * sign
+
+    def p(self, s, d, z):
+        q = self.a + self.u * s + self.v * d
+        return np.array([q[0], q[1], z])
+
+    @property
+    def U(self):
+        return np.array([*self.u, 0.0])
+
+    @property
+    def V(self):
+        return np.array([*self.v, 0.0])
+
+
+def _box(m, o, X, Y, Z, x0, x1, y0, y1, z0, z1, rgb):
+    """A box spanning [x0,x1]x[y0,y1]x[z0,z1] in the frame at o with axes X, Y, Z."""
+    vs = [m.vert(o + X * x + Y * y + Z * z, rgb)
+          for z in (z0, z1) for y in (y0, y1) for x in (x0, x1)]
+    for q in ((0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)):
+        m.face([vs[i] for i in q])
+
+
+def _leaf(m, o, X, Y, Z, width, height, cfg, rng, rgb, x_start=0.0):
+    """A board leaf in its own frame: vertical planks side by side along X
+    from x_start, their faces in Y = ±thickness/2, from Z 0 to height, with
+    battens and a diagonal brace on the +Y side. Returns the batten depth."""
+    th, gap = cfg["thickness"], cfg["plank_gap"]
+    x, x_end = x_start, x_start + width
+    while x < x_end - 1e-3:
+        pw = rng.uniform(*cfg["plank_width"])
+        if x_end - (x + pw) < cfg["plank_width"][0] * 0.6:
+            pw = x_end - x
+        col = _shade(rgb, cfg["variation"], rng)
+        dz = rng.uniform(-1, 1) * cfg["plank_jitter"]
+        _box(m, o, X, Y, Z, x + gap / 2, x + pw - gap / 2, -th / 2, th / 2,
+             max(0.0, dz), height + min(0.0, dz), col)
+        x += pw
+    bw, bt = cfg["batten"]
+    inset = cfg["batten_inset"]
+    zs = [height * f for f in cfg["batten_at"]]
+    for zc in zs:
+        _box(m, o, X, Y, Z, x_start + inset, x_end - inset, th / 2, th / 2 + bt,
+             zc - bw / 2, zc + bw / 2, _shade(rgb, cfg["variation"], rng))
+    # The brace runs from the lower batten at the free edge up to the
+    # upper batten at the hung edge, so the leaf cannot sag.
+    if cfg["brace"] and len(zs) >= 2:
+        p0 = np.array([x_end - inset - bw, zs[0] + bw / 2])
+        p1 = np.array([x_start + inset + bw, zs[-1] - bw / 2])
+        L = float(np.linalg.norm(p1 - p0))
+        dx, dz = (p1 - p0) / L
+        A = X * dx + Z * dz                   # along the brace
+        B = Z * dx - X * dz                   # across it, in the leaf plane
+        c = o + X * p0[0] + Z * p0[1]
+        _box(m, c, A, Y, B, 0.0, L, th / 2, th / 2 + bt * 0.85, -bw * 0.4, bw * 0.4,
+             _shade(rgb, cfg["variation"], rng))
+    return th / 2 + bt
+
+
+def _threshold(bm, F, op, wall, cfg, rng):
+    """One or two rough basalt slabs across the doorway, sunk into the
+    ground, top a little above it, standing slightly proud of both faces."""
+    n = 2 if op.width > cfg["split_over"] else 1
+    edges = np.linspace(op.lo + cfg["side_gap"], op.hi - cfg["side_gap"], n + 1)
+    if n == 2:
+        edges[1] += rng.uniform(-0.1, 0.1) * op.width
+    t = wall.thickness / 2 + cfg["proud"]
+    for s0, s1 in zip(edges, edges[1:]):
+        r = bmesh.ops.create_cube(bm, size=1.0)
+        vs = r["verts"]
+        h = cfg["height"] + rng.uniform(-1, 1) * cfg["height_jitter"]
+        cs, cz = (s0 + s1) / 2, (h - cfg["sink"]) / 2
+        for v in vs:
+            x, y, z = v.co
+            c = F.p(cs + x * (s1 - s0 - 0.006), y * 2 * t, cz + z * (h + cfg["sink"]))
+            v.co = c
+        geom = list({e for v in vs for e in v.link_edges})
+        bmesh.ops.bevel(bm, geom=geom, offset=cfg["bevel"], segments=2, affect="EDGES",
+                        clamp_overlap=True)
+    return n
+
+
+def _plank_door(m, F, op, wall, cfg, wood, rng):
+    """Plank door on wooden pivots, inside the opening near its inside face,
+    and a sliding wooden bar. Open doors swing into the inside."""
+    eg, r = cfg["edge_gap"], cfg["pivot_radius"]
+    thr = cfg["_thr_top"]
+    hinge = op.closure.get("hinge", "lo")
+    hs = 1.0 if hinge == "lo" else -1.0
+    s_piv = (op.lo + eg + r) if hinge == "lo" else (op.hi - eg - r)
+    d_piv = wall.thickness / 2 - cfg["inset"]
+    z0, z1 = thr + cfg["bottom_gap"], op.sill + op.height - cfg["top_gap"]
+    th = math.radians(op.closure.get("open_deg", 0.0))
+    X0 = F.U * hs
+    X = X0 * math.cos(th) + F.V * math.sin(th)
+    Y = -X0 * math.sin(th) + F.V * math.cos(th)
+    Z = np.array([0, 0, 1.0])
+    o = F.p(s_piv, d_piv, z0)
+    wl = op.width - 2 * eg                    # leaf width
+    front = _leaf(m, o, X, Y, Z, wl, z1 - z0, cfg, rng, wood, x_start=-r)
+    # Pivot pins into the lintel and the threshold.
+    pin = cfg["pin"]
+    axis = F.p(s_piv, d_piv, 0)
+    _prism(m, axis + Z * (thr - pin), axis + Z * (z0 + 0.02), r * 0.8, 8, wood, rng)
+    _prism(m, axis + Z * (z1 - 0.02), axis + Z * (op.sill + op.height + pin), r * 0.8, 8, wood, rng)
+    # The bar: through two keepers on the leaf; shut, it slides out past
+    # the free edge into a socket in the jamb stone.
+    b = cfg["bar"]
+    x_free = wl - r
+    L = b["length"] * wl
+    end = x_free + (b["socket"] if th == 0 else -b["retract"])
+    zb = b["z"] - z0
+    yb0 = front + b["clear"]
+    bar_rgb = _shade(wood, 0.25, rng)
+    _box(m, o, X, Y, Z, end - L, end, yb0, yb0 + b["size"], zb - b["size"] / 2, zb + b["size"] / 2, bar_rgb)
+    kw, kd, kh = b["keeper"]
+    for xk in (x_free - b["retract"] - kw, x_free + b["socket"] - L + kw * 0.5):
+        _box(m, o, X, Y, Z, xk - kw / 2, xk + kw / 2, cfg["thickness"] / 2, yb0 + b["size"] + kd,
+             zb - kh / 2, zb - b["size"] / 2 - 0.002, bar_rgb)
+        _box(m, o, X, Y, Z, xk - kw / 2, xk + kw / 2, yb0 + b["size"] + 0.002, yb0 + b["size"] + kd,
+             zb - b["size"] / 2 - 0.002, zb + b["size"] / 2 + 0.002, bar_rgb)
+        _box(m, o, X, Y, Z, xk - kw / 2, xk + kw / 2, cfg["thickness"] / 2, yb0 + b["size"] + kd,
+             zb + b["size"] / 2 + 0.002, zb + kh / 2, bar_rgb)
+
+
+def _rod(m, F, op, cfg, d, rgb, rng):
+    """Wooden rod across the opening, its ends set into the jamb stones."""
+    z = op.sill + op.height - cfg["rod_drop"]
+    _prism(m, F.p(op.lo - cfg["rod_sink"], d, z), F.p(op.hi + cfg["rod_sink"], d, z),
+           cfg["rod_radius"], 8, rgb, rng)
+    return z
+
+
+def _wave_1d(rng, n=3, lo=0.15, hi=0.5):
+    """A smooth random curve in [-1, 1] (sum of sines), for a soft hem."""
+    ph = [(rng.uniform(0, 2 * math.pi), 2 * math.pi / rng.uniform(lo, hi)) for _ in range(n)]
+    return lambda x: sum(math.sin(k * x + q) for q, k in ph) / n
+
+
+def _curtain(m, F, op, wall, cfg, rng):
+    """A cloth curtain hanging from the rod in soft vertical folds. 'drawn'
+    (0..1) gathers it toward one side, tied back at tie_z."""
+    c = op.closure
+    d = wall.thickness / 2 - cfg["inset"]
+    zr = _rod(m, F, op, cfg, d, cfg["rod_color"], rng)
+    rgb = cfg["colors"][c.get("color", 0)]
+    drawn = c.get("drawn", 0.0)
+    side = op.lo if c.get("side", "lo") == "lo" else op.hi
+    x0, x1 = op.lo + cfg["side_gap"], op.hi - cfg["side_gap"]
+    z_top, z_bot = zr - cfg["rod_radius"], cfg["_thr_top"] + cfg["hem_clear"]
+    nx = max(8, int((x1 - x0) / cfg["col_step"]))
+    nz = max(6, int((z_top - z_bot) / cfg["row_step"]))
+    lam = rng.uniform(*cfg["fold_wave"])
+    ph = rng.uniform(0, 2 * math.pi)
+    hw = _wave_1d(rng)
+    hem = [cfg["hem_jitter"] * hw(x0 + (x1 - x0) * i / nx) for i in range(nx + 1)]
+    grid = []
+    for iz in range(nz + 1):
+        f = iz / nz                                       # 0 top .. 1 bottom
+        z = z_top + (z_bot - z_top) * f
+        zt = cfg["tie_z"]
+        # How much this row is gathered toward the side: most at the tie,
+        # none at the rod, easing off a little below the tie.
+        g = (z_top - z) / max(z_top - zt, 1e-6) if z > zt else 1 - 0.35 * (zt - z) / max(zt - z_bot, 1e-6)
+        k = 1 - drawn * min(max(g, 0.0), 1.0) * cfg["gather"]
+        row = []
+        for ix in range(nx + 1):
+            x = x0 + (x1 - x0) * ix / nx
+            xs = side + (x - side) * k
+            amp = cfg["fold_depth"] * (1 + 2.5 * (1 - k))
+            dd = d + amp * math.sin(2 * math.pi * x / lam + ph)
+            zz = z + (hem[ix] if iz == nz else 0.0)
+            shade = 1 - cfg["dirt"] * f ** 3
+            row.append(m.vert(F.p(xs, dd, zz), tuple(ch * shade for ch in rgb)))
+        grid.append(row)
+    for iz in range(nz):
+        for ix in range(nx):
+            m.face((grid[iz][ix], grid[iz][ix + 1], grid[iz + 1][ix + 1], grid[iz + 1][ix]), smooth=True)
+    if drawn > 0:
+        # A cord tying the gathered cloth back at tie_z.
+        zt = cfg["tie_z"]
+        k = 1 - drawn * cfg["gather"]
+        w_ = abs((x1 - side) * k) if side == op.lo else abs((side - x0) * k)
+        s0, s1 = sorted((side, side + (w_ if side == op.lo else -w_)))
+        _box(m, F.p(0, 0, 0), F.U, F.V, np.array([0, 0, 1.0]), s0, s1 + 0.01,
+             d - cfg["fold_depth"] * 4.5, d + cfg["fold_depth"] * 4.5, zt - 0.015, zt + 0.015,
+             cfg["rod_color"])
+
+
+def _mat(m, F, op, wall, cfg, ccfg, rng):
+    """A reed mat hanging from the rod, rolled up from the foot to 'rolled'
+    of its height and held by two cords."""
+    c = op.closure
+    d = wall.thickness / 2 - ccfg["inset"]
+    zr = _rod(m, F, op, ccfg, d, ccfg["rod_color"], rng)
+    rgb = cfg["color"]
+    x0, x1 = op.lo + ccfg["side_gap"], op.hi - ccfg["side_gap"]
+    z_top = zr - ccfg["rod_radius"]
+    full = z_top - (ccfg["_thr_top"] + ccfg["hem_clear"])
+    rolled = c.get("rolled", 0.0) * full
+    R = math.sqrt(rolled * cfg["thickness"] / math.pi + cfg["core_radius"] ** 2)
+    z_roll = z_top - (full - rolled)
+    # The sheet hangs straight down from the rod to the back of the roll.
+    zc = z_roll - R                               # roll axis height
+    nz = max(4, int((z_top - zc) / cfg["row_step"]))
+    rows = []
+    for iz in range(nz + 1):
+        z = z_top + (zc - z_top) * iz / nz
+        tone = 1 + cfg["stripe"] * (1 if iz % 2 else -1)
+        rows.append([m.vert(F.p(x, d, z), tuple(ch * tone for ch in rgb)) for x in (x0, x1)])
+    for r0, r1 in zip(rows, rows[1:]):
+        m.face((r0[0], r0[1], r1[1], r1[0]))
+    _prism(m, F.p(x0, d + R, zc), F.p(x1, d + R, zc), R, 12, rgb, rng)
+    # Two cords looped over the rod, down the front and under the roll.
+    cr = cfg["cord_width"] / 2
+    for x in (x0 + (x1 - x0) * 0.18, x1 - (x1 - x0) * 0.18):
+        pts = [F.p(x, d + ccfg["rod_radius"] + cr, zr), F.p(x, d + 2 * R + cr, zc),
+               F.p(x, d + R, zc - R - cr), F.p(x, d - cr, zc)]
+        for p0, p1 in zip(pts, pts[1:]):
+            _prism(m, p0, p1, cr, 5, cfg["cord_color"], rng)
+
+
+def _shutter(m, F, op, wall, cfg, scfg, wood, rng):
+    """A small board shutter on the inside of the window's throat. Shut,
+    it closes the throat on pivots into the sill and lintel; open, it lies
+    back against the splayed side."""
+    d0, k = _splay_box(wall, op, 1, scfg)
+    state = op.closure.get("shutter")
+    z0, z1 = op.sill + cfg["gap"], op.sill + op.height - cfg["gap"]
+    Z = np.array([0, 0, 1.0])
+    w = op.width - 2 * cfg["gap"]
+    if state == "closed":
+        o = F.p(op.lo + cfg["gap"], d0 + cfg["gap"] + cfg["thickness"] / 2, z0)
+        _leaf(m, o, F.U, F.V, Z, w, z1 - z0, cfg, rng, wood)
+        for zz0, zz1 in ((op.sill - cfg["pin"], z0 + 0.02), (z1 - 0.02, op.sill + op.height + cfg["pin"])):
+            ax = F.p(op.lo + cfg["gap"] + 0.02, d0 + cfg["gap"] + cfg["thickness"] / 2, 0)
+            _prism(m, ax + Z * zz0, ax + Z * zz1, 0.012, 6, wood, rng)
+        return
+    # Open: on the slant of the hung side (lo), its face just off the stone.
+    D = np.array([-k, 1.0]) / math.hypot(k, 1.0)        # along the slant (s, d)
+    N = np.array([D[1], -D[0]])                         # off it, into the opening
+    X = F.U * D[0] + F.V * D[1]
+    Y = F.U * N[0] + F.V * N[1]
+    start = np.array([op.lo, d0]) + D * cfg["gap"] + N * (scfg["gap"] + cfg["gap"] + cfg["thickness"] / 2)
+    o = F.p(start[0], start[1], z0)
+    reveal = (wall.thickness / 2 - d0) * math.hypot(k, 1.0)
+    _leaf(m, o, X, Y, Z, min(w, reveal - 2 * cfg["gap"]), z1 - z0, cfg, rng, wood)
+
+
+def build_openings(params, walls, collection, rng):
+    """Thresholds, doors, curtains, mats and shutters for every opening."""
+    fc = params["fittings"]
+    by_id = {o["id"]: o for o in params["openings"]}
+    thr = fc["threshold"]
+    for c in (fc["plank_door"], fc["curtain"]):
+        c["_thr_top"] = thr["height"]
+    wood = fc["wood_color"]
+    stone_bm = bmesh.new()
+    m_doors, m_cloth, m_shut = _Mesh(), _Mesh(), _Mesh()
+    counts = {"threshold": 0, "plank": 0, "curtain": 0, "mat": 0, "shutter": 0, "open": 0}
+    for w in walls:
+        for op in w.openings:
+            op.closure = by_id[op.id].get("fit", {})
+            sign = opening_sides(params, w, op)[2]
+            kind = op.closure.get("closure", "none")
+            if op.kind == "door":
+                F = _Frame(w, sign if sign else 1)
+                counts["threshold"] += _threshold(stone_bm, F, op, w, thr, rng)
+                if kind != "none" and not sign:
+                    raise ValueError(f"{op.id}: a {kind} needs a room or courtyard on one side only")
+                if kind == "plank":
+                    _plank_door(m_doors, F, op, w, fc["plank_door"], wood, rng)
+                elif kind == "curtain":
+                    _curtain(m_cloth, F, op, w, fc["curtain"], rng)
+                elif kind == "mat":
+                    _mat(m_cloth, F, op, w, fc["mat"], fc["curtain"], rng)
+                else:
+                    kind = "open"
+                counts[kind] += 1
+            elif op.closure.get("shutter") and sign:
+                _shutter(m_shut, _Frame(w, sign), op, w, fc["shutter"], fc["window_splay"], wood, rng)
+                counts["shutter"] += 1
+    objs = {}
+    mesh = bpy.data.meshes.new("wall_stones_thresholds")
+    stone_bm.to_mesh(mesh)
+    stone_bm.free()
+    set_point_colors(mesh, [(*thr["color"], 1.0)] * len(mesh.vertices))
+    objs["thresholds"] = bpy.data.objects.new("wall_stones_thresholds", mesh)
+    collection.objects.link(objs["thresholds"])
+    for name, m in (("doors", m_doors), ("door_cloths", m_cloth), ("shutters", m_shut)):
+        if m.f:
+            objs[name] = m.to_object(name, collection)
+    return objs, counts

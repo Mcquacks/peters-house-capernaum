@@ -56,27 +56,27 @@
 
   "_openings_comment": "'at' is a point near the gap's centre; it is projected onto the named wall. Width/height/sill default to the doors/windows blocks. Widths follow the plan's gaps where they differ from the default.",
   "openings": [
-    { "id": "street_entrance", "wall": "court_east",   "kind": "door", "at": [14.9, 22.8],  "width": 1.0, "label": "Main entrance" },
+    { "id": "street_entrance", "wall": "court_east",   "kind": "door", "at": [14.9, 22.8],  "width": 1.0, "label": "Main entrance", "fit": {"closure": "plank", "hinge": "hi", "open_deg": 0} },
 
-    { "id": "door_n_west",     "wall": "n_south",      "kind": "door", "at": [4.7, 22.47],  "width": 0.8 },
-    { "id": "door_n_mid",      "wall": "n_south",      "kind": "door", "at": [7.75, 22.8],  "width": 1.1 },
+    { "id": "door_n_west",     "wall": "n_south",      "kind": "door", "at": [4.7, 22.47],  "width": 0.8, "fit": {"closure": "mat", "rolled": 0.55} },
+    { "id": "door_n_mid",      "wall": "n_south",      "kind": "door", "at": [7.75, 22.8],  "width": 1.1, "fit": {"closure": "curtain", "color": 1} },
     { "id": "door_n_inner",    "wall": "n_part_e",     "kind": "door", "at": [11.6, 25.3],  "width": 0.8 },
     { "id": "door_w1",         "wall": "w1_north",     "kind": "door", "at": [2.1, 22.35],  "width": 0.8 },
-    { "id": "door_w2",         "wall": "w2_north",     "kind": "door", "at": [3.6, 17.6],   "width": 0.8 },
+    { "id": "door_w2",         "wall": "w2_north",     "kind": "door", "at": [3.6, 17.6],   "width": 0.8, "fit": {"closure": "mat", "rolled": 0.0} },
     { "id": "door_w3",         "wall": "w3_mid",       "kind": "door", "at": [2.75, 12.0],  "width": 0.9 },
-    { "id": "door_w3_south",   "wall": "s_long",       "kind": "door", "at": [3.45, 7.65],  "width": 0.9 },
-    { "id": "door_central",    "wall": "m_west",       "kind": "door", "at": [8.3, 11.6],   "width": 1.0 },
-    { "id": "door_room1_n",    "wall": "r1_north",     "kind": "door", "at": [13.6, 18.55], "width": 1.2 },
-    { "id": "door_se_entry",   "wall": "se_west",      "kind": "door", "at": [15.3, 7.25],  "width": 1.0 },
+    { "id": "door_w3_south",   "wall": "s_long",       "kind": "door", "at": [3.45, 7.65],  "width": 0.9, "fit": {"closure": "plank", "hinge": "lo", "open_deg": 70} },
+    { "id": "door_central",    "wall": "m_west",       "kind": "door", "at": [8.3, 11.6],   "width": 1.0, "fit": {"closure": "curtain", "color": 2, "drawn": 0.7, "side": "hi"} },
+    { "id": "door_room1_n",    "wall": "r1_north",     "kind": "door", "at": [13.6, 18.55], "width": 1.2, "fit": {"closure": "curtain", "color": 0, "drawn": 0.75, "side": "lo"} },
+    { "id": "door_se_entry",   "wall": "se_west",      "kind": "door", "at": [15.3, 7.25],  "width": 1.0, "fit": {"closure": "plank", "hinge": "hi", "open_deg": 35} },
     { "id": "door_se_inner",   "wall": "se_low_north", "kind": "door", "at": [16.2, 6.25],  "width": 1.0 },
 
-    { "id": "win_n_mid",       "wall": "n_south",      "kind": "window", "at": [10.0, 23.07] },
+    { "id": "win_n_mid",       "wall": "n_south",      "kind": "window", "at": [10.0, 23.07], "fit": {"shutter": "open"} },
     { "id": "win_n_east",      "wall": "n_south",      "kind": "window", "at": [13.2, 23.44] },
     { "id": "win_room1_w",     "wall": "r1_west",      "kind": "window", "at": [11.9, 17.7] },
-    { "id": "win_central",     "wall": "m_west",       "kind": "window", "at": [8.3, 9.6] },
+    { "id": "win_central",     "wall": "m_west",       "kind": "window", "at": [8.3, 9.6], "fit": {"shutter": "closed"} },
     { "id": "win_w3a",         "wall": "w_mid_east",   "kind": "window", "at": [5.05, 13.6] },
     { "id": "win_w3b",         "wall": "w_mid_east",   "kind": "window", "at": [5.05, 10.0] },
-    { "id": "win_se_low",      "wall": "se_west",      "kind": "window", "at": [15.3, 3.2] }
+    { "id": "win_se_low",      "wall": "se_west",      "kind": "window", "at": [15.3, 3.2], "fit": {"shutter": "open"} }
   ],
 
   "labels": [
@@ -208,6 +208,16 @@
   ],
   "stair_stones": {"_comment": "Treads: a row of large and medium cut stones across each step (widths in m), top-flush, height a share of the riser. The open side is laid like the walls, with stone_walls settings.", "sink": 0.04, "nosing": [0.0, 0.03], "large_share": 0.6, "tread_large": [0.4, 0.75], "tread_medium": [0.18, 0.36], "tread_height": [0.82, 0.97], "joint_chink": 0.7, "core_inset": 0.04},
 
+  "_fittings_comment": "Stage 4 door and window fittings (see DECISIONS D46-D52). Per opening, 'fit' picks one: closure plank (hinge lo/hi = the end of the opening, along its wall, the leaf pivots at; open_deg into the inside), curtain (color index, drawn 0..1 toward side lo/hi), mat (rolled 0..1) or none; shutter open/closed for windows. 'inside' is the room side, or the courtyard side of a street door.",
+  "fittings": {
+    "wood_color": [0.3, 0.2, 0.12],
+    "threshold": {"height": 0.06, "height_jitter": 0.012, "sink": 0.12, "proud": 0.03, "side_gap": 0.006, "split_over": 1.05, "bevel": 0.018, "color": [0.085, 0.085, 0.09]},
+    "plank_door": {"inset": 0.13, "thickness": 0.04, "plank_width": [0.18, 0.28], "plank_gap": 0.005, "plank_jitter": 0.008, "variation": 0.12, "edge_gap": 0.012, "bottom_gap": 0.012, "top_gap": 0.01, "pivot_radius": 0.03, "pin": 0.06, "batten": [0.1, 0.03], "batten_at": [0.15, 0.85], "batten_inset": 0.06, "brace": true, "bar": {"z": 1.0, "size": 0.05, "length": 0.55, "socket": 0.07, "retract": 0.03, "clear": 0.006, "keeper": [0.07, 0.03, 0.12]}},
+    "curtain": {"inset": 0.07, "rod_radius": 0.022, "rod_drop": 0.06, "rod_sink": 0.05, "rod_color": [0.28, 0.19, 0.11], "side_gap": 0.01, "hem_clear": 0.015, "hem_jitter": 0.012, "col_step": 0.025, "row_step": 0.12, "fold_wave": [0.14, 0.2], "fold_depth": 0.018, "gather": 0.75, "tie_z": 1.05, "dirt": 0.35, "colors": [[0.62, 0.56, 0.45], [0.42, 0.33, 0.25], [0.55, 0.47, 0.36]]},
+    "mat": {"color": [0.5, 0.42, 0.25], "stripe": 0.06, "row_step": 0.025, "thickness": 0.008, "core_radius": 0.02, "cord_width": 0.008, "cord_color": [0.36, 0.3, 0.2]},
+    "shutter": {"thickness": 0.025, "plank_width": [0.13, 0.17], "plank_gap": 0.004, "plank_jitter": 0.004, "variation": 0.12, "batten": [0.06, 0.02], "batten_at": [0.2, 0.8], "batten_inset": 0.02, "brace": false, "gap": 0.006, "pin": 0.03},
+    "window_splay": {"throat": 0.25, "splay": 0.12, "gap": 0.003, "remove_share": 0.85, "min_keep": 0.05}
+  },
   "roofs": {
     "_comment": "Stage 3 flat roofs. Outlines are wall centrelines (x, y); an edge two rooms both have is a shared wall (no parapet, roofs meet over it). Beams span each room's short direction. See DECISIONS.md D36-D41.",
     "shared_tolerance": 0.06,
@@ -290,6 +300,12 @@
       "stone_roughness": 0.85,
       "stone_bump": { "scale": 18.0, "detail": 6.0, "strength": 0.35, "distance": 0.02 },
       "plain_roughness": 1.0
+    },
+    "stage4": {
+      "street": {"location": [18.6, 21.4, 1.65], "target": [14.9, 22.8, 1.2], "lens": 30.0, "resolution": [1600, 1200]},
+      "courtyard": {"location": [12.1, 22.5, 1.65], "target": [13.5, 18.6, 1.15], "lens": 26.0, "resolution": [1600, 1200]},
+      "entrance_inside": {"location": [12.4, 21.6, 1.65], "target": [14.9, 22.8, 1.0], "lens": 30.0, "resolution": [1600, 1200]},
+      "window_inside": {"location": [13.0, 17.75, 2.05], "target": [11.9, 17.7, 2.15], "lens": 24.0, "resolution": [1600, 1200], "_note": "room 1's roof is hidden for this view so the room is lit"}
     },
     "stage3": {
       "aerial": {"target": [10.0, 14.0, 2.5], "tilt_deg": 50.0, "heading_deg": 35.0, "distance": 70.0, "ortho_scale": 31.0, "resolution": [1920, 1400]},
