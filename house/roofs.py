@@ -1,0 +1,643 @@
+"""Stage 3: flat layered roofs (Mark 2:4).
+
+Each roofed room gets one object, built bottom-up the way the evidence says:
+  1. rough round log beams across the room's short direction, resting on the
+     wall tops, their ends showing at the outer wall face;
+  2. a layer of reeds laid across the beams;
+  3. a rolled mud slab 0.2-0.3 m thick that also beds down onto the wall
+     tops, with a slight sag;
+  4. a low packed-mud parapet (Deut 22:8) on every edge that does not meet
+     another roof, with one stone spout through it.
+Room 1 also gets a hidden variant with a ragged hole dug through reeds and
+mud (beams intact), and one roof carries a basalt roof roller.
+
+Rooms are given in params as wall-centreline outlines. An edge that another
+room's outline also has is a shared wall: the roofs meet over its centreline
+and it gets no parapet. Every size comes from params["roofs"].
+"""
+
+import math
+import random
+
+import bmesh
+import bpy
+import numpy as np
+from mathutils import Vector
+from mathutils.geometry import delaunay_2d_cdt
+
+from .walls import set_point_colors
+
+
+# ------------------------------------------------------------ 2D helpers
+
+def _ccw(P):
+    """The outline as an (N, 2) array, counter-clockwise."""
+    P = np.asarray(P, float)
+    x, y = P[:, 0], P[:, 1]
+    area = 0.5 * np.sum(x * np.roll(y, -1) - np.roll(x, -1) * y)
+    return P if area > 0 else P[::-1].copy()
+
+
+def _shared_flags(outlines, tol):
+    """For each outline, a flag per edge i (P[i] -> P[i+1]): True where
+    another outline has the same edge (the two rooms share that wall)."""
+    flags = {}
+    for rid, P in outlines.items():
+        f = []
+        for i in range(len(P)):
+            a, b = P[i], P[(i + 1) % len(P)]
+            hit = False
+            for oid, Q in outlines.items():
+                if oid == rid:
+                    continue
+                for j in range(len(Q)):
+                    c, d = Q[j], Q[(j + 1) % len(Q)]
+                    if (np.linalg.norm(a - d) < tol and np.linalg.norm(b - c) < tol) or \
+                            (np.linalg.norm(a - c) < tol and np.linalg.norm(b - d) < tol):
+                        hit = True
+            f.append(hit)
+        flags[rid] = f
+    return flags
+
+
+def _offset_pairs(P, d):
+    """Offset each edge i outward by d[i]. Returns, per vertex, the pair
+    (end of offset edge i-1, start of offset edge i); the two are the same
+    point unless the edges are parallel with different offsets."""
+    n = len(P)
+    out = []
+    for i in range(n):
+        a0, a1 = P[i - 1], P[i]
+        b0, b1 = P[i], P[(i + 1) % n]
+        ua = (a1 - a0) / np.linalg.norm(a1 - a0)
+        ub = (b1 - b0) / np.linalg.norm(b1 - b0)
+        na, nb = np.array([ua[1], -ua[0]]), np.array([ub[1], -ub[0]])
+        pa, pb = a1 + na * d[i - 1], b0 + nb * d[i]
+        cr = ua[0] * ub[1] - ua[1] * ub[0]
+        # (Nearly) in line: the offset lines would meet far away, so step
+        # from one to the other at the vertex instead.
+        if abs(cr) < 1e-6 or (abs(cr) < 0.1 and abs(d[i - 1] - d[i]) > 1e-6):
+            out.append((pa, pb))
+        else:
+            t = ((pb - pa)[0] * ub[1] - (pb - pa)[1] * ub[0]) / cr
+            x = pa + ua * t
+            out.append((x, x))
+    return out
+
+
+def _loop(pairs):
+    """Closed polygon from offset pairs, with repeated points dropped."""
+    pts = []
+    for p, q in pairs:
+        for r in (p, q):
+            if not pts or np.linalg.norm(r - pts[-1]) > 1e-6:
+                pts.append(r)
+    if np.linalg.norm(pts[0] - pts[-1]) < 1e-6:
+        pts.pop()
+    return np.array(pts)
+
+
+def _inside(poly, pts):
+    """Even-odd point-in-polygon for an (M, 2) array of points."""
+    pts = np.atleast_2d(pts)
+    x, y = pts[:, 0], pts[:, 1]
+    res = np.zeros(len(pts), bool)
+    n = len(poly)
+    for i in range(n):
+        (x0, y0), (x1, y1) = poly[i], poly[(i + 1) % n]
+        cond = (y0 > y) != (y1 > y)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            xi = x0 + (y - y0) * (x1 - x0) / (y1 - y0)
+        res ^= cond & (x < xi)
+    return res
+
+
+def _dist(poly, pts):
+    """Distance from each point to the polygon's boundary."""
+    pts = np.atleast_2d(pts)
+    best = np.full(len(pts), np.inf)
+    n = len(poly)
+    for i in range(n):
+        a, b = poly[i], poly[(i + 1) % n]
+        ab = b - a
+        t = np.clip(((pts - a) @ ab) / (ab @ ab), 0, 1)
+        best = np.minimum(best, np.linalg.norm(pts - (a + t[:, None] * ab), axis=1))
+    return best
+
+
+def _clip_line(poly, p0, u):
+    """Intervals [t0, t1] of the line p0 + t*u that lie inside the polygon."""
+    ts = []
+    n = len(poly)
+    for i in range(n):
+        a, b = poly[i], poly[(i + 1) % n]
+        e = b - a
+        den = u[0] * e[1] - u[1] * e[0]
+        if abs(den) < 1e-12:
+            continue
+        w = a - p0
+        t = (w[0] * e[1] - w[1] * e[0]) / den
+        s = (w[0] * u[1] - w[1] * u[0]) / den
+        if 0 <= s < 1:
+            ts.append(t)
+    ts.sort()
+    return [(ts[k], ts[k + 1]) for k in range(0, len(ts) - 1, 2)]
+
+
+def _subtract(intervals, holes):
+    """intervals minus holes (both lists of (t0, t1))."""
+    out = list(intervals)
+    for h0, h1 in holes:
+        nxt = []
+        for a, b in out:
+            if h1 <= a or h0 >= b:
+                nxt.append((a, b))
+                continue
+            if h0 > a:
+                nxt.append((a, h0))
+            if h1 < b:
+                nxt.append((h1, b))
+        out = nxt
+    return out
+
+
+def _resample(poly, step):
+    """Points along a closed polygon, no more than step apart."""
+    pts = []
+    n = len(poly)
+    for i in range(n):
+        a, b = poly[i], poly[(i + 1) % n]
+        k = max(1, int(math.ceil(np.linalg.norm(b - a) / step)))
+        for j in range(k):
+            pts.append(a + (b - a) * j / k)
+    return np.array(pts)
+
+
+def _clip_half(poly, plane):
+    """Sutherland-Hodgman: keep the part with (p - origin) . normal >= 0."""
+    o, nrm = np.asarray(plane[0], float), np.asarray(plane[1], float)
+    out = []
+    n = len(poly)
+    for i in range(n):
+        a, b = poly[i], poly[(i + 1) % n]
+        da, db = (a - o) @ nrm, (b - o) @ nrm
+        if da >= 0:
+            out.append(a)
+        if (da >= 0) != (db >= 0):
+            out.append(a + (b - a) * da / (da - db))
+    return np.array(out)
+
+
+# ----------------------------------------------------------- mesh builder
+
+class _Mesh:
+    """Collects vertices, faces and per-vertex colours for one object."""
+
+    def __init__(self):
+        self.v, self.f, self.c, self.smooth = [], [], [], []
+
+    def vert(self, co, rgb):
+        self.v.append(tuple(co))
+        self.c.append((*rgb, 1.0))
+        return len(self.v) - 1
+
+    def face(self, idx, smooth=False):
+        self.f.append(tuple(idx))
+        self.smooth.append(smooth)
+
+    def to_object(self, name, collection):
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata(self.v, [], self.f)
+        mesh.polygons.foreach_set("use_smooth", self.smooth)
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        bm.to_mesh(mesh)
+        bm.free()
+        set_point_colors(mesh, self.c)
+        obj = bpy.data.objects.new(name, mesh)
+        collection.objects.link(obj)
+        return obj
+
+
+def _shade(rgb, var, rng):
+    k = 1 + rng.uniform(-var, var)
+    return tuple(min(1.0, x * k) for x in rgb)
+
+
+def _prism(m, a, b, r, sides, rgb, rng, wobble=0.0, rjit=0.0, rings=2, smooth=True):
+    """A rough round log or reed from a to b (3D): rings of `sides` points,
+    each ring's radius and centre jittered a little; both ends capped."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    ax = b - a
+    L = np.linalg.norm(ax)
+    ax /= L
+    up = np.array([0, 0, 1.0]) if abs(ax[2]) < 0.9 else np.array([1.0, 0, 0])
+    s1 = np.cross(ax, up)
+    s1 /= np.linalg.norm(s1)
+    s2 = np.cross(ax, s1)
+    ph = rng.uniform(0, 2 * math.pi)
+    loops = []
+    for k in range(rings):
+        t = k / (rings - 1)
+        cen = a + ax * L * t
+        if 0 < k < rings - 1:
+            cen = cen + s1 * rng.uniform(-wobble, wobble) + s2 * rng.uniform(-wobble, wobble)
+        rr = r * (1 + rng.uniform(-rjit, rjit))
+        loop = []
+        for j in range(sides):
+            ang = ph + 2 * math.pi * j / sides
+            p = cen + (s1 * math.cos(ang) + s2 * math.sin(ang)) * rr
+            loop.append(m.vert(p, rgb))
+        loops.append(loop)
+    for k in range(rings - 1):
+        for j in range(sides):
+            j2 = (j + 1) % sides
+            m.face((loops[k][j], loops[k][j2], loops[k + 1][j2], loops[k + 1][j]), smooth)
+    m.face(loops[0][::-1])
+    m.face(loops[-1])
+
+
+# ------------------------------------------------------------- the roof
+
+class Roof:
+    """Geometry plan for one room's roof (all 2D work in world x, y)."""
+
+    def __init__(self, rid, P, shared, cfg, t):
+        self.id, self.P, self.shared, self.cfg = rid, P, shared, cfg
+        n = len(P)
+        half = t / 2
+        self.d_out = [0.0 if shared[i] else half for i in range(n)]
+        self.outer_pairs = _offset_pairs(P, self.d_out)
+        self.outer = _loop(self.outer_pairs)
+        self.inner = _loop(_offset_pairs(P, [-half] * n))
+        pt = cfg["parapet_thickness"]
+        self.par_pairs = _offset_pairs(P, [half - pt if not s else 0.0 for s in shared])
+
+    def edge_on_shared(self, p, tol=0.06):
+        """Is the 2D point on (near) a shared wall's centreline?"""
+        P, n = self.P, len(self.P)
+        for i in range(n):
+            if self.shared[i] and _dist(np.array([P[i], P[(i + 1) % n]]), p[None])[0] < tol:
+                return True
+        return False
+
+    def beam_axes(self):
+        """(u, nrm): beams run along nrm (the room's short direction) and are
+        spaced along u."""
+        Q = self.inner
+        best = None
+        for i in range(len(Q)):
+            e = Q[(i + 1) % len(Q)] - Q[i]
+            if np.linalg.norm(e) < 0.3:
+                continue
+            u = e / np.linalg.norm(e)
+            nrm = np.array([-u[1], u[0]])
+            w = np.ptp(Q @ nrm)
+            if best is None or w < best[0]:
+                best = (w, u, nrm)
+        return best[1], best[2]
+
+
+def _mud_slab(m, R, cfg, z, rng, hole=None, clip=None):
+    """The rolled mud layer, one closed solid: a top surface over the whole
+    roof (sagging a little inside the room), its underside resting on the
+    reeds inside the room and bedded down onto the wall tops around it."""
+    step = cfg["mud_grid"]
+    outer, inner = R.outer, R.inner
+    if clip is not None:
+        outer, inner = _clip_half(outer, clip), _clip_half(inner, clip)
+    loops = [outer, inner] + ([hole] if hole is not None else [])
+    pts, edges = [], []
+    for lp in loops:
+        rs = _resample(lp, step)
+        base = len(pts)
+        pts.extend(rs)
+        edges += [(base + k, base + (k + 1) % len(rs)) for k in range(len(rs))]
+    outer_idx = list(range(len(_resample(outer, step))))
+    # Interior points on a jittered grid, kept clear of every boundary.
+    lo, hi = outer.min(axis=0), outer.max(axis=0)
+    gx = np.arange(lo[0] + step / 2, hi[0], step)
+    gy = np.arange(lo[1] + step / 2, hi[1], step)
+    G = np.array([(x + rng.uniform(-0.2, 0.2) * step, y + rng.uniform(-0.2, 0.2) * step)
+                  for x in gx for y in gy])
+    keep = _inside(outer, G)
+    for lp in loops:
+        keep &= _dist(lp, G) > step * 0.45
+    pts.extend(G[keep])
+    co, _, faces, *_ = delaunay_2d_cdt([Vector(p) for p in pts], edges, [outer_idx], 1, 1e-6)
+    V = np.array([(c.x, c.y) for c in co])
+    T = [f for f in faces if len(f) == 3]
+    cen = np.array([V[list(f)].mean(axis=0) for f in T])
+    if hole is not None:
+        T = [f for f, c in zip(T, cen) if not _inside(hole, c[None])[0]]
+        cen = np.array([V[list(f)].mean(axis=0) for f in T])
+    room = _inside(inner, cen)
+
+    # Top heights: flat over the walls, sagging toward the middle of the room.
+    d_in = _dist(inner, V) * _inside(inner, V)
+    sag = cfg["mud_sag"] * (1 - np.exp(-d_in / cfg["mud_sag_reach"]))
+    top = z["mud_top"] - sag + np.array([rng.uniform(-1, 1) for _ in V]) * cfg["mud_noise"] * (d_in > 0)
+    col = cfg["colors"]
+    var = col["variation"]
+    ti = [m.vert((x, y, h), _shade(col["mud"], var, rng)) for (x, y), h in zip(V, top)]
+    bot = {}
+
+    def b(i, in_room):
+        key = (i, in_room)
+        if key not in bot:
+            zb = z["reed_top"] if in_room else z["bed"]
+            bot[key] = m.vert((V[i][0], V[i][1], zb), _shade(col["mud"], var, rng))
+        return bot[key]
+
+    for f, r in zip(T, room):
+        m.face([ti[k] for k in f], smooth=True)
+        m.face([b(k, r) for k in f][::-1])
+    # Boundary and step faces.
+    users = {}
+    for f, r in zip(T, room):
+        for k in range(3):
+            e = (min(f[k], f[(k + 1) % 3]), max(f[k], f[(k + 1) % 3]))
+            users.setdefault(e, []).append(r)
+    for (i, j), rs in users.items():
+        if len(rs) == 1:                       # outside edge or hole edge
+            r = rs[0]
+            m.face((ti[i], ti[j], b(j, r), b(i, r)))
+        elif rs[0] != rs[1]:                   # inner wall face: step down to the wall top
+            m.face((b(i, True), b(j, True), b(j, False), b(i, False)))
+    return top, V
+
+
+def _beams(m, R, cfg, z, rng, clip=None):
+    """Rough round logs across the short direction, tops level, resting on
+    the wall tops; at an outside wall the end shows past the face."""
+    u, nrm = R.beam_axes()
+    proj = R.inner @ u
+    lo, hi = proj.min(), proj.max()
+    pos = lo + rng.uniform(*cfg["beam_first"])
+    out = []
+    col = cfg["colors"]
+    while pos < hi - cfg["beam_first"][0]:
+        p0 = u * pos
+        ins = _clip_line(R.inner, p0, nrm)
+        if ins:
+            i0, i1 = max(ins, key=lambda iv: iv[1] - iv[0])
+            full = [iv for iv in _clip_line(R.outer, p0, nrm) if iv[0] <= i0 + 1e-6 and iv[1] >= i1 - 1e-6]
+            t0, t1 = full[0] if full else (i0, i1)
+            ends = []
+            for t, sgn in ((t0, -1), (t1, 1)):
+                p = p0 + nrm * t
+                if R.edge_on_shared(p):
+                    t -= sgn * cfg["beam_end_shared_inset"]
+                else:
+                    t += sgn * rng.uniform(*cfg["beam_proud"])
+                ends.append(t)
+            D = rng.uniform(*cfg["beam_diameter"])
+            zc = z["beam_top"] - D / 2
+            a, b = p0 + nrm * ends[0], p0 + nrm * ends[1]
+            if clip is None or ((a + b) / 2 - clip[0]) @ np.asarray(clip[1]) >= 0:
+                L = np.linalg.norm(b - a)
+                rings = max(2, int(L / cfg["beam_ring_step"]) + 1)
+                _prism(m, (*a, zc), (*b, zc), D / 2, cfg["beam_sides"],
+                       _shade(col["timber"], col["variation"], rng), rng,
+                       wobble=cfg["beam_wobble"], rjit=cfg["beam_radius_jitter"], rings=rings)
+            out.append(pos)
+        pos += rng.uniform(*cfg["beam_spacing"])
+    return u, nrm
+
+
+def _reeds(m, R, cfg, z, rng, u, nrm, hole=None, clip=None):
+    """Reeds laid side by side across the beams, ends tucked into the wall
+    tops. Around a dug hole they end raggedly."""
+    bed = _loop(_offset_pairs(R.P, [-(R.cfg["_t"] / 2) + cfg["reed_into_wall"]] * len(R.P)))
+    proj = bed @ nrm
+    pos, hi = proj.min(), proj.max()
+    col = cfg["colors"]
+    while pos < hi:
+        r = rng.uniform(*cfg["reed_radius"])
+        p0 = nrm * pos
+        ivs = _clip_line(bed, p0, u)
+        if hole is not None:
+            hv = _clip_line(hole, p0, u)
+            torn = []
+            for h0, h1 in hv:
+                torn.append((h0 + rng.uniform(*cfg["dug"]["torn_reed"]),
+                             h1 - rng.uniform(*cfg["dug"]["torn_reed"])))
+            ivs = _subtract(ivs, torn)
+        if clip is not None:
+            o, cn = np.asarray(clip[0], float), np.asarray(clip[1], float)
+            den = u @ cn
+            if abs(den) > 1e-9:
+                tc = (o - p0) @ cn / den
+                ivs = _subtract(ivs, [(-1e9, tc)] if den > 0 else [(tc, 1e9)])
+            elif (p0 - o) @ cn < 0:
+                ivs = []
+        zc = z["beam_top"] + cfg["reed_radius"][1] + rng.uniform(-0.003, 0.003)
+        for t0, t1 in ivs:
+            if t1 - t0 < 0.05:
+                continue
+            a, b = p0 + u * t0, p0 + u * t1
+            _prism(m, (*a, zc), (*b, zc), r, cfg["reed_sides"],
+                   _shade(col["reed"], col["variation"], rng), rng, rings=2, smooth=True)
+        pos += 2 * r + rng.uniform(*cfg["reed_gap"])
+
+
+def _parapet(m, R, cfg, z, rng, spout_edge, clip=None):
+    """Packed-mud parapet on every outside edge, with a gap at its foot for
+    the spout. Its top wanders a little, as hand-built mud does."""
+    n = len(R.P)
+    col = cfg["colors"]
+    base = z["mud_top"] - cfg["parapet_sink"]
+    H = cfg["parapet_height"] + cfg["parapet_sink"]
+    sp = cfg["spout"]
+    for i in range(n):
+        if R.shared[i]:
+            continue
+        oa, ob = R.outer_pairs[i][1], R.outer_pairs[(i + 1) % n][0]
+        ia, ib = R.par_pairs[i][1], R.par_pairs[(i + 1) % n][0]
+        L = np.linalg.norm(ob - oa)
+        k = max(1, int(round(L / cfg["parapet_step"])))
+        tops = [H + rng.uniform(-1, 1) * cfg["parapet_jitter"] for _ in range(k + 1)]
+        pieces = [(0.0, 1.0, 0.0)]
+        if i == spout_edge:
+            g = sp["width"] / 2 / L
+            pieces = [(0.0, 0.5 - g, 0.0), (0.5 - g, 0.5 + g, sp["gap_height"]), (0.5 + g, 1.0, 0.0)]
+        for s0, s1, zlift in pieces:
+            ts = sorted({s0, s1, *[j / k for j in range(k + 1) if s0 < j / k < s1]})
+            if clip is not None:
+                o, cn = np.asarray(clip[0], float), np.asarray(clip[1], float)
+                ts = [t for t in ts if (((oa + ia) / 2 + ((ob + ib) / 2 - (oa + ia) / 2) * t) - o) @ cn >= 0]
+                if len(ts) < 2:
+                    continue
+            rgb = _shade(col["parapet"], col["variation"] * 0.5, rng)
+            st = []
+            for t in ts:
+                h = np.interp(t, np.linspace(0, 1, k + 1), tops)
+                po, pi = oa + (ob - oa) * t, ia + (ib - ia) * t
+                st.append([m.vert((*po, base + zlift), rgb), m.vert((*po, base + h), rgb),
+                           m.vert((*pi, base + h), rgb), m.vert((*pi, base + zlift), rgb)])
+            for s, s2 in zip(st, st[1:]):
+                for q in range(4):
+                    q2 = (q + 1) % 4
+                    m.face((s[q], s2[q], s2[q2], s[q2]))
+            m.face(st[0][::-1])
+            m.face(st[-1])
+        if i == spout_edge and clip is None:
+            _spout(m, (oa + ob) / 2, (ia + ib) / 2, cfg, z, rng)
+
+
+def _spout(m, po, pi, cfg, z, rng):
+    """An open basalt channel through the parapet's foot, sticking out past
+    the wall face so roof water clears it."""
+    sp = cfg["spout"]
+    out = po - pi
+    out /= np.linalg.norm(out)
+    side = np.array([-out[1], out[0]])
+    a = pi - out * sp["inlet"]
+    b = po + out * sp["overhang"]
+    w, h, gw, gd = sp["width"] / 2, sp["height"], sp["groove_width"] / 2, sp["groove_depth"]
+    z0 = z["mud_top"] - h + gd * 0.5         # groove floor just below the roof top
+    prof = [(-w, 0), (w, 0), (w, h), (gw, h), (gw, h - gd), (-gw, h - gd), (-gw, h), (-w, h)]
+    rgb = _shade(cfg["colors"]["basalt"], 0.2, rng)
+    ends = []
+    for p in (a, b):
+        ends.append([m.vert((*(p + side * s), z0 + zz), rgb) for s, zz in prof])
+    k = len(prof)
+    for j in range(k):
+        j2 = (j + 1) % k
+        m.face((ends[0][j], ends[0][j2], ends[1][j2], ends[1][j]))
+    # End caps are U shapes: split into convex quads.
+    for e in ends:
+        for q in ((0, 1, 2, 7), (7, 6, 5, 0), (5, 4, 1, 0), (4, 3, 2, 1)):
+            m.face([e[i] for i in q])
+
+
+def _roller(m, cfg, top_at, rng):
+    """A basalt roof roller lying on the roof, with a socket in each end for
+    the wooden handle pins."""
+    rc = cfg["roller"]
+    x, y = rc["at"]
+    r, L = rc["diameter"] / 2, rc["length"]
+    ang = math.radians(rc["angle_deg"])
+    ax = np.array([math.cos(ang), math.sin(ang), 0.0])
+    cz = top_at(x, y) + r - 0.01
+    c = np.array([x, y, cz])
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=rc["sides"],
+                          radius1=r, radius2=r, depth=L)
+    for v in bm.verts:
+        v.co.x *= 1 + rng.uniform(-0.03, 0.03)
+        v.co.y *= 1 + rng.uniform(-0.03, 0.03)
+    caps = [f for f in bm.faces if len(f.verts) == rc["sides"]]
+    for f in caps:
+        res = bmesh.ops.inset_individual(bm, faces=[f], thickness=r - rc["socket_radius"])
+        f.normal_update()
+        nrm = f.normal.copy()
+        ext = bmesh.ops.extrude_discrete_faces(bm, faces=[f])["faces"][0]
+        for v in ext.verts:
+            v.co -= nrm * rc["socket_depth"]
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    # Lay it on its side along ax.
+    rot = np.array([[ax[0], -ax[1], 0], [ax[1], ax[0], 0], [0, 0, 1]]) @ \
+        np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]])
+    rgb = _shade(cfg["colors"]["basalt"], 0.15, rng)
+    idx = {}
+    for v in bm.verts:
+        idx[v.index] = m.vert(rot @ np.array(v.co) + c, rgb)
+    for f in bm.faces:
+        m.face([idx[v.index] for v in f.verts])
+    bm.free()
+
+
+def _hole_outline(cfg, rng):
+    """A ragged outline for the hole dug through room 1's roof."""
+    d = cfg["dug"]
+    cx, cy = d["center"]
+    rx, ry = d["size"][0] / 2, d["size"][1] / 2
+    pts = []
+    for k in range(d["points"]):
+        a = 2 * math.pi * k / d["points"]
+        f = 1 + rng.uniform(-d["ragged"], d["ragged"])
+        c, s = math.cos(a), math.sin(a)
+        # A squarish oval: torn along the reeds, roughly.
+        e = 0.6
+        pts.append((cx + rx * f * np.sign(c) * abs(c) ** e, cy + ry * f * np.sign(s) * abs(s) ** e))
+    return np.array(pts)
+
+
+def heights(params):
+    """The roof's z levels, from the wall top up."""
+    cfg = params["roofs"]
+    wall_top = params["walls_default"]["room_height"]
+    beam_top = wall_top + cfg["beam_diameter"][1]
+    reed_top = beam_top + 2 * cfg["reed_radius"][1]
+    return {"wall_top": wall_top, "bed": wall_top - cfg["mud_bed_drop"],
+            "beam_top": beam_top, "reed_top": reed_top,
+            "mud_top": reed_top + cfg["mud_thickness"]}
+
+
+def plan_roofs(params):
+    cfg = dict(params["roofs"])
+    cfg["_t"] = params["walls_default"]["thickness"]
+    outlines = {r["id"]: _ccw(r["outline"]) for r in cfg["rooms"]}
+    shared = _shared_flags(outlines, cfg["shared_tolerance"])
+    return {rid: Roof(rid, P, shared[rid], cfg, cfg["_t"]) for rid, P in outlines.items()}, cfg
+
+
+def _spout_edge(R, spec):
+    if spec.get("spout_edge") is not None:
+        return spec["spout_edge"]
+    n = len(R.P)
+    cands = [(np.linalg.norm(R.P[(i + 1) % n] - R.P[i]), i) for i in range(n) if not R.shared[i]]
+    return max(cands)[1] if cands else -1
+
+
+def build_roof(R, cfg, z, seed, spec, dug=False, clip=None, roller=False):
+    """One room's roof as a single mesh. dug=True: reeds and mud torn open
+    over cfg['dug'] (beams kept). clip=(origin, normal): keep only that side
+    (for the cutaway render). Each roof draws from its own generator seeded
+    from --seed and the room id, so the dug variant and the cutaway get
+    exactly the same beams as the roof they stand in for."""
+    m = _Mesh()
+    rng = random.Random(f"{seed}:{R.id}")
+    hole = _hole_outline(cfg, random.Random(f"{seed}:{R.id}:dug")) if dug else None
+    u, nrm = _beams(m, R, cfg, z, rng, clip)
+    _reeds(m, R, cfg, z, rng, u, nrm, hole, clip)
+    top, V = _mud_slab(m, R, cfg, z, rng, hole, clip)
+    _parapet(m, R, cfg, z, rng, _spout_edge(R, spec), clip)
+    if roller:
+        def top_at(x, y):
+            d = _dist(R.inner, np.array([[x, y]]))[0]
+            return z["mud_top"] - cfg["mud_sag"] * (1 - math.exp(-d / cfg["mud_sag_reach"]))
+        _roller(m, cfg, top_at, rng)
+    return m
+
+
+def build_roofs(params, collection, seed):
+    """Every roof (one object each), plus room 1's hidden dug-through
+    variant. Returns {name: object}."""
+    roofs, cfg = plan_roofs(params)
+    z = heights(params)
+    out = {}
+    for spec in cfg["rooms"]:
+        R = roofs[spec["id"]]
+        m = build_roof(R, cfg, z, seed, spec, roller=cfg["roller"]["roof"] == spec["id"])
+        out[f"roof_{R.id}"] = m.to_object(f"roof_{R.id}", collection)
+    d = cfg["dug"]
+    spec = next(s for s in cfg["rooms"] if s["id"] == d["roof"])
+    R = roofs[d["roof"]]
+    obj = build_roof(R, cfg, z, seed, spec, dug=True).to_object(f"roof_{R.id}_dug", collection)
+    obj.hide_render = obj.hide_viewport = True     # swapped in for the Mark 2:4 scene
+    out[obj.name] = obj
+    return out
+
+
+def build_cutaway(params, collection, seed):
+    """Room 1's roof cut on the section plane, for the cutaway render only."""
+    roofs, cfg = plan_roofs(params)
+    z = heights(params)
+    c = cfg["cutaway"]
+    spec = next(s for s in cfg["rooms"] if s["id"] == c["roof"])
+    R = roofs[c["roof"]]
+    return build_roof(R, cfg, z, seed, spec, clip=(c["origin"], c["normal"])).to_object(
+        f"roof_{R.id}_cut", collection)

@@ -19,9 +19,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from house import courtyard, layout, render, walls  # noqa: E402
+from house import courtyard, layout, render, roofs, walls  # noqa: E402
 
-MAX_STAGE = 2   # stages implemented so far
+MAX_STAGE = 3   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
 
 
@@ -115,6 +115,47 @@ def render_stage2(params, scene):
                        os.path.join(OUT, "stage2_lowpoly.png"), shadows=True)
 
 
+# ----------------------------------------------------------------- stage 3
+
+def build_stage3(params, scene, seed):
+    """Flat layered roofs, parapets, spouts, roller, and the hidden
+    dug-through variant of room 1's roof."""
+    col = new_collection(scene, "roofs")
+    objs = roofs.build_roofs(params, col, seed)
+    faces = sum(len(o.data.polygons) for o in objs.values())
+    print(f"[stage3] {len(objs)} roof objects ({len(objs) - 1} roofs + dug variant), {faces} faces")
+    return objs
+
+
+def render_stage3(params, scene, objs, seed):
+    """Aerial view, a cutaway through room 1's roof, and the dug-through roof."""
+    cfg = params["render"]["stage3"]
+    render.setup_eevee_preview(scene, params["render"]["preview"])
+    show_only(scene, {"site", "walls_stone", "roofs"})
+    a = cfg["aerial"]
+    render.render_view(scene, render.iso_camera(scene, a), a["resolution"],
+                       os.path.join(OUT, "stage3_aerial.png"), shadows=True)
+
+    # Cutaway: room 1's roof swapped for a copy cut on the section plane.
+    rid = params["roofs"]["cutaway"]["roof"]
+    main_roof = objs[f"roof_{rid}"]
+    cut = roofs.build_cutaway(params, bpy.data.collections["roofs"], seed)
+    render.setup_eevee_preview(scene, params["render"]["preview"])
+    main_roof.hide_render = True
+    c = cfg["cutaway"]
+    render.render_view(scene, render.look_camera(scene, "cam_cutaway", c), c["resolution"],
+                       os.path.join(OUT, "stage3_cutaway.png"), shadows=True)
+    bpy.data.objects.remove(cut)
+
+    # The dug-through variant in place of room 1's roof.
+    dug = objs[f"roof_{params['roofs']['dug']['roof']}_dug"]
+    main_roof.hide_render, dug.hide_render = True, False
+    d = cfg["dug"]
+    render.render_view(scene, render.look_camera(scene, "cam_dug", d), d["resolution"],
+                       os.path.join(OUT, "stage3_dug.png"), shadows=True)
+    main_roof.hide_render, dug.hide_render = False, True
+
+
 def main():
     args = parse_args()
     if not 1 <= args.stage <= MAX_STAGE:
@@ -126,14 +167,19 @@ def main():
     segs = build_stage1(params, scene)
     if args.stage >= 2:
         build_stage2(params, scene, segs, rng)
+    if args.stage >= 3:
+        roof_objs = build_stage3(params, scene, args.seed)
 
     if not args.no_render:
         if args.stage == 1:
             render_stage1(params, scene, segs)
-        else:
+        elif args.stage == 2:
             render_stage2(params, scene)
+        else:
+            render_stage3(params, scene, roof_objs, args.seed)
     # The saved file shows the newest geometry: high-detail walls once they exist.
-    show_only(scene, {"site", "walls_stone"} if args.stage >= 2 else {"site", "walls_lowpoly"})
+    show_only(scene, {"site", "walls_stone", "roofs"} if args.stage >= 3 else
+              {"site", "walls_stone"} if args.stage >= 2 else {"site", "walls_lowpoly"})
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, f"house_stage{args.stage}.blend"))
 
 

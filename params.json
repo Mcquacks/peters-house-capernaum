@@ -202,6 +202,52 @@
     }
   },
 
+  "roofs": {
+    "_comment": "Stage 3 flat roofs. Outlines are wall centrelines (x, y); an edge two rooms both have is a shared wall (no parapet, roofs meet over it). Beams span each room's short direction. See DECISIONS.md D36-D41.",
+    "shared_tolerance": 0.06,
+    "beam_diameter": [0.15, 0.2],
+    "beam_spacing": [0.5, 0.7],
+    "beam_first": [0.2, 0.35],
+    "beam_sides": 8,
+    "beam_ring_step": 0.6,
+    "beam_wobble": 0.015,
+    "beam_radius_jitter": 0.08,
+    "beam_proud": [0.04, 0.1],
+    "beam_end_shared_inset": 0.03,
+    "reed_radius": [0.011, 0.017],
+    "reed_gap": [0.0, 0.006],
+    "reed_sides": 5,
+    "reed_into_wall": 0.15,
+    "mud_thickness": 0.25,
+    "mud_bed_drop": 0.03,
+    "mud_grid": 0.3,
+    "mud_sag": 0.04,
+    "mud_sag_reach": 0.9,
+    "mud_noise": 0.006,
+    "parapet_height": 0.6,
+    "parapet_thickness": 0.35,
+    "parapet_step": 0.5,
+    "parapet_jitter": 0.025,
+    "parapet_sink": 0.02,
+    "spout": {"width": 0.22, "height": 0.12, "groove_width": 0.11, "groove_depth": 0.07, "inlet": 0.1, "overhang": 0.35, "gap_height": 0.16},
+    "roller": {"roof": "n_mid", "at": [9.0, 25.3], "angle_deg": 12.0, "length": 0.5, "diameter": 0.3, "sides": 18, "socket_radius": 0.03, "socket_depth": 0.05},
+    "dug": {"roof": "room1", "center": [15.1, 15.4], "size": [1.3, 2.1], "points": 28, "ragged": 0.22, "torn_reed": [-0.04, 0.18]},
+    "cutaway": {"roof": "room1", "origin": [15.0, 14.6], "normal": [0.0, 1.0]},
+    "colors": {"timber": [0.24, 0.16, 0.09], "reed": [0.42, 0.36, 0.2], "mud": [0.4, 0.32, 0.22], "parapet": [0.36, 0.29, 0.2], "basalt": [0.075, 0.075, 0.08], "variation": 0.15},
+    "rooms": [
+      {"id": "n_w", "label": "North room W", "outline": [[0.3, 25.49], [0.6, 22.35], [3.95, 22.37], [6.65, 22.68], [6.2, 26.34]]},
+      {"id": "n_mid", "label": "North room middle", "outline": [[6.2, 26.34], [6.65, 22.68], [11.75, 23.24], [11.45, 27.09]]},
+      {"id": "n_e", "label": "North room E", "outline": [[11.45, 27.09], [11.75, 23.24], [14.6, 23.55], [14.8, 27.57]]},
+      {"id": "w1", "label": "W1", "outline": [[0.6, 22.35], [0.91, 19.1], [3.95, 19.1], [3.95, 22.37]]},
+      {"id": "w2", "label": "W2", "outline": [[1.05, 17.6], [1.23, 15.75], [5.05, 15.75], [5.05, 17.6]]},
+      {"id": "w3a", "label": "W3a", "outline": [[1.23, 15.75], [1.27, 12.0], [5.05, 12.0], [5.05, 15.75]]},
+      {"id": "w3b", "label": "W3b", "outline": [[1.27, 12.0], [1.3, 7.65], [5.05, 7.65], [5.05, 12.0]]},
+      {"id": "central", "label": "Central room", "outline": [[8.3, 14.9], [8.3, 7.65], [11.9, 7.65], [11.9, 11.3], [11.9, 14.9]]},
+      {"id": "room1", "label": "Room 1", "outline": [[11.9, 18.6], [11.9, 14.9], [11.9, 11.3], [16.5, 11.44], [18.6, 11.5], [18.35, 18.3]]},
+      {"id": "se_n", "label": "SE room N", "outline": [[16.5, 11.44], [16.5, 8.1], [15.3, 8.1], [15.3, 6.25], [19.79, 6.25], [20.1, 11.55], [18.6, 11.5]]},
+      {"id": "se_s", "label": "SE room S", "outline": [[15.3, 6.25], [15.3, 0.4], [19.45, 0.4], [19.79, 6.25]]}
+    ]
+  },
   "ground": { "x": [-14.0, 34.0], "y": [-14.0, 42.0] },
 
   "render": {
@@ -228,6 +274,11 @@
       "stone_roughness": 0.85,
       "stone_bump": { "scale": 18.0, "detail": 6.0, "strength": 0.35, "distance": 0.02 },
       "plain_roughness": 1.0
+    },
+    "stage3": {
+      "aerial": {"target": [10.0, 14.0, 2.5], "tilt_deg": 50.0, "heading_deg": 35.0, "distance": 70.0, "ortho_scale": 31.0, "resolution": [1920, 1400]},
+      "cutaway": {"location": [14.3, 13.1, 2.25], "target": [15.0, 14.6, 3.1], "lens": 22.0, "resolution": [1600, 1200]},
+      "dug": {"location": [19.5, 11.0, 7.5], "target": [15.1, 15.4, 3.0], "lens": 35.0, "resolution": [1600, 1200]}
     },
     "stage2": {
       "corner": { "location": [21.4, -1.7, 1.65], "target": [19.2, 0.75, 1.25], "lens": 32.0,

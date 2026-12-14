@@ -120,6 +120,36 @@ Both rest 20–28 cm on the stonework at each side, and the courses break at the
 
 **D33. Deterministic.** All randomness comes from one `random.Random(--seed)`. Two builds with seed 1 give identical stone geometry (checked by hashing every vertex position).
 
+## Stage 3: Roofs
+
+**D36. Which rooms are roofed.** Eleven rooms get a roof, each as one object (`roof_<id>`): the three north rooms, W1, W2, W3a, W3b, the central room, room 1, and SE rooms N and S. The two courtyards (the north one is the spec's walled, unroofed inner court) and the 1.5 m passage between W1 and W2 stay open. Room outlines are the wall centrelines in `params.json` → `roofs.rooms`. Where two rooms share a wall, their roofs meet over its centreline and neither has a parapet there.
+
+**D37. How the roof sits on the walls.** The evidence gives the layers but not how they meet the wall. I chose the plainest build:
+- *Beams:* the log beams rest on the wall tops (2.8 m) instead of being set into sockets, so the stone walls stay as built. Their tops are levelled, as if shimmed with mud. A thinner log sits a little higher on its bed.
+- *Beam ends:* at an outside wall each beam end shows 4–10 cm past the face, which is how the spec's "ends visible in the wall tops" reads. Over a shared wall the ends stop just short of the centreline.
+- *Mud:* the mud layer covers the whole roof out to the outer wall faces and beds down onto the wall tops around the beam ends. That makes a mud band about 0.5 m deep above the stonework.
+- *Heights:* wall top 2.8 m, beam tops 3.0 m, reeds 3.03 m, rolled mud top 3.28 m, parapet top about 3.9 m.
+- *Logs:* 15–20 cm thick, 0.5–0.7 m apart, rough and slightly bent, spanning each room's short direction.
+
+**D38. Reeds, not branches.** The spec allows either. One layer of reeds 2–3.4 cm thick is laid side by side across the beams, with the ends tucked into the wall tops. Reeds grew on the lake shore, so they were the obvious local material.
+
+**D39. Mud layer.** It is 25 cm thick (the spec allows 0.2–0.3 m). It sags up to 4 cm toward the middle of each room and has a small hand-rolled unevenness. The spec's "cracking" is left to the Stage 6 mud material as a texture. Shallow cracks would only be visible as shading, and real cut geometry would make the roof meshes much heavier for Unreal.
+
+**D40. Parapets and spouts.** The parapets are packed mud, not basalt, because it is the plainer of the two options the spec allows and it is the same material as the roof. Sizes and placement:
+- *Parapet:* 0.6 m high and 0.35 m thick on every roof edge that does not meet another roof, with a slightly wandering top.
+- *Spouts:* each roof has one spout on its longest outside edge. It is an open basalt channel through a gap at the parapet's foot and sticks out 35 cm past the wall face. No drainage slope is modelled; the sag is the only fall.
+- *Stage 5:* it adds the stone steps to a roof and will cut a parapet gap where they arrive.
+
+**D41. Roof roller.** It is a basalt cylinder 0.5 m long and 0.3 m across, with a socket in each end for the wooden handle. It lies on the north room middle roof.
+
+**D42. Dug-through roof (Mark 2:4).** The variant is a ragged hole about 1.3 × 2.1 m in the middle of room 1's roof:
+- *What's removed:* the reeds and mud are gone, and the torn reed ends stick a little into the hole.
+- *What's kept:* the beams are intact, as the spec says.
+- *The object:* it is a complete second roof, `roof_room1_dug`, hidden by default, so a game or render swaps one object for the other.
+- *Matching:* each roof draws its randomness from its own generator, seeded from `--seed` and the room id. The variant and the cutaway therefore have exactly the same beams as the normal roof, and the build stays deterministic: two builds hash identically.
+
+**D43. Room 1's span (open question).** Room 1 is about 5.9 m wide between wall faces, and SE room N's lobby end about 4.5 m. Single 15–20 cm logs carrying 25 cm of wet-season mud over 5.9 m is near the limit of what such timber can bear. Wide rooms in the region were often helped by a central post or beam, or (later, in Roman–Byzantine Golan houses) a stone arch. The evidence for this house names none, so the logs span the room unaided for now. This is worth revisiting if a source turns up.
+
 ### Superseded
 
 D1–D12 described the first Stage 1 layout, built from the spec's default table before any references were supplied. That layout was replaced by D13–D18 and is preserved in git history (commit "Stage 1: box-wall layout from default spec table").

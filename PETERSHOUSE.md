@@ -67,7 +67,6 @@ Default layout (x east, y north, origin at the south-west corner of the block):
   1. Wooden beams (rough round logs, 0.15–0.2 m diameter, spaced 0.5–0.7 m apart) spanning the short direction of each room, with their ends visible in the wall tops.
   2. A layer of reeds or branches across the beams.
   3. A mud layer 0.2–0.3 m thick, rolled smooth, with slight sagging and cracking.
-- Give each roof a slight slope or crown so water drains off, and a few clay or stone spouts.
 - Put a **low parapet** around the roof edges, about 0.5–0.8 m high, in basalt or packed mud. Jewish law required one (Deuteronomy 22:8).
 - Place one **stone roof roller** (a basalt cylinder about 0.5 m long) on one roof.
 - **No roof tiles, no pitched roofs, no thatch.** No ceramic roof tiles have been found in 1st-century Capernaum houses. Luke 5:19 says "tiles," but Mark 2:4 describes digging through a mud roof. Mark matches the evidence.
