@@ -21,6 +21,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from house import walkthrough as walk  # noqa: E402
 from house import courtyard, export, layout, materials, objects, openings, render, roofs, setting, stairs, walls  # noqa: E402
 
 MAX_STAGE = 9   # stages implemented so far
@@ -34,6 +35,10 @@ def parse_args():
     p.add_argument("--stage", type=int, default=1)
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--no-render", action="store_true")
+    p.add_argument("--walkthrough", action="store_true",
+                   help="build to stage 8 and render the eye-level walkthrough frames")
+    p.add_argument("--frames", default=None, help="walkthrough: only frames A-B (or a list A,B,C)")
+    p.add_argument("--encode", action="store_true", help="walkthrough: join rendered frames into the MP4")
     p.add_argument("--no-bake", action="store_true",
                    help="stage 6+: skip baking, reuse texture maps already in textures/")
     return p.parse_args(argv)
@@ -384,6 +389,28 @@ def render_stage9(params, scene, parts, placements):
     render.render_view(scene, cam, cfg["lowpoly"]["resolution"], os.path.join(OUT, "stage9_collision.png"), shadows=True)
 
 
+# ----------------------------------------------------------------- walkthrough
+
+WALK_FRAMES = os.path.join(OUT, "walkthrough", "frames")
+
+
+def run_walkthrough(params, scene, frames):
+    wc = params["walkthrough"]
+    walk.setup_render(scene, params, wc)
+    show_only(scene, STAGE8_SHOW)
+    cam, keys = walk.build_camera(scene, wc)
+    lamps = walk.light_lamps(scene, wc)
+    print(f"[walk] {len(wc['shots'])} shots, {len(keys)} keys, frames 1-{scene.frame_end} "
+          f"({scene.frame_end / wc['fps']:.0f} s), {lamps} lamps lit")
+    if frames and "," in frames:
+        for f in frames.split(","):
+            walk.render_frames(scene, os.path.join(OUT, "walkthrough", "test"), (int(f), int(f)))
+        return
+    rng = tuple(int(x) for x in frames.split("-")) if frames else None
+    n = walk.render_frames(scene, WALK_FRAMES, rng)
+    print(f"[walk] rendered {n} frames")
+
+
 def main():
     args = parse_args()
     if not 1 <= args.stage <= MAX_STAGE:
@@ -391,6 +418,16 @@ def main():
     rng = random.Random(args.seed)   # every random choice in the build comes from here
 
     params = layout.load_params(ROOT)
+    if args.encode:
+        wc = params["walkthrough"]
+        reset_scene()
+        n = walk.encode(WALK_FRAMES, os.path.join(OUT, "walkthrough", "peters_house_walkthrough.mp4"),
+                        wc["fps"], wc["resolution"])
+        print(f"[walk] encoded {n} frames")
+        return
+    if args.walkthrough:
+        walk.apply_overrides(params)
+        args.stage, args.no_bake, args.no_render = 8, True, True
     if args.stage >= 6 and not args.no_bake:
         bake_stage6(params, args.seed, swatch=not args.no_render)
     scene = reset_scene()
@@ -431,6 +468,9 @@ def main():
             render_stage8(params, scene)
         else:
             render_stage9(params, scene, parts9, placements9)
+    if args.walkthrough:
+        run_walkthrough(params, scene, args.frames)
+        return
     # The saved file shows the newest geometry: high-detail walls once they exist.
     show_only(scene, {"export"} if args.stage >= 9 else STAGE8_SHOW if args.stage >= 8 else STAGE7_SHOW if args.stage >= 7 else STAGE5_SHOW if args.stage >= 5 else STAGE4_SHOW if args.stage >= 4 else
               {"site", "walls_stone", "roofs", "stairs"} if args.stage >= 3 else
