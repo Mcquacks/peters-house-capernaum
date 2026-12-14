@@ -615,7 +615,8 @@ def _parapet(m, R, cfg, z, rng, spouts, seed, clip=None):
     _union_loops), so where two roofs meet the parapet runs on round the
     corner as one band instead of two overlapping ends. This room builds
     the stretches that lie along its own walls. The section is moulded by
-    hand: battered sides, a rounded top, the height and thickness
+    hand: battered sides, a flat top with rounded edges, corners rounded
+    in plan, the height and thickness
     wandering a little. Gaps at its foot for the spouts, and open where a
     stair arrives. spouts: {edge index of R.P: [positions 0..1]}."""
     col = cfg["colors"]
@@ -630,36 +631,85 @@ def _parapet(m, R, cfg, z, rng, spouts, seed, clip=None):
     # Spouts as plan points on the wall centreline.
     sp_pts = [R.P[i] + (R.P[(i + 1) % n] - R.P[i]) * t for i, ts in spouts.items() for t in ts]
     rgb = _shade(col["parapet"], col["variation"] * 0.3, rng)
+    rc, Kc = cfg["parapet_corner_round"], cfg["parapet_corner_steps"]
+
+    def ring(po, pi, dlt, zl):
+        H = H0 + cfg["parapet_jitter"] * w_h(po)
+        across = pi - po
+        dl = across / np.linalg.norm(across)
+        out = []
+        for a, zz in _parapet_profile(cfg, T, H - dlt, zl):
+            a = dlt + a * (T - 2 * dlt) / T if a not in (0.0, T) or zz > zl else a
+            f = a / T
+            p = po + across * f - dl * lump * (w_o(po) * (1 - f) - w_i(po) * f)
+            out.append(m.vert((p[0], p[1], base + zz), rgb))
+        return out
+
     for V, own in cfg["_par_loops"]:
+        if R.id not in own:
+            continue
         Q = _inner_loop(V, T)
         k = len(V)
+        E = []
         for j in range(k):
-            if own[j] != R.id:
-                continue
-            oa, ob, ia, ib = V[j], V[(j + 1) % k], Q[j], Q[(j + 1) % k]
-            e = ob - oa
+            oa = V[j]
+            e = V[(j + 1) % k] - oa
             L = float(np.linalg.norm(e))
             if L < 1e-4:
+                E.append(None)
                 continue
             u = e / L
             nin = np.array([-u[1], u[0]])
-            pieces = [(0.0, 1.0, 0.0)]
-            here = []
-            for c in sp_pts:
-                t = ((c - oa) @ u) / L
-                off = abs((c - oa) @ nin)
-                if 0 < t < 1 and off < cfg["_t"] + 0.1:
-                    here.append(t)
-            g = sp["width"] / 2 / L
-            gaps = [(t - g, t + g) for t in here]
-            pieces = [(a, b, 0.0) for a, b in _subtract([(0.0, 1.0)], gaps)] + \
-                     [(t - g, t + g, sp["gap_height"]) for t in here]
             stair = []
             for p, q in cfg.get("_parapet_gaps", []):
                 tp, tq = ((p - oa) @ u) / L, ((q - oa) @ u) / L
                 off = max(abs((r - oa) @ nin) for r in (p, q))
                 if off < cfg["_t"] and max(tp, tq) > 0 and min(tp, tq) < 1:
-                    stair.append((min(tp, tq), max(tp, tq)))
+                    stair.append((max(0.0, min(tp, tq)), min(1.0, max(tp, tq))))
+            E.append((oa, e, L, u, nin, stair))
+        # Corners rounded in plan: outer and inner faces each follow an arc
+        # of radius rc, sections fanning round between them.
+        corners = {}
+        for j in range(k):
+            A, B = E[j - 1], E[j]
+            if A is None or B is None:
+                continue
+            ua, ub, na, nb = A[3], B[3], A[4], B[4]
+            th = math.atan2(ua[0] * ub[1] - ua[1] * ub[0], ua @ ub)
+            if abs(th) < 0.05 or any(g1 > 1 - 1e-6 for _, g1 in A[5]) or any(g0 < 1e-6 for g0, _ in B[5]):
+                continue
+            sg = 1.0 if th > 0 else -1.0
+            mv = (na + nb) / (1 + na @ nb)
+            arcs = []
+            for d in (0.0, T):
+                C = V[j] + mv * (d + sg * rc)
+                arcs.append([C - sg * rc * np.array([na[0] * math.cos(th * i / Kc) - na[1] * math.sin(th * i / Kc),
+                                                     na[0] * math.sin(th * i / Kc) + na[1] * math.cos(th * i / Kc)])
+                             for i in range(Kc + 1)])
+            ta = ((arcs[0][0] - A[0]) @ ua) / A[2]
+            tb = ((arcs[0][-1] - V[j]) @ ub) / B[2]
+            if 0.5 < ta < 1 and 0 < tb < 0.5:
+                corners[j] = (arcs, ta, tb)
+        for j in range(k):
+            if own[j] != R.id or E[j] is None:
+                continue
+            oa, e, L, u, nin, stair = E[j]
+            j1 = (j + 1) % k
+            t_lo = corners[j][2] if j in corners else 0.0
+            t_hi = corners[j1][1] if j1 in corners else 1.0
+            i_lo = corners[j][0][1][-1] if j in corners else Q[j]
+            i_hi = corners[j1][0][1][0] if j1 in corners else Q[j1]
+            s_lo, s_hi = (i_lo - oa) @ u, (i_hi - oa) @ u
+            here = []
+            for c in sp_pts:
+                t = ((c - oa) @ u) / L
+                off = abs((c - oa) @ nin)
+                if t_lo < t < t_hi and off < cfg["_t"] + 0.1:
+                    here.append(t)
+            g = sp["width"] / 2 / L
+            gaps = [(t - g, t + g) for t in here]
+            pieces = [(a, b, 0.0) for a, b in _subtract([(t_lo, t_hi)], gaps)] + \
+                     [(t - g, t + g, sp["gap_height"]) for t in here]
             if stair:
                 pieces = [(a, b, zl) for s0, s1, zl in pieces for a, b in _subtract([(s0, s1)], stair)]
             step = cfg["parapet_step"] / L
@@ -668,11 +718,6 @@ def _parapet(m, R, cfg, z, rng, spouts, seed, clip=None):
                     continue
                 ts = sorted({s0, s1, *np.arange(math.ceil(s0 / step) * step, s1, step)})
                 ts = [t for i_, t in enumerate(ts) if i_ == 0 or t - ts[i_ - 1] > 1e-4]
-                if clip is not None:
-                    o, cn = np.asarray(clip[0], float), np.asarray(clip[1], float)
-                    ts = [t for t in ts if ((oa + e * t + nin * T / 2) - o) @ cn >= 0]
-                    if len(ts) < 2:
-                        continue
                 # Ends left open at a stair are rounded off by hand: extra
                 # sections near the end, each a little smaller.
                 re_, K = cfg["parapet_end_round"], cfg["parapet_round_steps"]
@@ -681,33 +726,33 @@ def _parapet(m, R, cfg, z, rng, spouts, seed, clip=None):
                     if any(abs(end_t - g0) < 1e-6 or abs(end_t - g1) < 1e-6 for g0, g1 in stair):
                         for kk in range(K + 1):
                             ph = math.pi / 2 * kk / K
-                            x = re_ * (1 - math.cos(ph)) / L
-                            tt = end_t + inward * x
+                            tt = end_t + inward * re_ * (1 - math.cos(ph)) / L
                             if s0 - 1e-9 <= tt <= s1 + 1e-9:
                                 shrink[round(tt, 9)] = re_ * (1 - math.sin(ph))
                 if shrink:
                     ts = sorted(set(round(t, 9) for t in ts) | set(shrink))
                     ts = [t for i_, t in enumerate(ts) if i_ == 0 or t - ts[i_ - 1] > 1e-7]
-                rings = []
+                st = []
+                if j in corners and abs(s0 - t_lo) < 1e-9 and zl == 0.0:
+                    ao, ai = corners[j][0]
+                    st += [(ao[i], ai[i], 0.0) for i in range(Kc)]
                 for t in ts:
-                    dlt = shrink.get(round(t, 9), 0.0)
                     po = oa + e * t
-                    if t <= 1e-6:
-                        pi = ia
-                    elif t >= 1 - 1e-6:
-                        pi = ib
+                    if abs(t - t_lo) < 1e-9:
+                        pi = i_lo
+                    elif abs(t - t_hi) < 1e-9:
+                        pi = i_hi
                     else:
                         pi = po + nin * T              # square to the wall
-                    H = H0 + cfg["parapet_jitter"] * w_h(po)
-                    across = pi - po
-                    dl = across / np.linalg.norm(across)
-                    ring = []
-                    for a, zz in _parapet_profile(cfg, T, H - dlt, zl):
-                        a = dlt + a * (T - 2 * dlt) / T if a not in (0.0, T) or zz > zl else a
-                        f = a / T
-                        p = po + across * f - dl * lump * (w_o(po) * (1 - f) - w_i(po) * f)
-                        ring.append(m.vert((p[0], p[1], base + zz), rgb))
-                    rings.append(ring)
+                        si = (pi - oa) @ u
+                        pi = pi + u * (min(max(si, s_lo), s_hi) - si)
+                    st.append((po, pi, shrink.get(round(t, 9), 0.0)))
+                if clip is not None:
+                    o, cn = np.asarray(clip[0], float), np.asarray(clip[1], float)
+                    st = [x for x in st if ((x[0] + x[1]) / 2 - o) @ cn >= 0]
+                if len(st) < 2:
+                    continue
+                rings = [ring(po, pi, dlt, zl) for po, pi, dlt in st]
                 M = len(rings[0])
                 for r0, r1 in zip(rings, rings[1:]):
                     for q in range(M):
