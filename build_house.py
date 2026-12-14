@@ -19,9 +19,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from house import courtyard, layout, materials, objects, openings, render, roofs, stairs, walls  # noqa: E402
+from house import courtyard, layout, materials, objects, openings, render, roofs, setting, stairs, walls  # noqa: E402
 
-MAX_STAGE = 7   # stages implemented so far
+MAX_STAGE = 8   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
 TEX = os.path.join(ROOT, "textures")
 
@@ -305,6 +305,33 @@ def render_stage7(params, scene):
     bpy.data.collections.remove(sheet)
 
 
+# ----------------------------------------------------------------- stage 8
+
+STAGE8_SHOW = STAGE7_SHOW | {"setting"}
+
+
+def build_stage8(params, scene, seed):
+    """Lanes, shore, jetty, boat, awning, lake and hills. The flat stage 1
+    ground plane is replaced by the terrain."""
+    bpy.data.objects.remove(bpy.data.objects["ground"])
+    col = new_collection(scene, "setting")
+    counts = setting.build_setting(params, col, seed, scene)
+    print(f"[stage8] {counts}; {len(col.objects)} objects")
+
+
+def render_stage8(params, scene):
+    """Hero shot from the north-east lane, the lake side, and from the air,
+    in Cycles under the physical sky."""
+    cfg = params["render"]["stage8"]
+    setting.setup_sky(scene, params["setting"]["sky"], cfg)
+    show_only(scene, STAGE8_SHOW)
+    for name in ("hero", "lake", "aerial"):
+        c = cfg[name]
+        cam = render.look_camera(scene, f"cam_{name}", c)
+        cam.data.clip_end = cfg["clip_end"]
+        render.render_view(scene, cam, c["resolution"], os.path.join(OUT, f"stage8_{name}.png"), shadows=True)
+
+
 def main():
     args = parse_args()
     if not 1 <= args.stage <= MAX_STAGE:
@@ -326,6 +353,8 @@ def main():
         build_stage5(params, scene, segs, args.seed)
     if args.stage >= 7:
         build_stage7(params, scene, segs, args.seed)
+    if args.stage >= 8:
+        build_stage8(params, scene, args.seed)
     if args.stage >= 6:
         build_stage6(params, scene, args.seed)
 
@@ -342,10 +371,12 @@ def main():
             render_stage5(params, scene)
         elif args.stage == 6:
             render_stage6(params, scene)
-        else:
+        elif args.stage == 7:
             render_stage7(params, scene)
+        else:
+            render_stage8(params, scene)
     # The saved file shows the newest geometry: high-detail walls once they exist.
-    show_only(scene, STAGE7_SHOW if args.stage >= 7 else STAGE5_SHOW if args.stage >= 5 else STAGE4_SHOW if args.stage >= 4 else
+    show_only(scene, STAGE8_SHOW if args.stage >= 8 else STAGE7_SHOW if args.stage >= 7 else STAGE5_SHOW if args.stage >= 5 else STAGE4_SHOW if args.stage >= 4 else
               {"site", "walls_stone", "roofs", "stairs"} if args.stage >= 3 else
               {"site", "walls_stone"} if args.stage >= 2 else {"site", "walls_lowpoly"})
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, f"house_stage{args.stage}.blend"))

@@ -342,3 +342,48 @@ Nothing goes within 0.85 m of a doorway, inside a wall, or over another item. Ea
 **D74. Stage 7 check renders.**
 - *`stage7_interior.png`:* Room 1 from its south-east corner at eye level. Its roof is hidden so the room is lit, as in D52.
 - *`stage7_objects.png`:* the object sheet. Every model has its own cell, scaled to fit, and its label gives its real size.
+
+## Stage 8: Setting and lighting
+
+**D75. Ground and lake.** Stage 1's flat ground plane is replaced by terrain (`house/setting.py`, `params.json` → `setting`).
+- *Ground:* flat at the house, rolling gently (±0.6 m) farther than 6 m from it, then falling over a 9 m beach to the water.
+- *Water:* the lake surface is 0.6 m below the house floor, and the bed shelves down to 3 m.
+- *Beyond:* the terrain covers 140 × 145 m. Beyond that, flat land and open water run to the horizon, with a ring of hills 1.5–12 km away: nearest behind the town to the north, the Golan side to the east, farthest to the south-west down the lake.
+- *Materials:*
+  - open ground is a new `field` material: dark basalt soil with patches of dry grass;
+  - the courtyards keep `earth`;
+  - the water is clear and faintly green, with wind ripples, and absorbs light with depth so the bed fades out;
+  - the hills fade into the haze with distance.
+- *Shoreline:* the water's edge lies to the south and east, as the spec places it: about 31 m south of the house and 26–30 m east of its east wall, inside the spec's 20–40 m.
+
+**D76. Lanes.** These are unpaved strips of trodden dust and pebbles (`lane`), paler than the soil, with slightly wavering edges:
+- *North:* 3.2 m wide, at y ≈ 30.
+- *West:* 3.0 m wide, at x ≈ −2.6.
+- *North-east:* 2.8 m, from the north lane down the east side to the street entrance. The spec names this lane as the hero viewpoint.
+- *Shore path:* 2.2 m, from the south-east corner to the awning.
+
+**D77. Shore and jetty.**
+- *Shore:* a band of dark basalt gravel and sand (`shore`) follows the water's edge, from 3 m out under the water to about 4.5 m up the beach. About 345 rough basalt boulders (0.15–0.65 m) lie partly sunk along the edge, made from the same stone shapes as the walls.
+- *Jetty:* one small jetty, not a harbour. It is a mound of stacked basalt in five layers, 13 m long, 3.4 m wide at its foot narrowing to 2.2 m, with flatter stones on top just above the water. It runs out from the shore south-east of the house (about 180 stones). Small rubble piers like this are what survives at the Galilee fishing villages.
+
+**D78. The boat.** It follows the 1st-century Galilee (Ginosar) boat, as the spec gives:
+- *Hull:* 8.2 × 2.3 × 1.2 m, a rounded shell with a slight rise toward both ends.
+- *Fittings:* three thwarts, short decks at bow and stern, a mast 6.5 m tall with a 5 m yard, and two steering oars at the stern quarters.
+- *Sail:* the square sail is furled along the yard, as it would be on a boat drawn up on the beach. It is made in sections, thickest in the middle.
+- *Position:* the boat is drawn up bow-first onto the beach south-east of the house, heeled 6°, with the stern still in the water. A net pile and a stone anchor lie beside it.
+
+**D79. The fish seller's awning.** It stands near the shore by the jetty:
+- *Frame:* four poles, the back pair 25 cm lower, so the linen cloth (3.0 × 2.4 m) sags between them and sheds rain to the back.
+- *Selling board:* a plank on two trestles, with seven fish laid out on it.
+- *Around it:* a fish basket, a basket and a storage jar. These are instances of the Stage 7 models.
+
+**D80. Light: a physical sky with the late-afternoon sun in the west.**
+- *Sky:* Cycles with Blender's physical sky. Blender 5 calls the Nishita model "Single Scattering".
+- *Sun:* 14° above the horizon at azimuth 270°, due west, with a little extra haze (dust 1.5). I tested the rotation: shadows fall east.
+- *Exposure:* −1.3 under AgX, since the physical sun is very bright.
+- *Samples:* 96, denoised.
+
+**D81. Stage 8 check renders.**
+- *`stage8_hero.png`:* from the north-east lane toward the street entrance, at eye level. The east faces are in the house's own shade.
+- *`stage8_lake.png`:* from the beach south-east of the house. The boat and boulders are in the foreground, and the awning and house are behind.
+- *`stage8_aerial.png`:* about 60 m up from the south-east, over the shore, jetty, boat, lanes and house.
