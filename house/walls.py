@@ -446,10 +446,10 @@ def build_stone_walls(walls, params, collection, rng):
                 free[i0:i1, j0:j1] = False
             nrng = np.random.default_rng(rng.randrange(2 ** 31))
 
-            def disk(r):
-                k = int(math.ceil(r / res))
-                return [(di, dj) for di in range(-k, k + 1) for dj in range(-k, k + 1)
-                        if (di * di + dj * dj) * res * res <= r * r]
+            def kernel(rx, rz):
+                kx, kz = int(math.ceil(rx / res)), int(math.ceil(rz / res))
+                return [(di, dj) for di in range(-kx, kx + 1) for dj in range(-kz, kz + 1)
+                        if (di * res / rx) ** 2 + (dj * res / rz) ** 2 <= 1]
 
             def shifted(m, di, dj):
                 out = np.zeros_like(m)
@@ -458,9 +458,19 @@ def build_stone_walls(walls, params, collection, rng):
                 out[a0:a1, b0:b1] = m[a0 + di:a1 + di, b0 + dj:b1 + dj]
                 return out
 
-            for r in f["radii"]:
+            def ellipse_mask(i, j, rx, rz):
+                kx, kz = int(math.ceil(rx / res)), int(math.ceil(rz / res))
+                a0, a1, b0, b1 = max(0, i - kx), min(ns, i + kx + 1), max(0, j - kz), min(nz, j + kz + 1)
+                e = ((np.arange(a0, a1)[:, None] - i) * res / rx) ** 2 + \
+                    ((np.arange(b0, b1)[None, :] - j) * res / rz) ** 2
+                return (slice(a0, a1), slice(b0, b1)), e <= 1
+
+            # Sizes from medium down to small: (half-length, half-height).
+            # Medium stones go in wherever they fit; small ones only into the
+            # gaps still big enough to call for one.
+            for rx, rz in f["sizes"]:
                 ok = free.copy()
-                for di, dj in disk(r):
+                for di, dj in kernel(rx + g, rz + g):
                     ok &= shifted(free, di, dj)
                 cand = np.argwhere(ok)
                 if not len(cand):
@@ -469,28 +479,30 @@ def build_stone_walls(walls, params, collection, rng):
                     i, j = cand[ci]
                     if not ok[i, j]:
                         continue
-                    hl = r * rng.uniform(0.8, 1.05)
-                    hh = r * rng.uniform(0.65, 1.0)
+                    # Rounded stones look smaller than the room kept for them,
+                    # so each is cut a little larger to close the joints.
+                    grow = f["grow"]
+                    hl = rx * grow * rng.uniform(0.92, 1.05)
+                    hh = rz * grow * rng.uniform(0.9, 1.05)
                     sc, zc = S[i], Z[j]
-                    D = max(2 * hl, f["min_depth"]) * rng.uniform(1.0, 1.4)
+                    D = max(2 * min(hl, hh) * 1.6, f["min_depth"]) * rng.uniform(1.0, 1.3)
                     off = side * (t / 2 - D / 2 + rng.uniform(*f["proud"]))
-                    R = rot(rad(rng.uniform(-30, 30)), rad(rng.uniform(-4, 4)),
-                            rad(rng.uniform(-4, 4)))
+                    R = rot(rad(rng.uniform(-f["roll_deg"], f["roll_deg"])),
+                            rad(rng.uniform(-4, 4)), rad(rng.uniform(-4, 4)))
                     turn = flip if side < 0 else np.eye(3)
                     mat = frame @ R @ turn @ np.diag([2 * hl, D, 2 * hh])
-                    pool = fillers if r >= f["simple_below"] else pebbles
+                    small = max(rx, rz) < f["simple_below"]
+                    pool = pebbles if small else (protos if max(rx, rz) >= f["medium_from"] else fillers)
                     sm.add(pool[rng.randrange(len(pool))], mat,
                            np.array([*w.point(sc, off), zc]),
                            1 + var * rng.uniform(-1, 1))
                     count += 1
                     # This spot is taken: clear it from the free map, and
                     # from every spot whose stone would overlap it.
-                    k = int(math.ceil((2 * r + g) / res))
-                    a0, a1, b0, b1 = max(0, i - k), min(ns, i + k + 1), max(0, j - k), min(nz, j + k + 1)
-                    d2 = ((np.arange(a0, a1)[:, None] - i) ** 2 +
-                          (np.arange(b0, b1)[None, :] - j) ** 2) * res * res
-                    ok[a0:a1, b0:b1] &= d2 > (2 * r + g) ** 2
-                    free[a0:a1, b0:b1] &= d2 > (r + g) ** 2
+                    sl, m = ellipse_mask(i, j, 2 * rx + g, 2 * rz + g)
+                    ok[sl] &= ~m
+                    sl, m = ellipse_mask(i, j, rx + g, rz + g)
+                    free[sl] &= ~m
 
         def run(a, b, z0, z1, side, top=False, lengths=None):
             """Fill a..b with stones of random length on one side (or through).
@@ -508,6 +520,8 @@ def build_stone_walls(walls, params, collection, rng):
                     zm = z0 + h * rng.uniform(0.38, 0.62)
                     run(pos, pos + l, z0, zm, side, lengths=sw["stack_length"])
                     run(pos, pos + l, zm, z1, side, lengths=sw["stack_length"])
+                elif side != 0 and not top and rng.random() < sw["skip_chance"]:
+                    pass        # left open: the fill pass sets medium stones here
                 else:
                     place(pos, pos + l, z0, z1, side, top=top)
                 pos += l
