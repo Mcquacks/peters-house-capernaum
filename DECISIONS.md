@@ -71,6 +71,12 @@ All doors are 1.85 m high. Windows are not shown on any plan, so I placed 7 smal
 - *Size:* the inside is only about 1.3 × 0.55 m, so it reads as a bin, niche or store rather than a room.
 - *Height:* the walls are 1.2 m stubs. If it should be a taller store with a lintel, its height can be raised in `params.json`.
 
+**D25. North room W's south wall is continuous.** As the user directed, the north range's south wall now starts at W1's east wall (x 3.95), which closes the 0.8 m gap I had read as a door. North room W and W1 are therefore reached only through each other, and neither has a door to the courtyard. See the open point below.
+
+### Still open
+
+- **No courtyard door for North room W and W1.** After D25, the only doorway into the pair is the one between them, so neither room can be reached from the courtyard. A door is needed somewhere, for example in W1's east wall onto the north courtyard, or in North room W's south wall further east.
+
 ### Superseded
 
 D1–D12 described the first Stage 1 layout, built from the spec's default table before any references were supplied. That layout was replaced by D13–D18 and is preserved in git history (commit "Stage 1: box-wall layout from default spec table").
