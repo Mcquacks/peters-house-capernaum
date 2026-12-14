@@ -6,7 +6,8 @@ windows) are part of the walls (Stage 2, D30, D35). This module adds:
 - a basalt threshold slab in every doorway;
 - plank doors on the doorways that lead outdoors, hung on wooden pivots
   (a pin at the top in the lintel and one at the foot in the threshold:
-  no iron hinges), with a sliding wooden bar on the inside;
+  no iron hinges), with a sliding wooden bar on the inside, and mud and
+  small stones packed round the doorway for the leaf to close against;
 - a curtain or a reed mat on a wooden rod inside the other doors that
   lead from a courtyard into a room;
 - wooden shutters on some windows (the windows' splayed sides are cut
@@ -115,6 +116,69 @@ def _threshold(bm, F, op, wall, cfg, rng):
         bmesh.ops.bevel(bm, geom=geom, offset=cfg["bevel"], segments=2, affect="EDGES",
                         clamp_overlap=True)
     return n
+
+
+def _ring_strip(m, pts_fn, ts, rgb):
+    """A lumpy four-sided strip: pts_fn(t) gives a ring of 4 points; rings
+    are joined and both ends capped."""
+    rings = [[m.vert(p, rgb) for p in pts_fn(t)] for t in ts]
+    for r0, r1 in zip(rings, rings[1:]):
+        for q in range(4):
+            q2 = (q + 1) % 4
+            m.face((r0[q], r1[q], r1[q2], r0[q2]), smooth=True)
+    m.face(rings[0][::-1])
+    m.face(rings[-1])
+
+
+def _door_chinking(m, bm, F, op, wall, dcfg, cfg, rng):
+    """Mud packed with small stones round the inside of a plank doorway,
+    on the outer side of the leaf: it fills the gaps between the rough
+    jamb stones and the leaf's edges and top and gives the leaf something
+    to close against, so a shut door seals."""
+    th = dcfg["thickness"]
+    d_b = wall.thickness / 2 - dcfg["inset"] - th / 2 - cfg["leaf_gap"]   # just off the leaf
+    d_a = d_b - cfg["depth"]
+    lap, sink, j = cfg["lap"], cfg["sink"], cfg["jitter"]
+    head = op.sill + op.height
+    thr = dcfg["_thr_top"]
+    rgb = cfg["color"]
+    jit = lambda: rng.uniform(-1, 1) * j
+    # Sides: from the threshold up into the lintel.
+    for side in (-1, 1):
+        edge = op.lo if side < 0 else op.hi
+        s_in = edge + side * sink                          # buried in the jamb
+        s_out = edge - side * (dcfg["edge_gap"] + lap)     # behind the leaf's edge
+        ts = list(np.arange(thr - 0.01, head + 0.01, cfg["step"])) + [head + 0.01]
+
+        def ring(z, s_in=s_in, s_out=s_out):
+            so, da = s_out - side * abs(jit()), d_a + jit()
+            return [F.p(s_in, da, z), F.p(so, da, z), F.p(so, d_b, z), F.p(s_in, d_b, z)]
+        _ring_strip(m, ring, ts, _shade(rgb, 0.08, rng))
+    # Top, under the lintel, and a low stop on the threshold.
+    for z_lo, z_hi in ((head - dcfg["top_gap"] - lap, head + 0.02),
+                       (thr - 0.01, thr + dcfg["bottom_gap"] + lap)):
+        ts = list(np.arange(op.lo - sink, op.hi + sink, cfg["step"])) + [op.hi + sink]
+        top = z_lo > thr + 0.5
+
+        def ring(s, z_lo=z_lo, z_hi=z_hi, top=top):
+            da = d_a + jit()
+            zl, zh = (z_lo - abs(jit()), z_hi) if top else (z_lo, z_hi + abs(jit()))
+            return [F.p(s, da, zl), F.p(s, d_b, zl), F.p(s, d_b, zh), F.p(s, da, zh)]
+        _ring_strip(m, ring, ts, _shade(rgb, 0.08, rng))
+    # Small stones pressed into the mud on its outer face.
+    for side in (-1, 1):
+        edge = op.lo if side < 0 else op.hi
+        z = thr + rng.uniform(0.02, cfg["pebble_step"])
+        while z < head - 0.03:
+            r = rng.uniform(*cfg["pebble_radius"])
+            s_c = edge - side * rng.uniform(0.0, dcfg["edge_gap"] + lap * 0.5)
+            res = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
+            sc = (r * rng.uniform(0.8, 1.3), r * rng.uniform(0.6, 0.9), r * rng.uniform(0.8, 1.2))
+            c = F.p(s_c, d_a + r * 0.25, z)
+            for v in res["verts"]:
+                x, y, zz = v.co
+                v.co = c + F.U * x * sc[0] + F.V * y * sc[1] + np.array([0, 0, zz * sc[2]])
+            z += rng.uniform(0.6, 1.4) * cfg["pebble_step"]
 
 
 def _plank_door(m, F, op, wall, cfg, wood, rng):
@@ -293,7 +357,8 @@ def build_openings(params, walls, collection, rng):
         c["_thr_top"] = thr["height"]
     wood = fc["wood_color"]
     stone_bm = bmesh.new()
-    m_doors, m_cloth, m_shut = _Mesh(), _Mesh(), _Mesh()
+    m_doors, m_cloth, m_shut, m_chink = _Mesh(), _Mesh(), _Mesh(), _Mesh()
+    chink_bm = bmesh.new()
     counts = {"threshold": 0, "plank": 0, "curtain": 0, "mat": 0, "shutter": 0, "open": 0}
     for w in walls:
         for op in w.openings:
@@ -307,6 +372,7 @@ def build_openings(params, walls, collection, rng):
                     raise ValueError(f"{op.id}: a {kind} needs a room or courtyard on one side only")
                 if kind == "plank":
                     _plank_door(m_doors, F, op, w, fc["plank_door"], wood, rng)
+                    _door_chinking(m_chink, chink_bm, F, op, w, fc["plank_door"], fc["door_chinking"], rng)
                 elif kind == "curtain":
                     _curtain(m_cloth, F, op, w, fc["curtain"], rng)
                 elif kind == "mat":
@@ -324,7 +390,15 @@ def build_openings(params, walls, collection, rng):
     set_point_colors(mesh, [(*thr["color"], 1.0)] * len(mesh.vertices))
     objs["thresholds"] = bpy.data.objects.new("wall_stones_thresholds", mesh)
     collection.objects.link(objs["thresholds"])
-    for name, m in (("doors", m_doors), ("door_cloths", m_cloth), ("shutters", m_shut)):
+    if chink_bm.verts:
+        mesh = bpy.data.meshes.new("wall_stones_door_chinks")
+        chink_bm.to_mesh(mesh)
+        set_point_colors(mesh, [(*fc["door_chinking"]["pebble_color"], 1.0)] * len(mesh.vertices))
+        objs["chinks"] = bpy.data.objects.new("wall_stones_door_chinks", mesh)
+        collection.objects.link(objs["chinks"])
+    chink_bm.free()
+    for name, m in (("doors", m_doors), ("door_chinking", m_chink), ("door_cloths", m_cloth),
+                    ("shutters", m_shut)):
         if m.f:
             objs[name] = m.to_object(name, collection)
     return objs, counts

@@ -181,18 +181,20 @@ D1–D12 described the first Stage 1 layout, built from the spec's default table
 
 **D48. Which doors have plank doors.** The spec gives plank doors with a bar lock to exterior doors, and a mat or curtain to most inner rooms. I read "exterior" as any doorway that leads outdoors from the household:
 - *Plank doors (3):* the street entrance, W3b's door onto the south courtyard, and the south-east building's entrance. The south courtyard is open toward the shore (D20), so those two doors are outside doors too.
-- *Curtains (3) and reed mats (2):* the rooms opening off the walled north courtyard. Room 1's and the central room's curtains are drawn aside and tied. North room W's mat is half rolled up.
-- *Nothing (4):* doorways between two rooms are left open. That is the plainest option, and the evidence says nothing either way.
+- *Reed mats (2):* North room W's door (half rolled up) and W2's door.
+- *Curtains:* removed for now, at the user's request. The code is kept, so a curtain can come back by giving a door `"fit": {"closure": "curtain"}` in `params.json`.
+- *Nothing (7):* doorways between two rooms are left open. That is the plainest option, and the evidence says nothing either way. Rooms off the north courtyard without a mat are open too while the curtains are out.
 
 **D49. How the plank doors are made and hung.** No iron hinges are allowed, so each door turns on wooden pivots: the hung edge has a pin at its foot in a socket in the threshold, and one at its head in the timber lintel. That was the usual way to hang a door in the region.
 - *Leaf:* vertical planks 18–28 cm wide and 4 cm thick, with two battens and a diagonal brace on the inside. The brace runs from the lower batten at the free edge up to the upper batten at the hung edge, so the leaf cannot sag.
 - *Position:* the leaf sits in the opening, 13 cm in from the inside face, and swings inward.
 - *Bar lock:* a wooden bar slides through two keepers on the inside of the leaf. When the door is shut, the bar goes 7 cm into a socket in the jamb stone. When it is open, the bar is drawn back.
 - *As built:* the street door is shown shut. The other two stand open, at 70° and 35°.
+- *Chinking:* rough jamb stones leave gaps round a flat leaf, and light showed through them. Each plank doorway is packed with mud and small stones on the outer side of the leaf, at the sides, under the lintel and as a low stop on the threshold, as the user asked. The packing is 8 cm deep, runs 8 cm into the jamb stones, and the leaf overlaps it by 3.5 cm, so a shut door closes against it and seals. From outside it shows as a mud border round the door.
 
-**D50. Curtains, mats and shutters.**
-- *Curtains and mats:* each hangs from a wooden rod just under the lintel, on the room side, with the rod's ends set into the jamb stones. Curtains are undyed or brown cloth in soft folds, darker toward the hem. Mats are reed, rolled up from the foot and held by two cords.
-- *Shutters:* the spec says "some have wooden shutters," so 3 of the 7 windows have one. Each is a small board shutter on the inside of the window's narrow throat. The central room's is shut, on pivots into the sill and lintel. North room middle's and SE room S's are open, lying back against the splayed side.
+**D50. Mats, and no shutters for now.**
+- *Mats:* each hangs from a wooden rod just under the lintel, on the room side, with the rod's ends set into the jamb stones. They are reed, rolled up from the foot and held by two cords.
+- *Shutters:* the spec says "some have wooden shutters," but the user asked for none for now, so every window is an open hole. The shutter code is kept, and a window gets one with `"fit": {"shutter": "open"}` or `"closed"`.
 
 **D51. Splayed windows.** For 25 cm in from the outside face, each window is its full 0.3 m wide. From there to the room face, both sides slant out 12 cm, so the window is 0.54 m wide on the inside and spreads light into the room. The stones are cut back flat on the slant, as a mason dresses a reveal, and the mud core follows the slant. The cut is done when the walls are built, and only from Stage 4 on, so Stage 2 and 3 builds are unchanged. The low-poly walls keep straight window sides for now; Stage 9 will decide whether they need the splay.
 
