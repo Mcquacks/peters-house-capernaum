@@ -35,12 +35,12 @@ These are kept because they are in the excavated plan. The spec's "about 22 × 2
 
 **D16. Wall sizes.** All walls are 0.6 m thick, matching the plan's drawn thickness of about 8 px (0.6 m) and inside the spec's 0.55–0.7 m. Heights:
 - Room walls: 2.8 m, inside the spec's 2.6–3.0 m range.
-- Courtyard walls (the east wall carrying the main entrance, and the new south wall of the south courtyard): 2.4 m, because they carry no roof.
-- Three short stub walls (beside the oven, and an L south-west of room 1): 1.2 m. The plan shows them only as short lengths, so their height is unknown, and I used the plainest low wall.
-- The half wall (D19): 1.0 m.
+- Courtyard wall (the east wall carrying the main entrance): 2.4 m, because it carries no roof.
+- Short stub walls (beside the oven, and the small box south of the Central room, D24): 1.2 m. The plan shows them only as short lengths, so their height is unknown, and I used the plainest low wall.
+- The half wall (D19): 1.0 m high and 1.0 m long.
 
 **D17. Openings.** Door gaps follow the plan's gaps:
-- *Main entrance:* 1.0 m wide, on the east side of the north courtyard at its north-east corner. It is now the only way in from the street (D20, D22), apart from the west side of the south courtyard (see the open point below).
+- *Main entrance:* 1.0 m wide, on the east side of the north courtyard at its north-east corner. It is the only doorway from the street into the north courtyard. The south courtyard is open (D20).
 - *Other doors:* 0.8–1.1 m wide.
 
 All doors are 1.85 m high. Windows are not shown on any plan, so I placed 7 small high windows on courtyard-facing walls:
@@ -53,11 +53,11 @@ All doors are 1.85 m high. Windows are not shown on any plan, so I placed 7 smal
 
 **D19. South-east building and half wall** (was Q2, second part).
 - *What the plan shows:* an L-shaped "room" south of room 1.
-- *What it really is,* per the user and the reconstructions: a **half wall 1 m tall, running 2 m west** from the west wall of the south-east building. It does not turn north. The north-running part of the plan's L is the building's own west wall (x 16.5).
+- *What it really is,* per the user and the reconstructions: a **half wall 1 m tall and 1 m long, running west** from the west wall of the south-east building. It does not turn north. The north-running part of the plan's L is the building's own west wall (x 16.5).
 - *Entrance:* the building's door is just south of the half wall, in its west wall (x 15.3, y 6.75–7.75). It faces the south courtyard.
 - *Inside:* the building is divided into two rooms, SE room N and SE room S, by the existing partition at y 6.25, which has an inside doorway. The excavated stone plan also shows this corner block split in two.
 
-**D20. The south courtyard is closed on its south side** (was Q1). A 2.4 m courtyard wall runs along the courtyard's south edge, from (1.0, 2.25) to (15.3, 0.45). The user's "door on the east side within the open courtyard" is read as the south-east building's entrance (D19), which opens off the east side of this courtyard.
+**D20. The south courtyard is open on its south and west sides.** The user confirmed there was no wall there in the 1st century. This matches both plans and Ritmeyer's AD 30 view, where the courtyard opens toward the shore. A south wall was added in one revision and then removed. The south-east building's entrance (D19) opens off the east side of this courtyard.
 
 **D21. Room 1 has one door, on the north,** onto the north courtyard (was Q2). The plan's second, south door is removed.
 
@@ -65,9 +65,11 @@ All doors are 1.85 m high. Windows are not shown on any plan, so I placed 7 smal
 
 **D23. North room E is enclosed** (was Q4). Its street door is removed, and a doorway through its west partition joins it to North room middle. Its east wall keeps the plan's slight angle, and the north-east corner now finishes flush with that wall instead of sticking out past it.
 
-### Still open
-
-- **The south courtyard's west side** (x 0.8, y 2.3–7.65) has no wall on either plan, and the user's answer covered only the south side. It is left open for now, which means a second way in from the west lane. One line in `params.json` closes it.
+**D24. The small box south of the Central room opens east.**
+- *Walls:* the plan shows a small closed walled box at x 10.0–12.2, y 6.2–7.9, against the long south wall. As the user directed, its east wall is removed: room 1's west wall now stops at the long south wall, which leaves a doorway gap about 0.55 m wide on the east side.
+- *Bottom wall:* moved to the plan's position (centre y 6.5).
+- *Size:* the inside is only about 1.3 × 0.55 m, so it reads as a bin, niche or store rather than a room.
+- *Height:* the walls are 1.2 m stubs. If it should be a taller store with a lintel, its height can be raised in `params.json`.
 
 ### Superseded
 
