@@ -387,3 +387,55 @@ Nothing goes within 0.85 m of a doorway, inside a wall, or over another item. Ea
 - *`stage8_hero.png`:* from the north-east lane toward the street entrance, at eye level. The east faces are in the house's own shade.
 - *`stage8_lake.png`:* from the beach south-east of the house. The boat and boulders are in the foreground, and the awning and house are behind.
 - *`stage8_aerial.png`:* about 60 m up from the south-east, over the shore, jetty, boat, lanes and house.
+
+## Stage 9: Export to Unreal
+
+**D82. What is a separate file.** The script `house/export.py` writes 80 FBX files to `export/`:
+- *Walls:* one per building block (Room 1, central room, north range, west rooms, south-east rooms, courtyard walls). Walls are shared between rooms, so a block, not a room, is the natural piece.
+- *Rooms:* each room's floor (11).
+- *Roofs:* each roof (11), plus the dug-through variant of Room 1.
+- *Doors:* each doorway's closures (8): plank door, curtain or mat.
+- *Courtyard:* the paving (earth and cobbles), oven, loom, drying rack, fig tree, pen gate, pen walls, the stair to the roofs, and the thresholds.
+- *Setting:* terrain, lanes, shore, shore boulders, jetty, boat and awning.
+- *Props:* the 27 Stage 7 models, each written once. `export/manifest.json` lists every one of the 185 copies (model, location, yaw, scale and the full matrix), so a level can place them as instances.
+- *Not exported:* the lake surface, lake bed, distant land and hills. Unreal's own water and sky do that job better.
+
+**D83. Units, axes and pivots.**
+- *Units:* centimetres. Blender's FBX exporter with "apply unit scale" and "All Local" writes the vertices in cm with the file's unit set to cm. A test cube confirmed this.
+- *Re-import check:* the build re-imports two files (a wall block and the storage jar) and checks they come back at their built size, with their UCX shapes and `physics` tag.
+- *Axes:* Z up, with Blender's default FBX axes baked into the vertices, so no object carries a rotation or scale.
+- *Pivots:* every mesh is moved so the centre of its base is the file's origin. Its world position is in `manifest.json`, in metres and in Unreal centimetres, using x, −y, z, since Unreal mirrors Blender's Y. That mapping is the usual Blender-to-Unreal result but is untested in Unreal here, so the README asks for a check on first import.
+
+**D84. Low-poly walls with baked maps.** The walls in the export are the Stage 1 boxes, about 460 polygons for the whole house, with the stone look baked onto them:
+- *Source:* colour, roughness and a DirectX tangent-space normal map are baked in Cycles, selected-to-active, from the 2.2 M-face stone walls plus their mud core, lintels and door chinking. The cage reaches 15 cm and rays 30 cm, so every stone that bulges past the box face is caught.
+- *What's baked in:* the Stage 6 grime (soot round the oven, dirt at the wall foot).
+- *Map size:* the walls are unwrapped with Smart UV Project. Each block's map size is chosen for about 100 px/m at a 55% UV fill: 2048 px for the central room and courtyard walls, 4096 px for the other four. Maps are named `T_Walls_<block>_<Map>.png`.
+
+**D85. Materials for everything else.**
+- *Maps:* every other mesh uses the Stage 6 tileable maps (`T_<recipe>_<Map>.png`, copied into `export/textures/`) through materials named `M_<recipe>`.
+- *UVs:* world-aligned box projection at the maps' tile size, so textures keep their true scale and line up across parts. Faces of wood and timber get V along the piece's long axis, which is how their baked grain runs (the wood-grain rule).
+- *Ground tiles:* the four ground materials (field, lane, shore, lake bed) are now baked as 8 m tiles instead of 2 m, because 2 m tiles visibly repeated across the open ground.
+- *Lost in export:* per-copy brightness variation (D69) and wall-foot grime on non-wall parts exist only in Blender. In Unreal they would be a material instance parameter or decal.
+
+**D86. Collision (`UCX_`).** Each part's convex collision shapes sit in its file as `UCX_<mesh>_NN`:
+- *Walls:* one box per wall piece (solid run, above a door, below a window), so doorways stay open.
+- *Floors and courtyard paving:* triangular prisms filling the outline, up to the walking surface.
+- *Roofs:* prisms from the lowest beam up to the mud's walking surface (the median of the highest points over the roof's interior), plus one box per edge that has a parapet. The dug-through variant uses the same collision as the whole roof, so a scene that uses the hole must handle that itself.
+- *Plank doors:* one hull. Curtains and mats get none, so you can walk through them.
+- *Courtyard features:*
+  - the oven, loom, drying rack and pen gate each get one hull;
+  - the fig tree's hull covers its trunk and branches, not its leaves;
+  - the pen walls and stairs get one hull per block of their core.
+- *Props:* one hull of at most 32 points.
+- *Boat:* its hull; the awning gets its poles and board.
+- *No UCX:* the terrain, lanes, shore, boulders and jetty. They are large irregular Nanite meshes, so the README says to use complex collision for them.
+
+**D87. Physics tags.** Every exported mesh carries the custom property `physics` (`movable` or `static`), also listed in the README and manifest, following D62:
+- *Movable:* the 25 movable prop models.
+- *Static:* the lower quern stone, the saddle quern, and every building, courtyard and setting part. Doors are static meshes; hinging them is a game-side job.
+
+**D88. Stage 9 checks.**
+- *Counts:* polygon and triangle counts per file are printed by the build and tabled in `export/README.md`. The total is about 777 k triangles with each prop counted once. Most of that is the cobbled paving (504 k), which Nanite handles.
+- *`stage9_lowpoly.png`:* the exported set alone (low-poly walls with baked maps, roofs, floors, doors, courtyard, setting and every prop copy), under the Stage 8 sky. The lake and hills are shown for context only.
+- *`stage9_collision.png`:* the UCX shapes alone, in flat colours.
+- *What's tracked:* the FBX files and textures (about 440 MB) are rebuilt by the script and kept out of git; `export/README.md` and `export/manifest.json` are committed.

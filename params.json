@@ -405,6 +405,16 @@
               "haze_color": [0.55, 0.62, 0.72]},
     "sky": {"sun_elevation_deg": 14.0, "sun_rotation_deg": 270.0, "altitude": 0.0, "air": 1.0, "dust": 1.5, "strength": 0.25}
   },
+  "_export_comment": "Stage 9 (DECISIONS D82-D88): Unreal export. Wall maps: size from px_per_m over the block's wall area (uv_fill = share of the map the unwrap uses), clamped.",
+  "export": {
+    "dir": "export",
+    "walls": {"px_per_m": 100, "uv_fill": 0.55, "min_size": 1024, "max_size": 4096, "cage": 0.15, "ray": 0.3, "margin": 8, "bake_samples": 8},
+    "slab_depth": 0.3, "paving_top": 0.03, "roof_inner": 0.6, "roof_cell": 0.5, "parapet_min": 0.25, "core_pad": 0.08,
+    "ucx_max_points": 32,
+    "static_props": ["quern_lower", "saddle_quern"],
+    "check_import": ["SM_Walls_room1", "SM_storage_jar"]
+  },
+
   "_materials_comment": "Stage 6 (DECISIONS D63-D68). Colours are linear RGB. Scales are noise frequencies per metre. 'bump' is the bump height in metres.",
   "materials": {
     "bake": {"size": 2048, "samples": 4, "tile": 2.0, "dir": "textures"},
@@ -476,22 +486,22 @@
       "lead": {"tile": 1.0, "base": {"scale": 20.0, "colors": [[0.15, 0.15, 0.16], [0.25, 0.25, 0.26]]},
               "patches": [{"scale": 8.0, "threshold": 0.6, "soft": 0.1, "amount": 0.5, "color": [0.4, 0.4, 0.38]}],
               "rough": 0.6, "bump": 0.0005, "bsdf": {"Metallic": 0.5}},
-      "lane": {"base": {"scale": 2.0, "colors": [[0.27, 0.23, 0.17], [0.4, 0.35, 0.27]]},
+      "lane": {"tile": 8.0, "base": {"scale": 2.0, "colors": [[0.27, 0.23, 0.17], [0.4, 0.35, 0.27]]},
               "patches": [{"scale": 0.8, "threshold": 0.55, "soft": 0.1, "amount": 0.5, "color": [0.12, 0.1, 0.075], "rough": 0.8}],
               "specks": [{"scale": 18.0, "share": 0.3, "radius": 0.3, "color": [0.05, 0.05, 0.05], "depth": 0.7},
                          {"scale": 45.0, "share": 0.35, "radius": 0.3, "color": [0.33, 0.29, 0.22], "depth": 0.4}],
               "fibre": [30.0, 0.3], "rough": 0.92, "bump": 0.006},
-      "field": {"base": {"scale": 1.2, "colors": [[0.1, 0.08, 0.06], [0.2, 0.16, 0.11]]},
+      "field": {"tile": 8.0, "base": {"scale": 1.2, "colors": [[0.1, 0.08, 0.06], [0.2, 0.16, 0.11]]},
               "patches": [{"scale": 0.5, "threshold": 0.5, "soft": 0.15, "amount": 0.75, "color": [0.3, 0.25, 0.13], "rough": 0.95},
                           {"scale": 2.5, "threshold": 0.62, "soft": 0.1, "amount": 0.5, "color": [0.22, 0.2, 0.1], "rough": 0.95}],
               "specks": [{"scale": 12.0, "share": 0.12, "radius": 0.35, "color": [0.04, 0.04, 0.04], "depth": 0.8},
                          {"scale": 40.0, "share": 0.25, "radius": 0.3, "color": [0.33, 0.28, 0.15], "amount": 0.6, "depth": 0.2}],
               "fibre": [120.0, 0.35], "rough": 0.95, "bump": 0.006},
-      "shore": {"base": {"scale": 3.0, "colors": [[0.08, 0.075, 0.07], [0.22, 0.2, 0.16]]},
+      "shore": {"tile": 8.0, "base": {"scale": 3.0, "colors": [[0.08, 0.075, 0.07], [0.22, 0.2, 0.16]]},
               "specks": [{"scale": 22.0, "share": 0.45, "radius": 0.35, "color": [0.035, 0.035, 0.037], "depth": 0.8},
                          {"scale": 60.0, "share": 0.4, "radius": 0.3, "color": [0.05, 0.05, 0.05], "depth": 0.5}],
               "fibre": [80.0, 0.3], "rough": 0.85, "bump": 0.008},
-      "lakebed": {"base": {"scale": 1.5, "colors": [[0.05, 0.05, 0.04], [0.12, 0.11, 0.08]]},
+      "lakebed": {"tile": 8.0, "base": {"scale": 1.5, "colors": [[0.05, 0.05, 0.04], [0.12, 0.11, 0.08]]},
               "specks": [{"scale": 15.0, "share": 0.3, "radius": 0.3, "color": [0.03, 0.03, 0.03], "depth": 0.6}],
               "rough": 0.7, "bump": 0.004},
       "ash": {"base": {"scale": 6.0, "colors": [[0.12, 0.115, 0.11], [0.3, 0.29, 0.28]]},
@@ -541,6 +551,10 @@
       "north": {"location": [14.2, 22.2, 1.65], "target": [8.0, 19.2, 1.1], "lens": 22.0, "resolution": [1600, 1200]},
       "oven": {"location": [8.6, 17.4, 1.65], "target": [6.2, 14.6, 0.6], "lens": 24.0, "resolution": [1600, 1200]},
       "south": {"location": [12.6, 1.6, 1.65], "target": [5.5, 5.2, 0.9], "lens": 24.0, "resolution": [1600, 1200]}
+    },
+    "stage9": {
+      "samples": 64, "exposure": -1.3,
+      "lowpoly": {"location": [44.0, -22.0, 24.0], "target": [11.0, 13.0, 1.0], "lens": 32.0, "resolution": [1920, 1080]}
     },
     "stage8": {
       "_comment": "Cycles, physical sky, late-afternoon sun from the west.",

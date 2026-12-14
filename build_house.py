@@ -14,14 +14,16 @@ import random
 import sys
 
 import bpy
+import numpy as np
+from mathutils import Matrix
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from house import courtyard, layout, materials, objects, openings, render, roofs, setting, stairs, walls  # noqa: E402
+from house import courtyard, export, layout, materials, objects, openings, render, roofs, setting, stairs, walls  # noqa: E402
 
-MAX_STAGE = 8   # stages implemented so far
+MAX_STAGE = 9   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
 TEX = os.path.join(ROOT, "textures")
 
@@ -332,6 +334,56 @@ def render_stage8(params, scene):
         render.render_view(scene, cam, c["resolution"], os.path.join(OUT, f"stage8_{name}.png"), shadows=True)
 
 
+# ----------------------------------------------------------------- stage 9
+
+def build_stage9(params, scene, segs, seed):
+    """Export every part to export/ as FBX (cm, pivot at base, UCX_ collision),
+    with baked low-poly walls, a manifest and the README."""
+    lib = objects.library(params, seed, scene)
+    parts, sizes, placements, checks = export.export_all(params, scene, segs, lib, ROOT, TEX)
+    for p in parts.list:
+        print(f"[stage9] {p['name']:32s} {p['faces']:9,d} polys {p['tris']:9,d} tris  "
+              f"{len(p['ucx']):3d} UCX  {p['physics']}")
+    print(f"[stage9] {len(parts.list)} files, {sum(p['tris'] for p in parts.list):,} tris, "
+          f"{len(placements)} placements")
+    for got, want, ucx, phys in checks:
+        print(f"[stage9] re-import: size {np.round(got, 3).tolist()} m (built {np.round(want, 3).tolist()}), "
+              f"{len(ucx)} UCX e.g. {ucx[:2]}, physics={phys}")
+    return parts, placements
+
+
+def render_stage9(params, scene, parts, placements):
+    """The low-poly export set as it will look in Unreal (baked maps, no
+    high-detail stones), and its collision shapes."""
+    cfg = params["render"]["stage9"]
+    sky_cfg = dict(params["render"]["stage8"], samples=cfg["samples"], exposure=cfg["exposure"])
+    setting.setup_sky(scene, params["setting"]["sky"], sky_cfg)
+    placed = bpy.data.collections.new("export_placed")
+    bpy.data.collections["export"].children.link(placed)
+    for pl in placements:
+        o = bpy.data.objects.new(f"placed_{pl['name']}", bpy.data.objects[pl["mesh"]].data)
+        o.matrix_world = Matrix(pl["matrix_world_m"])
+        placed.objects.link(o)
+    # The lake, lake bed, far land and hills are not exported (Unreal has its
+    # own water and sky) but are shown here for context.
+    ctx = bpy.data.collections.new("context")
+    scene.collection.children.link(ctx)
+    for name in ("water", "lake_bed", "far_land", "hills"):
+        ctx.objects.link(bpy.data.objects[name])
+    show_only(scene, {"export", "context"})
+    cam = render.look_camera(scene, "cam_lowpoly", cfg["lowpoly"])
+    cam.data.clip_end = params["render"]["stage8"]["clip_end"]
+    render.render_view(scene, cam, cfg["lowpoly"]["resolution"], os.path.join(OUT, "stage9_lowpoly.png"), shadows=True)
+    # Collision: the UCX shapes in flat colours over the low-poly walls, Workbench.
+    scene.render.engine = "BLENDER_WORKBENCH"
+    scene.display.shading.color_type = "OBJECT"
+    palette = [(0.85, 0.35, 0.25, 1), (0.25, 0.6, 0.85, 1), (0.95, 0.75, 0.2, 1), (0.4, 0.75, 0.35, 1), (0.7, 0.45, 0.85, 1)]
+    for i, o in enumerate(sorted(bpy.data.collections["export_ucx"].objects, key=lambda o: o.name)):
+        o.color = palette[i % len(palette)]
+    show_only(scene, {"export_ucx"})
+    render.render_view(scene, cam, cfg["lowpoly"]["resolution"], os.path.join(OUT, "stage9_collision.png"), shadows=True)
+
+
 def main():
     args = parse_args()
     if not 1 <= args.stage <= MAX_STAGE:
@@ -357,6 +409,8 @@ def main():
         build_stage8(params, scene, args.seed)
     if args.stage >= 6:
         build_stage6(params, scene, args.seed)
+    if args.stage >= 9:
+        parts9, placements9 = build_stage9(params, scene, segs, args.seed)
 
     if not args.no_render:
         if args.stage == 1:
@@ -373,10 +427,12 @@ def main():
             render_stage6(params, scene)
         elif args.stage == 7:
             render_stage7(params, scene)
-        else:
+        elif args.stage == 8:
             render_stage8(params, scene)
+        else:
+            render_stage9(params, scene, parts9, placements9)
     # The saved file shows the newest geometry: high-detail walls once they exist.
-    show_only(scene, STAGE8_SHOW if args.stage >= 8 else STAGE7_SHOW if args.stage >= 7 else STAGE5_SHOW if args.stage >= 5 else STAGE4_SHOW if args.stage >= 4 else
+    show_only(scene, {"export"} if args.stage >= 9 else STAGE8_SHOW if args.stage >= 8 else STAGE7_SHOW if args.stage >= 7 else STAGE5_SHOW if args.stage >= 5 else STAGE4_SHOW if args.stage >= 4 else
               {"site", "walls_stone", "roofs", "stairs"} if args.stage >= 3 else
               {"site", "walls_stone"} if args.stage >= 2 else {"site", "walls_lowpoly"})
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, f"house_stage{args.stage}.blend"))
