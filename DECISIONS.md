@@ -105,7 +105,10 @@ All doors are 1.85 m high. Windows are not shown on any plan, so I placed 7 smal
 - *Doors:* a squared timber beam 22 cm deep, the full wall thickness.
 - *Windows:* the spec says nothing about window lintels, so each gets one basalt slab 20 cm deep, as the user chose.
 
-Both rest 20–28 cm on the stonework at each side, and the courses break at the lintel's top so the stones above sit on it. Stage 4 still adds the thresholds, doors, curtains, shutters and the windows' splayed inner sides, and may refine the timber.
+Both rest 20–28 cm on the stonework at each side, and the courses break at the lintel's top so the stones above sit on it.
+- *Clearing the door beams:* a door beam is always its full 22 cm depth. Stones are fitted around it: no stone sits inside a beam (checked by an inside test on every stone vertex). A stone in the way is removed, or trimmed flat against the beam. One trimmed down to a sliver is removed.
+- *Stones over the beams:* these are bedded right down on the beam, at full course height with no shrink, so they come out a little bigger and close the space, as the user asked. The fill pass treats the beam as solid.
+- *No thin courses:* three walls have a door head at 1.85 m next to a window sill at 1.90 m. A window sill break closer than the minimum course height to a door head or lintel top is dropped. The window's sill stone then stands 5 cm taller than its course, and the stones beside it sit on it. Earlier, those walls had a 5 cm course of sliver stones and a 4 cm stub of beam. Stage 4 still adds the thresholds, doors, curtains, shutters and the windows' splayed inner sides, and may refine the timber.
 
 **D31. High-detail and low-poly versions.**
 - *High-detail:* collection `walls_stone`, about 14,000 stones (big, medium and a few small), 2.2 million triangles. That's heavy, but it's only the source for baking.

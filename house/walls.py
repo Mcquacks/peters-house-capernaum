@@ -261,14 +261,21 @@ def _wall_courses(wall, levels, sw):
     and forced to break at every window sill and opening head."""
     mc = sw["min_course"]
     zs = [z for z in levels if mc <= z <= wall.height - mc]
-    forced = set()
     lint = sw["lintel"]
+    # Forced breaks, most important first: opening heads and lintel tops,
+    # then window sills. A break closer than min_course to one already kept
+    # is dropped (a window sill there gets a taller sill stone instead), so
+    # no course is ever a thin sliver.
+    want = []
     for op in wall.openings:
         head = op.sill + op.height
         lh = lint["window_height"] if op.sill > 0.05 else lint["door_height"]
-        for f in (op.sill, head, head + lh):
-            if mc * 0.5 < f < wall.height - mc * 0.5:
-                forced.add(round(f, 4))
+        want += [(0, head), (0, head + lh), (1, op.sill)]
+    forced = set()
+    for _, f in sorted(want):
+        f = round(f, 4)
+        if mc * 0.5 < f < wall.height - mc * 0.5 and all(abs(f - g) >= mc for g in forced):
+            forced.add(f)
     for f in forced:
         zs = [z for z in zs if abs(z - f) >= mc]
     zs = sorted(set(zs) | forced | {0.0, wall.height})
@@ -317,13 +324,16 @@ class _StoneMesh:
         v, pfaces = proto
         v = v @ mat.T + center
         self.verts.append(v)
-        self.faces.append(pfaces + self.nv)
+        self.faces.append(pfaces)
         self.cols.append(np.full((len(v), 1), shade))
         self.nv += len(v)
 
     def to_object(self, name, base_rgb, collection):
-        V = np.concatenate(self.verts)
-        F = np.concatenate(self.faces)
+        keep = [i for i, v in enumerate(self.verts) if v is not None]
+        offs = np.cumsum([0] + [len(self.verts[i]) for i in keep])[:-1]
+        V = np.concatenate([self.verts[i] for i in keep])
+        F = np.concatenate([self.faces[i] + o for i, o in zip(keep, offs)])
+        self.cols = [self.cols[i] for i in keep]
         shade = np.concatenate(self.cols)
         mesh = bpy.data.meshes.new(name)
         mesh.vertices.add(len(V))
@@ -404,6 +414,9 @@ def build_stone_walls(walls, params, collection, rng):
         # What each face shows, for the gap-filling pass: stone outlines
         # (s, z, half-length, half-height) and the areas to fill.
         laid = {-1: [], 1: []}
+        # Solids other stones must sit on: door beams, and sill stones that
+        # stand taller than their course. (s0, s1, z0, top)
+        wall_beams = []
         areas = []
 
         def place(s0, s1, z0, z1, side, pebble=True, top=False, dressed_block=False):
@@ -411,9 +424,19 @@ def build_stone_walls(walls, params, collection, rng):
             top=True seats the stone flush with the wall top. dressed_block:
             a squared jamb or sill block, square to the opening and full height."""
             nonlocal count
+            # A stone over a door beam sits on the beam: its slot starts at
+            # the beam top. Too little room left: leave it to the stones
+            # around it (they stretch down to the beam).
+            on_beam = False
+            for b0, b1, bz0, bz1 in wall_beams:
+                if s0 < b1 and s1 > b0 and z0 < bz1 + 0.12 and z1 > bz0:
+                    z0 = max(z0, bz1 + sw["lintel"]["clear_gap"])
+                    on_beam = True
+                    if z1 - z0 < sw["min_course"] * 0.5:
+                        return
             gap = rng.uniform(*sw["joint_gap"])
             L = max(s1 - s0 - gap, 0.04)
-            shrink = 0.0 if dressed_block else rng.uniform(*sw["height_shrink"])
+            shrink = 0.0 if dressed_block or on_beam else rng.uniform(*sw["height_shrink"])
             H = max((z1 - z0) * (1 - shrink) - gap, 0.04)
             bulge = 0.0 if dressed_block else rng.uniform(*sw["bulge"])
             if side == 0:
@@ -440,6 +463,11 @@ def build_stone_walls(walls, params, collection, rng):
             sc = (s0 + s1) / 2
             if dressed_block:
                 zc = (z0 + z1) / 2
+            elif on_beam:
+                # Bedded right down on the beam, and a little bigger to fill
+                # the course.
+                H = (z1 - z0) - gap
+                zc = z0 + H / 2
             center = np.array([*w.point(sc, off), zc])
             pool = dressed if dressed_block else (bigs if side == 0 else protos)
             sm.add(pool[rng.randrange(len(pool))], mat, center,
@@ -506,6 +534,10 @@ def build_stone_walls(walls, params, collection, rng):
                 ds = np.abs(S[i0:i1, None] - sc) / hl
                 dz = np.abs(Z[None, j0:j1] - zc) / hh
                 free[i0:i1, j0:j1] &= ds ** p + dz ** p > 1
+            for b0, b1, bz0, bz1 in wall_beams:          # door beams are solid
+                i0, i1 = np.searchsorted(S, b0 - g), np.searchsorted(S, b1 + g, "right")
+                j0, j1 = np.searchsorted(Z, bz0 - g), np.searchsorted(Z, bz1 + g, "right")
+                free[i0:i1, j0:j1] = False
             # The other walls of this house: their stones that reach this face
             # (corner stones) are taken, and no filler may sit inside them.
             P0 = np.array(w.point(0.0, side * t / 2))
@@ -658,9 +690,14 @@ def build_stone_walls(walls, params, collection, rng):
             # window, in the course just below it.
             se = sw["sill_extend"]
             for op in w.openings:
-                if op.sill > 0.05 and abs(op.sill - z1) < 1e-4:
+                # The course that ends at the sill, or just under it when
+                # that break was dropped: then the sill stone stands taller
+                # than its course, and the stones above sit on it.
+                if op.sill > 0.05 and -1e-4 < op.sill - z1 < sw["min_course"]:
                     lo, hi = max(op.lo - se, s_lo), min(op.hi + se, s_hi)
-                    place(lo, hi, z0, z1, 0, pebble=False, dressed_block=True)
+                    place(lo, hi, z0, max(z1, op.sill), 0, pebble=False, dressed_block=True)
+                    if op.sill > z1 + 1e-4:
+                        wall_beams.append((lo, hi, z1, op.sill))
                     cuts.append((lo, hi, "plain"))
             # Over every opening, in the course that starts at its head: a
             # basalt slab (windows) or a timber beam (doors) bearing on the
@@ -677,6 +714,15 @@ def build_stone_walls(walls, params, collection, rng):
                               dressed_block=True)
                     else:
                         timbers.append((w, lo, hi, z0, z1))
+                        bb = _beam_box(w, lo, hi, z0, z1, lint)
+                        wall_beams.append((bb[0], bb[1], bb[3], bb[4]))
+                        # If the course is taller than the beam, lay stones
+                        # on the beam to fill the rest of the course.
+                        bt = z0 + lint["door_height"]
+                        if z1 - bt > lint["over_beam_min"]:
+                            for sd in (-1, 1):
+                                run(lo, hi, bt, z1, sd)
+                            areas.append((lo, hi, bt, min(z1, w.height - sw["mud_top_inset"])))
                     cuts.append((lo, hi, "plain"))
             cuts.sort()
             # 'jamb' ends get squared blocks, flush with the opening.
@@ -689,6 +735,7 @@ def build_stone_walls(walls, params, collection, rng):
                 spans.append((a, s_hi, kind_a, kb))
 
             for a, b, ea, eb in spans:
+                a0, b0 = a, b
                 # Stones at a free end, an owned corner or a jamb stick out a
                 # little past it, so they cover the end of the mud core.
                 # Rounded stones would leave the end of the mud core bare, so
@@ -707,15 +754,21 @@ def build_stone_walls(walls, params, collection, rng):
                 # (the other wall's stones and body are masked off in fill).
                 ins = sw["mud_inset"]
 
-                def fill_end(i, pos, kind):
-                    if kind != "jamb":
+                def fill_end(i, pos, kind, at_wall_end):
+                    # Against a lintel or sill stone: stop right at it.
+                    if not at_wall_end and kind == "plain":
+                        return pos
+                    if at_wall_end and kind != "jamb":
                         j = junctions[(w.id, i)]
                         if j and j[0].height >= z1 - 0.01:
                             return 0.0 if i == 0 else w.length
                     return pos + ins * 0.5 if i == 0 else pos - ins * 0.5
 
-                fa = fill_end(0, max(a, ins) if ea != "jamb" else a, ea)
-                fb = fill_end(1, min(b, w.length - ins) if eb != "jamb" else b, eb)
+                a_end = abs(a0 - s_lo) < 1e-6
+                b_end = abs(b0 - s_hi) < 1e-6
+                fa = fill_end(0, (max(a, ins) if a_end else a) if ea != "jamb" else a, ea, a_end)
+                fb = fill_end(1, (min(b, w.length - ins) if b_end else b) if eb != "jamb" else b,
+                              eb, b_end)
                 areas.append((fa, fb, z0, min(z1, w.height - sw["mud_top_inset"])))
                 if ci == top_k and sw["top_course_through"]:
                     run(a, b, z0, z1, 0, top=True)   # bond course caps the wall top
@@ -752,6 +805,11 @@ def build_stone_walls(walls, params, collection, rng):
         for side in (-1, 1):
             fill(side)
 
+    for group, sm in groups.items():
+        beams = [b for b in timbers if b[0].group == group]
+        if beams:
+            _clear_beams(sm, beams, sw)
+
     basalt = sw["colors"]["basalt"]
     mud_rgb = sw["colors"]["mud"]
     out = {}
@@ -768,16 +826,71 @@ def build_stone_walls(walls, params, collection, rng):
     return out, count
 
 
+def _beam_box(w, s0, s1, z0, z1, lint):
+    """The door beam's extent in its wall's frame: s range, half thickness,
+    z range (matches _build_lintel_beams). The beam is always its full depth,
+    even where the course it starts in is shallower; _clear_beams makes room."""
+    g = lint["timber_gap"]
+    return (s0 + g, s1 - g, w.thickness / 2 + lint["timber_proud"],
+            z0 + g * 0.5, z0 + lint["door_height"] - g)
+
+
+def _clear_beams(sm, beams, sw):
+    """Make room for the door lintel beams. A stone sitting inside a beam is
+    removed. A stone resting on a beam has its underside trimmed flat on the
+    beam, and, if that leaves a gap, is stretched down a little to close it.
+    A stone beside a beam end, below its top, has its top trimmed flat under
+    the beam."""
+    lint = sw["lintel"]
+    g = lint["clear_gap"]
+    for w, s0, s1, z0, z1 in beams:
+        a, u = np.array(w.a), np.array(w.u)
+        n = np.array(w.n)
+        bs0, bs1, bt, bz0, bz1 = _beam_box(w, s0, s1, z0, z1, lint)
+        for k, V in enumerate(sm.verts):
+            if V is None:
+                continue
+            rel = V[:, :2] - a
+            S, N, Z = rel @ u, rel @ n, V[:, 2]
+            over = (S > bs0 - g) & (S < bs1 + g) & (np.abs(N) < bt + g)
+            if not over.any() or Z.max() < bz0 - g or Z.min() > bz1 + g:
+                continue
+            zc = Z.mean()
+            if bz0 <= zc <= bz1:
+                sm.verts[k] = None                       # inside the beam
+                continue
+            V = V.copy()
+            if zc > bz1:                                 # rests on the beam
+                floor = bz1 + g
+                bot = Z[over].min()
+                if bot < floor:
+                    V[over, 2] = np.maximum(Z[over], floor)
+                elif bot - floor < lint["stretch_max"]:
+                    # A gap over the beam: stretch the stone down to it,
+                    # about its own top.
+                    top = Z.max()
+                    k_ = (top - floor) / max(top - Z.min(), 1e-6)
+                    V[:, 2] = top - (top - Z) * k_
+            else:                                        # beside / below the beam
+                ceil = bz0 - g
+                V[over, 2] = np.minimum(Z[over], ceil)
+            # Trimmed down to a sliver: take the stone out instead.
+            h0, h1 = Z.max() - Z.min(), V[:, 2].max() - V[:, 2].min()
+            if h1 < max(lint["min_trimmed"], 0.5 * h0):
+                sm.verts[k] = None
+                continue
+            sm.verts[k] = V
+
+
 def _build_lintel_beams(beams, sw, collection, name, rng):
     """Door lintels: one squared timber beam per door, the full wall
     thickness, with its edges eased. Stage 4 dresses them further."""
     lint = sw["lintel"]
     bm = bmesh.new()
     for w, s0, s1, z0, z1 in beams:
-        g = lint["timber_gap"]
-        beam = dataclasses.replace(w, thickness=w.thickness + 2 * lint["timber_proud"])
-        top = min(z1, z0 + lint["door_height"]) - g
-        _add_box(bm, beam, s0 + g, s1 - g, z0 + g * 0.5, top)
+        bs0, bs1, bt, bz0, bz1 = _beam_box(w, s0, s1, z0, z1, lint)
+        beam = dataclasses.replace(w, thickness=2 * bt)
+        _add_box(bm, beam, bs0, bs1, bz0, bz1)
     bmesh.ops.bevel(bm, geom=bm.edges[:], offset=lint["timber_bevel"], segments=2,
                     affect="EDGES", clamp_overlap=True)
     mesh = bpy.data.meshes.new(name)
