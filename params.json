@@ -219,6 +219,46 @@
     "shutter": {"thickness": 0.025, "plank_width": [0.13, 0.17], "plank_gap": 0.004, "plank_jitter": 0.004, "variation": 0.12, "batten": [0.06, 0.02], "batten_at": [0.2, 0.8], "batten_inset": 0.02, "brace": false, "gap": 0.006, "pin": 0.03},
     "window_splay": {"throat": 0.25, "splay": 0.12, "gap": 0.003, "remove_share": 0.85, "min_keep": 0.05}
   },
+  "_court_comment": "Stage 5 courtyard paving and contents (DECISIONS D53-D61). Positions are plan x, y in metres.",
+  "court": {
+    "wood": [0.3, 0.2, 0.12],
+    "basalt": [0.075, 0.075, 0.08],
+    "earth": {"step": 0.35, "z": 0.015, "noise": 0.008, "color": [0.36, 0.3, 0.22], "variation": 0.06},
+    "cobbles": {"radius": [0.07, 0.13], "small_radius": [0.03, 0.06], "gap": 0.006, "attempts_per_m2": 700, "small_attempts_per_m2": 900, "height": [0.07, 0.11], "top": [0.04, 0.06], "wall_clear": 0.02, "prototypes": 24, "shape": {"points": [14, 18], "lump": 0.15, "squareness": [0.5, 0.5, 0.6], "flat_face": [0.8, 1.0], "smooth_cuts": 1, "smooth": 0.35}, "earth_patch": 0.62, "thin_courts": ["south_courtyard"], "thin_reach": 3.0, "variation": 0.35},
+    "oven": {"at": [5.95, 14.85], "radius": 0.4, "height": 0.55, "wall": 0.05, "top_hole": 0.13, "shape": 2.2, "opening_dir": [1.0, 0.0], "opening": [0.3, 0.24], "lump": 0.012, "color": [0.55, 0.38, 0.27], "ash_offset": 0.55, "ash_radius": 0.45, "ash_height": 0.02, "ash_color": [0.3, 0.29, 0.28]},
+    "querns": [{"type": "rotary", "at": [7.35, 15.6], "rot": 0}, {"type": "saddle", "at": [7.4, 13.3], "rot": 80}],
+    "quern": {"rotary": {"radius": 0.22, "lower": 0.12, "upper": 0.1, "hole": 0.035, "cone": 0.025, "peg": 0.16, "peg_radius": 0.018, "segments": 20},
+              "saddle": {"size": [0.55, 0.3, 0.16], "dish": 0.25, "rubber": [0.3, 0.12, 0.08]}},
+    "pottery": {"storage": {"height": 0.56, "radius": 0.17, "neck": 0.055, "wall": 0.012, "segments": 18, "sink": 0.05, "color": [0.56, 0.36, 0.25]},
+                "cooking": {"height": 0.22, "radius": 0.12, "mouth": 0.075, "wall": 0.008, "segments": 16, "sink": 0.025, "color": [0.42, 0.26, 0.18]}},
+    "jars": [
+      {"kind": "storage", "at": [5.6, 15.6], "lean": [-8, 0]},
+      {"kind": "storage", "at": [5.6, 16.02], "lean": [-7, 0]},
+      {"kind": "storage", "at": [5.62, 16.44], "lean": [-9, 0]},
+      {"kind": "cooking", "at": [6.85, 15.4]},
+      {"kind": "cooking", "at": [6.95, 14.35]},
+      {"kind": "storage", "at": [6.2, 7.12], "lean": [0, 8]},
+      {"kind": "storage", "at": [6.62, 7.12], "lean": [0, 7]},
+      {"kind": "storage", "at": [7.04, 7.12], "lean": [0, 9]},
+      {"kind": "cooking", "at": [7.6, 6.85]}
+    ],
+    "pen": {
+      "walls": [
+        {"id": "pen_n", "group": "pen", "kind": "stub", "a": [5.6, 20.6], "b": [8.0, 20.6], "height": 0.9, "thickness": 0.5},
+        {"id": "pen_w", "group": "pen", "kind": "stub", "a": [5.6, 18.4], "b": [5.6, 20.6], "height": 0.9, "thickness": 0.5},
+        {"id": "pen_s", "group": "pen", "kind": "stub", "a": [5.6, 18.4], "b": [8.0, 18.4], "height": 0.9, "thickness": 0.5},
+        {"id": "pen_e1", "group": "pen", "kind": "stub", "a": [8.0, 18.15], "b": [8.0, 19.05], "height": 0.9, "thickness": 0.5, "extend": 0.0},
+        {"id": "pen_e2", "group": "pen", "kind": "stub", "a": [8.0, 19.95], "b": [8.0, 20.85], "height": 0.9, "thickness": 0.5, "extend": 0.0}
+      ],
+      "interior": [[5.85, 18.65], [7.75, 18.65], [7.75, 20.35], [5.85, 20.35]],
+      "gate": {"a": [8.0, 19.1], "b": [8.0, 19.9], "height": 0.8, "stakes": 5, "withy_step": 0.09, "wood": [0.33, 0.24, 0.15], "withy": [0.4, 0.31, 0.19]}
+    },
+    "loom": {"wall": "n_south", "at": [9.1, 22.95], "court": "north_courtyard", "height": 1.95, "width": 1.2, "base_off": 0.55, "top_off": 0.06, "post_radius": 0.045, "beam_radius": 0.045, "woven": 0.55, "heddle_z": 1.05, "heddle_out": 0.16, "shed_z": 0.7, "weight": {"radius": 0.045, "hole": 0.012, "thickness": 0.035}, "weight_spacing": 0.075, "weight_z": 0.3, "threads": 4, "wood": [0.33, 0.23, 0.14], "cloth": [0.62, 0.55, 0.42], "clay": [0.5, 0.33, 0.22], "yarn": [0.6, 0.54, 0.42]},
+    "tree": {"at": [10.1, 20.1], "fork_height": 0.7, "trunk_radius": 0.12, "limbs": 4, "limb_length": 1.0, "depth": 2, "forks": [2, 3], "leaves_per_tip": 40, "cluster": 0.28, "crown_bottom": 1.7, "leaf_size": [0.1, 0.16], "bark": [0.34, 0.32, 0.28], "leaf": [0.2, 0.32, 0.12], "leaf_variation": 0.15, "earth": 0.55},
+    "rack": {"at": [5.2, 4.3], "dir_deg": 8, "length": 3.0, "height": 1.6, "spread": 0.45, "pole_radius": 0.035, "wood": [0.36, 0.27, 0.18],
+             "net": {"length": 1.6, "bottom": 0.25, "splay": 0.35, "mesh": 0.06, "twine": 0.0025, "color": [0.32, 0.27, 0.2], "float_step": 0.25, "float_color": [0.55, 0.45, 0.32], "sinker_step": 0.2, "sinker_color": [0.3, 0.3, 0.3]},
+             "fish": {"length": 0.26, "flat": 0.35, "step": 0.17, "color": [0.5, 0.47, 0.4]}}
+  },
   "roofs": {
     "_comment": "Stage 3 flat roofs. Outlines are wall centrelines (x, y); an edge two rooms both have is a shared wall (no parapet, roofs meet over it). Beams span each room's short direction. See DECISIONS.md D36-D41.",
     "shared_tolerance": 0.06,
@@ -301,6 +341,11 @@
       "stone_roughness": 0.85,
       "stone_bump": { "scale": 18.0, "detail": 6.0, "strength": 0.35, "distance": 0.02 },
       "plain_roughness": 1.0
+    },
+    "stage5": {
+      "north": {"location": [14.2, 22.2, 1.65], "target": [8.0, 19.2, 1.1], "lens": 22.0, "resolution": [1600, 1200]},
+      "oven": {"location": [8.6, 17.4, 1.65], "target": [6.2, 14.6, 0.6], "lens": 24.0, "resolution": [1600, 1200]},
+      "south": {"location": [12.6, 1.6, 1.65], "target": [5.5, 5.2, 0.9], "lens": 24.0, "resolution": [1600, 1200]}
     },
     "stage4": {
       "street": {"location": [18.6, 21.4, 1.65], "target": [14.9, 22.8, 1.2], "lens": 30.0, "resolution": [1600, 1200]},

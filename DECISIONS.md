@@ -201,3 +201,41 @@ D1–D12 described the first Stage 1 layout, built from the spec's default table
 **D52. Stage 4 check renders.** Besides the two the spec asks for (`stage4_street.png` and `stage4_courtyard.png`), there are two more:
 - `stage4_entrance_inside.png` shows the bar lock;
 - `stage4_window_inside.png` shows a splayed window. Room 1's roof is hidden for that view, because Eevee's preview lighting leaves the closed room too dark to read.
+
+## Stage 5: Courtyard
+
+**D53. Which courtyard holds what.** The north courtyard is the walled inner court (D22). It holds the household's work: the oven, the querns, jars and pots, the loom, the animal pen and the fig tree. The south courtyard opens toward the shore (D20), so the fishing gear goes there: the drying rack with a net and fish, plus a few more jars. The spec's "rough stone steps against a wall, leading up to a roof" were built with the roofs (D45) and are not repeated. Every position is in `params.json` → `court`.
+
+**D54. Paving.** Both courtyards have a packed-earth surface, gently uneven (±8 mm), with irregular rounded basalt cobbles 6–26 cm across set into it. The cobbles stand 4–6 cm proud of the earth. Big stones are laid first and small ones go into the gaps.
+- *Packed earth:* it shows between the stones, in patches across both courtyards, and inside the pen.
+- *Bare areas:* round the oven, under the jars and querns, at the tree's foot and under the stair.
+- *South courtyard:* the paving thins out toward its open sides, about 3 m from the walls.
+
+With seed 1 there are about 4,500 cobbles. They are the heaviest part of Stage 5 (about 570k faces in all), so Stage 9 will need a lighter version for Unreal.
+
+**D55. Oven (tabun).** It is a clay dome 0.8 m across and 0.55 m high, with walls 5 cm thick. The top is open (26 cm), and a 30 × 24 cm arched mouth at its foot faces east, into the courtyard. Ash and charcoal spread in front of the mouth. It stands in the corner the plan marks for it: north of the stub wall, against the west wall of the strip beside the central room. The stub wall shelters it.
+
+**D56. Querns.** Capernaum was a known centre for basalt grinding stones. Both kinds the period used are shown:
+- *Rotary hand mill:* a lower stone with a low cone, and an upper stone with a feed hole and a wooden turning peg. It is 0.44 m across.
+- *Saddle quern:* a slab worn hollow along its length, with its rubbing stone on it.
+
+**D57. Pottery.** These are the plain local shapes:
+- *Storage jars:* bag-shaped, 0.56 m tall, with a rounded base, short neck and two small handles. Round-based jars cannot stand on their own, so each is set a little into the ground and leans against a wall. There are three by the oven and three against the south courtyard's wall.
+- *Cooking pots:* globular, 0.22 m tall, with two handles. There are two by the oven and one in the south courtyard.
+
+The models are in `house/props.py`, ready to be reused in Stage 7.
+
+**D58. Loom.** It is a warp-weighted loom, the usual upright loom of the period, leaning against the north range's south wall between North room middle's door and its window.
+- *Frame:* two posts 1.95 m tall, the cloth beam across their tops with 55 cm of woven cloth below it, a heddle bar on pegs, and a shed rod.
+- *Warps and weights:* the warp threads hang in bundles of four to two rows of ring-shaped clay loom weights. The front row's threads run forward over the heddle bar.
+
+**D59. Animal pen.** It is a low stone enclosure, 2.4 × 2.2 m, in the north courtyard's west part, clear of the doors of North room W, North room middle and W2. Its walls are 0.9 m high and 0.5 m thick, laid stone by stone like the house walls, with their own random seed so the house walls are unchanged. The floor is bare earth, and a woven wattle hurdle closes the gap on its east side.
+
+**D60. Fig tree and drying rack.**
+- *Fig tree:* the spec allows a fig or an olive. A fig is the usual courtyard shade tree, so the north courtyard has one. It is about 3 m tall, with smooth grey bark and a short trunk forking low into four spreading limbs, each branching twice more, with big lobed leaves. It stands in the open middle of the courtyard, clear of the stair, the pen and the loom.
+- *Drying rack:* crossed poles at each end carry a 3 m ridge pole, 1.6 m up. A fishing net (6 cm mesh) hangs over the western 1.6 m, with floats on one foot rope and sinkers on the other. Split fish hang in pairs, tied tail to tail, over the rest.
+
+**D61. Stage 5 check renders.** The spec asks for two eye-level views (camera 1.65 m up). There are three:
+- `stage5_north.png`: the north courtyard;
+- `stage5_oven.png`: the oven corner;
+- `stage5_south.png`: the south courtyard and the rack.

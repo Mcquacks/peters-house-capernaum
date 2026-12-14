@@ -21,7 +21,7 @@ if ROOT not in sys.path:
 
 from house import courtyard, layout, openings, render, roofs, stairs, walls  # noqa: E402
 
-MAX_STAGE = 4   # stages implemented so far
+MAX_STAGE = 5   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
 
 
@@ -193,6 +193,29 @@ def render_stage4(params, scene):
 STAGE4_SHOW = {"site", "walls_stone", "roofs", "stairs", "openings"}
 
 
+# ----------------------------------------------------------------- stage 5
+
+def build_stage5(params, scene, segs, seed):
+    """Courtyard paving and contents (the roof stair came with Stage 3)."""
+    col = new_collection(scene, "courtyard")
+    counts = courtyard.build_courtyards(params, segs, col, seed)
+    faces = sum(len(o.data.polygons) for o in col.objects)
+    print(f"[stage5] {counts}; {len(col.objects)} objects, {faces} faces")
+
+
+def render_stage5(params, scene):
+    """Eye-level courtyard views (camera 1.65 m up)."""
+    cfg = params["render"]["stage5"]
+    render.setup_eevee_preview(scene, params["render"]["preview"])
+    show_only(scene, STAGE5_SHOW)
+    for name, c in cfg.items():
+        render.render_view(scene, render.look_camera(scene, f"cam_{name}", c), c["resolution"],
+                           os.path.join(OUT, f"stage5_{name}.png"), shadows=True)
+
+
+STAGE5_SHOW = STAGE4_SHOW | {"courtyard"}
+
+
 def main():
     args = parse_args()
     if not 1 <= args.stage <= MAX_STAGE:
@@ -208,6 +231,8 @@ def main():
         roof_objs = build_stage3(params, scene, args.seed)
     if args.stage >= 4:
         build_stage4(params, scene, segs, args.seed)
+    if args.stage >= 5:
+        build_stage5(params, scene, segs, args.seed)
 
     if not args.no_render:
         if args.stage == 1:
@@ -216,10 +241,12 @@ def main():
             render_stage2(params, scene)
         elif args.stage == 3:
             render_stage3(params, scene, roof_objs, args.seed)
-        else:
+        elif args.stage == 4:
             render_stage4(params, scene)
+        else:
+            render_stage5(params, scene)
     # The saved file shows the newest geometry: high-detail walls once they exist.
-    show_only(scene, STAGE4_SHOW if args.stage >= 4 else
+    show_only(scene, STAGE5_SHOW if args.stage >= 5 else STAGE4_SHOW if args.stage >= 4 else
               {"site", "walls_stone", "roofs", "stairs"} if args.stage >= 3 else
               {"site", "walls_stone"} if args.stage >= 2 else {"site", "walls_lowpoly"})
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, f"house_stage{args.stage}.blend"))
