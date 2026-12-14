@@ -262,8 +262,11 @@ def _wall_courses(wall, levels, sw):
     mc = sw["min_course"]
     zs = [z for z in levels if mc <= z <= wall.height - mc]
     forced = set()
+    lint = sw["lintel"]
     for op in wall.openings:
-        for f in (op.sill, op.sill + op.height):
+        head = op.sill + op.height
+        lh = lint["window_height"] if op.sill > 0.05 else lint["door_height"]
+        for f in (op.sill, head, head + lh):
             if mc * 0.5 < f < wall.height - mc * 0.5:
                 forced.add(round(f, 4))
     for f in forced:
@@ -386,6 +389,7 @@ def build_stone_walls(walls, params, collection, rng):
     # half-depth, half-height, wall id): lets the fill pass on one wall see the
     # corner stones of the wall it meets.
     boxes = {}
+    timbers = []             # door lintel beams: (wall, s0, s1, z0, z1)
     by_group = {}
     for w in walls:
         by_group.setdefault(w.group, []).append(w)
@@ -658,6 +662,22 @@ def build_stone_walls(walls, params, collection, rng):
                     lo, hi = max(op.lo - se, s_lo), min(op.hi + se, s_hi)
                     place(lo, hi, z0, z1, 0, pebble=False, dressed_block=True)
                     cuts.append((lo, hi, "plain"))
+            # Over every opening, in the course that starts at its head: a
+            # basalt slab (windows) or a timber beam (doors) bearing on the
+            # jambs at both sides. The stones of that course butt against it.
+            lint = sw["lintel"]
+            for op in w.openings:
+                if abs(op.sill + op.height - z0) < 1e-4:
+                    bl, br = rng.uniform(*lint["bearing"]), rng.uniform(*lint["bearing"])
+                    lo, hi = max(op.lo - bl, s_lo), min(op.hi + br, s_hi)
+                    if op.sill > 0.05:
+                        # Seated a touch low so its eased edges still cover
+                        # the head of the opening.
+                        place(lo, hi, z0 - lint["slab_seat"], z1, 0, pebble=False,
+                              dressed_block=True)
+                    else:
+                        timbers.append((w, lo, hi, z0, z1))
+                    cuts.append((lo, hi, "plain"))
             cuts.sort()
             # 'jamb' ends get squared blocks, flush with the opening.
             spans, a, kind_a = [], s_lo, ka
@@ -739,8 +759,34 @@ def build_stone_walls(walls, params, collection, rng):
         stones = sm.to_object(f"wall_stones_{group}", basalt, collection)
         mud = _build_mud_core([w for w in walls if w.group == group], sw,
                               collection, f"wall_mud_{group}", mud_rgb)
-        out[group] = (stones, mud)
+        parts = [stones, mud]
+        beams = [b for b in timbers if b[0].group == group]
+        if beams:
+            parts.append(_build_lintel_beams(beams, sw, collection,
+                                             f"wall_lintels_{group}", rng))
+        out[group] = tuple(parts)
     return out, count
+
+
+def _build_lintel_beams(beams, sw, collection, name, rng):
+    """Door lintels: one squared timber beam per door, the full wall
+    thickness, with its edges eased. Stage 4 dresses them further."""
+    lint = sw["lintel"]
+    bm = bmesh.new()
+    for w, s0, s1, z0, z1 in beams:
+        g = lint["timber_gap"]
+        beam = dataclasses.replace(w, thickness=w.thickness + 2 * lint["timber_proud"])
+        top = min(z1, z0 + lint["door_height"]) - g
+        _add_box(bm, beam, s0 + g, s1 - g, z0 + g * 0.5, top)
+    bmesh.ops.bevel(bm, geom=bm.edges[:], offset=lint["timber_bevel"], segments=2,
+                    affect="EDGES", clamp_overlap=True)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    set_point_colors(mesh, [(*sw["colors"]["timber"], 1.0)] * len(mesh.vertices))
+    obj = bpy.data.objects.new(name, mesh)
+    collection.objects.link(obj)
+    return obj
 
 
 def _build_mud_core(walls, sw, collection, name, rgb):

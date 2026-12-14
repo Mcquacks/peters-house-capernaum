@@ -101,7 +101,11 @@ All doors are 1.85 m high. Windows are not shown on any plan, so I placed 7 smal
 
 **D29. Mud core.** The rubble-and-mud core is a box set back 9 cm from each face, from each end and from every opening, and 3 cm below the top. The top course of every wall is through-stones, so wall tops are stone for the roofs in Stage 3.
 
-**D30. The tops of door and window openings are left as plain mud for now.** Stage 4 adds the wooden lintels and thresholds. Window sills and the window's splayed inner sides also come in stage 4.
+**D30. Lintels are built in Stage 2, not Stage 4 (user's call).** A wall with an unsupported opening would cave in, so every opening gets its lintel with the walls. Following the spec's evidence ("a wooden lintel" for doorways):
+- *Doors:* a squared timber beam 22 cm deep, the full wall thickness.
+- *Windows:* the spec says nothing about window lintels, so each gets one basalt slab 20 cm deep, as the user chose.
+
+Both rest 20–28 cm on the stonework at each side, and the courses break at the lintel's top so the stones above sit on it. Stage 4 still adds the thresholds, doors, curtains, shutters and the windows' splayed inner sides, and may refine the timber.
 
 **D31. High-detail and low-poly versions.**
 - *High-detail:* collection `walls_stone`, about 14,000 stones (big, medium and a few small), 2.2 million triangles. That's heavy, but it's only the source for baking.
