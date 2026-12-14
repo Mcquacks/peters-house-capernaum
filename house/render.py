@@ -221,15 +221,76 @@ def look_camera(scene, name, cfg):
     return cam
 
 
-def use_vertex_colors(scene):
-    """Switch Workbench to per-vertex colours. Meshes without a colour
-    attribute get one filled with their object colour, so they still show."""
+def _engine_id(*names):
+    """The first of the given render engine ids this Blender build has."""
+    have = bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys()
+    return next(n for n in names if n in have)
+
+
+def _preview_material(name, rough, bump=None):
+    """Matte material coloured by the mesh's 'Col' attribute, with an optional
+    fine noise bump so stone faces don't look polished."""
+    mat = bpy.data.materials.new(name)
+    if hasattr(mat, "use_nodes") and not mat.use_nodes:
+        mat.use_nodes = True
+    nt = mat.node_tree
+    nodes, links = nt.nodes, nt.links
+    bsdf = next((n for n in nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if bsdf is None:
+        bsdf = nodes.new("ShaderNodeBsdfPrincipled")
+        out = next((n for n in nodes if n.type == "OUTPUT_MATERIAL"), None) or \
+            nodes.new("ShaderNodeOutputMaterial")
+        links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    attr = nodes.new("ShaderNodeAttribute")
+    attr.attribute_name = "Col"
+    links.new(attr.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = rough
+    if bump:
+        noise = nodes.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = bump["scale"]
+        noise.inputs["Detail"].default_value = bump["detail"]
+        bmp = nodes.new("ShaderNodeBump")
+        bmp.inputs["Strength"].default_value = bump["strength"]
+        bmp.inputs["Distance"].default_value = bump["distance"]
+        links.new(noise.outputs["Fac"], bmp.inputs["Height"])
+        links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+    return mat
+
+
+def setup_eevee_preview(scene, cfg):
+    """Eevee with one sun, a plain sky colour and matte preview materials:
+    enough to judge shapes, without the plastic look of Workbench."""
     import numpy as np
     from .walls import set_point_colors
-    scene.display.shading.color_type = "VERTEX"
+    scene.render.engine = _engine_id("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE")
+    scene.eevee.taa_render_samples = cfg["samples"]
+    scene.view_settings.view_transform = "AgX" if "AgX" in [
+        i.identifier for i in scene.view_settings.bl_rna.properties["view_transform"].enum_items
+    ] else "Filmic"
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("World")
+    w = scene.world
+    if hasattr(w, "use_nodes") and not w.use_nodes:
+        w.use_nodes = True
+    bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND")
+    bg.inputs["Color"].default_value = (*cfg["world_color"], 1.0)
+    bg.inputs["Strength"].default_value = cfg["world_strength"]
+
+    sun = bpy.data.objects.new("preview_sun", bpy.data.lights.new("preview_sun", "SUN"))
+    sun.data.energy = cfg["sun_strength"]
+    sun.data.angle = math.radians(cfg["sun_angle_deg"])
+    sun.rotation_euler = [math.radians(a) for a in cfg["sun_rotation_deg"]]
+    scene.collection.objects.link(sun)
+
+    stone = _preview_material("preview_stone", cfg["stone_roughness"], cfg["stone_bump"])
+    plain = _preview_material("preview_plain", cfg["plain_roughness"])
     for obj in scene.objects:
-        if obj.type == "MESH" and not obj.data.color_attributes:
+        if obj.type != "MESH":
+            continue
+        if not obj.data.color_attributes:
             set_point_colors(obj.data, np.tile(np.array(obj.color), (len(obj.data.vertices), 1)))
+        obj.data.materials.clear()
+        obj.data.materials.append(stone if obj.name.startswith("wall_stones_") else plain)
 
 
 def render_view(scene, cam, resolution, path, shadows, flat=False):

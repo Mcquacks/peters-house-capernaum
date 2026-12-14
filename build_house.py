@@ -102,8 +102,7 @@ def build_stage2(params, scene, segs, rng):
 def render_stage2(params, scene):
     """Close-up of a wall corner, the full view, and the low-poly set."""
     cfg = params["render"]["stage2"]
-    render.setup_workbench(scene)
-    render.use_vertex_colors(scene)
+    render.setup_eevee_preview(scene, params["render"]["preview"])
     show_only(scene, {"site", "walls_stone"})
     c = cfg["corner"]
     render.render_view(scene, render.look_camera(scene, "cam_corner", c), c["resolution"],
