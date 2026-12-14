@@ -241,7 +241,8 @@ def _wave_1d(rng, n=3, lo=0.15, hi=0.5):
 
 def _curtain(m, F, op, wall, cfg, rng):
     """A cloth curtain hanging from the rod in soft vertical folds. 'drawn'
-    (0..1) gathers it toward one side, tied back at tie_z."""
+    (0..1) gathers it toward one side, tied back at tie_z (the fit may
+    set its own tie_z, to tie the cloth up higher)."""
     c = op.closure
     d = wall.thickness / 2 - cfg["inset"]
     zr = _rod(m, F, op, cfg, d, cfg["rod_color"], rng)
@@ -261,7 +262,7 @@ def _curtain(m, F, op, wall, cfg, rng):
     for iz in range(nz + 1):
         f = iz / nz                                       # 0 top .. 1 bottom
         z = z_top + (z_bot - z_top) * f
-        zt = cfg["tie_z"]
+        zt = c.get("tie_z", cfg["tie_z"])
         # How much this row is gathered toward the side: most at the tie,
         # none at the rod, easing off a little below the tie.
         g = (z_top - z) / max(z_top - zt, 1e-6) if z > zt else 1 - 0.35 * (zt - z) / max(zt - z_bot, 1e-6)
@@ -281,7 +282,7 @@ def _curtain(m, F, op, wall, cfg, rng):
             m.face((grid[iz][ix], grid[iz][ix + 1], grid[iz + 1][ix + 1], grid[iz + 1][ix]), smooth=True)
     if drawn > 0:
         # A cord tying the gathered cloth back at tie_z.
-        zt = cfg["tie_z"]
+        zt = c.get("tie_z", cfg["tie_z"])
         k = 1 - drawn * cfg["gather"]
         w_ = abs((x1 - side) * k) if side == op.lo else abs((side - x0) * k)
         s0, s1 = sorted((side, side + (w_ if side == op.lo else -w_)))

@@ -11,6 +11,7 @@ waypoints. A waypoint gives
                            or an object to drop a ray onto (terrain, stair,
                            roof); default walkthrough.floor
   inside true             indoors: the exposure opens up, as eyes adapt
+  ev     number           this waypoint's exposure, for a darker room
 Travel time between waypoints comes from the walking speed.
 
 Rendering is in Eevee under the Stage 8 physical sky (its sun is pulled
@@ -38,17 +39,24 @@ def apply_overrides(params):
 
 
 def _floor_z(wp, wc):
+    """The floor under a waypoint: a height, or the highest hit of a ray
+    dropped onto the named object (or any of a list of objects)."""
     f = wp.get("floor", wc["floor"])
     if isinstance(f, (int, float)):
         return float(f)
-    obj = bpy.data.objects[f]
-    inv = obj.matrix_world.inverted()
-    o = inv @ Vector((wp["at"][0], wp["at"][1], 100.0))
-    d = (inv.to_3x3() @ Vector((0, 0, -1))).normalized()
-    hit, loc, _, _ = obj.ray_cast(o, d)
-    if not hit:
+    best = None
+    for name in [f] if isinstance(f, str) else f:
+        obj = bpy.data.objects[name]
+        inv = obj.matrix_world.inverted()
+        o = inv @ Vector((wp["at"][0], wp["at"][1], 100.0))
+        d = (inv.to_3x3() @ Vector((0, 0, -1))).normalized()
+        hit, loc, _, _ = obj.ray_cast(o, d)
+        if hit:
+            z = (obj.matrix_world @ loc).z
+            best = z if best is None else max(best, z)
+    if best is None:
         raise ValueError(f"walkthrough: no floor under {wp['at']} on {f}")
-    return (obj.matrix_world @ loc).z
+    return best
 
 
 def _keys(wc, fps):
@@ -73,7 +81,7 @@ def _keys(wc, fps):
             pitch = math.atan2(v[2], float(np.linalg.norm(v[:2])))
             lo, hi = wc["pitch_limit"]
             pitch = min(max(pitch, math.radians(lo)), math.radians(hi))
-            ev = wc["ev_inside"] if wp.get("inside") else wc["ev_outside"]
+            ev = wp.get("ev", wc["ev_inside"] if wp.get("inside") else wc["ev_outside"])
             keys.append([t, p, yaw, pitch, ev, False, si])
             if wp.get("hold"):
                 t += wp["hold"]
@@ -170,10 +178,12 @@ def setup_render(scene, params, wc):
     scene.render.engine = render._engine_id("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE")
     ee = scene.eevee
     ee.taa_render_samples = wc["samples"]
-    ee.use_raytracing = True
+    ee.use_raytracing = wc["raytracing"]
     ee.use_shadows = True
-    ee.use_fast_gi = True
+    ee.use_fast_gi = wc["fast_gi"]
+    _eevee_water(wc["water"])
     w = scene.world
+    _sky_ground(w, wc["sky_ground"])
     w.sun_threshold = wc["sun_threshold"]
     w.sun_angle = math.radians(wc["sun_angle_deg"])
     w.use_sun_shadow = True
@@ -183,9 +193,86 @@ def setup_render(scene, params, wc):
     scene.render.use_motion_blur = False
 
 
+def add_probes(scene, params, wc):
+    """Per roofed room: an irradiance volume (baked bounce light, so the
+    room is lit by what surrounds it and not by the open sky through its
+    roof) and a sphere probe (its reflections). Baked once, before frames."""
+    pc = wc["probes"]
+    col = bpy.data.collections.new("probes")
+    scene.collection.children.link(col)
+    top = params["walls_default"]["room_height"]
+    for r in params["roofs"]["rooms"]:
+        P = np.array(r["outline"], float)
+        lo, hi = P.min(0), P.max(0)
+        c = (lo + hi) / 2
+        half = (hi - lo) / 2
+        vol = bpy.data.objects.new(f"probe_vol_{r['id']}", bpy.data.lightprobes.new(f"probe_vol_{r['id']}", "VOLUME"))
+        vol.location = (c[0], c[1], top / 2)
+        vol.scale = (half[0], half[1], top / 2)
+        for ax, n in zip("xyz", (*(2 * half), top)):
+            setattr(vol.data, f"resolution_{ax}", max(2, math.ceil(n / pc["spacing"])))
+        vol.data.bake_samples = pc["bake_samples"]
+        col.objects.link(vol)
+        sph = bpy.data.objects.new(f"probe_sph_{r['id']}", bpy.data.lightprobes.new(f"probe_sph_{r['id']}", "SPHERE"))
+        sph.location = (c[0], c[1], wc["eye"])
+        sph.data.influence_type = "BOX"
+        sph.data.influence_distance = 1.0
+        sph.data.falloff = pc["falloff"]
+        g = pc["sphere_grow"]          # walls sit fully inside the reflection box
+        sph.scale = (half[0] + g, half[1] + g, top / 2 + g)
+        sph.data.clip_start = 0.05
+        col.objects.link(sph)
+    for o in bpy.context.view_layer.objects:
+        o.select_set(False)
+    bpy.ops.object.lightprobe_cache_bake(subset="ALL")
+    return len(params["roofs"]["rooms"])
+
+
+def _eevee_water(wc_water):
+    """Eevee applies an open plane's volume over its whole bounding box, so
+    the lake's depth absorption (a volume, right for Cycles) would veil the
+    entire view and draw a dark line at the horizon. For Eevee the water
+    keeps its surface (clear, rippled) and gets its depth colour from a
+    deeper base tint instead of the volume."""
+    mat = bpy.data.materials["water"]
+    nt = mat.node_tree
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    for link in list(out.inputs["Volume"].links):
+        nt.links.remove(link)
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Base Color"].default_value = (*wc_water["color"], 1.0)
+    bsdf.inputs["Transmission Weight"].default_value = wc_water["transmission"]
+
+
+def _sky_ground(world, gc):
+    """Eevee's physical sky is black below the horizon, and every wall
+    then reflects a dark line at the horizon (the walls' reflections fall
+    back to the world). Below the horizon the world becomes a ground
+    colour instead, blended in over a few degrees. The colour is about half
+    the measured horizon sky (away from the sun), as sunlit soil reads."""
+    nt = world.node_tree
+    sky = next(n for n in nt.nodes if n.type == "TEX_SKY")
+    bg = next(n for n in nt.nodes if n.type == "BACKGROUND")
+    L = nt.links.new
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    L(tc.outputs["Generated"], sep.inputs[0])
+    fac = nt.nodes.new("ShaderNodeMapRange")
+    fac.inputs[1].default_value = gc["lift"]
+    fac.inputs[2].default_value = -gc["blend"]
+    L(sep.outputs["Z"], fac.inputs[0])
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    L(fac.outputs[0], next(i for i in mix.inputs if i.identifier == "Factor_Float"))
+    L(sky.outputs["Color"], next(i for i in mix.inputs if i.identifier == "A_Color"))
+    next(i for i in mix.inputs if i.identifier == "B_Color").default_value = (*gc["color"], 1.0)
+    L(next(o for o in mix.outputs if o.identifier == "Result_Color"), bg.inputs["Color"])
+
+
 def render_frames(scene, outdir, frames=None):
     os.makedirs(outdir, exist_ok=True)
     first, last = frames or (scene.frame_start, scene.frame_end)
+    first, last = max(first, scene.frame_start), min(last, scene.frame_end)
     done = 0
     for f in range(first, last + 1):
         path = os.path.join(outdir, f"{f:05d}.png")

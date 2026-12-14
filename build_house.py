@@ -10,12 +10,13 @@ saves the scene as house_stageN.blend.
 
 import argparse
 import os
+import math
 import random
 import sys
 
 import bpy
 import numpy as np
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
@@ -39,6 +40,7 @@ def parse_args():
                    help="build to stage 8 and render the eye-level walkthrough frames")
     p.add_argument("--frames", default=None, help="walkthrough: only frames A-B (or a list A,B,C)")
     p.add_argument("--encode", action="store_true", help="walkthrough: join rendered frames into the MP4")
+    p.add_argument("--check-path", action="store_true", help="walkthrough: report frames where the eye comes too close to geometry")
     p.add_argument("--no-bake", action="store_true",
                    help="stage 6+: skip baking, reuse texture maps already in textures/")
     return p.parse_args(argv)
@@ -394,15 +396,43 @@ def render_stage9(params, scene, parts, placements):
 WALK_FRAMES = os.path.join(OUT, "walkthrough", "frames")
 
 
-def run_walkthrough(params, scene, frames):
+def walk_clearance(scene, cam, wc):
+    """Step along the camera path and report every frame where the eye comes
+    closer to geometry than walkthrough.clearance (8 rays round the eye, one
+    up and one down to head height)."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    lim = wc["clearance"]
+    dirs = [Vector((math.cos(a), math.sin(a), 0)) for a in np.linspace(0, 2 * math.pi, 8, endpoint=False)]
+    bad = []
+    for f in range(scene.frame_start, scene.frame_end + 1, 4):
+        scene.frame_set(f)
+        p = cam.matrix_world.translation.copy()
+        near = None
+        for d in dirs + [Vector((0, 0, 1))]:
+            hit, loc, n, i, ob, _ = scene.ray_cast(dg, p, d, distance=lim)
+            if hit and (near is None or (loc - p).length < near[0]):
+                near = ((loc - p).length, ob.name)
+        if near:
+            bad.append((f, tuple(round(v, 2) for v in p), near))
+    for f, p, (d, n) in bad:
+        print(f"[clear] frame {f} at {p}: {n} {d:.2f} m")
+    print(f"[clear] {len(bad)} close frames (limit {lim} m)")
+
+
+def run_walkthrough(params, scene, frames, check_path=False):
     wc = params["walkthrough"]
     walk.setup_render(scene, params, wc)
     show_only(scene, STAGE8_SHOW)
     cam, keys = walk.build_camera(scene, wc)
+    if check_path:
+        walk_clearance(scene, cam, wc)
+        return
     lamps = walk.light_lamps(scene, wc)
+    probes = walk.add_probes(scene, params, wc)
+    print(f"[walk] light probes baked in {probes} rooms")
     print(f"[walk] {len(wc['shots'])} shots, {len(keys)} keys, frames 1-{scene.frame_end} "
           f"({scene.frame_end / wc['fps']:.0f} s), {lamps} lamps lit")
-    if frames and "," in frames:
+    if frames and "-" not in frames:          # a list of test frames
         for f in frames.split(","):
             walk.render_frames(scene, os.path.join(OUT, "walkthrough", "test"), (int(f), int(f)))
         return
@@ -469,7 +499,7 @@ def main():
         else:
             render_stage9(params, scene, parts9, placements9)
     if args.walkthrough:
-        run_walkthrough(params, scene, args.frames)
+        run_walkthrough(params, scene, args.frames, args.check_path)
         return
     # The saved file shows the newest geometry: high-detail walls once they exist.
     show_only(scene, {"export"} if args.stage >= 9 else STAGE8_SHOW if args.stage >= 8 else STAGE7_SHOW if args.stage >= 7 else STAGE5_SHOW if args.stage >= 5 else STAGE4_SHOW if args.stage >= 4 else

@@ -439,3 +439,38 @@ Nothing goes within 0.85 m of a doorway, inside a wall, or over another item. Ea
 - *`stage9_lowpoly.png`:* the exported set alone (low-poly walls with baked maps, roofs, floors, doors, courtyard, setting and every prop copy), under the Stage 8 sky. The lake and hills are shown for context only.
 - *`stage9_collision.png`:* the UCX shapes alone, in flat colours.
 - *What's tracked:* the FBX files and textures (about 440 MB) are rebuilt by the script and kept out of git; `export/README.md` and `export/manifest.json` are committed.
+
+## Walkthrough video
+
+**D89. Camera.** The walkthrough is one camera on a keyed path through the finished Stage 8 scene.
+- *Eye height:* 1.5 m over the floor (changed from 2 m at the user's request). Doors are 1.85 m, so the eye never dips at a doorway.
+- *Lens:* 22 mm, for rooms only 3–4 m across.
+- *Waypoints:* the camera walks at 1.15 m/s between waypoints, with holds where a feature deserves a look. The floor under a waypoint is a height, or a ray dropped onto named objects (terrain, stair stones and core, roofs). On the stair there is a waypoint every two risers, because one per 1.5 m let the straight-line eye sink into the steps between them.
+- *Shots:* four, joined by fades through black:
+  1. the north lane, street entrance and north courtyard (loom, fig tree, pen), then the north rooms;
+  2. the oven yard and the central room;
+  3. room 1, then up the stair onto the roofs;
+  4. the shore (jetty, awning, boat), the lane, the south-east rooms, the south yard (drying rack) and the west rooms.
+- *Check:* `--check-path` steps along the path and lists every frame where the eye is closer than 0.25 m to geometry. The ones left are side passes (a door leaf, the fig tree, a jamb at 0.09–0.24 m). That is beyond the 5 cm near clip, so nothing cuts through the picture.
+
+**D90. Doors opened for the walk.** A household opens its doors by day, so the walkthrough overrides some fits (`walkthrough.open_doors`):
+- *Plank doors* (street entrance, SE entry, west room 3 south) open to 95°.
+- *Mats* (north west, west room 2) are rolled right up.
+- *Curtains* (north middle, central room, room 1 north) are drawn fully and tied up at 1.72 m, above the eye. Tied at the usual 1.05 m, a drawn curtain still crosses the doorway at eye height. Curtain fits may now set their own `tie_z`.
+- *House fix, SE entry door:* hinged on its south jamb, the open leaf lay straight across the inner doorway to SE room S. It is now hinged on the north jamb (`hinge: lo`), so it folds back against the lobby's north wall. This changes the door's position in Stage 6 and later builds.
+
+**D91. Rendering.** Eevee, under the Stage 8 physical sky.
+- *Sun:* Eevee pulls a shadow-casting sun out of the sky (sun threshold 10, 1° disc).
+- *Exposure:* −1.3 EV outdoors and +1.8 EV indoors, keyed so it eases over as you cross a threshold, like eyes adapting. A waypoint can set its own exposure: SE room S, lit only by a door and a small window, uses +4.
+- *Light probes:* each roofed room gets an irradiance volume (one sample per 0.5 m) and a reflection sphere, baked before the frames. Without them, rooms were lit as if the roof were open sky.
+- *Lamps:* each oil lamp has a small warm point light at its nozzle (6 lamps).
+- *Settings:* 24 samples a frame. Screen-space ray tracing and fast GI are off: the baked probes give the bounce light, and a frame renders in about 2–3 s.
+
+**D92. Eevee-only fixes.** Two sky and water settings that are right for Cycles drew a dark band at the horizon in Eevee:
+- *Sky below the horizon:* the physical sky is black there, and every wall reflected that black line. For the walkthrough only, the world blends to a ground colour over 6° below the horizon. The colour is about half the measured horizon sky away from the sun.
+- *Lake:* Eevee spreads an open plane's volume over its whole bounding box, so the lake's depth absorption veiled the entire view up to the horizon. For the walkthrough the water keeps its surface and gets its depth colour from a deeper base tint with 60% transmission instead.
+The Stage 8 Cycles renders keep the physical sky and the volume.
+
+**D93. Video.** 1920×1080 at 24 fps, written to `renders/walkthrough/peters_house_walkthrough.mp4` (H.264, encoded by Blender's own FFmpeg through the sequencer). The frames and the MP4 are rebuilt by the script and kept out of git. Commands:
+- `--walkthrough --frames 1-99999` renders every frame and skips frames already on disk, so a stopped run resumes.
+- `--walkthrough --encode` joins the frames into the MP4.
