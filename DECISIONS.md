@@ -31,12 +31,16 @@ These are kept because they are in the excavated plan. The spec's "about 22 × 2
 - **West rooms:** *W1* (small, with a door north into North room W), *W2* (narrow, door north onto a passage from the courtyard), and *W3a* and *W3b* (connected by a door, with W3b's door opening south onto the south courtyard).
 - **Central room:** about 3.3 × 6.7 m, with its door facing west onto the oven strip of the north courtyard.
 - **Room 1 (largest):** the "venerated room" of the plan, about 6.2 × 6.8 m inside.
-- **South-east:** *SE small*, *SE mid* (an alcove, open south-west) and the *SE room* (about 3.9 × 5.5 m, door north).
+- **South-east building:** one building divided into *SE room N* and *SE room S*, with an inside doorway between them (D19).
 
-**D16. Wall sizes.** All walls are 0.6 m thick, matching the plan's drawn thickness of about 8 px (0.6 m) and inside the spec's 0.55–0.7 m. Room walls are 2.8 m high, which is inside the 2.6–3.0 m range. The free-standing east wall of the north courtyard, which carries the main entrance, is 2.4 m because it carries no roof. Three short stub walls (beside the oven, and an L south-west of room 1) are 1.2 m. The plan shows them only as short lengths, so their height is unknown, and I used the plainest low wall.
+**D16. Wall sizes.** All walls are 0.6 m thick, matching the plan's drawn thickness of about 8 px (0.6 m) and inside the spec's 0.55–0.7 m. Heights:
+- Room walls: 2.8 m, inside the spec's 2.6–3.0 m range.
+- Courtyard walls (the east wall carrying the main entrance, and the new south wall of the south courtyard): 2.4 m, because they carry no roof.
+- Three short stub walls (beside the oven, and an L south-west of room 1): 1.2 m. The plan shows them only as short lengths, so their height is unknown, and I used the plainest low wall.
+- The half wall (D19): 1.0 m.
 
 **D17. Openings.** Door gaps follow the plan's gaps:
-- *Main entrance:* 1.0 m wide, on the east side of the north courtyard at its north-east corner.
+- *Main entrance:* 1.0 m wide, on the east side of the north courtyard at its north-east corner. It is now the only way in from the street (D20, D22), apart from the west side of the south courtyard (see the open point below).
 - *Other doors:* 0.8–1.1 m wide.
 
 All doors are 1.85 m high. Windows are not shown on any plan, so I placed 7 small high windows on courtyard-facing walls:
@@ -45,15 +49,25 @@ All doors are 1.85 m high. Windows are not shown on any plan, so I placed 7 smal
 
 **D18. Plan view is a section cut at 1.2 m.** This is a rendering choice, not a historical one. Seen from straight above, the wall over each door hides the gap, so the plan render uses copies of the walls cut off at 1.2 m. Door gaps show in red. Windows sit above the cut, so they are marked in blue on the cut wall tops.
 
-### Points where the references contradict the spec (awaiting your call)
+### Resolved with the user (2026-12-13)
 
-**Q1. The south courtyard is open.** Neither plan draws a wall on the south or west side of the south courtyard, and Ritmeyer's AD 30 view shows it open toward the shore and the fish stalls. The spec says "one entrance from the street". For now it is modelled open, as the evidence shows.
+**D19. South-east building and half wall** (was Q2, second part).
+- *What the plan shows:* an L-shaped "room" south of room 1.
+- *What it really is,* per the user and the reconstructions: a **half wall 1 m tall, running 2 m west** from the west wall of the south-east building. It does not turn north. The north-running part of the plan's L is the building's own west wall (x 16.5).
+- *Entrance:* the building's door is just south of the half wall, in its west wall (x 15.3, y 6.75–7.75). It faces the south courtyard.
+- *Inside:* the building is divided into two rooms, SE room N and SE room S, by the existing partition at y 6.25, which has an inside doorway. The excavated stone plan also shows this corner block split in two.
 
-**Q2. Room 1's doors.** The plan puts room 1's main door on its **north** side, onto the north courtyard, plus a second door on its south side. The spec's table says "door faces south". The model follows the plan.
+**D20. The south courtyard is closed on its south side** (was Q1). A 2.4 m courtyard wall runs along the courtyard's south edge, from (1.0, 2.25) to (15.3, 0.45). The user's "door on the east side within the open courtyard" is read as the south-east building's entrance (D19), which opens off the east side of this courtyard.
 
-**Q3. Which space is the unroofed inner court (loom, goat pen)?** The plans don't say which spaces had roofs. In Ritmeyer's AD 30 view, an unroofed walled court sits beside the central roofed room. The best match in the plan is the *Central room* (x 8.3–11.9). This needs deciding before stage 3 (roofs).
+**D21. Room 1 has one door, on the north,** onto the north courtyard (was Q2). The plan's second, south door is removed.
 
-**Q4. North room E's door opens east, outside the courtyard.** On the plan, the gap in North room E's east wall faces the street, just north of the main entrance. The spec says rooms open onto the courtyard. It is modelled as on the plan for now.
+**D22. The north courtyard is the unroofed inner court** (was Q3). It holds the loom and the goat pen (stage 5). All other rooms, including the Central room, are roofed in stage 3.
+
+**D23. North room E is enclosed** (was Q4). Its street door is removed, and a doorway through its west partition joins it to North room middle. Its east wall keeps the plan's slight angle, and the north-east corner now finishes flush with that wall instead of sticking out past it.
+
+### Still open
+
+- **The south courtyard's west side** (x 0.8, y 2.3–7.65) has no wall on either plan, and the user's answer covered only the south side. It is left open for now, which means a second way in from the west lane. One line in `params.json` closes it.
 
 ### Superseded
 
