@@ -292,7 +292,7 @@ def encode(frames_dir, out_path, fps, resolution):
     if not scene.sequence_editor:
         scene.sequence_editor_create()
     ed = scene.sequence_editor
-    strips = getattr(ed, "strips", None) or ed.sequences
+    strips = ed.strips if hasattr(ed, "strips") else ed.sequences
     s = strips.new_image("frames", os.path.join(frames_dir, files[0]), 1, 1)
     for f in files[1:]:
         s.elements.append(f)
