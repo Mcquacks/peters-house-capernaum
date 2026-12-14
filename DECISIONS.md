@@ -266,7 +266,7 @@ Each recipe in `params.json` → `materials.recipes` is a stack of the same few 
 - *Basalt:* near-black to dark grey, with vesicles (round pits) at two sizes, about 5 cm and 2 cm apart, and faint rust-brown weathering.
 - *Mud:* tan to brown. Roof mud has a network of drying cracks at two sizes; wall mud has fewer cracks and more straw flecks.
 - *Earth:* trodden darker in patches, with grit.
-- *Wood:* weathered brown going grey in patches. The material doesn't know which way each piece runs, so it has no directional grain.
+- *Wood (timber and wood):* weathered brown going grey in patches. The grain always runs along each piece's long length (the user's rule). For every separate piece (beam, plank, batten, brace, pole, stake, peg) the build finds its long axis, the main axis of its vertex positions, and stores it as the point attribute `grain`. The material draws its texture out 10 times longer along that axis (`grain` in the recipe).
 - *Cloth:* linen is undyed off-white; wool is coarse and brown, with a soft sheen.
 - *Terracotta:* red-brown, with darker fire clouds and light grit specks.
 - *Oven:* lumpy clay with cracks, blackened toward the top hole.
@@ -282,6 +282,7 @@ These effects depend on where a surface is in the house, so they are in the scen
 **D67. Baked maps.** Every material is baked to three 2048 px PNG maps in `textures/`: `<name>_BaseColor`, `_Roughness` and `_Normal`.
 - *Tiling:* each map tiles with no seam and covers 2 m (cloth, leaf, twine and fish cover 1 m). In tile mode the texture space is the bake plane wrapped onto a flat torus in 4D, so every texture repeats exactly once across the tile.
 - *Normal maps:* DirectX style (green down), as Unreal expects.
+- *Wood grain:* in the baked wood and timber maps it runs up the map (V). In Unreal, lay each piece's UVs out along its length to match.
 - *Repeatability:* the maps are baked on the GPU (OptiX). Two bakes can differ by at most 1/255 in under 0.1% of pixels. The geometry hash is unchanged.
 - *Not in git:* the 54 maps come to about 200 MB, so `textures/` is in `.gitignore`. `--no-bake` skips baking and reuses the maps already on disk.
 

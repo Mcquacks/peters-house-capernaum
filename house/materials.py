@@ -147,24 +147,38 @@ class _NB:
 
 # ------------------------------------------------------------ coordinates
 
-def _coords(nb, mode, tile):
+def _coords(nb, mode, tile, grain=None):
     """(vector, w) texture space. Scene and plain: world position, w = 0.
     Tile: the bake plane's UV square wrapped onto a flat torus in 4D,
-        (R cos a, R sin a, R cos b, R sin b),  a = 2 pi u,  b = 2 pi v,
+        (R cos a, R sin a, Rv cos b, Rv sin b),  a = 2 pi u,  b = 2 pi v,
     with R = tile / 2 pi. The torus is flat, so distances along the plane
     are kept and the textures look the same as in the scene, but every
-    texture repeats exactly once across the tile."""
+    texture repeats exactly once across the tile.
+
+    grain = s (wood): texture space is squeezed s times along the grain,
+    so every feature is drawn out s times longer along it. In the scene
+    the grain is each piece's long axis (point attribute 'grain', see
+    _write_grain); in a baked tile it runs along V (up the map)."""
     if mode != "tile":
-        return nb.node("ShaderNodeNewGeometry").outputs["Position"], 0.0
+        pos = nb.node("ShaderNodeNewGeometry").outputs["Position"]
+        if not grain:
+            return pos, 0.0
+        g = nb.node("ShaderNodeAttribute", attribute_name="grain", attribute_type="GEOMETRY").outputs["Vector"]
+        dot = nb.node("ShaderNodeVectorMath", operation="DOT_PRODUCT")
+        nb._set(dot.inputs[0], pos)
+        nb._set(dot.inputs[1], g)
+        along = nb.scale_col(g, nb.math("MULTIPLY", dot.outputs["Value"], 1.0 / grain - 1.0))
+        return nb.vadd(pos, along), 0.0
     uv = nb.xyz(nb.node("ShaderNodeTexCoord").outputs["UV"])
     R = tile / (2 * math.pi)
+    Rv = R / grain if grain else R
     a = nb.math("MULTIPLY", uv[0], 2 * math.pi)
     b = nb.math("MULTIPLY", uv[1], 2 * math.pi)
     comb = nb.node("ShaderNodeCombineXYZ")
     nb._set(comb.inputs[0], nb.math("MULTIPLY", nb.math("COSINE", a), R))
     nb._set(comb.inputs[1], nb.math("MULTIPLY", nb.math("SINE", a), R))
-    nb._set(comb.inputs[2], nb.math("MULTIPLY", nb.math("COSINE", b), R))
-    return comb.outputs[0], nb.math("MULTIPLY", nb.math("SINE", b), R)
+    nb._set(comb.inputs[2], nb.math("MULTIPLY", nb.math("COSINE", b), Rv))
+    return comb.outputs[0], nb.math("MULTIPLY", nb.math("SINE", b), Rv)
 
 
 # ------------------------------------------------------------ recipes
@@ -277,7 +291,7 @@ def build_material(mat, name, cfg, mode, seed):
         mat.use_nodes = True
     r = cfg["recipes"][name]
     nb = _NB(mat, random.Random(f"{seed}:mat:{name}"))
-    vec, w = _coords(nb, mode, r.get("tile", cfg["bake"]["tile"]))
+    vec, w = _coords(nb, mode, r.get("tile", cfg["bake"]["tile"]), r.get("grain"))
     col, rough, height = _recipe(nb, r, vec, w)
     if "wear" in r:
         col, rough, height = _wear(nb, r["wear"], mode, col, rough, height)
@@ -335,6 +349,59 @@ def _write_var(mesh):
     a.data.foreach_set("value", var)
 
 
+def _write_grain(mesh, cfg):
+    """Point attribute 'grain': for each separate piece (a connected group
+    of faces) of a material with a grain, the piece's long axis, i.e. the
+    main axis of its vertex positions. A beam, plank, pole or stake has
+    its grain along its length; a woven withy along its overall run."""
+    names = [m.name[4:] if m and m.name.startswith("mat_") else None for m in mesh.materials]
+    grained = {i for i, n in enumerate(names) if n in cfg["recipes"] and cfg["recipes"][n].get("grain")}
+    if not grained:
+        return
+    n = len(mesh.vertices)
+    co = np.empty(n * 3)
+    mesh.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    P = len(mesh.polygons)
+    mi = np.empty(P, np.int32)
+    mesh.polygons.foreach_get("material_index", mi)
+    start = np.empty(P, np.int32)
+    tot = np.empty(P, np.int32)
+    mesh.polygons.foreach_get("loop_start", start)
+    mesh.polygons.foreach_get("loop_total", tot)
+    lv = np.empty(len(mesh.loops), np.int32)
+    mesh.loops.foreach_get("vertex_index", lv)
+    parent = list(range(n))
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    used = set()
+    for f in np.nonzero(np.isin(mi, list(grained)))[0]:
+        vs = lv[start[f]:start[f] + tot[f]]
+        r0 = find(int(vs[0]))
+        used.update(int(v) for v in vs)
+        for v in vs[1:]:
+            r = find(int(v))
+            if r != r0:
+                parent[r] = r0
+    pieces = {}
+    for v in used:
+        pieces.setdefault(find(v), []).append(v)
+    grain = np.zeros((n, 3), np.float32)
+    for vs in pieces.values():
+        pts = co[vs]
+        if len(pts) < 2:
+            continue
+        _, _, vt = np.linalg.svd(pts - pts.mean(0), full_matrices=False)
+        grain[vs] = vt[0]
+    a = mesh.attributes.get("grain") or mesh.attributes.new("grain", "FLOAT_VECTOR", "POINT")
+    a.data.foreach_set("vector", grain.ravel())
+
+
 def _by_name(name, cfg):
     """Material for an object that has no tagged slots, from its name."""
     for prefix, mat in cfg["by_name"]:
@@ -363,6 +430,7 @@ def apply_scene(scene, params, seed):
                 continue
             obj.data.materials.append(bpy.data.materials[f"mat_{m}"])
         _write_var(obj.data)
+        _write_grain(obj.data, cfg)
     if missing:
         print(f"[materials] no material for: {missing}")
     return missing
