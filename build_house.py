@@ -67,7 +67,7 @@ def stage1(params, scene, do_render):
     overlay = new_collection(scene, "plan_overlay")
     render.build_grid(cfg, overlay)
     render.build_labels(params, segs, overlay, cut)
-    render.build_north_arrow(26.0, 21.0, overlay)
+    render.build_north_arrow(*cfg["north_arrow_at"], overlay)
 
     render.setup_workbench(scene)
     plan_cam = render.plan_camera(scene, cfg["plan"])
@@ -86,7 +86,7 @@ def stage1(params, scene, do_render):
     # Leave the saved file showing the full walls.
     overlay.hide_render, cut_col.hide_render, walls_col.hide_render = False, True, False
 
-    print(f"[stage1] {len(segs)} wall segments, "
+    print(f"[stage1] {len(segs)} walls, "
           f"{sum(len(s.openings) for s in segs)} openings")
 
 

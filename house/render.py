@@ -11,7 +11,6 @@ import bmesh
 import bpy
 from mathutils import Euler, Vector
 
-from . import layout as L
 
 LABEL_COLOR = (0.05, 0.05, 0.05, 1.0)
 GRID_MINOR_COLOR = (0.60, 0.56, 0.49, 1.0)
@@ -108,52 +107,51 @@ def build_north_arrow(x, y, collection):
     add_text("N", x, y + 1.6, LABEL_Z, 0.8, collection, name="north_N")
 
 
-def build_labels(params, segments, collection, cut_height):
-    """Room names, courtyard name, the street entrance, and markers that show
-    door gaps (red, on the ground) and windows (blue, on top of the cut walls),
-    since windows sit above the plan cut and cannot be seen from above."""
-    size = params["render"]["stage1"]["label_size"]
-    for room in params["rooms"]:
-        for text, (cx, cy) in L.sub_rooms(params, room):
-            add_text(text, cx, cy, LABEL_Z, size, collection, name=f"label_{room['id']}")
-    c = params["courtyard"]
-    add_text(c["label"], *c["label_at"], LABEL_Z, size * 1.2, collection, name="label_courtyard")
-
-    door_r, win_r = [], []
-    for seg in segments:
-        (sx0, sx1), (sy0, sy1) = seg.bounds()
-        for op in seg.openings:
-            if seg.along == "x":
-                rect = (op.lo, op.hi, sy0, sy1)
-            else:
-                rect = (sx0, sx1, op.lo, op.hi)
-            if op.kind == "door":
-                door_r.append(rect)
-            else:
-                win_r.append((rect, min(seg.height, cut_height)))
-            if op.label:   # e.g. the street entrance: label it outside the wall
-                if seg.along == "x":
-                    add_text(op.label, op.center, sy1 + 0.9, LABEL_Z, size, collection,
-                             name=f"label_{op.id}")
-                else:
-                    add_text(op.label, sx1 + 0.9, op.center, LABEL_Z, size, collection,
-                             name=f"label_{op.id}")
-    _strip_mesh("marks_doors", door_r, LABEL_Z, DOOR_MARK_COLOR, collection)
-    # Window marks sit just above each wall top.
+def _quads_object(name, quads, color, collection):
+    """One object made of flat quads, each given as four (x, y, z) corners."""
     bm = bmesh.new()
-    for (x0, x1, y0, y1), h in win_r:
-        z = h + 0.01
-        v = [bm.verts.new(p) for p in ((x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z))]
-        bm.faces.new(v)
-    mesh = bpy.data.meshes.new("marks_windows")
+    for q in quads:
+        bm.faces.new([bm.verts.new(p) for p in q])
+    mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()
-    obj = bpy.data.objects.new("marks_windows", mesh)
-    obj.color = WINDOW_MARK_COLOR
+    obj = bpy.data.objects.new(name, mesh)
+    obj.color = color
     collection.objects.link(obj)
+    return obj
 
-    # Legend, bottom right.
-    lx, ly = 24.5, -1.6
+
+def build_labels(params, walls, collection, cut_height):
+    """Room and courtyard names, the main entrance, and markers that show
+    door gaps (red, on the ground) and windows (blue, on top of the cut walls),
+    since windows sit above the plan cut and cannot be seen from above."""
+    cfg = params["render"]["stage1"]
+    size = cfg["label_size"]
+    for i, lab in enumerate(params["labels"]):
+        add_text(lab["text"], *lab["at"], LABEL_Z, size, collection, name=f"label_{i:02d}")
+    for c in params["courtyards"]:
+        add_text(c["label"], *c["label_at"], LABEL_Z, size * 1.2, collection,
+                 name=f"label_{c['id']}")
+
+    doors, wins = [], []
+    for w in walls:
+        h = w.thickness / 2
+        for op in w.openings:
+            if op.kind == "door":
+                z = LABEL_Z
+            else:
+                z = min(w.height, cut_height) + 0.01
+            quad = [(*w.point(op.lo, -h), z), (*w.point(op.hi, -h), z),
+                    (*w.point(op.hi, h), z), (*w.point(op.lo, h), z)]
+            (doors if op.kind == "door" else wins).append(quad)
+            if op.label:   # e.g. the main entrance: label it beside the wall
+                x, y = w.point(op.s, h + 1.6)   # left of a->b (outside, for the entrance)
+                add_text(op.label, x, y, LABEL_Z, size, collection, name=f"label_{op.id}")
+    _quads_object("marks_doors", doors, DOOR_MARK_COLOR, collection)
+    _quads_object("marks_windows", wins, WINDOW_MARK_COLOR, collection)
+
+    # Legend.
+    lx, ly = cfg["legend_at"]
     _strip_mesh("legend_door", [(lx - 0.3, lx + 0.3, ly - 0.15, ly + 0.15)], LABEL_Z,
                 DOOR_MARK_COLOR, collection)
     add_text("door", lx + 1.1, ly, LABEL_Z, size, collection, name="legend_door_t")

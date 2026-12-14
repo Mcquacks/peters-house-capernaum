@@ -1,118 +1,124 @@
 {
-  "_comment": "All sizes in metres. Origin = south-west corner of the block, x east, y north, z up. Room footprints are OUTER wall faces; walls are built inward from them (see DECISIONS.md D1).",
+  "_comment": "All sizes in metres. Origin: x = 0 at the outer face of the west wall's north end, y = 0 at the south face of the south-east rooms. x east, y north, z up. Layout measured from reference/ritmeyer_plan_late1c.jpg (13 px = 1 m by its scale bar); see DECISIONS.md D13.",
 
-  "walls": {
+  "walls_default": {
     "thickness": 0.6,
     "room_height": 2.8,
-    "inner_court_height": 2.2,
-    "enclosure_height": 2.4,
+    "court_height": 2.4,
+    "stub_height": 1.2,
     "plastered_interior": false
   },
 
   "doors": { "width": 0.95, "height": 1.85 },
   "windows": { "width": 0.3, "height": 0.5, "sill": 1.9 },
 
-  "rooms": [
+  "_walls_comment": "Straight wall centrelines a -> b. 'group' = the mesh object it is built into. 'kind' picks the default height (room / court / stub). Ends are extended by half the thickness so corners close.",
+  "walls": [
+    { "id": "n_outer",       "group": "north_range", "kind": "room", "a": [0.0, 25.45],  "b": [15.0, 27.6] },
+    { "id": "n_part_w",      "group": "north_range", "kind": "room", "a": [6.2, 26.35],  "b": [6.65, 22.7] },
+    { "id": "n_part_e",      "group": "north_range", "kind": "room", "a": [11.45, 27.1], "b": [11.75, 23.3] },
+    { "id": "n_east",        "group": "north_range", "kind": "room", "a": [14.65, 27.6], "b": [14.65, 23.6] },
+    { "id": "n_south",       "group": "north_range", "kind": "room", "a": [5.0, 22.5],   "b": [15.0, 23.65] },
+
+    { "id": "w_outer_n",     "group": "west_rooms",  "kind": "room", "a": [0.3, 25.45],  "b": [1.25, 15.5] },
+    { "id": "w_outer_s",     "group": "west_rooms",  "kind": "room", "a": [1.25, 15.5],  "b": [1.3, 7.65] },
+    { "id": "w1_north",      "group": "west_rooms",  "kind": "room", "a": [0.6, 22.35],  "b": [4.2, 22.35] },
+    { "id": "w1_east",       "group": "west_rooms",  "kind": "room", "a": [3.95, 22.35], "b": [3.95, 19.1] },
+    { "id": "w1_south",      "group": "west_rooms",  "kind": "room", "a": [0.85, 19.1],  "b": [3.95, 19.1] },
+    { "id": "w2_north",      "group": "west_rooms",  "kind": "room", "a": [1.0, 17.6],   "b": [5.05, 17.6] },
+    { "id": "w_mid_east",    "group": "west_rooms",  "kind": "room", "a": [5.05, 17.6],  "b": [5.05, 7.65] },
+    { "id": "w2_south",      "group": "west_rooms",  "kind": "room", "a": [1.25, 15.75], "b": [5.05, 15.75] },
+    { "id": "w3_mid",        "group": "west_rooms",  "kind": "room", "a": [1.3, 12.0],   "b": [5.05, 12.0] },
+    { "id": "s_long",        "group": "west_rooms",  "kind": "room", "a": [1.3, 7.65],   "b": [11.9, 7.65] },
+
+    { "id": "m_west",        "group": "central_room", "kind": "room", "a": [8.3, 14.9],  "b": [8.3, 7.65] },
+    { "id": "m_north",       "group": "central_room", "kind": "room", "a": [8.3, 14.9],  "b": [11.9, 14.9] },
+
+    { "id": "r1_west",       "group": "room1", "kind": "room", "a": [11.9, 18.6],  "b": [11.9, 6.8] },
+    { "id": "r1_north",      "group": "room1", "kind": "room", "a": [11.9, 18.6],  "b": [18.35, 18.3] },
+    { "id": "r1_east",       "group": "room1", "kind": "room", "a": [18.35, 18.3], "b": [18.6, 11.5] },
+    { "id": "r1_south",      "group": "room1", "kind": "room", "a": [11.9, 11.3],  "b": [20.1, 11.55] },
+
+    { "id": "court_east",    "group": "court_walls", "kind": "court", "a": [14.9, 23.35], "b": [14.9, 18.45] },
+    { "id": "stub_oven",     "group": "court_walls", "kind": "stub",  "a": [5.05, 13.95], "b": [6.7, 13.95] },
+    { "id": "stub_sw_a",     "group": "court_walls", "kind": "stub",  "a": [10.3, 7.65],  "b": [10.3, 6.8] },
+    { "id": "stub_sw_b",     "group": "court_walls", "kind": "stub",  "a": [10.3, 6.8],   "b": [11.9, 6.8] },
+
+    { "id": "se_east",       "group": "se_rooms", "kind": "room", "a": [20.1, 11.55], "b": [19.45, 0.4] },
+    { "id": "se_small_east", "group": "se_rooms", "kind": "room", "a": [16.85, 11.3], "b": [16.85, 8.2] },
+    { "id": "se_small_south","group": "se_rooms", "kind": "room", "a": [14.25, 8.2],  "b": [16.85, 8.2] },
+    { "id": "se_small_stub", "group": "se_rooms", "kind": "room", "a": [14.25, 8.2],  "b": [14.25, 9.3] },
+    { "id": "se_low_north",  "group": "se_rooms", "kind": "room", "a": [15.3, 6.25],  "b": [19.8, 6.25] },
+    { "id": "se_low_west",   "group": "se_rooms", "kind": "room", "a": [15.3, 6.25],  "b": [15.3, 0.4] },
+    { "id": "se_low_south",  "group": "se_rooms", "kind": "room", "a": [15.3, 0.4],   "b": [19.45, 0.4] }
+  ],
+
+  "_openings_comment": "'at' is a point near the gap's centre; it is projected onto the named wall. Width/height/sill default to the doors/windows blocks. Widths follow the plan's gaps where they differ from the default.",
+  "openings": [
+    { "id": "street_entrance", "wall": "court_east",   "kind": "door", "at": [14.9, 22.8],  "width": 1.0, "label": "Main entrance" },
+
+    { "id": "door_n_mid",      "wall": "n_south",      "kind": "door", "at": [7.75, 22.8],  "width": 1.1 },
+    { "id": "door_n_east",     "wall": "n_east",       "kind": "door", "at": [14.65, 24.7], "width": 0.8 },
+    { "id": "door_w1",         "wall": "w1_north",     "kind": "door", "at": [2.1, 22.35],  "width": 0.8 },
+    { "id": "door_w2",         "wall": "w2_north",     "kind": "door", "at": [3.6, 17.6],   "width": 0.8 },
+    { "id": "door_w3",         "wall": "w3_mid",       "kind": "door", "at": [2.75, 12.0],  "width": 0.9 },
+    { "id": "door_w3_south",   "wall": "s_long",       "kind": "door", "at": [3.45, 7.65],  "width": 0.9 },
+    { "id": "door_central",    "wall": "m_west",       "kind": "door", "at": [8.3, 11.6],   "width": 1.0 },
+    { "id": "door_room1_n",    "wall": "r1_north",     "kind": "door", "at": [13.6, 18.55], "width": 1.2 },
+    { "id": "door_room1_s",    "wall": "r1_south",     "kind": "door", "at": [14.4, 11.4],  "width": 0.8 },
+    { "id": "door_se_low",     "wall": "se_low_north", "kind": "door", "at": [16.2, 6.25],  "width": 1.1 },
+
+    { "id": "win_n_mid",       "wall": "n_south",      "kind": "window", "at": [10.0, 23.07] },
+    { "id": "win_n_east",      "wall": "n_south",      "kind": "window", "at": [13.2, 23.44] },
+    { "id": "win_room1_w",     "wall": "r1_west",      "kind": "window", "at": [11.9, 16.6] },
+    { "id": "win_central",     "wall": "m_west",       "kind": "window", "at": [8.3, 9.6] },
+    { "id": "win_w3a",         "wall": "w_mid_east",   "kind": "window", "at": [5.05, 13.6] },
+    { "id": "win_w3b",         "wall": "w_mid_east",   "kind": "window", "at": [5.05, 10.0] },
+    { "id": "win_se_low",      "wall": "se_low_west",  "kind": "window", "at": [15.3, 3.2] }
+  ],
+
+  "labels": [
+    { "text": "North room W",          "at": [3.4, 24.3] },
+    { "text": "North room\nmiddle",    "at": [9.1, 25.0] },
+    { "text": "North\nroom E",         "at": [13.1, 25.7] },
+    { "text": "W1",                    "at": [2.45, 20.7] },
+    { "text": "W2",                    "at": [3.1, 16.75] },
+    { "text": "W3a",                   "at": [3.15, 13.9] },
+    { "text": "W3b",                   "at": [3.15, 10.0] },
+    { "text": "Central\nroom",         "at": [10.1, 11.6] },
+    { "text": "Room 1\n(largest)",     "at": [15.2, 14.9] },
+    { "text": "SE\nsmall",             "at": [15.55, 9.8] },
+    { "text": "SE\nmid",               "at": [18.3, 8.8] },
+    { "text": "SE room",               "at": [17.4, 3.3] },
+    { "text": "oven",                  "at": [5.9, 14.7] }
+  ],
+
+  "courtyards": [
     {
-      "id": "north_range", "label": "North range",
-      "x": [3.0, 17.0], "y": [15.5, 20.0],
-      "kind": "room", "roofed": true,
-      "cross_walls": [ { "axis": "x", "at": 10.0 } ],
-      "sub_labels": ["North room W", "North room E"]
+      "id": "north_courtyard", "label": "North courtyard", "label_at": [9.6, 20.6],
+      "outline": [[3.95, 19.1], [3.95, 22.4], [5.0, 22.5], [14.9, 23.65], [14.9, 18.45],
+                  [11.9, 18.6], [11.9, 14.9], [8.3, 14.9], [8.3, 7.65], [5.05, 7.65],
+                  [5.05, 17.6], [1.0, 17.6], [0.85, 19.1]]
     },
     {
-      "id": "room1", "label": "Room 1\n(largest)",
-      "x": [10.0, 16.5], "y": [8.0, 13.5],
-      "kind": "room", "roofed": true,
-      "cross_walls": []
-    },
-    {
-      "id": "inner_court", "label": "Inner court\n(unroofed)",
-      "x": [0.4, 8.2], "y": [7.8, 14.0],
-      "kind": "inner_court", "roofed": false,
-      "cross_walls": []
-    },
-    {
-      "id": "east_range", "label": "East range",
-      "x": [18.5, 23.6], "y": [3.0, 15.0],
-      "kind": "room", "roofed": true,
-      "cross_walls": [ { "axis": "y", "at": 9.0 } ],
-      "sub_labels": ["East room S", "East room N"]
-    },
-    {
-      "id": "sw_range", "label": "South-west range",
-      "x": [0.4, 12.0], "y": [0.0, 6.0],
-      "kind": "room", "roofed": true,
-      "cross_walls": [ { "axis": "x", "at": 6.2 } ],
-      "sub_labels": ["SW room W", "SW room E"]
-    },
-    {
-      "id": "south_room", "label": "South room\n(storage)",
-      "x": [12.4, 17.2], "y": [0.0, 5.0],
-      "kind": "room", "roofed": true,
-      "cross_walls": []
+      "id": "south_courtyard", "label": "South courtyard\n(open to the quay)", "label_at": [7.0, 4.6],
+      "outline": [[0.8, 7.65], [11.9, 7.65], [11.9, 11.3], [14.25, 11.3], [14.25, 8.2],
+                  [16.85, 8.2], [16.85, 6.25], [15.3, 6.25], [15.3, 0.45], [0.8, 2.3]]
     }
   ],
 
-  "_enclosure_comment": "Courtyard boundary walls that close the gaps between ranges so the street entrance is the only way in (DECISIONS.md D3). 'along' = direction the wall runs; 'run' = its extent along that axis; 'span' = its thickness extent on the other axis.",
-  "enclosure_walls": [
-    { "id": "encl_north_e", "along": "x", "run": [17.0, 23.6], "span": [19.4, 20.0] },
-    { "id": "encl_east_n",  "along": "y", "run": [15.0, 19.4], "span": [23.0, 23.6] },
-    { "id": "encl_north_w", "along": "x", "run": [0.4, 3.0],   "span": [19.4, 20.0] },
-    { "id": "encl_west_n",  "along": "y", "run": [14.0, 19.4], "span": [0.4, 1.0] },
-    { "id": "encl_west_m",  "along": "y", "run": [6.0, 7.8],   "span": [0.4, 1.0] },
-    { "id": "encl_south_m", "along": "x", "run": [12.0, 12.4], "span": [0.0, 0.6] },
-    { "id": "encl_south_e", "along": "x", "run": [17.2, 23.6], "span": [0.0, 0.6] },
-    { "id": "encl_east_s",  "along": "y", "run": [0.6, 3.0],   "span": [23.0, 23.6] }
-  ],
-
-  "_openings_comment": "'wall' = '<room id>.<north|south|east|west>' or an enclosure wall id. 'center' is the absolute x (for walls along x) or y (for walls along y). Width/height/sill default to the doors/windows blocks above.",
-  "openings": [
-    { "id": "street_entrance", "wall": "encl_north_e", "kind": "door", "center": 20.1, "width": 1.8, "label": "Street entrance" },
-
-    { "id": "door_north_w",  "wall": "north_range.south", "kind": "door", "center": 6.5 },
-    { "id": "door_north_e",  "wall": "north_range.south", "kind": "door", "center": 13.5 },
-    { "id": "door_room1",    "wall": "room1.south",       "kind": "door", "center": 13.25 },
-    { "id": "door_inner",    "wall": "inner_court.south", "kind": "door", "center": 4.3 },
-    { "id": "door_east_s",   "wall": "east_range.west",   "kind": "door", "center": 6.0 },
-    { "id": "door_east_n",   "wall": "east_range.west",   "kind": "door", "center": 12.0 },
-    { "id": "door_sw_w",     "wall": "sw_range.north",    "kind": "door", "center": 3.3 },
-    { "id": "door_sw_e",     "wall": "sw_range.north",    "kind": "door", "center": 9.1 },
-    { "id": "door_south",    "wall": "south_room.north",  "kind": "door", "center": 14.8 },
-
-    { "id": "win_north_w",   "wall": "north_range.south", "kind": "window", "center": 8.6 },
-    { "id": "win_north_e",   "wall": "north_range.south", "kind": "window", "center": 15.6 },
-    { "id": "win_room1_e",   "wall": "room1.east",        "kind": "window", "center": 11.0 },
-    { "id": "win_room1_w",   "wall": "room1.west",        "kind": "window", "center": 11.0 },
-    { "id": "win_east_s",    "wall": "east_range.west",   "kind": "window", "center": 7.6 },
-    { "id": "win_east_n",    "wall": "east_range.west",   "kind": "window", "center": 13.6 },
-    { "id": "win_sw_w",      "wall": "sw_range.north",    "kind": "window", "center": 1.7 },
-    { "id": "win_sw_e",      "wall": "sw_range.north",    "kind": "window", "center": 10.8 },
-    { "id": "win_south",     "wall": "south_room.north",  "kind": "window", "center": 16.3 }
-  ],
-
-  "_courtyard_comment": "Open ground inside the enclosure (room 1 stands inside it as an island). Polygon, counter-clockwise, x/y pairs.",
-  "courtyard": {
-    "outline": [
-      [0.4, 6.0], [12.0, 6.0], [12.0, 5.0], [17.2, 5.0], [17.2, 0.0], [23.6, 0.0],
-      [23.6, 3.0], [18.5, 3.0], [18.5, 15.0], [23.6, 15.0], [23.6, 20.0], [17.0, 20.0],
-      [17.0, 15.5], [3.0, 15.5], [3.0, 20.0], [0.4, 20.0], [0.4, 14.0], [8.2, 14.0],
-      [8.2, 7.8], [0.4, 7.8]
-    ],
-    "label": "Courtyard",
-    "label_at": [17.4, 14.2]
-  },
-
-  "ground": { "x": [-12.0, 36.0], "y": [-12.0, 32.0] },
+  "ground": { "x": [-14.0, 34.0], "y": [-14.0, 42.0] },
 
   "render": {
     "stage1": {
       "plan_cut_height": 1.2,
-      "grid": { "x": [-3, 27], "y": [-3, 23], "minor": 1.0, "major": 5.0,
+      "grid": { "x": [-3, 23], "y": [-2, 30], "minor": 1.0, "major": 5.0,
                 "minor_width": 0.025, "major_width": 0.06 },
-      "plan": { "center": [12.0, 9.8], "ortho_scale": 32.0, "resolution": [1600, 1500] },
-      "iso":  { "target": [11.8, 10.0, 1.2], "tilt_deg": 60.0, "heading_deg": 45.0,
-                "distance": 60.0, "ortho_scale": 33.0, "resolution": [1920, 1200] },
+      "plan": { "center": [10.0, 13.8], "ortho_scale": 36.0, "resolution": [1300, 1600] },
+      "iso":  { "target": [9.8, 14.0, 1.2], "tilt_deg": 60.0, "heading_deg": 45.0,
+                "distance": 70.0, "ortho_scale": 37.0, "resolution": [1920, 1400] },
+      "north_arrow_at": [21.0, 27.0],
+      "legend_at": [19.5, -1.2],
       "label_size": 0.42,
       "coord_label_size": 0.5
     }

@@ -21,13 +21,16 @@ def build_ground(params, collection):
 
 
 def build_courtyard_outline(params, collection):
-    """Flat face of the open courtyard. The outline is concave, so it is
+    """Flat faces of the open courtyards. Outlines are concave, so they are
     tessellated with mathutils (handles concave polygons correctly)."""
-    pts = [Vector((x, y, COURTYARD_Z)) for x, y in params["courtyard"]["outline"]]
-    tris = tessellate_polygon([pts])
-    mesh = bpy.data.meshes.new("courtyard_outline")
-    mesh.from_pydata([tuple(p) for p in pts], [], [tuple(t) for t in tris])
-    obj = bpy.data.objects.new("courtyard_outline", mesh)
-    obj.color = COURTYARD_COLOR
-    collection.objects.link(obj)
-    return obj
+    objs = []
+    for c in params["courtyards"]:
+        pts = [Vector((x, y, COURTYARD_Z)) for x, y in c["outline"]]
+        tris = tessellate_polygon([pts])
+        mesh = bpy.data.meshes.new(c["id"])
+        mesh.from_pydata([tuple(p) for p in pts], [], [tuple(t) for t in tris])
+        obj = bpy.data.objects.new(c["id"], mesh)
+        obj.color = COURTYARD_COLOR
+        collection.objects.link(obj)
+        objs.append(obj)
+    return objs
