@@ -452,9 +452,9 @@ def _beams(m, R, cfg, z, rng, clip=None):
                 _prism(m, (*a, zc), (*b, zc), D / 2, cfg["beam_sides"],
                        _shade(col["timber"], col["variation"], rng), rng,
                        wobble=cfg["beam_wobble"], rjit=cfg["beam_radius_jitter"], rings=rings)
-            out.append(pos)
+            out.append((pos, D))
         pos += rng.uniform(*cfg["beam_spacing"])
-    return u, nrm
+    return u, nrm, out
 
 
 def _reeds(m, R, cfg, z, rng, u, nrm, hole=None, clip=None):
@@ -516,6 +516,16 @@ def _parapet(m, R, cfg, z, rng, spouts, clip=None):
             pieces += [(s, t - g, 0.0), (t - g, t + g, sp["gap_height"])]
             s = t + g
         pieces.append((s, 1.0, 0.0))
+        # Leave the parapet open where a stair arrives on the roof.
+        e = ob - oa
+        gaps = []
+        for p, q in cfg.get("_parapet_gaps", []):
+            tp, tq = ((p - oa) @ e) / (e @ e), ((q - oa) @ e) / (e @ e)
+            off = max(abs(e[0] * (r - oa)[1] - e[1] * (r - oa)[0]) for r in (p, q)) / L
+            if off < cfg["_t"] and max(tp, tq) > 0 and min(tp, tq) < 1:
+                gaps.append((min(tp, tq), max(tp, tq)))
+        if gaps:
+            pieces = [(a, b, zl) for s0, s1, zl in pieces for a, b in _subtract([(s0, s1)], gaps)]
         for s0, s1, zlift in pieces:
             ts = sorted({s0, s1, *[j / k for j in range(k + 1) if s0 < j / k < s1]})
             if clip is not None:
@@ -527,7 +537,14 @@ def _parapet(m, R, cfg, z, rng, spouts, clip=None):
             st = []
             for t in ts:
                 h = np.interp(t, np.linspace(0, 1, k + 1), tops)
-                po, pi = oa + (ob - oa) * t, ia + (ib - ia) * t
+                po = oa + (ob - oa) * t
+                if 1e-6 < t < 1 - 1e-6:
+                    # Square to the wall away from the corners, so gap
+                    # ends are cut straight across.
+                    ei = ib - ia
+                    pi = ia + ei * (((po - ia) @ ei) / (ei @ ei))
+                else:
+                    pi = ia + (ib - ia) * t
                 st.append([m.vert((*po, base + zlift), rgb), m.vert((*po, base + h), rgb),
                            m.vert((*pi, base + h), rgb), m.vert((*pi, base + zlift), rgb)])
             for s, s2 in zip(st, st[1:]):
@@ -605,20 +622,37 @@ def _roller(m, cfg, top_at, rng):
     bm.free()
 
 
-def _hole_outline(R, cfg, rng):
-    """A ragged outline for the hole dug through room 1's roof, centred in
-    the room unless params give a centre."""
+def _hole_outline(R, cfg, rng, u, nrm, beams):
+    """A ragged outline for the hole dug through room 1's roof. It runs
+    along the beams (nrm), long enough for a stretcher, and is centred
+    across them on the clearest gap between two beams near the middle of
+    the room (or on params' centre), so a stretcher can be lowered
+    lengthwise between the beams."""
     d = cfg["dug"]
-    cx, cy = d["center"] if d.get("center") is not None else _centroid(R.inner)
-    rx, ry = d["size"][0] / 2, d["size"][1] / 2
+    c = np.asarray(d["center"], float) if d.get("center") is not None else _centroid(R.inner)
+    cu = c @ u
+    gaps = [((p0 + p1) / 2, p1 - p0 - (d0 + d1) / 2)
+            for (p0, d0), (p1, d1) in zip(beams, beams[1:])]
+    near = [g for g in gaps if abs(g[0] - cu) <= d["gap_search"]] or gaps
+    g, clear = max(near, key=lambda g: (round(g[1], 3), -abs(g[0] - cu)))
+    c = c + u * (g - cu)
+    R.dug_info = {"center": c, "clear_gap": clear}
+    cx, cy = c
+    rx, ry = d["size"][0] / 2, d["size"][1] / 2      # along, across the beams
+    k_n = d["points"]
+    # Torn-edge wobble in metres, smoothed so the edge is ragged, not spiky.
+    raw = [rng.uniform(-1, 1) for _ in range(k_n)]
+    wob = [(raw[k - 1] + 2 * raw[k] + raw[(k + 1) % k_n]) / 4 * d["ragged"] for k in range(k_n)]
     pts = []
-    for k in range(d["points"]):
-        a = 2 * math.pi * k / d["points"]
-        f = 1 + rng.uniform(-d["ragged"], d["ragged"])
+    for k in range(k_n):
+        a = 2 * math.pi * k / k_n
         c, s = math.cos(a), math.sin(a)
         # A squarish oval: torn along the reeds, roughly.
         e = 0.6
-        pts.append((cx + rx * f * np.sign(c) * abs(c) ** e, cy + ry * f * np.sign(s) * abs(s) ** e))
+        a_, b_ = rx * np.sign(c) * abs(c) ** e, ry * np.sign(s) * abs(s) ** e
+        r = math.hypot(a_, b_)
+        a_, b_ = a_ * (1 + wob[k] / r), b_ * (1 + wob[k] / r)
+        pts.append((cx + nrm[0] * a_ + u[0] * b_, cy + nrm[1] * a_ + u[1] * b_))
     return np.array(pts)
 
 
@@ -649,6 +683,17 @@ def plan_roofs(params):
     cfg["_crown_segs"] = segs
     cfg["_doors"] = [(np.asarray(o["at"], float), o.get("width", params["doors"]["width"]))
                      for o in params["openings"] if o["kind"] == "door"]
+    # Stairs: open the parapet where each arrives, and keep spouts from
+    # draining onto the steps.
+    from . import stairs
+    mud_top = heights(params)["mud_top"]
+    cfg["_parapet_gaps"] = []
+    for st in params.get("stairs", []):
+        g0, g1 = stairs.gap_segment(st, mud_top)
+        cfg["_parapet_gaps"].append((g0, g1))
+        foot, d, o, n, rise, tread = stairs.plan(st, mud_top)
+        cfg["_doors"].append((foot + d * n * tread / 2, n * tread))
+        cfg["_doors"].append(((g0 + g1) / 2, float(np.linalg.norm(g1 - g0))))
     return roofs, cfg
 
 
@@ -701,8 +746,8 @@ def build_roof(R, cfg, z, seed, spec, dug=False, clip=None, roller=False):
     exactly the same beams as the roof they stand in for."""
     m = _Mesh()
     rng = random.Random(f"{seed}:{R.id}")
-    hole = _hole_outline(R, cfg, random.Random(f"{seed}:{R.id}:dug")) if dug else None
-    u, nrm = _beams(m, R, cfg, z, rng, clip)
+    u, nrm, beams = _beams(m, R, cfg, z, rng, clip)
+    hole = _hole_outline(R, cfg, random.Random(f"{seed}:{R.id}:dug"), u, nrm, beams) if dug else None
     _reeds(m, R, cfg, z, rng, u, nrm, hole, clip)
     top, V = _mud_slab(m, R, cfg, z, rng, hole, clip)
     _parapet(m, R, cfg, z, rng, _spout_spots(R, spec, cfg), clip)

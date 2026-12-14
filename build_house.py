@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from house import courtyard, layout, render, roofs, walls  # noqa: E402
+from house import courtyard, layout, render, roofs, stairs, walls  # noqa: E402
 
 MAX_STAGE = 3   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
@@ -124,6 +124,9 @@ def build_stage3(params, scene, seed):
     objs = roofs.build_roofs(params, col, seed)
     faces = sum(len(o.data.polygons) for o in objs.values())
     print(f"[stage3] {len(objs)} roof objects ({len(objs) - 1} roofs + dug variant), {faces} faces")
+    st = stairs.build_stairs(params, new_collection(scene, "stairs"), random.Random(f"{seed}:stairs"))
+    print(f"[stage3] {len(params['stairs'])} stair(s) to the roofs, "
+          f"{sum(len(o.data.polygons) for o in st.values())} faces")
     return objs
 
 
@@ -131,7 +134,7 @@ def render_stage3(params, scene, objs, seed):
     """Aerial view, a cutaway through room 1's roof, and the dug-through roof."""
     cfg = params["render"]["stage3"]
     render.setup_eevee_preview(scene, params["render"]["preview"])
-    show_only(scene, {"site", "walls_stone", "roofs"})
+    show_only(scene, {"site", "walls_stone", "roofs", "stairs"})
     a = cfg["aerial"]
     render.render_view(scene, render.iso_camera(scene, a), a["resolution"],
                        os.path.join(OUT, "stage3_aerial.png"), shadows=True)
@@ -178,7 +181,7 @@ def main():
         else:
             render_stage3(params, scene, roof_objs, args.seed)
     # The saved file shows the newest geometry: high-detail walls once they exist.
-    show_only(scene, {"site", "walls_stone", "roofs"} if args.stage >= 3 else
+    show_only(scene, {"site", "walls_stone", "roofs", "stairs"} if args.stage >= 3 else
               {"site", "walls_stone"} if args.stage >= 2 else {"site", "walls_lowpoly"})
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, f"house_stage{args.stage}.blend"))
 
