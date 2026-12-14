@@ -248,3 +248,43 @@ The models are in `house/props.py`, ready to be reused in Stage 7.
 - *Movable:* jars, cooking pots, fish, the rotary quern's upper stone and peg, the saddle quern's rubbing stone, loom weights, and the household objects that Stage 7 adds.
 - *Static:* walls, cobbles, the oven, pen walls, the fig tree, the loom frame, the drying rack and the lower quern stones.
 - *The net:* it could become cloth in Unreal. That is a game-side choice.
+
+## Stage 6: Materials
+
+**D63. Procedural only, one recipe per material.** There are 18 materials, all built from procedural noise and Voronoi in `house/materials.py`, with no image textures:
+- basalt, worn basalt, roof mud, wall mud, earth;
+- timber (lintels, roof beams), wood (doors, poles, loom, gate), reed;
+- linen, wool, twine;
+- terracotta, oven clay, ash, chalkstone;
+- bark, leaf, fish.
+
+Each recipe in `params.json` → `materials.recipes` is a stack of the same few layers: a two-colour mottle, blotches, pits, cracks, specks and a fine bump. Chalkstone is on nothing yet; it is ready for Stage 7's stone vessels.
+
+**D64. Keeping the variation from earlier stages.** The vertex colours from Stages 2–5 become a brightness factor called `var`: each vertex's brightness divided by the median for its material. So each stone, cobble and pot keeps its own lighter or darker shade, while the colour itself comes from the recipe. Parts were tagged with their material while they were built (for example: roof beams = timber, reeds = reed, slab and parapet = mud, spouts = basalt or terracotta). Untagged objects get theirs by name (`materials.by_name`).
+
+**D65. What each looks like.**
+- *Basalt:* near-black to dark grey, with vesicles (round pits) at two sizes, about 5 cm and 2 cm apart, and faint rust-brown weathering.
+- *Mud:* tan to brown. Roof mud has a network of drying cracks at two sizes; wall mud has fewer cracks and more straw flecks.
+- *Earth:* trodden darker in patches, with grit.
+- *Wood:* weathered brown going grey in patches. The material doesn't know which way each piece runs, so it has no directional grain.
+- *Cloth:* linen is undyed off-white; wool is coarse and brown, with a soft sheen.
+- *Terracotta:* red-brown, with darker fire clouds and light grit specks.
+- *Oven:* lumpy clay with cracks, blackened toward the top hole.
+- *Ash:* grey with charcoal flecks.
+
+**D66. Dirt, soot and wear.**
+- *Soot:* a plume of soot rises from the oven, widening as it goes up and fading out by 2.8 m. It darkens the wall mortar and stones behind the oven and the ground round it.
+- *Dirt:* splashed earth on every steep face up to 0.4 m above the ground, in patches.
+- *Thresholds:* use worn basalt. The upward faces are polished (smoother and slightly lighter) and their pits are filled with dust.
+
+These effects depend on where a surface is in the house, so they are in the scene materials but not in the baked maps.
+
+**D67. Baked maps.** Every material is baked to three 2048 px PNG maps in `textures/`: `<name>_BaseColor`, `_Roughness` and `_Normal`.
+- *Tiling:* each map tiles with no seam and covers 2 m (cloth, leaf, twine and fish cover 1 m). In tile mode the texture space is the bake plane wrapped onto a flat torus in 4D, so every texture repeats exactly once across the tile.
+- *Normal maps:* DirectX style (green down), as Unreal expects.
+- *Repeatability:* the maps are baked on the GPU (OptiX). Two bakes can differ by at most 1/255 in under 0.1% of pixels. The geometry hash is unchanged.
+- *Not in git:* the 54 maps come to about 200 MB, so `textures/` is in `.gitignore`. `--no-bake` skips baking and reuses the maps already on disk.
+
+**D68. Stage 6 check renders.**
+- *Views:* the three Stage 5 eye-level views again (`stage6_north`, `stage6_oven`, `stage6_south`). They are still lit with the simple Eevee sun; real lighting comes in Stage 8.
+- *Swatch sheet:* `stage6_swatches.png` shows each material twice: as a flat square using its baked maps, which checks the bake, and as a sphere using the live procedural material.

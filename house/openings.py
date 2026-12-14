@@ -227,6 +227,7 @@ def _plank_door(m, F, op, wall, cfg, wood, rng):
 def _rod(m, F, op, cfg, d, rgb, rng):
     """Wooden rod across the opening, its ends set into the jamb stones."""
     z = op.sill + op.height - cfg["rod_drop"]
+    m.mat = "wood"
     _prism(m, F.p(op.lo - cfg["rod_sink"], d, z), F.p(op.hi + cfg["rod_sink"], d, z),
            cfg["rod_radius"], 8, rgb, rng)
     return z
@@ -245,6 +246,7 @@ def _curtain(m, F, op, wall, cfg, rng):
     d = wall.thickness / 2 - cfg["inset"]
     zr = _rod(m, F, op, cfg, d, cfg["rod_color"], rng)
     rgb = cfg["colors"][c.get("color", 0)]
+    m.mat = "linen" if c.get("color", 0) == 0 else "wool"
     drawn = c.get("drawn", 0.0)
     side = op.lo if c.get("side", "lo") == "lo" else op.hi
     x0, x1 = op.lo + cfg["side_gap"], op.hi - cfg["side_gap"]
@@ -295,6 +297,7 @@ def _mat(m, F, op, wall, cfg, ccfg, rng):
     d = wall.thickness / 2 - ccfg["inset"]
     zr = _rod(m, F, op, ccfg, d, ccfg["rod_color"], rng)
     rgb = cfg["color"]
+    m.mat = "reed"
     x0, x1 = op.lo + ccfg["side_gap"], op.hi - ccfg["side_gap"]
     z_top = zr - ccfg["rod_radius"]
     full = z_top - (ccfg["_thr_top"] + ccfg["hem_clear"])
@@ -313,6 +316,7 @@ def _mat(m, F, op, wall, cfg, ccfg, rng):
         m.face((r0[0], r0[1], r1[1], r1[0]))
     _prism(m, F.p(x0, d + R, zc), F.p(x1, d + R, zc), R, 12, rgb, rng)
     # Two cords looped over the rod, down the front and under the roll.
+    m.mat = "twine"
     cr = cfg["cord_width"] / 2
     for x in (x0 + (x1 - x0) * 0.18, x1 - (x1 - x0) * 0.18):
         pts = [F.p(x, d + ccfg["rod_radius"] + cr, zr), F.p(x, d + 2 * R + cr, zc),
@@ -358,6 +362,7 @@ def build_openings(params, walls, collection, rng):
     wood = fc["wood_color"]
     stone_bm = bmesh.new()
     m_doors, m_cloth, m_shut, m_chink = _Mesh(), _Mesh(), _Mesh(), _Mesh()
+    m_doors.mat, m_shut.mat, m_chink.mat = "wood", "wood", "mud_wall"
     chink_bm = bmesh.new()
     counts = {"threshold": 0, "plank": 0, "curtain": 0, "mat": 0, "shutter": 0, "open": 0}
     for w in walls:

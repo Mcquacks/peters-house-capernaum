@@ -228,6 +228,7 @@ class _Mesh:
 
     def __init__(self):
         self.v, self.f, self.c, self.smooth = [], [], [], []
+        self.mat, self.fm = None, []     # material name per face (see materials.py)
 
     def vert(self, co, rgb):
         self.v.append(tuple(co))
@@ -237,6 +238,7 @@ class _Mesh:
     def face(self, idx, smooth=False):
         self.f.append(tuple(idx))
         self.smooth.append(smooth)
+        self.fm.append(self.mat)
 
     def to_object(self, name, collection):
         mesh = bpy.data.meshes.new(name)
@@ -248,6 +250,14 @@ class _Mesh:
         bm.to_mesh(mesh)
         bm.free()
         set_point_colors(mesh, self.c)
+        # One material slot per tagged part; materials.py fills them in.
+        names = sorted({n for n in self.fm if n})
+        if names:
+            for n in names:
+                mat = bpy.data.materials.get(f"mat_{n}") or bpy.data.materials.new(f"mat_{n}")
+                mesh.materials.append(mat)
+            idx = {n: i for i, n in enumerate(names)}
+            mesh.polygons.foreach_set("material_index", [idx.get(n, 0) for n in self.fm])
         obj = bpy.data.objects.new(name, mesh)
         collection.objects.link(obj)
         return obj
@@ -771,6 +781,7 @@ def _spout(m, po, pi, cfg, z, rng):
     wall face so roof water clears it: some of basalt, some of fired clay."""
     sp = cfg["spout"]
     stuff = "clay" if rng.random() < sp["clay_share"] else "basalt"
+    prev, m.mat = m.mat, ("terracotta" if stuff == "clay" else "basalt")
     out = po - pi
     out /= np.linalg.norm(out)
     side = np.array([-out[1], out[0]])
@@ -791,6 +802,7 @@ def _spout(m, po, pi, cfg, z, rng):
     for e in ends:
         for q in ((0, 1, 2, 7), (7, 6, 5, 0), (5, 4, 1, 0), (4, 3, 2, 1)):
             m.face([e[i] for i in q])
+    m.mat = prev
 
 
 def _roller(m, cfg, top_at, rng):
@@ -954,11 +966,15 @@ def build_roof(R, cfg, z, seed, spec, dug=False, clip=None, roller=False):
     m = _Mesh()
     R.spec = spec
     rng = random.Random(f"{seed}:{R.id}")
+    m.mat = "timber"
     u, nrm, beams = _beams(m, R, cfg, z, rng, clip)
     hole = _hole_outline(R, cfg, random.Random(f"{seed}:{R.id}:dug"), u, nrm, beams) if dug else None
+    m.mat = "reed"
     _reeds(m, R, cfg, z, rng, u, nrm, hole, clip)
+    m.mat = "mud"
     top, V = _mud_slab(m, R, cfg, z, rng, hole, clip)
     _parapet(m, R, cfg, z, rng, _spout_spots(R, spec, cfg), seed, clip)
+    m.mat = "basalt"
     if roller:
         def top_at(x, y):
             # Rest on the highest bit of mud under the roller's footprint.

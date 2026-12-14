@@ -277,7 +277,9 @@ def _loom(m, cfg, walls, courts, rng):
     zc0, zc1 = zb - 0.02, zb - cfg["woven"]
     x0, x1 = s_c - W / 2 + 0.1, s_c + W / 2 - 0.1
     vs = [m.vert(F.p(x, plane(z, 0.06 - (zb - z) * 0.02), z), cloth) for z in (zc0, zc1) for x in (x0, x1)]
+    m.mat = "wool"
     m.face((vs[0], vs[1], vs[3], vs[2]))
+    m.mat = "wood"
     _prism(m, F.p(x0 - 0.02, plane(zc1, 0.06), zc1), F.p(x1 + 0.02, plane(zc1, 0.06), zc1), 0.012, 6, wood, rng)
     # Heddle bar on pegs, in front; shed rod lower down in the plane.
     zh, zs = cfg["heddle_z"], cfg["shed_z"]
@@ -297,7 +299,9 @@ def _loom(m, cfg, walls, courts, rng):
             pw = F.p(s, plane(zw, out), zw)
             top_w = pw + np.array([0, 0, cfg["weight"]["radius"]])
             M = np.column_stack([F.U, F.V, [0, 0, 1.0]])
+            m.mat = "terracotta"
             _add(m, wt, M @ _rotz(rng.uniform(-0.3, 0.3)), pw, _shade(clay, 0.12, rng))
+            m.mat = "wool"
             for k in range(cfg["threads"]):
                 sx = s + (k - (cfg["threads"] - 1) / 2) * 0.012
                 a = F.p(sx, plane(zc1, 0.06), zc1)
@@ -314,6 +318,7 @@ def _tree(m, cfg, rng):
     base = np.array([*cfg["at"], 0.0])
 
     def branch(p, d, L, r, depth):
+        m.mat = "bark"
         d = d / np.linalg.norm(d)
         n = max(2, int(L / 0.35))
         q = p.copy()
@@ -322,6 +327,7 @@ def _tree(m, cfg, rng):
             _prism(m, q, q2, r * (1 - 0.3 * i / n), 8, _shade(bark, 0.08, rng), rng)
             q = q2
         if depth == 0:
+            m.mat = "leaf"
             for _ in range(cfg["leaves_per_tip"]):
                 c = q + np.array([rng.gauss(0, 1) for _ in range(3)]) * cfg["cluster"]
                 c[2] = max(c[2], cfg["crown_bottom"])
@@ -346,6 +352,7 @@ def _tree(m, cfg, rng):
             nd = d * 0.55 + side * rng.uniform(0.45, 0.8) + np.array([0, 0, rng.uniform(0.15, 0.45)])
             branch(q, nd, L * rng.uniform(0.6, 0.78), r * 0.62, depth - 1)
     trunk_top = base + np.array([0, 0, cfg["fork_height"]])
+    m.mat = "bark"
     _prism(m, base - np.array([0, 0, 0.1]), trunk_top, cfg["trunk_radius"], 10, bark, rng, wobble=0.02)
     for k in range(cfg["limbs"]):
         ang = 2 * math.pi * (k + rng.uniform(-0.2, 0.2)) / cfg["limbs"]
@@ -389,13 +396,16 @@ def _rack(m, cfg, rng):
     S = np.linspace(s0, s1, ns + 1)
     T = np.linspace(-1, 1, nt + 1)
     tw = nc["color"]
+    m.mat = "twine"
     for t in T:
         _add(m, props.tube([P(s, t) for s in S], nc["twine"], 3), np.eye(3), 0, tw, smooth=False)
     for s in S:
         _add(m, props.tube([P(s, t) for t in T], nc["twine"], 3), np.eye(3), 0, tw, smooth=False)
     # Floats on one foot rope, sinkers on the other.
+    m.mat = "wood"
     for s in np.arange(s0 + 0.1, s1, nc["float_step"]):
         _prism(m, P(s, -1) - u * 0.03, P(s, -1) + u * 0.03, 0.022, 8, nc["float_color"], rng)
+    m.mat = "basalt"
     for s in np.arange(s0 + 0.08, s1, nc["sinker_step"]):
         _prism(m, P(s, 1) - Z * 0.01, P(s, 1) - Z * 0.045, 0.016, 7, nc["sinker_color"], rng)
     # Fish in pairs, tied tail to tail over the pole.
@@ -406,9 +416,11 @@ def _rack(m, cfg, rng):
             Lf = fm[0][:, 2].max()
             M = np.column_stack([u, v, Z]) @ _rotz(rng.uniform(-0.3, 0.3))
             base = c + u * s + v * side * 0.035 + Z * (top - 0.04 - Lf)
+            m.mat = "fish"
             _add(m, fm, M, base, _shade(fc["color"], 0.12, rng))
         path = [c + u * s - v * 0.035 + Z * (top - 0.04), c + u * s + Z * (top + 0.003),
                 c + u * s + v * 0.035 + Z * (top - 0.04)]
+        m.mat = "twine"
         _add(m, props.tube(path, 0.003, 4), np.eye(3), 0, nc["color"], smooth=False)
 
 
@@ -470,6 +482,7 @@ def build_courtyards(params, walls, collection, seed):
 
     # Ground: earth surface, then cobbles.
     em = _Mesh()
+    em.mat = "earth"
     ec = dict(cc["earth"], _rng=rng)
     ew = _wave(rng, n=4, lo=0.8, hi=3.0)
     for poly in courts.values():
@@ -490,6 +503,7 @@ def build_courtyards(params, walls, collection, seed):
             stone, peg = props.rotary_quern(qc, rng)
             sm.add(stone, M, t, 1.0)
             pm = _Mesh()
+            pm.mat = "wood"
             _add(pm, peg, M, t, cc["wood"])
             pm.to_object(f"quern_peg_{len(counts)}", collection)
         else:
@@ -508,14 +522,17 @@ def build_courtyards(params, walls, collection, seed):
 
     # Oven and ash.
     m = _Mesh()
+    m.mat = "clay_oven"
     _oven(m, ov, rng)
     m.to_object("oven", collection)
     m = _Mesh()
+    m.mat = "ash"
     _ash(m, dict(ov, _earth_z=cc["earth"]["z"]), rng)
     m.to_object("oven_ash", collection)
 
     # Pottery.
     m = _Mesh()
+    m.mat = "terracotta"
     for j in cc["jars"]:
         pc = cc["pottery"][j["kind"]]
         vf = props.storage_jar(pc, rng) if j["kind"] == "storage" else props.cooking_pot(pc, rng)
@@ -533,6 +550,7 @@ def build_courtyards(params, walls, collection, seed):
                      ("drying_rack", lambda m: _rack(m, cc["rack"], rng)),
                      ("pen_gate", lambda m: _gate(m, cc["pen"]["gate"], rng))):
         m = _Mesh()
+        m.mat = "wood"
         fn(m)
         m.to_object(name, collection)
     return counts

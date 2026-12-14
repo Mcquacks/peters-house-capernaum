@@ -257,9 +257,10 @@ def _preview_material(name, rough, bump=None):
     return mat
 
 
-def setup_eevee_preview(scene, cfg):
+def setup_eevee_preview(scene, cfg, keep_materials=False):
     """Eevee with one sun, a plain sky colour and matte preview materials:
-    enough to judge shapes, without the plastic look of Workbench."""
+    enough to judge shapes, without the plastic look of Workbench.
+    keep_materials=True (stage 6 on): light only, keep the real materials."""
     import numpy as np
     from .walls import set_point_colors
     scene.render.engine = _engine_id("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE")
@@ -282,6 +283,8 @@ def setup_eevee_preview(scene, cfg):
     sun.rotation_euler = [math.radians(a) for a in cfg["sun_rotation_deg"]]
     scene.collection.objects.link(sun)
 
+    if keep_materials:
+        return
     stone = _preview_material("preview_stone", cfg["stone_roughness"], cfg["stone_bump"])
     plain = _preview_material("preview_plain", cfg["plain_roughness"])
     for obj in scene.objects:
@@ -302,6 +305,64 @@ def render_view(scene, cam, resolution, path, shadows, flat=False):
     scene.render.resolution_x, scene.render.resolution_y = resolution
     scene.render.resolution_percentage = 100
     scene.display.shading.show_shadows = shadows
+    scene.render.filepath = path
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    bpy.ops.render.render(write_still=True)
+    print(f"[render] wrote {path}")
+
+
+def swatch_sheet(scene, cfg, entries, path):
+    """Material swatch sheet: for each material a flat square showing its
+    baked maps and, beside it, a sphere with the live procedural material.
+    entries = [(label, tile_material, sphere_material)]."""
+    cols = cfg["columns"]
+    cw, ch = cfg["cell"]
+    rows = math.ceil(len(entries) / cols)
+    W, H = cols * cw, rows * ch
+    ink = bpy.data.materials.new("swatch_ink")
+    ink.diffuse_color = (0.02, 0.02, 0.02, 1.0)
+    if hasattr(ink, "use_nodes") and not ink.use_nodes:
+        ink.use_nodes = True
+    bsdf = next(n for n in ink.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Base Color"].default_value = (0.02, 0.02, 0.02, 1.0)
+    floor = bpy.data.materials.new("swatch_floor")
+    if hasattr(floor, "use_nodes") and not floor.use_nodes:
+        floor.use_nodes = True
+    fb = next(n for n in floor.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    fb.inputs["Base Color"].default_value = (*cfg["ground_color"], 1.0)
+    fb.inputs["Roughness"].default_value = 1.0
+
+    bpy.ops.mesh.primitive_plane_add(size=1.0, location=(W / 2, -H / 2, -0.002))
+    g = bpy.context.active_object
+    g.scale = (W + 2, H + 2, 1)
+    g.data.materials.append(floor)
+    t = cfg["tile"]
+    for i, (label, tmat, smat) in enumerate(entries):
+        cx, cy = (i % cols) * cw + 0.3, -(i // cols) * ch - 0.3
+        bpy.ops.mesh.primitive_plane_add(size=t, location=(cx + t / 2, cy - t / 2, 0))
+        bpy.context.active_object.data.materials.append(tmat)
+        r = cfg["sphere_radius"]
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=r, segments=48, ring_count=24,
+                                             location=(cx + t + 0.12 + r, cy - t / 2, r))
+        sp = bpy.context.active_object
+        bpy.ops.object.shade_smooth()
+        sp.data.materials.append(smat)
+        txt = add_text(label, cx + t / 2 + 0.3, cy - t - 0.22, 0.001, cfg["label_size"],
+                       scene.collection, name=f"swatch_label_{label}")
+        txt.data.materials.append(ink)
+
+    cam = _camera(scene, "cam_swatch")
+    cam.data.type = "ORTHO"
+    tilt = math.radians(cfg["camera_tilt_deg"])
+    cam.rotation_euler = (tilt, 0, 0)
+    cy = -H / 2 - 0.15
+    cam.location = (W / 2, cy - 30 * math.sin(tilt), 30 * math.cos(tilt))
+    rx, ry = cfg["resolution"]
+    cam.data.ortho_scale = max(W + 0.3, (H * math.cos(tilt) + 0.6) * rx / ry)
+    cam.data.clip_end = 100
+    scene.camera = cam
+    scene.render.resolution_x, scene.render.resolution_y = rx, ry
+    scene.render.resolution_percentage = 100
     scene.render.filepath = path
     os.makedirs(os.path.dirname(path), exist_ok=True)
     bpy.ops.render.render(write_still=True)

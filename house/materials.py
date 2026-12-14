@@ -1,0 +1,482 @@
+"""Stage 6: procedural materials (no image textures), dirt and soot, and
+baking each material to tileable 2048 px texture maps for export.
+
+Each material is one recipe from params.json -> materials, built from a
+few layers, all procedural noise or Voronoi:
+
+    base     two colours blended by a noise field (mottling)
+    patches  low-frequency blotches of another colour (fire clouds, stains)
+    pits     round holes in some Voronoi cells (basalt vesicles)
+    cracks   Voronoi cell edges, warped (drying cracks in mud)
+    specks   small dots of another colour (grit in clay, charcoal in ash)
+    fibre    a fine bump (cloth, wood, bark)
+
+The same recipe is built in one of three modes:
+
+    scene   texture space = world position. Each mesh's own vertex colours
+            (from stages 2-5) become a brightness factor, so stone-to-stone
+            and pot-to-pot variation survives. Dirt and soot are added on top.
+    plain   world position, no per-vertex variation, no dirt (swatch spheres)
+    tile    texture space = a flat torus over the bake plane's UVs, so the
+            baked maps repeat with no seam (see _coords)
+
+All texture nodes are 4D, which is what makes the torus mapping possible.
+Every random offset comes from --seed.
+"""
+
+import math
+import os
+import random
+
+import bpy
+import numpy as np
+
+
+# ------------------------------------------------------------ node helpers
+
+class _NB:
+    """A small builder over one material's node tree. Methods take either a
+    socket or a plain number / colour, and return output sockets."""
+
+    def __init__(self, mat, rng):
+        self.nt = mat.node_tree
+        self.nt.nodes.clear()
+        self.rng = rng
+        self.x = 0
+
+    def node(self, kind, **props):
+        n = self.nt.nodes.new(kind)
+        n.location = (self.x, 0)
+        self.x += 40
+        for k, v in props.items():
+            setattr(n, k, v)
+        return n
+
+    def _set(self, sock, v):
+        if isinstance(v, bpy.types.NodeSocket):
+            self.nt.links.new(v, sock)
+        elif isinstance(v, (list, tuple)) and len(v) == 3 and sock.type == "RGBA":
+            sock.default_value = (*v, 1.0)
+        else:
+            sock.default_value = v
+
+    @staticmethod
+    def _sock(socks, ident):
+        return next(s for s in socks if s.identifier == ident)
+
+    def math(self, op, a, b=0.0, clamp=False):
+        n = self.node("ShaderNodeMath", operation=op, use_clamp=clamp)
+        self._set(n.inputs[0], a)
+        self._set(n.inputs[1], b)
+        return n.outputs[0]
+
+    def smooth(self, v, lo, hi):
+        """0 below lo, 1 above hi, smooth in between (lo > hi flips it)."""
+        n = self.node("ShaderNodeMapRange", interpolation_type="SMOOTHSTEP", clamp=True)
+        self._set(n.inputs[0], v)
+        n.inputs[1].default_value = lo
+        n.inputs[2].default_value = hi
+        n.inputs[3].default_value = 0.0
+        n.inputs[4].default_value = 1.0
+        return n.outputs[0]
+
+    def mix(self, fac, a, b):
+        n = self.node("ShaderNodeMix", data_type="RGBA", clamp_factor=True)
+        self._set(self._sock(n.inputs, "Factor_Float"), fac)
+        self._set(self._sock(n.inputs, "A_Color"), a)
+        self._set(self._sock(n.inputs, "B_Color"), b)
+        return self._sock(n.outputs, "Result_Color")
+
+    def mixf(self, fac, a, b):
+        n = self.node("ShaderNodeMix", data_type="FLOAT", clamp_factor=True)
+        self._set(self._sock(n.inputs, "Factor_Float"), fac)
+        self._set(self._sock(n.inputs, "A_Float"), a)
+        self._set(self._sock(n.inputs, "B_Float"), b)
+        return self._sock(n.outputs, "Result_Float")
+
+    def scale_col(self, col, f):
+        n = self.node("ShaderNodeVectorMath", operation="SCALE")
+        self._set(n.inputs[0], col)
+        self._set(self._sock(n.inputs, "Scale"), f)
+        return n.outputs[0]
+
+    def vadd(self, a, b):
+        n = self.node("ShaderNodeVectorMath", operation="ADD")
+        self._set(n.inputs[0], a)
+        self._set(n.inputs[1], b)
+        return n.outputs[0]
+
+    def vmul(self, a, b):
+        n = self.node("ShaderNodeVectorMath", operation="MULTIPLY")
+        self._set(n.inputs[0], a)
+        self._set(n.inputs[1], b)
+        return n.outputs[0]
+
+    def _w(self, w):
+        """A fresh W offset per texture, so layers don't line up."""
+        return self.math("ADD", w, self.rng.uniform(-100.0, 100.0))
+
+    def noise(self, vec, w, scale, detail=2.0, rough=0.5, distortion=0.0, color=False):
+        n = self.node("ShaderNodeTexNoise", noise_dimensions="4D")
+        self._set(n.inputs["Vector"], vec)
+        self._set(n.inputs["W"], self._w(w))
+        n.inputs["Scale"].default_value = scale
+        n.inputs["Detail"].default_value = detail
+        n.inputs["Roughness"].default_value = rough
+        n.inputs["Distortion"].default_value = distortion
+        return n.outputs["Color" if color else "Fac"]
+
+    def voronoi(self, vec, w, scale, feature="F1"):
+        n = self.node("ShaderNodeTexVoronoi", voronoi_dimensions="4D", feature=feature)
+        self._set(n.inputs["Vector"], vec)
+        self._set(n.inputs["W"], self._w(w))
+        n.inputs["Scale"].default_value = scale
+        # Distance-to-edge has no cell colour output.
+        return n.outputs["Distance"], (n.outputs["Color"] if feature == "F1" else None)
+
+    def red(self, col):
+        n = self.node("ShaderNodeSeparateColor")
+        self._set(n.inputs[0], col)
+        return n.outputs[0]
+
+    def xyz(self, vec):
+        n = self.node("ShaderNodeSeparateXYZ")
+        self._set(n.inputs[0], vec)
+        return n.outputs
+
+
+# ------------------------------------------------------------ coordinates
+
+def _coords(nb, mode, tile):
+    """(vector, w) texture space. Scene and plain: world position, w = 0.
+    Tile: the bake plane's UV square wrapped onto a flat torus in 4D,
+        (R cos a, R sin a, R cos b, R sin b),  a = 2 pi u,  b = 2 pi v,
+    with R = tile / 2 pi. The torus is flat, so distances along the plane
+    are kept and the textures look the same as in the scene, but every
+    texture repeats exactly once across the tile."""
+    if mode != "tile":
+        return nb.node("ShaderNodeNewGeometry").outputs["Position"], 0.0
+    uv = nb.xyz(nb.node("ShaderNodeTexCoord").outputs["UV"])
+    R = tile / (2 * math.pi)
+    a = nb.math("MULTIPLY", uv[0], 2 * math.pi)
+    b = nb.math("MULTIPLY", uv[1], 2 * math.pi)
+    comb = nb.node("ShaderNodeCombineXYZ")
+    nb._set(comb.inputs[0], nb.math("MULTIPLY", nb.math("COSINE", a), R))
+    nb._set(comb.inputs[1], nb.math("MULTIPLY", nb.math("SINE", a), R))
+    nb._set(comb.inputs[2], nb.math("MULTIPLY", nb.math("COSINE", b), R))
+    return comb.outputs[0], nb.math("MULTIPLY", nb.math("SINE", b), R)
+
+
+# ------------------------------------------------------------ recipes
+
+def _recipe(nb, r, vec, w):
+    """Colour, roughness and height sockets for one recipe (any mode)."""
+    if "warp" in r:                    # bend the space a little: less regular cells
+        s, amt = r["warp"]
+        off = nb.noise(vec, w, s, 2.0, color=True)
+        vec = nb.vadd(vec, nb.vmul(nb.vadd(off, (-0.5, -0.5, -0.5)), (amt, amt, amt)))
+    b = r["base"]
+    t = nb.noise(vec, w, b["scale"], b.get("detail", 4.0), b.get("rough", 0.55), b.get("distortion", 0.0))
+    col = nb.mix(nb.smooth(t, *b.get("range", [0.35, 0.65])), b["colors"][0], b["colors"][1])
+    rough = r["rough"]
+    height = nb.math("MULTIPLY", t, b.get("height", 0.3))
+
+    for p in r.get("patches", []):
+        m = nb.smooth(nb.noise(vec, w, p["scale"], 3.0, 0.5), p["threshold"] - p["soft"], p["threshold"] + p["soft"])
+        m = nb.math("MULTIPLY", m, p["amount"])
+        col = nb.mix(m, col, p["color"])
+        height = nb.math("ADD", height, nb.math("MULTIPLY", m, p.get("height", 0.0)))
+        if "rough" in p:
+            rough = nb.mixf(m, rough, p["rough"])
+
+    for kind in ("pits", "specks"):
+        for p in r.get(kind, []):
+            d, c = nb.voronoi(vec, w, p["scale"])
+            keep = nb.math("LESS_THAN", nb.red(c), p["share"])
+            m = nb.math("MULTIPLY", nb.smooth(d, p["radius"], p["radius"] * 0.55), keep)
+            col = nb.mix(nb.math("MULTIPLY", m, p.get("amount", 1.0)), col, p["color"])
+            sign = -1.0 if kind == "pits" else 1.0
+            height = nb.math("ADD", height, nb.math("MULTIPLY", m, sign * p.get("depth", 0.5)))
+            if "rough" in p:
+                rough = nb.mixf(m, rough, p["rough"])
+
+    for k in r.get("cracks", []):
+        e, _ = nb.voronoi(vec, w, k["scale"], "DISTANCE_TO_EDGE")
+        m = nb.smooth(e, k["width"], 0.0)
+        # Cracks come and go along their length.
+        m = nb.math("MULTIPLY", m, nb.smooth(nb.noise(vec, w, k["scale"] * 0.7, 2.0), 0.35, 0.6))
+        m = nb.math("MULTIPLY", m, k["amount"])
+        col = nb.mix(m, col, k["color"])
+        height = nb.math("SUBTRACT", height, nb.math("MULTIPLY", m, k.get("depth", 1.0)))
+
+    if "fibre" in r:
+        s, amt = r["fibre"]
+        height = nb.math("ADD", height, nb.math("MULTIPLY", nb.noise(vec, w, s, 3.0, 0.6), amt))
+    return col, rough, height
+
+
+def _var(nb):
+    """Brightness from the mesh's own vertex colours (see _write_var)."""
+    return nb.node("ShaderNodeAttribute", attribute_name="var").outputs["Fac"]
+
+
+def _grime(nb, g, col, rough, vec, w):
+    """Soot round the oven and splashed dirt at the foot of walls.
+    Scene mode only: both depend on where the surface is in the house."""
+    pos = nb.xyz(nb.node("ShaderNodeNewGeometry").outputs["Position"])
+    nz = nb.xyz(nb.node("ShaderNodeNewGeometry").outputs["Normal"])[2]
+    ox, oy = g["oven_at"]
+    dx = nb.math("SUBTRACT", pos[0], ox)
+    dy = nb.math("SUBTRACT", pos[1], oy)
+    d = nb.math("SQRT", nb.math("ADD", nb.math("MULTIPLY", dx, dx), nb.math("MULTIPLY", dy, dy)))
+    # A plume that widens as it rises and fades out by soot_height.
+    reach = nb.math("ADD", g["soot_radius"], nb.math("MULTIPLY", pos[2], g["soot_spread"]))
+    m = nb.math("SUBTRACT", 1.0, nb.math("DIVIDE", d, reach), clamp=True)
+    m = nb.math("MULTIPLY", m, nb.math("SUBTRACT", 1.0, nb.math("DIVIDE", pos[2], g["soot_height"]), clamp=True))
+    # Patchy, but never fully clean inside the plume.
+    m = nb.math("MULTIPLY", m, nb.math("ADD", 0.55, nb.math("MULTIPLY", nb.smooth(nb.noise(vec, w, 3.0, 3.0), 0.3, 0.7), 0.45)))
+    m = nb.math("MULTIPLY", m, g["soot_strength"])
+    col = nb.mix(m, col, g["soot_color"])
+    rough = nb.mixf(m, rough, 1.0)
+    # Dirt: on steep faces only, strongest at the ground, patchy.
+    up = nb.math("SUBTRACT", 1.0, nb.math("ABSOLUTE", nz))
+    low = nb.math("SUBTRACT", 1.0, nb.math("DIVIDE", pos[2], g["dirt_height"]), clamp=True)
+    m = nb.math("MULTIPLY", nb.math("MULTIPLY", up, low), nb.smooth(nb.noise(vec, w, 6.0, 3.0), 0.3, 0.75))
+    m = nb.math("MULTIPLY", m, g["dirt_strength"])
+    col = nb.mix(m, col, g["dirt_color"])
+    return col, rough
+
+
+def _wear(nb, wr, mode, col, rough, height):
+    """Thresholds: tops polished smooth by feet, pits filled with dust.
+    In the scene only upward faces wear; a baked tile is all worn top."""
+    if mode == "tile":
+        m = wr["amount"]
+    else:
+        nz = nb.xyz(nb.node("ShaderNodeNewGeometry").outputs["Normal"])[2]
+        m = nb.math("MULTIPLY", nb.smooth(nz, *wr["normal_z"]), wr["amount"])
+    col = nb.mix(m, col, wr["color"])
+    rough = nb.mixf(m, rough, wr["rough"])
+    height = nb.math("MULTIPLY", height, nb.math("SUBTRACT", 1.0, nb.math("MULTIPLY", m, wr["flatten"])))
+    return col, rough, height
+
+
+def _top_soot(nb, ts, mode, col, rough, vec, w):
+    """The oven: blackened toward its top hole (scene mode: by height)."""
+    if mode == "tile":
+        return col, rough
+    z = nb.xyz(nb.node("ShaderNodeNewGeometry").outputs["Position"])[2]
+    m = nb.math("MULTIPLY", nb.smooth(z, *ts["z"]), nb.smooth(nb.noise(vec, w, 5.0, 3.0), 0.2, 0.6))
+    m = nb.math("MULTIPLY", m, ts["amount"])
+    return nb.mix(m, col, ts["color"]), nb.mixf(m, rough, 1.0)
+
+
+def build_material(mat, name, cfg, mode, seed):
+    """(Re)build one material's nodes from its recipe."""
+    if hasattr(mat, "use_nodes") and not mat.use_nodes:
+        mat.use_nodes = True
+    r = cfg["recipes"][name]
+    nb = _NB(mat, random.Random(f"{seed}:mat:{name}"))
+    vec, w = _coords(nb, mode, r.get("tile", cfg["bake"]["tile"]))
+    col, rough, height = _recipe(nb, r, vec, w)
+    if "wear" in r:
+        col, rough, height = _wear(nb, r["wear"], mode, col, rough, height)
+    if "top_soot" in r:
+        col, rough = _top_soot(nb, r["top_soot"], mode, col, rough, vec, w)
+    if mode == "scene":
+        col = nb.scale_col(col, nb.math("MINIMUM", nb.math("MAXIMUM", _var(nb), 0.55), 1.6))
+        col, rough = _grime(nb, cfg["grime"], col, rough, vec, w)
+
+    bump = nb.node("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 1.0
+    bump.inputs["Distance"].default_value = r["bump"]
+    nb._set(bump.inputs["Height"], height)
+    bsdf = nb.node("ShaderNodeBsdfPrincipled")
+    nb._set(bsdf.inputs["Base Color"], col)
+    nb._set(bsdf.inputs["Roughness"], rough)
+    nb._set(bsdf.inputs["Normal"], bump.outputs["Normal"])
+    for k, v in r.get("bsdf", {}).items():
+        bsdf.inputs[k].default_value = v
+    out = nb.node("ShaderNodeOutputMaterial")
+    nb.nt.links.new(bsdf.outputs[0], out.inputs["Surface"])
+    mat["recipe"] = name
+    return mat
+
+
+# ------------------------------------------------------------ scene assignment
+
+def _write_var(mesh):
+    """Point attribute 'var': each vertex's vertex-colour brightness divided
+    by the median brightness of its material slot, so a recipe's colours
+    stay as set in params while the variation from stages 2-5 is kept."""
+    n = len(mesh.vertices)
+    var = np.ones(n, np.float32)
+    col = mesh.color_attributes.get("Col")
+    if col is not None and col.domain == "POINT" and n:
+        rgba = np.empty(n * 4, np.float32)
+        col.data.foreach_get("color", rgba)
+        rgba = rgba.reshape(-1, 4)
+        lum = rgba[:, :3] @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+        P = len(mesh.polygons)
+        mi = np.empty(P, np.int32)
+        mesh.polygons.foreach_get("material_index", mi)
+        tot = np.empty(P, np.int32)
+        mesh.polygons.foreach_get("loop_total", tot)
+        lv = np.empty(len(mesh.loops), np.int32)
+        mesh.loops.foreach_get("vertex_index", lv)
+        slot_of_vert = np.zeros(n, np.int32)
+        slot_of_vert[lv] = np.repeat(mi, tot)
+        for s in np.unique(slot_of_vert):
+            sel = slot_of_vert == s
+            med = float(np.median(lum[sel]))
+            if med > 1e-6:
+                var[sel] = lum[sel] / med
+    a = mesh.attributes.get("var") or mesh.attributes.new("var", "FLOAT", "POINT")
+    a.data.foreach_set("value", var)
+
+
+def _by_name(name, cfg):
+    """Material for an object that has no tagged slots, from its name."""
+    for prefix, mat in cfg["by_name"]:
+        if name.startswith(prefix):
+            return mat
+    return None
+
+
+def apply_scene(scene, params, seed):
+    """Build every scene material and put it on every mesh. Objects whose
+    parts were tagged while building (roofs, openings, courtyard) already
+    have empty slots named mat_<recipe>; the rest are matched by name."""
+    cfg = params["materials"]
+    cfg["grime"]["oven_at"] = params["court"]["oven"]["at"]   # soot centres on the oven
+    for name in cfg["recipes"]:
+        mat = bpy.data.materials.get(f"mat_{name}") or bpy.data.materials.new(f"mat_{name}")
+        build_material(mat, name, cfg, "scene", seed)
+    missing = []
+    for obj in scene.objects:
+        if obj.type != "MESH":
+            continue
+        if not obj.data.materials:
+            m = _by_name(obj.name, cfg)
+            if m is None:
+                missing.append(obj.name)
+                continue
+            obj.data.materials.append(bpy.data.materials[f"mat_{m}"])
+        _write_var(obj.data)
+    if missing:
+        print(f"[materials] no material for: {missing}")
+    return missing
+
+
+# ------------------------------------------------------------ baking
+
+def _gpu(scene):
+    """Use a GPU for Cycles if this machine has one; else the CPU."""
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("OPTIX", "CUDA", "HIP", "ONEAPI", "METAL"):
+        try:
+            prefs.compute_device_type = kind
+            prefs.get_devices()
+            devs = [d for d in prefs.devices if d.type == kind]
+            if devs:
+                for d in prefs.devices:
+                    d.use = d.type == kind
+                scene.cycles.device = "GPU"
+                return kind
+        except TypeError:
+            continue
+    scene.cycles.device = "CPU"
+    return "CPU"
+
+
+def _bake_plane(scene):
+    bpy.ops.mesh.primitive_plane_add(size=1.0)
+    plane = bpy.context.active_object
+    plane.name = "bake_plane"
+    return plane
+
+
+# Map name, Cycles bake type, colour space.
+_MAPS = [("BaseColor", "DIFFUSE", "sRGB"), ("Roughness", "ROUGHNESS", "Non-Color"),
+         ("Normal", "NORMAL", "Non-Color")]
+
+
+def bake_all(params, outdir, seed):
+    """Bake every recipe in tile mode to <outdir>/<recipe>_<Map>.png.
+    Run in an empty scene (only the bake plane), so Cycles has nothing
+    else to load. Normal maps are DirectX style (green down), as Unreal
+    expects. Returns {recipe: {map: path}}."""
+    cfg = params["materials"]
+    bc = cfg["bake"]
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    device = _gpu(scene)
+    scene.cycles.samples = bc["samples"]
+    scene.render.bake.margin = 0
+    scene.render.bake.use_clear = True
+    scene.render.bake.normal_space = "TANGENT"
+    scene.render.bake.normal_g = "NEG_Y"
+    plane = _bake_plane(scene)
+    os.makedirs(outdir, exist_ok=True)
+    out = {}
+    for name in cfg["recipes"]:
+        mat = build_material(bpy.data.materials.new(f"bake_{name}"), name, cfg, "tile", seed)
+        plane.data.materials.clear()
+        plane.data.materials.append(mat)
+        out[name] = {}
+        for label, kind, space in _MAPS:
+            img = bpy.data.images.new(f"{name}_{label}", bc["size"], bc["size"], alpha=False,
+                                      float_buffer=False)
+            img.colorspace_settings.name = space
+            node = mat.node_tree.nodes.new("ShaderNodeTexImage")
+            node.image = img
+            mat.node_tree.nodes.active = node
+            kw = {"pass_filter": {"COLOR"}} if kind == "DIFFUSE" else {}
+            bpy.ops.object.bake(type=kind, **kw)
+            path = os.path.join(outdir, f"{name}_{label}.png")
+            img.filepath_raw = path
+            img.file_format = "PNG"
+            img.save()
+            mat.node_tree.nodes.remove(node)
+            out[name][label] = path
+        print(f"[bake] {name} ({device})")
+    bpy.data.objects.remove(plane)
+    return out
+
+
+def baked_material(name, maps):
+    """A material that shows the baked maps (for the swatch sheet), so the
+    sheet checks the bake itself. The DirectX normal map's green is flipped
+    back for Blender."""
+    mat = bpy.data.materials.new(f"baked_{name}")
+    if hasattr(mat, "use_nodes") and not mat.use_nodes:
+        mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    L = nt.links.new
+
+    def tex(label, space):
+        n = nt.nodes.new("ShaderNodeTexImage")
+        n.image = bpy.data.images.load(maps[label], check_existing=True)
+        n.image.colorspace_settings.name = space
+        return n
+
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    L(tex("BaseColor", "sRGB").outputs["Color"], bsdf.inputs["Base Color"])
+    L(tex("Roughness", "Non-Color").outputs["Color"], bsdf.inputs["Roughness"])
+    sep = nt.nodes.new("ShaderNodeSeparateColor")
+    L(tex("Normal", "Non-Color").outputs["Color"], sep.inputs[0])
+    inv = nt.nodes.new("ShaderNodeMath")
+    inv.operation = "SUBTRACT"
+    inv.inputs[0].default_value = 1.0
+    L(sep.outputs[1], inv.inputs[1])
+    comb = nt.nodes.new("ShaderNodeCombineColor")
+    L(sep.outputs[0], comb.inputs[0])
+    L(inv.outputs[0], comb.inputs[1])
+    L(sep.outputs[2], comb.inputs[2])
+    nmap = nt.nodes.new("ShaderNodeNormalMap")
+    L(comb.outputs[0], nmap.inputs["Color"])
+    L(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    L(bsdf.outputs[0], out.inputs["Surface"])
+    return mat

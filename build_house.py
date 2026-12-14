@@ -19,10 +19,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from house import courtyard, layout, openings, render, roofs, stairs, walls  # noqa: E402
+from house import courtyard, layout, materials, openings, render, roofs, stairs, walls  # noqa: E402
 
-MAX_STAGE = 5   # stages implemented so far
+MAX_STAGE = 6   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
+TEX = os.path.join(ROOT, "textures")
 
 
 def parse_args():
@@ -31,6 +32,8 @@ def parse_args():
     p.add_argument("--stage", type=int, default=1)
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--no-render", action="store_true")
+    p.add_argument("--no-bake", action="store_true",
+                   help="stage 6+: skip baking, reuse texture maps already in textures/")
     return p.parse_args(argv)
 
 
@@ -216,6 +219,54 @@ def render_stage5(params, scene):
 STAGE5_SHOW = STAGE4_SHOW | {"courtyard"}
 
 
+# ----------------------------------------------------------------- stage 6
+
+def _maps_on_disk(params):
+    """{recipe: {map: path}} for maps already baked into textures/."""
+    out = {}
+    for name in params["materials"]["recipes"]:
+        m = {lab: os.path.join(TEX, f"{name}_{lab}.png") for lab, _, _ in materials._MAPS}
+        if all(os.path.exists(p) for p in m.values()):
+            out[name] = m
+    return out
+
+
+def bake_stage6(params, seed, swatch):
+    """Bake every material to tileable maps in an otherwise empty scene,
+    then (unless --no-render) render the swatch sheet there."""
+    scene = reset_scene()
+    maps = materials.bake_all(params, TEX, seed)
+    if swatch:
+        render_swatches(params, scene, maps, seed)
+
+
+def render_swatches(params, scene, maps, seed):
+    cfg = params["materials"]
+    render.setup_eevee_preview(scene, params["render"]["preview"], keep_materials=True)
+    entries = []
+    for name in cfg["recipes"]:
+        tile = (materials.baked_material(name, maps[name]) if name in maps else
+                materials.build_material(bpy.data.materials.new(f"tile_{name}"), name, cfg, "tile", seed))
+        sphere = materials.build_material(bpy.data.materials.new(f"plain_{name}"), name, cfg, "plain", seed)
+        entries.append((name.replace("_", " "), tile, sphere))
+    render.swatch_sheet(scene, params["render"]["stage6"]["swatch"], entries,
+                        os.path.join(OUT, "stage6_swatches.png"))
+
+
+def build_stage6(params, scene, seed):
+    missing = materials.apply_scene(scene, params, seed)
+    print(f"[stage6] {len(params['materials']['recipes'])} materials; unassigned: {missing}")
+
+
+def render_stage6(params, scene):
+    """The stage 5 eye-level views again, now with materials."""
+    render.setup_eevee_preview(scene, params["render"]["preview"], keep_materials=True)
+    show_only(scene, STAGE5_SHOW)
+    for name, c in params["render"]["stage5"].items():
+        render.render_view(scene, render.look_camera(scene, f"cam_{name}", c), c["resolution"],
+                           os.path.join(OUT, f"stage6_{name}.png"), shadows=True)
+
+
 def main():
     args = parse_args()
     if not 1 <= args.stage <= MAX_STAGE:
@@ -223,6 +274,8 @@ def main():
     rng = random.Random(args.seed)   # every random choice in the build comes from here
 
     params = layout.load_params(ROOT)
+    if args.stage >= 6 and not args.no_bake:
+        bake_stage6(params, args.seed, swatch=not args.no_render)
     scene = reset_scene()
     segs = build_stage1(params, scene)
     if args.stage >= 2:
@@ -233,6 +286,8 @@ def main():
         build_stage4(params, scene, segs, args.seed)
     if args.stage >= 5:
         build_stage5(params, scene, segs, args.seed)
+    if args.stage >= 6:
+        build_stage6(params, scene, args.seed)
 
     if not args.no_render:
         if args.stage == 1:
@@ -243,8 +298,10 @@ def main():
             render_stage3(params, scene, roof_objs, args.seed)
         elif args.stage == 4:
             render_stage4(params, scene)
-        else:
+        elif args.stage == 5:
             render_stage5(params, scene)
+        else:
+            render_stage6(params, scene)
     # The saved file shows the newest geometry: high-detail walls once they exist.
     show_only(scene, STAGE5_SHOW if args.stage >= 5 else STAGE4_SHOW if args.stage >= 4 else
               {"site", "walls_stone", "roofs", "stairs"} if args.stage >= 3 else
