@@ -128,27 +128,32 @@ Both rest 20–28 cm on the stonework at each side, and the courses break at the
 - *Beams:* the log beams rest on the wall tops (2.8 m) instead of being set into sockets, so the stone walls stay as built. Their tops are levelled, as if shimmed with mud. A thinner log sits a little higher on its bed.
 - *Beam ends:* at an outside wall each beam end shows 4–10 cm past the face, which is how the spec's "ends visible in the wall tops" reads. Over a shared wall the ends stop just short of the centreline.
 - *Mud:* the mud layer covers the whole roof out to the outer wall faces and beds down onto the wall tops around the beam ends. That makes a mud band about 0.5 m deep above the stonework.
-- *Heights:* wall top 2.8 m, beam tops 3.0 m, reeds 3.03 m, rolled mud top 3.28 m, parapet top about 3.9 m.
+- *Heights:* wall top 2.8 m, beam tops 3.0 m, reeds 3.03 m, rolled mud top 3.28 m at the parapets and up to 3.34 m in the middle (D39), parapet top about 3.9 m.
 - *Logs:* 15–20 cm thick, 0.5–0.7 m apart, rough and slightly bent, spanning each room's short direction.
 
 **D38. Reeds, not branches.** The spec allows either. One layer of reeds 2–3.4 cm thick is laid side by side across the beams, with the ends tucked into the wall tops. Reeds grew on the lake shore, so they were the obvious local material.
 
-**D39. Mud layer.** It is 25 cm thick (the spec allows 0.2–0.3 m). It sags up to 4 cm toward the middle of each room and has a small hand-rolled unevenness. The spec's "cracking" is left to the Stage 6 mud material as a texture. Shallow cracks would only be visible as shading, and real cut geometry would make the roof meshes much heavier for Unreal.
+**D39. Mud layer and crown.** The mud is 25 cm thick at the parapets (the spec allows 0.2–0.3 m).
+- *Crown:* the roof is very slightly higher in the middle, so rain runs off to the spouts: the mud thickens to about 31 cm at the middle of the wider rooms, a rise of 6 cm over about 3 m. The beams stay level; the fall is built up in the mud, as rolled roofs were. It is not a pitched roof. The rise is measured from the parapets of the whole house, so roofs that meet over a shared wall stay level with each other there. It is also smoothed, so the middle rounds over instead of forming a ridge.
+- *Sag:* the spec's slight sagging is a soft, uneven dip and swell of about ±1 cm inside each room, with a small hand-rolled roughness on top. It no longer sags toward the middle, since that would hold water against the crown.
+- *Cracking:* the spec's "cracking" is left to the Stage 6 mud material as a texture. Shallow cracks would only be visible as shading, and real cut geometry would make the roof meshes much heavier for Unreal.
 
 **D40. Parapets and spouts.** The parapets are packed mud, not basalt, because it is the plainer of the two options the spec allows and it is the same material as the roof. Sizes and placement:
 - *Parapet:* 0.6 m high and 0.35 m thick on every roof edge that does not meet another roof, with a slightly wandering top.
-- *Spouts:* each roof has one spout on its longest outside edge. It is an open basalt channel through a gap at the parapet's foot and sticks out 35 cm past the wall face. No drainage slope is modelled; the sag is the only fall.
+- *Spouts:* each roof has a few spouts, 28 in all: three on most roofs, two on the north middle room, W3a and SE room N, and one on W2, which has only one outside edge clear of its door. Each outside edge at least 2 m long gets one per 4.5 m of length, longest edges first, up to three a roof. A spout keeps 0.7 m from a parapet corner and never sits above a doorway, so it doesn't drip on people going in. Each is an open channel through a gap at the parapet's foot and sticks out 35 cm past the wall face. About 40% are fired clay, the rest basalt, since the spec allows either. A room in `params.json` can list its own `spouts` to override the placement.
 - *Stage 5:* it adds the stone steps to a roof and will cut a parapet gap where they arrive.
 
 **D41. Roof roller.** It is a basalt cylinder 0.5 m long and 0.3 m across, with a socket in each end for the wooden handle. It lies on the north room middle roof.
 
-**D42. Dug-through roof (Mark 2:4).** The variant is a ragged hole about 1.3 × 2.1 m in the middle of room 1's roof:
+**D42. Dug-through roof (Mark 2:4).** The variant is a ragged hole about 1.3 × 2.1 m in the middle of room 1's roof. Room 1 is the large, nearly square room east of the central room, the one later venerated. The hole is centred on the room's floor plan by default (`dug.center` null), and a centre can be given instead:
 - *What's removed:* the reeds and mud are gone, and the torn reed ends stick a little into the hole.
 - *What's kept:* the beams are intact, as the spec says.
 - *The object:* it is a complete second roof, `roof_room1_dug`, hidden by default, so a game or render swaps one object for the other.
 - *Matching:* each roof draws its randomness from its own generator, seeded from `--seed` and the room id. The variant and the cutaway therefore have exactly the same beams as the normal roof, and the build stays deterministic: two builds hash identically.
 
 **D43. Room 1's span (open question).** Room 1 is about 5.9 m wide between wall faces, and SE room N's lobby end about 4.5 m. Single 15–20 cm logs carrying 25 cm of wet-season mud over 5.9 m is near the limit of what such timber can bear. Wide rooms in the region were often helped by a central post or beam, or (later, in Roman–Byzantine Golan houses) a stone arch. The evidence for this house names none, so the logs span the room unaided for now. This is worth revisiting if a source turns up.
+
+**D44. Corners where nearly parallel edges meet.** Where a shared roof edge and an outside edge meet almost in line, their offset lines cross metres away. The roof outline now steps from one to the other at the corner whenever that crossing is more than four offsets from the corner. Before, it used a fixed angle limit, which missed a corner of the north-west room. There, the south parapet had collapsed to almost nothing, and a spout placed on it went astray.
 
 ### Superseded
 

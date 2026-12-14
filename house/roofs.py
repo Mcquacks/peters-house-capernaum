@@ -5,9 +5,9 @@ Each roofed room gets one object, built bottom-up the way the evidence says:
      wall tops, their ends showing at the outer wall face;
   2. a layer of reeds laid across the beams;
   3. a rolled mud slab 0.2-0.3 m thick that also beds down onto the wall
-     tops, with a slight sag;
+     tops, crowned very slightly so rain runs off, with a slight sag;
   4. a low packed-mud parapet (Deut 22:8) on every edge that does not meet
-     another roof, with one stone spout through it.
+     another roof, with a few basalt or clay spouts through it.
 Room 1 also gets a hidden variant with a ragged hole dug through reeds and
 mud (beams intact), and one roof carries a basalt roof roller.
 
@@ -76,11 +76,14 @@ def _offset_pairs(P, d):
         cr = ua[0] * ub[1] - ua[1] * ub[0]
         # (Nearly) in line: the offset lines would meet far away, so step
         # from one to the other at the vertex instead.
-        if abs(cr) < 1e-6 or (abs(cr) < 0.1 and abs(d[i - 1] - d[i]) > 1e-6):
+        if abs(cr) < 1e-6:
+            out.append((pa, pb))
+            continue
+        t = ((pb - pa)[0] * ub[1] - (pb - pa)[1] * ub[0]) / cr
+        x = pa + ua * t
+        if np.linalg.norm(x - a1) > 4 * max(abs(d[i - 1]), abs(d[i]), 1e-3):
             out.append((pa, pb))
         else:
-            t = ((pb - pa)[0] * ub[1] - (pb - pa)[1] * ub[0]) / cr
-            x = pa + ua * t
             out.append((x, x))
     return out
 
@@ -123,6 +126,36 @@ def _dist(poly, pts):
         t = np.clip(((pts - a) @ ab) / (ab @ ab), 0, 1)
         best = np.minimum(best, np.linalg.norm(pts - (a + t[:, None] * ab), axis=1))
     return best
+
+
+def _seg_dist(segs, pts):
+    """Distance from each point to the nearest of a list of (a, b) segments."""
+    pts = np.atleast_2d(pts)
+    best = np.full(len(pts), np.inf)
+    for a, b in segs:
+        ab = b - a
+        t = np.clip(((pts - a) @ ab) / (ab @ ab), 0, 1)
+        best = np.minimum(best, np.linalg.norm(pts - (a + t[:, None] * ab), axis=1))
+    return best
+
+
+def _centroid(poly):
+    """Area centroid of a simple polygon."""
+    x, y = poly[:, 0], poly[:, 1]
+    x1, y1 = np.roll(x, -1), np.roll(y, -1)
+    c = x * y1 - x1 * y
+    a = c.sum() / 2
+    return np.array([((x + x1) * c).sum(), ((y + y1) * c).sum()]) / (6 * a)
+
+
+def crown_rise(cfg, pts):
+    """How far the mud top rises above its edge level at each point: zero
+    at the foot of every parapet, climbing gently to cfg['crown_height']
+    about cfg['crown_reach'] in. It is measured from the parapets of the
+    whole house, so two roofs that meet over a shared wall agree there."""
+    d = _seg_dist(cfg["_crown_segs"], pts)
+    t = np.clip(d / cfg["crown_reach"], 0, 1)
+    return cfg["crown_height"] * (1 - (1 - t) ** 2)
 
 
 def _clip_line(poly, p0, u):
@@ -334,10 +367,28 @@ def _mud_slab(m, R, cfg, z, rng, hole=None, clip=None):
         cen = np.array([V[list(f)].mean(axis=0) for f in T])
     room = _inside(inner, cen)
 
-    # Top heights: flat over the walls, sagging toward the middle of the room.
+    # Top heights: a gentle crown, highest in the middle and falling to
+    # every parapet so rain runs off to the spouts. Smoothed inside the
+    # room so it rounds over instead of making a ridge; over the walls it
+    # keeps the shared value, so neighbouring roofs meet without a step.
+    rise = crown_rise(cfg, V)
     d_in = _dist(inner, V) * _inside(inner, V)
-    sag = cfg["mud_sag"] * (1 - np.exp(-d_in / cfg["mud_sag_reach"]))
-    top = z["mud_top"] - sag + np.array([rng.uniform(-1, 1) for _ in V]) * cfg["mud_noise"] * (d_in > 0)
+    free = d_in > 0
+    nbr = [set() for _ in V]
+    for f in T:
+        for k in range(3):
+            nbr[f[k]].update((f[(k + 1) % 3], f[(k + 2) % 3]))
+    nbr = [np.array(sorted(s)) for s in nbr]
+    for _ in range(cfg["crown_smooth"]):
+        rise = np.array([rise[i] if not free[i] or len(nbr[i]) == 0 else
+                         0.5 * rise[i] + 0.5 * rise[nbr[i]].mean() for i in range(len(V))])
+    # Slight sagging: a soft, uneven dip and swell inside the room, fading
+    # out toward the walls, plus fine roughness from the roller.
+    ph = [(rng.uniform(0, 2 * math.pi), rng.uniform(0.6, 1.4), rng.uniform(0, math.pi)) for _ in range(3)]
+    wave = sum(np.sin(f * (V[:, 0] * math.cos(a) + V[:, 1] * math.sin(a)) + p) for p, f, a in ph) / 3
+    fade = 1 - np.exp(-d_in / cfg["mud_sag_reach"])
+    top = (z["mud_top"] + rise + cfg["mud_sag"] * wave * fade
+           + np.array([rng.uniform(-1, 1) for _ in V]) * cfg["mud_noise"] * free)
     col = cfg["colors"]
     var = col["variation"]
     ti = [m.vert((x, y, h), _shade(col["mud"], var, rng)) for (x, y), h in zip(V, top)]
@@ -442,9 +493,10 @@ def _reeds(m, R, cfg, z, rng, u, nrm, hole=None, clip=None):
         pos += 2 * r + rng.uniform(*cfg["reed_gap"])
 
 
-def _parapet(m, R, cfg, z, rng, spout_edge, clip=None):
+def _parapet(m, R, cfg, z, rng, spouts, clip=None):
     """Packed-mud parapet on every outside edge, with a gap at its foot for
-    the spout. Its top wanders a little, as hand-built mud does."""
+    each spout. Its top wanders a little, as hand-built mud does.
+    spouts: {edge index: [position along the edge, 0..1]}."""
     n = len(R.P)
     col = cfg["colors"]
     base = z["mud_top"] - cfg["parapet_sink"]
@@ -458,10 +510,12 @@ def _parapet(m, R, cfg, z, rng, spout_edge, clip=None):
         L = np.linalg.norm(ob - oa)
         k = max(1, int(round(L / cfg["parapet_step"])))
         tops = [H + rng.uniform(-1, 1) * cfg["parapet_jitter"] for _ in range(k + 1)]
-        pieces = [(0.0, 1.0, 0.0)]
-        if i == spout_edge:
-            g = sp["width"] / 2 / L
-            pieces = [(0.0, 0.5 - g, 0.0), (0.5 - g, 0.5 + g, sp["gap_height"]), (0.5 + g, 1.0, 0.0)]
+        pieces, s = [], 0.0
+        g = sp["width"] / 2 / L
+        for t in sorted(spouts.get(i, [])):
+            pieces += [(s, t - g, 0.0), (t - g, t + g, sp["gap_height"])]
+            s = t + g
+        pieces.append((s, 1.0, 0.0))
         for s0, s1, zlift in pieces:
             ts = sorted({s0, s1, *[j / k for j in range(k + 1) if s0 < j / k < s1]})
             if clip is not None:
@@ -482,14 +536,16 @@ def _parapet(m, R, cfg, z, rng, spout_edge, clip=None):
                     m.face((s[q], s2[q], s2[q2], s[q2]))
             m.face(st[0][::-1])
             m.face(st[-1])
-        if i == spout_edge and clip is None:
-            _spout(m, (oa + ob) / 2, (ia + ib) / 2, cfg, z, rng)
+        if clip is None:
+            for t in spouts.get(i, []):
+                _spout(m, oa + (ob - oa) * t, ia + (ib - ia) * t, cfg, z, rng)
 
 
 def _spout(m, po, pi, cfg, z, rng):
-    """An open basalt channel through the parapet's foot, sticking out past
-    the wall face so roof water clears it."""
+    """An open channel through the parapet's foot, sticking out past the
+    wall face so roof water clears it: some of basalt, some of fired clay."""
     sp = cfg["spout"]
+    stuff = "clay" if rng.random() < sp["clay_share"] else "basalt"
     out = po - pi
     out /= np.linalg.norm(out)
     side = np.array([-out[1], out[0]])
@@ -498,7 +554,7 @@ def _spout(m, po, pi, cfg, z, rng):
     w, h, gw, gd = sp["width"] / 2, sp["height"], sp["groove_width"] / 2, sp["groove_depth"]
     z0 = z["mud_top"] - h + gd * 0.5         # groove floor just below the roof top
     prof = [(-w, 0), (w, 0), (w, h), (gw, h), (gw, h - gd), (-gw, h - gd), (-gw, h), (-w, h)]
-    rgb = _shade(cfg["colors"]["basalt"], 0.2, rng)
+    rgb = _shade(cfg["colors"][stuff], 0.2, rng)
     ends = []
     for p in (a, b):
         ends.append([m.vert((*(p + side * s), z0 + zz), rgb) for s, zz in prof])
@@ -549,10 +605,11 @@ def _roller(m, cfg, top_at, rng):
     bm.free()
 
 
-def _hole_outline(cfg, rng):
-    """A ragged outline for the hole dug through room 1's roof."""
+def _hole_outline(R, cfg, rng):
+    """A ragged outline for the hole dug through room 1's roof, centred in
+    the room unless params give a centre."""
     d = cfg["dug"]
-    cx, cy = d["center"]
+    cx, cy = d["center"] if d.get("center") is not None else _centroid(R.inner)
     rx, ry = d["size"][0] / 2, d["size"][1] / 2
     pts = []
     for k in range(d["points"]):
@@ -581,15 +638,59 @@ def plan_roofs(params):
     cfg["_t"] = params["walls_default"]["thickness"]
     outlines = {r["id"]: _ccw(r["outline"]) for r in cfg["rooms"]}
     shared = _shared_flags(outlines, cfg["shared_tolerance"])
-    return {rid: Roof(rid, P, shared[rid], cfg, cfg["_t"]) for rid, P in outlines.items()}, cfg
+    roofs = {rid: Roof(rid, P, shared[rid], cfg, cfg["_t"]) for rid, P in outlines.items()}
+    # The parapets' inner faces, house-wide: the crown is measured from them.
+    segs = []
+    for R in roofs.values():
+        n = len(R.P)
+        for i in range(n):
+            if not R.shared[i]:
+                segs.append((R.par_pairs[i][1], R.par_pairs[(i + 1) % n][0]))
+    cfg["_crown_segs"] = segs
+    cfg["_doors"] = [(np.asarray(o["at"], float), o.get("width", params["doors"]["width"]))
+                     for o in params["openings"] if o["kind"] == "door"]
+    return roofs, cfg
 
 
-def _spout_edge(R, spec):
-    if spec.get("spout_edge") is not None:
-        return spec["spout_edge"]
+def _spout_spots(R, spec, cfg):
+    """Where the spouts go: {edge index: [positions along the edge]}.
+    Each outside edge long enough gets one spout per cfg['spout']['spacing']
+    metres, longest edges first, up to cfg['spout']['per_roof']. A spout
+    never drips onto a doorway or sits in a parapet corner. params can
+    override with "spouts": [[edge, position], ...] on a room."""
+    if spec.get("spouts") is not None:
+        out = {}
+        for i, t in spec["spouts"]:
+            out.setdefault(i, []).append(t)
+        return out
+    sp = cfg["spout"]
     n = len(R.P)
-    cands = [(np.linalg.norm(R.P[(i + 1) % n] - R.P[i]), i) for i in range(n) if not R.shared[i]]
-    return max(cands)[1] if cands else -1
+    edges = sorted(((np.linalg.norm(R.P[(i + 1) % n] - R.P[i]), i)
+                    for i in range(n) if not R.shared[i]), reverse=True)
+
+    def clear(p):
+        return all(np.linalg.norm(p - a) > w / 2 + sp["door_clear"] for a, w in cfg["_doors"])
+
+    out, count = {}, 0
+    for L, i in edges:
+        if count >= sp["per_roof"] or (L < sp["min_edge"] and count):
+            break
+        a, b = R.P[i], R.P[(i + 1) % n]
+        k = max(1, int(round(L / sp["spacing"])))
+        lo = min(0.5, sp["corner_clear"] / L)
+        for j in range(k):
+            if count >= sp["per_roof"]:
+                break
+            want = (j + 0.5) / k
+            # Slide along the edge to the nearest spot clear of doors.
+            for t in sorted(np.linspace(lo, 1 - lo, 41), key=lambda t: abs(t - want)):
+                if abs(t - want) > 0.5 / k:
+                    break
+                if clear(a + (b - a) * t):
+                    out.setdefault(i, []).append(float(t))
+                    count += 1
+                    break
+    return out
 
 
 def build_roof(R, cfg, z, seed, spec, dug=False, clip=None, roller=False):
@@ -600,15 +701,16 @@ def build_roof(R, cfg, z, seed, spec, dug=False, clip=None, roller=False):
     exactly the same beams as the roof they stand in for."""
     m = _Mesh()
     rng = random.Random(f"{seed}:{R.id}")
-    hole = _hole_outline(cfg, random.Random(f"{seed}:{R.id}:dug")) if dug else None
+    hole = _hole_outline(R, cfg, random.Random(f"{seed}:{R.id}:dug")) if dug else None
     u, nrm = _beams(m, R, cfg, z, rng, clip)
     _reeds(m, R, cfg, z, rng, u, nrm, hole, clip)
     top, V = _mud_slab(m, R, cfg, z, rng, hole, clip)
-    _parapet(m, R, cfg, z, rng, _spout_edge(R, spec), clip)
+    _parapet(m, R, cfg, z, rng, _spout_spots(R, spec, cfg), clip)
     if roller:
         def top_at(x, y):
-            d = _dist(R.inner, np.array([[x, y]]))[0]
-            return z["mud_top"] - cfg["mud_sag"] * (1 - math.exp(-d / cfg["mud_sag_reach"]))
+            # Rest on the highest bit of mud under the roller's footprint.
+            near = np.linalg.norm(V - (x, y), axis=1) < cfg["roller"]["length"] / 2
+            return top[near].max() if near.any() else top[np.argmin(np.linalg.norm(V - (x, y), axis=1))]
         _roller(m, cfg, top_at, rng)
     return m
 
