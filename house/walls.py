@@ -937,7 +937,10 @@ def _splay_windows(sm, splays, cfg):
     face) each side of the window slants out, cfg['splay'] wider at the
     inner face, so more light spreads into the room. Stones are cut back
     flat on the slant, as a mason dresses a reveal; a stone almost wholly
-    in the way, or cut down to a sliver, is taken out."""
+    in the way, or cut down to a sliver, is taken out. Only this wall's own
+    stones are touched: none deeper than its inner face (plus face_reach
+    for stones bulging out of it), so a parallel wall across the room is
+    left alone."""
     g = cfg["gap"]
     for w, op, sign in splays:
         a, u, n = np.array(w.a), np.array(w.u), np.array(w.n)
@@ -949,11 +952,13 @@ def _splay_windows(sm, splays, cfg):
                 continue
             rel = V[:, :2] - a
             S, D, Z = rel @ u, sign * (rel @ n), V[:, 2]
-            if S.max() < op.lo - reach or S.min() > op.hi + reach or Z.max() < z0 or Z.min() > z1:
+            d_in = w.thickness / 2 + cfg["face_reach"]
+            if S.max() < op.lo - reach or S.min() > op.hi + reach or Z.max() < z0 or Z.min() > z1 \
+                    or D.min() > d_in:
                 continue
-            w_ = k * np.maximum(D - d0, 0.0)
+            w_ = k * np.clip(D - d0, 0.0, w.thickness / 2 - d0)
             lo_b, hi_b = op.lo - w_ - g, op.hi + w_ + g
-            inv = (D > d0) & (S > lo_b) & (S < hi_b) & (Z > z0) & (Z < z1)
+            inv = (D > d0) & (D < d_in) & (S > lo_b) & (S < hi_b) & (Z > z0) & (Z < z1)
             if not inv.any():
                 continue
             if inv.mean() > cfg["remove_share"]:

@@ -424,6 +424,10 @@ def run_walkthrough(params, scene, frames, check_path=False):
     walk.setup_render(scene, params, wc)
     show_only(scene, STAGE8_SHOW)
     cam, keys = walk.build_camera(scene, wc)
+    starts = {}
+    for k in keys:
+        starts.setdefault(k[6], int(k[0]))
+    print("[walk] shot starts: " + ", ".join(f"{i + 1}@{f}" for i, f in sorted(starts.items())))
     if check_path:
         walk_clearance(scene, cam, wc)
         return

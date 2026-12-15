@@ -60,12 +60,12 @@ Texture files: 96 (Walls_central_room, Walls_court_walls, Walls_north_range, Wal
 | File | Polygons | Triangles | Materials | Collision | Physics | Note |
 |---|---:|---:|---|---|---|---|
 | `SM_Roof_central.fbx` | 3,859 | 6,612 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 7 UCX | static |  |
-| `SM_Roof_n_e.fbx` | 2,314 | 4,302 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 5 UCX | static |  |
+| `SM_Roof_n_e.fbx` | 2,318 | 4,290 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 5 UCX | static |  |
 | `SM_Roof_n_mid.fbx` | 2,875 | 5,112 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 4 UCX | static |  |
 | `SM_Roof_n_w.fbx` | 3,130 | 5,534 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 6 UCX | static |  |
-| `SM_Roof_room1.fbx` | 5,805 | 9,838 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 8 UCX | static |  |
-| `SM_Roof_room1_dug.fbx` | 6,412 | 11,178 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 8 UCX | static | dug-through variant (collision as the whole roof) |
-| `SM_Roof_se_n.fbx` | 3,450 | 6,224 | M_mud, M_reed, M_terracotta, M_timber | 10 UCX | static |  |
+| `SM_Roof_room1.fbx` | 5,787 | 9,814 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 8 UCX | static |  |
+| `SM_Roof_room1_dug.fbx` | 6,346 | 11,070 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 8 UCX | static | dug-through variant (collision as the whole roof) |
+| `SM_Roof_se_n.fbx` | 3,443 | 6,220 | M_basalt, M_mud, M_reed, M_timber | 10 UCX | static |  |
 | `SM_Roof_se_s.fbx` | 3,785 | 6,618 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 5 UCX | static |  |
 | `SM_Roof_w1.fbx` | 2,131 | 3,974 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 5 UCX | static |  |
 | `SM_Roof_w2.fbx` | 1,471 | 2,682 | M_mud, M_reed, M_terracotta, M_timber | 5 UCX | static |  |
@@ -82,22 +82,22 @@ Texture files: 96 (Walls_central_room, Walls_court_walls, Walls_north_range, Wal
 | `SM_Door_door_room1_n.fbx` | 674 | 1,356 | M_linen, M_reed, M_twine, M_wood, M_wool | none | static | curtain |
 | `SM_Door_door_se_entry.fbx` | 104 | 224 | M_wood | 1 UCX | static | plank |
 | `SM_Door_door_w2.fbx` | 134 | 304 | M_linen, M_reed, M_twine, M_wood, M_wool | none | static | mat |
-| `SM_Door_door_w3_south.fbx` | 104 | 224 | M_wood | 1 UCX | static | plank |
+| `SM_Door_door_w3_east.fbx` | 104 | 224 | M_wood | 1 UCX | static | plank |
 | `SM_Door_street_entrance.fbx` | 110 | 236 | M_wood | 1 UCX | static | plank |
 
 ## Courtyard
 
 | File | Polygons | Triangles | Materials | Collision | Physics | Note |
 |---|---:|---:|---|---|---|---|
-| `SM_Courtyard_Paving.fbx` | 503,953 | 503,953 | M_earth, M_basalt | 17 UCX | static | earth and cobbles |
+| `SM_Courtyard_Paving.fbx` | 508,281 | 508,281 | M_earth, M_basalt | 17 UCX | static | earth and cobbles |
 | `SM_Oven.fbx` | 766 | 1,492 | M_clay_oven, M_ash | 1 UCX | static |  |
-| `SM_Loom.fbx` | 1,013 | 1,146 | M_wood, M_wool | 1 UCX | static |  |
+| `SM_Loom.fbx` | 941 | 1,074 | M_wood, M_wool | 1 UCX | static |  |
 | `SM_DryingRack.fbx` | 15,376 | 15,682 | M_basalt, M_twine, M_wood | 1 UCX | static |  |
 | `SM_PenGate.fbx` | 680 | 740 | M_wood | 1 UCX | static |  |
-| `SM_FigTree.fbx` | 5,202 | 6,360 | M_bark, M_leaf | 1 UCX | static | collision: trunk and branches' hull |
+| `SM_FigTree.fbx` | 6,272 | 7,628 | M_bark, M_leaf | 1 UCX | static | collision: trunk and branches' hull |
 | `SM_PenWalls.fbx` | 35,062 | 35,092 | M_basalt, M_mud_wall | 5 UCX | static |  |
 | `SM_Stairs_room1_west.fbx` | 17,468 | 17,540 | M_basalt, M_mud_wall | 12 UCX | static |  |
-| `SM_Thresholds.fbx` | 564 | 1,128 | M_basalt_worn | none | static | flush with the floors; floor collision covers them |
+| `SM_Thresholds.fbx` | 588 | 1,176 | M_basalt_worn | none | static | flush with the floors; floor collision covers them |
 
 ## Setting
 
@@ -106,7 +106,7 @@ Texture files: 96 (Walls_central_room, Walls_court_walls, Walls_north_range, Wal
 | `SM_Terrain.fbx` | 20,300 | 40,600 | M_field, M_lakebed | complex | static | use complex collision |
 | `SM_Lanes.fbx` | 756 | 1,512 | M_lane | complex | static | use complex collision |
 | `SM_Shore.fbx` | 1,195 | 2,390 | M_shore | complex | static | use complex collision |
-| `SM_ShoreBoulders.fbx` | 40,368 | 40,368 | M_basalt | complex | static | use complex collision |
+| `SM_ShoreBoulders.fbx` | 39,792 | 39,792 | M_basalt | complex | static | use complex collision |
 | `SM_Jetty.fbx` | 21,200 | 21,200 | M_basalt | complex | static | use complex collision |
 | `SM_Boat.fbx` | 704 | 1,492 | M_linen, M_timber, M_wood | 1 UCX | static | collision: hull only |
 | `SM_FishAwning.fbx` | 114 | 244 | M_linen, M_wood | 7 UCX | static | collision: poles and board |
@@ -133,7 +133,7 @@ Texture files: 96 (Walls_central_room, Walls_court_walls, Walls_north_range, Wal
 | `SM_quern_peg.fbx` | 14 | 14 | M_wood | 1 UCX | movable |  |
 | `SM_quern_upper.fbx` | 240 | 240 | M_basalt | 1 UCX | movable |  |
 | `SM_rolled_mat.fbx` | 240 | 240 | M_reed, M_twine | 1 UCX | movable |  |
-| `SM_rubbing_stone.fbx` | 112 | 112 | M_basalt | 1 UCX | movable |  |
+| `SM_rubbing_stone.fbx` | 104 | 104 | M_basalt | 1 UCX | movable |  |
 | `SM_saddle_quern.fbx` | 112 | 112 | M_basalt | 1 UCX | static |  |
 | `SM_sleeping_mat.fbx` | 380 | 380 | M_reed, M_wool | 1 UCX | movable |  |
 | `SM_stone_anchor.fbx` | 140 | 140 | M_basalt | 1 UCX | movable |  |
@@ -145,5 +145,5 @@ Texture files: 96 (Walls_central_room, Walls_court_walls, Walls_north_range, Wal
 
 ## Totals
 
-- 80 files, 716,994 polygons (777,109 triangles) counting each prop model once.
-- 185 prop placements: basket 15, bowl 8, casserole 2, cooking_pot 5, cup 4, fish 19, fish_basket 4, fish_hook 4, floor_mat 2, lead_sinker 6, loom_weight 26, low_table 1, net_pile 4, oil_lamp 6, quern_lower 1, quern_peg 1, quern_upper 1, rolled_mat 4, rubbing_stone 1, saddle_quern 1, sleeping_mat 8, stone_anchor 5, stone_jug 3, stone_mug 2, stone_sinker 16, storage_jar 31, wine_jug 5.
+- 80 files, 721,673 polygons (781,949 triangles) counting each prop model once.
+- 181 prop placements: basket 15, bowl 8, casserole 2, cooking_pot 5, cup 4, fish 19, fish_basket 4, fish_hook 4, floor_mat 2, lead_sinker 6, loom_weight 24, low_table 1, net_pile 4, oil_lamp 6, quern_lower 1, quern_peg 1, quern_upper 1, rolled_mat 4, rubbing_stone 1, saddle_quern 1, sleeping_mat 8, stone_anchor 5, stone_jug 3, stone_mug 2, stone_sinker 14, storage_jar 31, wine_jug 5.

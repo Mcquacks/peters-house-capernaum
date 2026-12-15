@@ -316,6 +316,7 @@ class Roof:
         self.inner = _loop(_offset_pairs(P, [-half] * n))
         pt = cfg["parapet_thickness"]
         self.par_pairs = _offset_pairs(P, [half - pt if not s else 0.0 for s in shared])
+        self.buried = 0                       # beam ends bedded in a slanted wall
 
     def edge_on_shared(self, p, tol=0.06):
         """Is the 2D point on (near) a shared wall's centreline?"""
@@ -446,9 +447,15 @@ def _beams(m, R, cfg, z, rng, clip=None):
             full = [iv for iv in _clip_line(R.outer, p0, nrm) if iv[0] <= i0 + 1e-6 and iv[1] >= i1 - 1e-6]
             t0, t1 = full[0] if full else (i0, i1)
             ends = []
-            for t, sgn in ((t0, -1), (t1, 1)):
+            for t, ti, sgn in ((t0, i0, -1), (t1, i1, 1)):
                 p = p0 + nrm * t
-                if R.edge_on_shared(p):
+                if abs(t - ti) > cfg["beam_through_max"]:
+                    # The beam meets this wall at a slant: run out to the
+                    # outer face it would slide along inside the wall and
+                    # break out of its face. Bed the end in the wall instead.
+                    t = ti + sgn * cfg["beam_bearing"]
+                    R.buried += 1
+                elif R.edge_on_shared(p):
                     t -= sgn * cfg["beam_end_shared_inset"]
                 else:
                     t += sgn * rng.uniform(*cfg["beam_proud"])
@@ -968,6 +975,8 @@ def build_roof(R, cfg, z, seed, spec, dug=False, clip=None, roller=False):
     rng = random.Random(f"{seed}:{R.id}")
     m.mat = "timber"
     u, nrm, beams = _beams(m, R, cfg, z, rng, clip)
+    if R.buried:
+        print(f"[roofs] {R.id}: {R.buried} beam end(s) bedded in a slanted wall")
     hole = _hole_outline(R, cfg, random.Random(f"{seed}:{R.id}:dug"), u, nrm, beams) if dug else None
     m.mat = "reed"
     _reeds(m, R, cfg, z, rng, u, nrm, hole, clip)

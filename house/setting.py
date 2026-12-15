@@ -224,9 +224,19 @@ def _lanes(cfg, terr, rng):
 
 
 def _boulders(sm, cfg, terr, rng, protos):
-    """Rough basalt along the water's edge, partly sunk in sand and water."""
+    """Rough basalt along the water's edge, partly sunk in sand and water,
+    kept out of the beached boat's footprint (its length and beam, plus
+    boulders.boat_clear)."""
     bc = cfg["boulders"]
     sh = terr.shore
+    bt = cfg["boat"]
+    ba = math.radians(bt["dir_deg"])
+    bu, bv = np.array([math.cos(ba), math.sin(ba)]), np.array([-math.sin(ba), math.cos(ba)])
+
+    def under_boat(q, r):
+        d = q - np.array(bt["at"])
+        return (abs(d @ bu) < bt["length"] / 2 + r + bc["boat_clear"]
+                and abs(d @ bv) < bt["beam"] / 2 + r + bc["boat_clear"])
     s = 0.0
     n = 0
     while s < sh.length:
@@ -239,10 +249,14 @@ def _boulders(sm, cfg, terr, rng, protos):
         a = rng.uniform(0, 2 * math.pi)
         R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1.0]])
         R0 = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0.0]])      # flat face down
-        sm.add(protos[rng.randrange(len(protos))], R @ np.diag([2 * sx, 2 * sz, 2 * sy]) @ R0,
-               np.array([q[0], q[1], z + sz * (1 - 2 * bc["sink"])]), rng.uniform(0.85, 1.15))
-        n += 1
+        k = rng.randrange(len(protos))
+        shd = rng.uniform(0.85, 1.15)
         s += rng.uniform(*bc["spacing"])
+        if under_boat(q, max(sx, sy)):
+            continue
+        sm.add(protos[k], R @ np.diag([2 * sx, 2 * sz, 2 * sy]) @ R0,
+               np.array([q[0], q[1], z + sz * (1 - 2 * bc["sink"])]), shd)
+        n += 1
     return n
 
 
@@ -556,6 +570,21 @@ def _hills(cfg, rng):
 
 # ------------------------------------------------------------ build
 
+def _ground_z(at, z, names):
+    """The highest of z and the named ground meshes under the point at."""
+    from mathutils import Vector
+    for nm in names:
+        ob = bpy.data.objects.get(nm)
+        if ob is None:
+            continue
+        inv = ob.matrix_world.inverted()
+        hit, loc, _, _ = ob.ray_cast(inv @ Vector((at[0], at[1], 100.0)),
+                                     (inv.to_3x3() @ Vector((0, 0, -1))).normalized())
+        if hit:
+            z = max(z, (ob.matrix_world @ loc).z)
+    return z
+
+
 def build_setting(params, collection, seed, scene):
     from .objects import library
     cfg = params["setting"]
@@ -625,10 +654,22 @@ def build_setting(params, collection, seed, scene):
         lib.place(name, R, [p[0], p[1], z - 0.02], collection, f"shore_{name}", model_frame=False)
     # Nets drying near the boat.
     for name, at in cfg.get("shore_things", []):
-        z = float(terr.z(np.array([at[0]]), np.array([at[1]]))[0])
+        z = _ground_z(at, float(terr.z(np.array([at[0]]), np.array([at[1]]))[0]),
+                      ("terrain", "lanes", "shore"))
         yaw = rng.uniform(0, 2 * math.pi)
         R = np.array([[math.cos(yaw), -math.sin(yaw), 0], [math.sin(yaw), math.cos(yaw), 0], [0, 0, 1.0]])
-        lib.place(name, R, [at[0], at[1], z - 0.03], collection, f"shore_{name}", model_frame=False)
+        ob = lib.place(name, R, [at[0], at[1], z - 0.03], collection, f"shore_{name}", model_frame=False)
+        # The ground slopes under the pile: lift it to the highest ground
+        # under its footprint (corners and edge midpoints), not just its centre.
+        from mathutils import Vector
+        bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+        xs, ys = [v.x for v in bb], [v.y for v in bb]
+        top = z
+        for fx in (0.0, 0.5, 1.0):
+            for fy in (0.0, 0.5, 1.0):
+                p = (min(xs) + fx * (max(xs) - min(xs)), min(ys) + fy * (max(ys) - min(ys)))
+                top = _ground_z(p, top, ("lanes", "shore"))
+        ob.location.z += top - z
     return counts
 
 

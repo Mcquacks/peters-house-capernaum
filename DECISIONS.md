@@ -28,7 +28,7 @@ These are kept because they are in the excavated plan. The spec's "about 22 × 2
 
 **D15. Rooms (my names, for reference in later stages):**
 - **North range:** three rooms. *North room W* is about 5.5 × 3.4 m, *North room middle* about 4.7 × 3.8 m, and *North room E* about 2.6 × 3.6 m.
-- **West rooms:** *W1* (small, with a door north into North room W), *W2* (narrow, door north onto a passage from the courtyard), and *W3a* and *W3b* (connected by a door, with W3b's door opening south onto the south courtyard).
+- **West rooms:** *W1* (small, with a door north into North room W), *W2* (narrow, door north onto a passage from the courtyard), and *W3a* and *W3b* (connected by a door, with W3b's door opening east onto the north courtyard (D94; it first opened south onto the south courtyard)).
 - **Central room:** about 3.3 × 6.7 m, with its door facing west onto the oven strip of the north courtyard.
 - **Room 1 (largest):** the "venerated room" of the plan, about 6.2 × 6.8 m inside.
 - **South-east building:** one building divided into *SE room N* and *SE room S*, with an inside doorway between them (D19).
@@ -180,7 +180,7 @@ D1–D12 described the first Stage 1 layout, built from the spec's default table
 **D47. Thresholds.** Every doorway has a rough basalt slab sunk 12 cm into the ground, with its top 6 cm (±1.2 cm) above it. The slab runs through the wall and stands 3 cm proud of both faces. Doorways over 1.05 m wide get two slabs. Wear comes with the materials in Stage 6.
 
 **D48. Which doors have plank doors.** The spec gives plank doors with a bar lock to exterior doors, and a mat or curtain to most inner rooms. I read "exterior" as any doorway that leads outdoors from the household:
-- *Plank doors (3):* the street entrance, W3b's door onto the south courtyard, and the south-east building's entrance. The south courtyard is open toward the shore (D20), so those two doors are outside doors too.
+- *Plank doors (3):* the street entrance, W3b's door onto the courtyard (D94), and the south-east building's entrance. The south courtyard is open toward the shore (D20), so the south-east entrance is an outside door too.
 - *Curtains (3) and reed mats (2):* these are for the rooms opening off the walled north courtyard. The curtains were taken out during Stage 4 and put back after Stage 5, at the user's request.
   - *Curtains:* North room middle's hangs straight. Room 1's and the central room's are drawn aside and tied.
   - *Mats:* North room W's is half rolled up; W2's hangs down.
@@ -446,15 +446,16 @@ Nothing goes within 0.85 m of a doorway, inside a wall, or over another item. Ea
 - *Eye height:* 1.5 m over the floor (changed from 2 m at the user's request). Doors are 1.85 m, so the eye never dips at a doorway.
 - *Lens:* 22 mm, for rooms only 3–4 m across.
 - *Waypoints:* the camera walks at 1.15 m/s between waypoints, with holds where a feature deserves a look. The floor under a waypoint is a height, or a ray dropped onto named objects (terrain, stair stones and core, roofs). On the stair there is a waypoint every two risers, because one per 1.5 m let the straight-line eye sink into the steps between them.
-- *Shots:* four, joined by fades through black:
+- *Shots:* five, joined by fades through black:
   1. the north lane, street entrance and north courtyard (loom, fig tree, pen), then the north rooms;
   2. the oven yard and the central room;
   3. room 1, then up the stair onto the roofs;
-  4. the shore (jetty, awning, boat), the lane, the south-east rooms, the south yard (drying rack) and the west rooms.
+  4. the shore (jetty, awning, boat), the lane, the south-east rooms and the south yard (drying rack), ending on W3b's new south window;
+  5. the west rooms: in through W3b's east door from the courtyard, then on into W3a (D94).
 - *Check:* `--check-path` steps along the path and lists every frame where the eye is closer than 0.25 m to geometry. The ones left are side passes (a door leaf, the fig tree, a jamb at 0.09–0.24 m). That is beyond the 5 cm near clip, so nothing cuts through the picture.
 
 **D90. Doors opened for the walk.** A household opens its doors by day, so the walkthrough overrides some fits (`walkthrough.open_doors`):
-- *Plank doors* (street entrance, SE entry, west room 3 south) open to 95°.
+- *Plank doors:* W3b's east door opens to 95°, the street entrance to 92° (D98). The SE entry opens to 85°: at 95° its free edge ran into the bulging stones of the lobby's north wall (D98).
 - *Mats* (north west, west room 2) are rolled right up.
 - *Curtains* (north middle, central room, room 1 north) are drawn fully and tied up at 1.72 m, above the eye. Tied at the usual 1.05 m, a drawn curtain still crosses the doorway at eye height. Curtain fits may now set their own `tie_z`.
 - *House fix, SE entry door:* hinged on its south jamb, the open leaf lay straight across the inner doorway to SE room S. It is now hinged on the north jamb (`hinge: lo`), so it folds back against the lobby's north wall. This changes the door's position in Stage 6 and later builds.
@@ -474,3 +475,29 @@ The Stage 8 Cycles renders keep the physical sky and the volume.
 **D93. Video.** 1920×1080 at 24 fps, written to `renders/walkthrough/peters_house_walkthrough.mp4` (H.264, encoded by Blender's own FFmpeg through the sequencer). The frames and the MP4 are rebuilt by the script and kept out of git. Commands:
 - `--walkthrough --frames 1-99999` renders every frame and skips frames already on disk, so a stopped run resumes.
 - `--walkthrough --encode` joins the frames into the MP4.
+
+## Corrections after the walkthrough
+
+**D94. W3b: door and window swapped (user request).** The door now opens east onto the strip of the north courtyard beside the central room (`door_w3_east`, at 5.05, 10.0, the same 0.9 m plank door). The window moved to the south wall (3.45, 7.65), looking onto the south courtyard. The ground on the courtyard side of the new door is clear: the nearest courtyard feature is more than 3 m away. W3a and W3b are now reached from the north courtyard, so the walkthrough gained a fifth shot for them (D89).
+
+**D95. Stair treads bedded in mud.** In the video, stones on the stair looked as if they floated. There were two causes:
+- *The mud core under each step* stopped at the bottom of only its outermost tread stone, and started 4 cm behind the step's front. Thinner tread stones and the front of every tread were left over a void.
+- *The chinking pebbles* in the joints between tread stones sat at tread height, but the rounded stones open each joint into a deep V. The pebbles hung in mid-air there.
+
+Each step's core now runs from 4 cm behind the tread's front (`riser_inset`, so the stones' fronts make the riser) to the top of the flight, and rises to 3.5 cm under the tread's top (`joint_mud`). Every tread stone is bedded, and the joints are packed with mud as on the walls, so the pebbles sit in mud. Checked by measuring the gap under every stair stone: none of the tread stones has one.
+
+**D96. Window splays dragged stones in other walls (bug).** From Stage 4 on, stones beside each window are cut back on the slant (D51). That pass chose stones by their position along the window's wall and their height, but not by their depth. So it also caught the parallel wall across the room, 3–4 m away, and stretched its stones along the wall into bars 1.3–10 m long at 1.8–2.5 m height. These were visible on the north, west and south-east outside faces and inside W1. The pass now touches only stones within the window's own wall (its inner face plus `face_reach`, 0.15 m, for stones bulging out of it). After the fix no wall stone is longer than 1.3 m.
+
+**D97. Roof beams meeting a slanted wall.** A beam runs across the room to the roof's outer edge, plus a short end showing on the outside face. Where it meets a slanted wall at a shallow angle, that edge is much farther than the wall's thickness, and the beam would slide along inside the wall and break out of its face. If a beam would run more than 0.75 m past the inner face (`beam_through_max`), its end now stops 0.35 m into the wall (`beam_bearing`), bedded out of sight. This applies to 7 beam ends (rooms N-E, 1 and SE N).
+
+**D98. Clipping fixes.** A check measured how far every placed object sinks into anything around it. Fixed:
+- *Boat:* its hull was 16 cm into the shore boulders. Boulders now keep out of the boat's footprint (its length and beam plus `boat_clear`, 0.15 m).
+- *Sinkers in baskets* poked 2–3 cm through the basket sides. Things placed in a container now lie on its floor disk (`floor_share`, the floor's radius as a share of the rim's, 0.66 for the basket), not anywhere within the rim.
+- *Loom:* its top bar was 4–6 cm into the middle north door's timber lintel and the stones beside it. It is now 1.1 m wide (was 1.2) and 7 cm further east, clear of the lintel and short of the window. Its top also leans to 12 cm from the wall face (`top_off`, was 6 cm), clear of the bulging stones.
+- *Courtyard cooking pot:* 5 cm into the oven stub's end stones. Moved 25 cm east, to (7.2, 14.45).
+- *Shore net pile:* 9 cm sunk into the sloping lane. Shore things are now lifted to the highest ground (terrain, lane or shore strip) under any of nine points across their footprint, not only under their centre.
+- *SE entry door:* opens to 85° for the walkthrough (D90).
+- *Street entrance door:* at 95° its leaf touched a bulging stone at knee height. It now opens to 92° for the walkthrough, and the camera's first hold inside the gate moved 45 cm north, to (13.6, 22.75), in line with the doorway and clear of the open leaf.
+
+Left as they are: the awning's poles going into the ground (posts are dug in), the doors' top pivot pins going into the mud above their lintels, and a sleeping mat edge 1.8 cm under a bulging wall-foot stone in room 1.
+

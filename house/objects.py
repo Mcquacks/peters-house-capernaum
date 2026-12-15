@@ -277,11 +277,20 @@ def _place_one(room, it, lib, collection, rng, E, L, long_dir):
         sup = room.tags.get(where[3:])
         if sup is None:
             return False
-        sc, syaw, shalf, sz, kids = sup
+        sc, syaw, shalf, sz, kids, smodel = sup
+        # Inside a container (its model sets floor_share: the floor's radius
+        # as a share of the rim's), things lie on the floor disk, clear of a
+        # flaring wall; on anything else, anywhere on the top.
+        share = lib._cfg(MODELS[smodel][0]).get("floor_share")
         for _ in range(cfg["attempts"]):
             yaw = rng.uniform(0, 2 * math.pi)
-            room_left = np.maximum(shalf - half.max() - 0.01, 0.0)
-            off = np.array([rng.uniform(-1, 1), rng.uniform(-1, 1)]) * room_left * it.get("spread", 1.0)
+            if share:
+                rad_left = max(shalf[:2].min() * share - half[:2].max() - 0.005, 0.0) * it.get("spread", 1.0)
+                u, t = rng.uniform(0, 1), rng.uniform(0, 2 * math.pi)
+                off = np.array([math.cos(t), math.sin(t)]) * rad_left * math.sqrt(u)
+            else:
+                room_left = np.maximum(shalf - half.max() - 0.01, 0.0)
+                off = np.array([rng.uniform(-1, 1), rng.uniform(-1, 1)]) * room_left * it.get("spread", 1.0)
             c = sc + _rotz(syaw)[:2, :2] @ off
             r = half.max()
             if all(np.linalg.norm(c - c2) > r + r2 + 0.005 for c2, r2 in kids):
@@ -289,7 +298,7 @@ def _place_one(room, it, lib, collection, rng, E, L, long_dir):
                 M = _rotz(yaw) * k
                 lib.place(name, M, [c[0], c[1], sz], collection, label, model_frame=False)
                 if "tag" in it:
-                    room.tags[it["tag"]] = (c, yaw, half, sz + info["surface"] * k, [])
+                    room.tags[it["tag"]] = (c, yaw, half, sz + info["surface"] * k, [], name)
                 return True
         return False
 
@@ -326,7 +335,7 @@ def _place_one(room, it, lib, collection, rng, E, L, long_dir):
         if not it.get("flat"):          # mats lie flat: other things may stand on them
             room.placed.append((R, it))
         if "tag" in it:
-            room.tags[it["tag"]] = (c, yaw, half, zc + info["surface"] * k, [])
+            room.tags[it["tag"]] = (c, yaw, half, zc + info["surface"] * k, [], name)
         return True
     return False
 

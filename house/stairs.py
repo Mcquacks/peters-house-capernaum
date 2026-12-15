@@ -88,6 +88,7 @@ def build_stairs(params, collection, rng):
         # (-d, the stone's best face), z up.
         TF = np.column_stack([o3, -d3, up])
         body_top = []            # per step: bottom of its outermost tread stone
+        bed_top = []             # per step: highest bottom of any of its tread stones
 
         def tread_chink(s, w, z, ps, axis):
             """A small stone in a tread joint (axis 'top' lies flat in the
@@ -106,7 +107,7 @@ def build_stairs(params, collection, rng):
             zt = (j + 1) * rise
             s0 = j * tread - rng.uniform(*cfg["nosing"])
             s1 = (j + 1) * tread
-            w, outer_bottom = 0.0, None
+            w, outer_bottom, bed = 0.0, None, -1e9
             while W - w > 1e-3:
                 big = rng.random() < cfg["large_share"]
                 wd = rng.uniform(*(cfg["tread_large"] if big else cfg["tread_medium"]))
@@ -119,6 +120,7 @@ def build_stairs(params, collection, rng):
                 m = TF @ R @ np.diag([wd - gap, s1 - s0 - gap, h - gap])
                 sm.add((protos if big else mediums)[rng.randrange(len(protos))], m,
                        pt((s0 + s1) / 2, w + wd / 2, ztop - h / 2), shade())
+                bed = max(bed, ztop - h)
                 if w + wd >= W - 1e-6:
                     outer_bottom = ztop - h
                 w += wd
@@ -136,6 +138,7 @@ def build_stairs(params, collection, rng):
                     ps = min(rng.uniform(*sw["pebble_size"]), (zt - h - j * rise) * 1.6 + 0.02)
                     tread_chink(s0, w - wd / 2, j * rise + (zt - h - j * rise) / 2, ps, "front")
             body_top.append(outer_bottom)
+            bed_top.append(bed)
 
         # --------------------------------------------------- the open side
         # Face frame: x along the stair (d), y out of the face (o), z up. The
@@ -304,12 +307,20 @@ def build_stairs(params, collection, rng):
             set_stone(i0, i1, j0, j1, fillers, shade(1.15), f["small_proud"], small=True)
 
         # ------------------------------------------------------- mud core
+        # One slab per step, from just behind the front of its tread
+        # (riser_inset, so the stones' fronts make the riser) to the top of
+        # the flight. It rises to just under the tread's top (joint_mud below
+        # it): every tread stone is bedded in mud, and the joints between
+        # the stones are packed with mud, as on the walls, so the chinking
+        # pebbles sit in mud and none hangs in an open joint.
         core = roofs._Mesh()
         i = cfg["core_inset"]
+        bed = cfg["core_bed"]
         rgb = sw["colors"]["mud"]
+        tops = [max((j + 1) * rise - cfg["joint_mud"], bed_top[j] + bed) for j in range(n)]
         for j in range(n):
-            a0, a1 = j * tread + i, L - i
-            z0, z1 = (body_top[j - 1] if j else -sink), body_top[j] - 0.005
+            a0, a1 = j * tread + cfg["riser_inset"], L - i
+            z0, z1 = (tops[j - 1] if j else -sink), tops[j]
             if a1 <= a0 or z1 <= z0:
                 continue
             ring = []
