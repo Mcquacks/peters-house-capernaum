@@ -7,7 +7,8 @@ collection, then written to export/<name>.fbx with its collision:
              colour, roughness and normal maps baked from the high-detail
              stone walls (selected-to-active in Cycles)
   rooms      each room's floor
-  roofs      one per roof, plus the room 1 dug-through variant
+  roofs      one per roof, plus the room 1 dug-through variant, and the
+             roof hatch's frame, lid and ladder
   doors      the closures of each doorway (plank door, curtain, mat)
   courtyard  the paving, oven, loom, drying rack, fig tree, pen and stairs
   setting    terrain, lanes, shore, boulders, jetty, boat and awning
@@ -37,8 +38,8 @@ import numpy as np
 from mathutils import Matrix
 from mathutils.geometry import tessellate_polygon
 
-from . import materials
-from .roofs import _inside
+from . import hatch, materials
+from .roofs import _inside, heights as roof_heights
 from .walls import _add_box, wall_pieces
 
 CM = 100.0
@@ -198,14 +199,16 @@ def _hull_mesh(name, pts):
     return me
 
 
-def _prisms(outline, z0, z1):
-    """Convex triangular prisms filling a (possibly concave) outline."""
-    pts = [(x, y, 0.0) for x, y in outline]
+def _prisms(outline, z0, z1, hole=None):
+    """Convex triangular prisms filling a (possibly concave) outline,
+    leaving out a hole if there is one."""
     from mathutils import Vector
-    tris = tessellate_polygon([[Vector(p) for p in pts]])
+    loops = [list(outline)] + ([list(hole)] if hole is not None else [])
+    tris = tessellate_polygon([[Vector((x, y, 0.0)) for x, y in lp] for lp in loops])
+    pts = [p for lp in loops for p in lp]
     out = []
     for t in tris:
-        tri = [outline[i] for i in t]
+        tri = [pts[i] for i in t]
         out.append(np.array([(x, y, z) for z in (z0, z1) for x, y in tri]))
     return out
 
@@ -380,9 +383,9 @@ def build_rooms(parts, params):
                   _prisms(r["outline"], ztop - ex["slab_depth"], ztop))
 
 
-def _roof_ucx(me, outline, rc, ex):
-    """A slab from the lowest beam to the walking surface over the room's
-    outline (prisms), plus one box along each edge that has a parapet."""
+def _roof_ucx(me, outline, rc, ex, z_bot, hole=None):
+    """A slab from the wall top to the walking surface over the room's
+    outline (prisms, open at the hatch), plus one box along each edge that has a parapet."""
     co = _co(me)
     P = np.array(outline, float)
     inside = _inside(P, co[:, :2])
@@ -394,8 +397,7 @@ def _roof_ucx(me, outline, rc, ex):
     for (i, j), z in zip(map(tuple, cell), inner[:, 2]):
         tops[(i, j)] = max(tops.get((i, j), -1e9), z)
     z_top = float(np.median(list(tops.values())))
-    z_bot = float(co[:, 2].min())
-    out = _prisms(outline, z_bot, z_top)
+    out = _prisms(outline, z_bot, z_top, hole)
     for a, b in edges:
         d, t = _seg_dist(co[:, :2], a, b)
         near = (d < rc["parapet_thickness"]) & (t > 0.1) & (t < 0.9) & (co[:, 2] > z_top + ex["parapet_min"])
@@ -411,15 +413,28 @@ def _roof_ucx(me, outline, rc, ex):
     return out
 
 
-def build_roofs(parts, params):
+def build_roofs(parts, params, seed):
     rc, ex = params["roofs"], params["export"]
+    z_bot = roof_heights(params)["bed"]
+    H = hatch.placement(params, seed)
     outlines = {r["id"]: r["outline"] for r in rc["rooms"]}
     for obj in sorted((o for o in bpy.data.collections["roofs"].objects), key=lambda o: o.name):
         rid = obj.name[len("roof_"):]
         base = rid[:-4] if rid.endswith("_dug") else rid
         me = join_mesh(f"SM_Roof_{rid}", [(obj, None)], params)
         note = "dug-through variant (collision as the whole roof)" if rid.endswith("_dug") else ""
-        parts.add(f"SM_Roof_{rid}", me, "roofs", "static", _roof_ucx(me, outlines[base], rc, ex), note)
+        parts.add(f"SM_Roof_{rid}", me, "roofs", "static", _roof_ucx(me, outlines[base], rc, ex, z_bot,
+                            H["hole"] if H and H["roof"] == rid else None), note)
+    if H:
+        # The frame gets one box per board; the lid can be lifted off; the
+        # ladder is one leaning slab to climb.
+        rid = H["roof"]
+        for part, tag, note in (("frame", "static", "hatch frame"), ("lid", "movable", "hatch lid, lying open beside the hatch"),
+                                ("ladder", "static", "ladder up to the hatch")):
+            obj = bpy.data.objects[f"hatch_{part}_{rid}"]
+            me = join_mesh(f"SM_Hatch_{part}_{rid}", [(obj, None)], params)
+            ucx = _hulls_per_piece(obj) if part == "frame" else [hull_points(_co(me), ex["ucx_max_points"])]
+            parts.add(f"SM_Hatch_{part}_{rid}", me, "roofs", tag, ucx, note)
 
 
 def build_doors(parts, params):
@@ -634,7 +649,7 @@ def check_import(path, part):
 
 def write_readme(path, parts, sizes, placements, textures, params):
     ex = params["export"]
-    cat_title = {"walls": "Walls (low-poly, baked)", "rooms": "Rooms (floors)", "roofs": "Roofs",
+    cat_title = {"walls": "Walls (low-poly, baked)", "rooms": "Rooms (floors)", "roofs": "Roofs and roof hatch",
                  "doors": "Doors", "courtyard": "Courtyard", "setting": "Setting", "props": "Props (one mesh per model)"}
     L = ["# Peter's House: Unreal export", "",
          "Generated by `blender --background --python build_house.py -- --stage 9` (seed 1). "
@@ -692,7 +707,7 @@ def write_readme(path, parts, sizes, placements, textures, params):
 
 # ------------------------------------------------------------ run
 
-def export_all(params, scene, segs, lib, root, tex):
+def export_all(params, scene, segs, lib, root, tex, seed):
     ex = params["export"]
     outdir = os.path.join(root, ex["dir"])
     texdir = os.path.join(outdir, "textures")
@@ -701,7 +716,7 @@ def export_all(params, scene, segs, lib, root, tex):
     parts = Parts(scene)
     walls = build_walls(parts, segs, params)
     build_rooms(parts, params)
-    build_roofs(parts, params)
+    build_roofs(parts, params, seed)
     build_doors(parts, params)
     build_courtyard(parts, params)
     build_setting(parts, params)

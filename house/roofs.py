@@ -7,9 +7,12 @@ Each roofed room gets one object, built bottom-up the way the evidence says:
   3. a rolled mud slab 0.2-0.3 m thick that also beds down onto the wall
      tops, crowned very slightly so rain runs off, with a slight sag;
   4. a low packed-mud parapet (Deut 22:8) on every edge that does not meet
-     another roof, with a few basalt or clay spouts through it.
+     another roof, with a few basalt or clay spouts through it. Its outer
+     face runs down over the slab's edge onto the top stones as one
+     hand-laid mud skin, uneven, slumped and patched (D99).
 Room 1 also gets a hidden variant with a ragged hole dug through reeds and
-mud (beams intact), and one roof carries a basalt roof roller.
+mud (beams intact), one roof carries a basalt roof roller, and one has a
+hatch with a ladder (hatch.py).
 
 Rooms are given in params as wall-centreline outlines. An edge that another
 room's outline also has is a shared wall: the roofs meet over its centreline
@@ -22,8 +25,8 @@ import random
 import bmesh
 import bpy
 import numpy as np
-from mathutils import Vector
-from mathutils.geometry import delaunay_2d_cdt
+from mathutils import Vector, noise
+from mathutils.geometry import delaunay_2d_cdt, tessellate_polygon
 
 from .walls import set_point_colors
 
@@ -229,6 +232,9 @@ class _Mesh:
     def __init__(self):
         self.v, self.f, self.c, self.smooth = [], [], [], []
         self.mat, self.fm = None, []     # material name per face (see materials.py)
+        self.vn = {}                     # vertex -> normal its smooth faces must use
+        self.wound = False               # faces added now already face outward ...
+        self.fw = []                     # ... so to_object leaves these alone
 
     def vert(self, co, rgb):
         self.v.append(tuple(co))
@@ -239,6 +245,7 @@ class _Mesh:
         self.f.append(tuple(idx))
         self.smooth.append(smooth)
         self.fm.append(self.mat)
+        self.fw.append(self.wound)
 
     def to_object(self, name, collection):
         mesh = bpy.data.meshes.new(name)
@@ -246,7 +253,7 @@ class _Mesh:
         mesh.polygons.foreach_set("use_smooth", self.smooth)
         bm = bmesh.new()
         bm.from_mesh(mesh)
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        bmesh.ops.recalc_face_normals(bm, faces=[f for f, w in zip(bm.faces, self.fw) if not w])
         bm.to_mesh(mesh)
         bm.free()
         set_point_colors(mesh, self.c)
@@ -258,6 +265,16 @@ class _Mesh:
                 mesh.materials.append(mat)
             idx = {n: i for i, n in enumerate(names)}
             mesh.polygons.foreach_set("material_index", [idx.get(n, 0) for n in self.fm])
+        if self.vn:
+            # Where two rooms' roofs meet, both use the same normal, so the
+            # join does not show. A zero vector keeps Blender's own normal.
+            ln = np.zeros((len(mesh.loops), 3))
+            for p in mesh.polygons:
+                if p.use_smooth:
+                    for li, v in zip(p.loop_indices, p.vertices):
+                        if v in self.vn:
+                            ln[li] = self.vn[v]
+            mesh.normals_split_custom_set(ln)
         obj = bpy.data.objects.new(name, mesh)
         collection.objects.link(obj)
         return obj
@@ -301,6 +318,53 @@ def _prism(m, a, b, r, sides, rgb, rng, wobble=0.0, rjit=0.0, rings=2, smooth=Tr
     m.face(loops[-1])
 
 
+def _log(m, a, b, D, ztop, cfg, rng, rgb):
+    """A roof beam from plan point a to b, its top level at ztop: a rough
+    log a little thinner toward one end, not quite round, each end hacked
+    off at its own slant with an axe (two facets meeting in a ridge). Its
+    diameter stays between the lower limit of cfg['beam_diameter'] and D."""
+    n, r_min = cfg["beam_sides"], cfg["beam_diameter"][0] / 2
+    L = float(np.linalg.norm(b - a))
+    d2 = (b - a) / L
+    ax, side = np.array([*d2, 0.0]), np.array([-d2[1], d2[0], 0.0])
+    rings = max(3, int(L / cfg["beam_ring_step"]) + 1)
+    taper = rng.uniform(0, cfg["beam_taper"]) * rng.choice((-1, 1))
+    ph = rng.uniform(0, 2 * math.pi)
+    flat = [1 - rng.uniform(0, cfg["beam_radius_jitter"]) for _ in range(n)]   # its own cross-section
+    cuts = [(math.tan(math.radians(rng.uniform(*cfg["beam_cut_deg"]))), rng.uniform(0, 2 * math.pi),
+             rng.uniform(*cfg["beam_cut_ridge"]), rng.uniform(0, math.pi)) for _ in range(2)]
+    loops = []
+    for k in range(rings):
+        t = k / (rings - 1)
+        r = max(r_min, D / 2 * (1 - (taper * t if taper > 0 else -taper * (1 - t))))
+        mid = 0 < k < rings - 1
+        off = rng.uniform(-1, 1) * cfg["beam_wobble"] if mid else 0.0
+        cen = np.array([*a, 0.0]) + ax * L * t + side * off
+        cen[2] = ztop - r - (rng.uniform(0, 1) * cfg["beam_wobble"] if mid else 0.0)
+        loop = []
+        for j in range(n):
+            ang = ph + 2 * math.pi * j / n
+            c, s = math.cos(ang), math.sin(ang)
+            rr = max(r_min, r * flat[j] * (1 - rng.uniform(0, 0.02)))
+            along = 0.0
+            if not mid:
+                slope, sa, ridge, ra = cuts[0 if k == 0 else 1]
+                # Slanted cut, and the rim falling back either side of a ridge.
+                along = rr * (slope * math.cos(ang - sa)) - ridge * abs(math.sin(ang - ra))
+                along *= -1 if k == 0 else 1
+            loop.append(m.vert(cen + side * c * rr + np.array([0, 0, s * rr]) + ax * along, rgb))
+        loops.append((loop, cen))
+    for (l0, _), (l1, _) in zip(loops, loops[1:]):
+        for j in range(n):
+            j2 = (j + 1) % n
+            m.face((l0[j], l0[j2], l1[j2], l1[j]), True)
+    for k in (0, -1):
+        loop, cen = loops[k]
+        c = m.vert(cen, tuple(min(1.0, x * cfg["beam_cut_tone"]) for x in rgb))
+        for j in range(n):
+            m.face((loop[j], loop[(j + 1) % n], c))
+
+
 # ------------------------------------------------------------- the roof
 
 class Roof:
@@ -314,6 +378,9 @@ class Roof:
         self.outer_pairs = _offset_pairs(P, self.d_out)
         self.outer = _loop(self.outer_pairs)
         self.inner = _loop(_offset_pairs(P, [-half] * n))
+        # The mud slab stops a little inside the wall face: the parapet's
+        # mud skin covers its edge.
+        self.slab = _loop(_offset_pairs(P, [0.0 if s else half - cfg["slab_inset"] for s in shared]))
         pt = cfg["parapet_thickness"]
         self.par_pairs = _offset_pairs(P, [half - pt if not s else 0.0 for s in shared])
         self.buried = 0                       # beam ends bedded in a slanted wall
@@ -348,7 +415,7 @@ def _mud_slab(m, R, cfg, z, rng, hole=None, clip=None):
     roof (sagging a little inside the room), its underside resting on the
     reeds inside the room and bedded down onto the wall tops around it."""
     step = cfg["mud_grid"]
-    outer, inner = R.outer, R.inner
+    outer, inner = R.slab, R.inner
     if clip is not None:
         outer, inner = _clip_half(outer, clip), _clip_half(inner, clip)
     loops = [outer, inner] + ([hole] if hole is not None else [])
@@ -403,6 +470,11 @@ def _mud_slab(m, R, cfg, z, rng, hole=None, clip=None):
     col = cfg["colors"]
     var = col["variation"]
     ti = [m.vert((x, y, h), _shade(col["mud"], var, rng)) for (x, y), h in zip(V, top)]
+    on_join = [(R.P[i], R.P[(i + 1) % len(R.P)]) for i in range(len(R.P)) if R.shared[i]]
+    if on_join:                      # roofs meet here: level across the join
+        for i in np.nonzero(_seg_dist(on_join, V) < 1e-4)[0]:
+            m.vn[ti[i]] = (0.0, 0.0, 1.0)
+            m.c[ti[i]] = (*col["mud"], 1.0)
     bot = {}
 
     def b(i, in_room):
@@ -461,22 +533,29 @@ def _beams(m, R, cfg, z, rng, clip=None):
                     t += sgn * rng.uniform(*cfg["beam_proud"])
                 ends.append(t)
             D = rng.uniform(*cfg["beam_diameter"])
-            zc = z["beam_top"] - D / 2
+            rgb = _shade(col["timber"], col["variation"], rng)
             a, b = p0 + nrm * ends[0], p0 + nrm * ends[1]
+            # The log's shape has its own generator, so it can change without
+            # moving any beam. The main one skips the numbers the shape used
+            # to take, which keeps the beam spacing of every earlier build
+            # (the gap over room 1 for the stretcher, D42).
+            rings = max(2, int(np.linalg.norm(b - a) / cfg["beam_ring_step"]) + 1)
+            for _ in range(1 + rings + 2 * (rings - 2)):
+                rng.random()
+            lr = random.Random(f"{R.seed}:{R.id}:log{len(out)}")
+            skew = cfg["beam_skew"]
+            a, b = a + u * lr.uniform(-skew, skew), b + u * lr.uniform(-skew, skew)
             if clip is None or ((a + b) / 2 - clip[0]) @ np.asarray(clip[1]) >= 0:
-                L = np.linalg.norm(b - a)
-                rings = max(2, int(L / cfg["beam_ring_step"]) + 1)
-                _prism(m, (*a, zc), (*b, zc), D / 2, cfg["beam_sides"],
-                       _shade(col["timber"], col["variation"], rng), rng,
-                       wobble=cfg["beam_wobble"], rjit=cfg["beam_radius_jitter"], rings=rings)
+                _log(m, a, b, D, z["beam_top"], cfg, lr, rgb)
             out.append((pos, D))
         pos += rng.uniform(*R.spec.get("beam_spacing", cfg["beam_spacing"]))
     return u, nrm, out
 
 
-def _reeds(m, R, cfg, z, rng, u, nrm, hole=None, clip=None):
+def _reeds(m, R, cfg, z, rng, u, nrm, hole=None, clip=None, torn_by=None):
     """Reeds laid side by side across the beams, ends tucked into the wall
-    tops. Around a dug hole they end raggedly."""
+    tops. Around a dug hole they end raggedly, up to torn_by (a range) into
+    it; at the hatch they are cut off at its frame."""
     bed = _loop(_offset_pairs(R.P, [-(R.cfg["_t"] / 2) + cfg["reed_into_wall"]] * len(R.P)))
     proj = bed @ nrm
     pos, hi = proj.min(), proj.max()
@@ -489,8 +568,8 @@ def _reeds(m, R, cfg, z, rng, u, nrm, hole=None, clip=None):
             hv = _clip_line(hole, p0, u)
             torn = []
             for h0, h1 in hv:
-                torn.append((h0 + rng.uniform(*cfg["dug"]["torn_reed"]),
-                             h1 - rng.uniform(*cfg["dug"]["torn_reed"])))
+                torn.append((h0 + rng.uniform(*torn_by),
+                             h1 - rng.uniform(*torn_by)))
             ivs = _subtract(ivs, torn)
         if clip is not None:
             o, cn = np.asarray(clip[0], float), np.asarray(clip[1], float)
@@ -510,7 +589,7 @@ def _reeds(m, R, cfg, z, rng, u, nrm, hole=None, clip=None):
         pos += 2 * r + rng.uniform(*cfg["reed_gap"])
 
 
-def _union_loops(polys, tol=1e-5):
+def _union_loops(polys, min_edge, tol=1e-5):
     """Outline of the union of polygons that meet edge to edge (the roofs):
     every polygon edge is split where it meets another polygon, and the
     pieces inside another polygon or lying along one (a shared wall) are
@@ -575,8 +654,12 @@ def _union_loops(polys, tol=1e-5):
             if not cand:
                 break
             k = cand[0]
-        if len(V) >= 3:
-            loops.append((np.array(V), own))
+        # Rooms whose outer corners miss each other by a hair leave an edge
+        # far shorter than the wall is thick, pointing anywhere: drop it.
+        k = len(V)
+        good = [j for j in range(k) if np.linalg.norm(V[(j + 1) % k] - V[j]) > min_edge]
+        if len(good) >= 3:
+            loops.append((np.array([V[j] for j in good]), [own[j] for j in good]))
     return loops
 
 
@@ -613,58 +696,112 @@ def _wave(rng, n=3, lo=0.6, hi=2.0):
     return f
 
 
-def _parapet_profile(cfg, T, H, zl):
-    """Hand-moulded section, outer face at a=0 to inner face at a=T: sides
-    leaning in a little, the top rounded over. (a, z) from the base."""
-    b, r, k = cfg["parapet_batter"], cfg["parapet_round"], cfg["parapet_round_steps"]
-    r = min(r, (T - 2 * b) / 2 - 1e-3, H - zl - 0.02)
-    pts = [(0.0, zl)]
-    for c, th0, th1 in (((b + r, H - r), math.pi, math.pi / 2), ((T - b - r, H - r), math.pi / 2, 0.0)):
-        for i in range(k + 1):
-            th = th0 + (th1 - th0) * i / k
-            pts.append((c[0] + r * math.cos(th), c[1] + r * math.sin(th)))
-    pts.append((T, zl))
-    return pts
+def _pnoise(rng):
+    """Smooth random field over space (Perlin), about [-1, 1], as
+    f(point, wavelength)."""
+    off = Vector([rng.uniform(-500, 500) for _ in range(3)])
+
+    def f(p, wl):
+        return max(-1.0, min(1.0, 2.0 * noise.noise(Vector(p) / wl + off)))
+    return f
 
 
-def _parapet(m, R, cfg, z, rng, spouts, seed, clip=None):
-    """Packed-mud parapet along the outline of the whole roofed house (see
-    _union_loops), so where two roofs meet the parapet runs on round the
-    corner as one band instead of two overlapping ends. This room builds
-    the stretches that lie along its own walls. The section is moulded by
-    hand: battered sides, a flat top with rounded edges, corners rounded
-    in plan, the height and thickness
-    wandering a little. Gaps at its foot for the spouts, and open where a
-    stair arrives. spouts: {edge index of R.P: [positions 0..1]}."""
-    col = cfg["colors"]
-    sp = cfg["spout"]
-    T = cfg["parapet_thickness"]
-    base = z["mud_top"] - cfg["parapet_sink"]
-    H0 = cfg["parapet_height"] + cfg["parapet_sink"]
-    wr = random.Random(f"{seed}:parapet")          # same for every room: seamless joins
-    w_h, w_o, w_i = _wave(wr), _wave(wr, lo=0.3, hi=0.9), _wave(wr, lo=0.3, hi=0.9)
-    lump = cfg["parapet_lump"]
-    n = len(R.P)
-    # Spouts as plan points on the wall centreline.
-    sp_pts = [R.P[i] + (R.P[(i + 1) % n] - R.P[i]) * t for i, ts in spouts.items() for t in ts]
-    rgb = _shade(col["parapet"], col["variation"] * 0.3, rng)
-    rc, Kc = cfg["parapet_corner_round"], cfg["parapet_corner_steps"]
+class _Skin:
+    """How the hand-laid mud of the parapet and the band below it wanders:
+    height, thickness, lumps, the ragged hem on the top stones, slumps, and
+    patches (some freshly mended and proud, some worn hollow). Everything is
+    a function of the place alone, never of the room, so two rooms' lengths
+    of parapet meet without a step."""
 
-    def ring(po, pi, dlt, zl):
-        H = H0 + cfg["parapet_jitter"] * w_h(po)
-        across = pi - po
-        dl = across / np.linalg.norm(across)
-        out = []
-        for a, zz in _parapet_profile(cfg, T, H - dlt, zl):
-            a = dlt + a * (T - 2 * dlt) / T if a not in (0.0, T) or zz > zl else a
-            f = a / T
-            p = po + across * f - dl * lump * (w_o(po) * (1 - f) - w_i(po) * f)
-            out.append(m.vert((p[0], p[1], base + zz), rgb))
-        return out
+    def __init__(self, cfg, z, seed):
+        self.cfg, self.z = cfg, z
+        rng = random.Random(f"{seed}:parapet")
+        self.n_h, self.n_t, self.n_f, self.n_b, self.n_c = (_pnoise(rng) for _ in range(5))
+        self.slumps, self.patches = [], []
+        sl, pa = cfg["slumps"], cfg["patches"]
+        T = cfg["parapet_thickness"]
+        for V, _ in cfg["_par_loops"]:
+            Q = _inner_loop(V, T)
+            for face in (V, Q):
+                E = [(face[j], face[(j + 1) % len(face)]) for j in range(len(face))]
+                ends = np.cumsum([np.linalg.norm(b - a) for a, b in E])
 
+                def at(d):
+                    j = int(np.searchsorted(ends, d % ends[-1], side="right")) % len(E)
+                    a, b = E[j]
+                    t = 1 - (ends[j] - d % ends[-1]) / max(np.linalg.norm(b - a), 1e-9)
+                    return a + (b - a) * t
+
+                if face is V:
+                    d = rng.uniform(0, sl["spacing"][1])
+                    while d < ends[-1]:
+                        self.slumps.append((at(d), rng.uniform(*sl["width"]), rng.uniform(*sl["depth"])))
+                        d += rng.uniform(*sl["spacing"])
+                d = rng.uniform(0, pa["spacing"][1])
+                while d < ends[-1]:
+                    worn = rng.random() < pa["worn_share"]
+                    zc = (z["bed"] if face is V else z["mud_top"]) + rng.uniform(*pa["z"])
+                    self.patches.append((np.array([*at(d), zc]), rng.uniform(*pa["length"]), rng.uniform(*pa["height"]),
+                                         -rng.uniform(*pa["worn_depth"]) if worn else rng.uniform(*pa["raise"]),
+                                         pa["worn_tone"] if worn else pa["tone"]))
+                    d += rng.uniform(*pa["spacing"])
+
+    def slump(self, p):
+        """(share of a slump 0..1, how far the top has sunk) at a plan point."""
+        g = [(math.exp(-((p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2) / w ** 2), d) for c, w, d in self.slumps]
+        return max((x for x, _ in g), default=0.0), max((x * d for x, d in g), default=0.0)
+
+    def height(self, p, sunk):
+        """Parapet height above the roof mud."""
+        cfg = self.cfg
+        h = cfg["parapet_height"] + sum(a * self.n_h((p[0], p[1], 7.0 * i), wl)
+                                        for i, (a, wl) in enumerate(cfg["parapet_waves"])) - sunk
+        return min(max(h, cfg["parapet_limits"][0]), cfg["parapet_limits"][1])
+
+    def hem(self, p):
+        """How far the mud hangs below the wall top, over the top stones."""
+        lo, hi = self.cfg["hem"]["hang"]
+        k = sum(a * self.n_b((p[0], p[1], 7.0 * i), wl) for i, (a, wl) in enumerate(self.cfg["hem"]["waves"]))
+        return lo + (hi - lo) * min(1.0, max(0.0, 0.5 + 0.5 * k))
+
+    def _patch(self, q):
+        out = tone = 0.0
+        for c, rx, rz, d, tn in self.patches:
+            e = ((q[0] - c[0]) ** 2 + (q[1] - c[1]) ** 2) / rx ** 2 + ((q[2] - c[2]) / rz) ** 2
+            if e < 1.0:
+                k = min(1.0, (1 - e) * 2.0)
+                k = k * k * (3 - 2 * k)
+                out, tone = out + d * k, tone + tn * k
+        return out, tone
+
+    def face(self, q):
+        """(how far a point of a face stands proud, its tone) at q = (x, y, z)."""
+        d = self.cfg["face_proud"] + sum(a * self.n_f((q[0], q[1], q[2] + 7.0 * i), wl)
+                                         for i, (a, wl) in enumerate(self.cfg["face_lumps"]))
+        pd, tone = self._patch(q)
+        return d + pd, 1 + tone + self.cfg["face_mottle"] * self.n_c(q, 0.8)
+
+    def thick(self, p):
+        a, wl = self.cfg["thick_wave"]
+        return a * self.n_t((p[0], p[1], 0.0), wl)
+
+
+def _stations(cfg):
+    """The parapet as one run of cross-sections round each loop of
+    cfg['_par_loops'], made once for the whole house. Per loop: a list of
+    stations {po, pi: outer and inner plan points, n: which way is in, dlt: how much the section
+    shrinks (rounded ends at the stair), kind: 'full' or 'sill' (down to the
+    roof mud, at the stair), own: the room that builds the stretch from here
+    to the next station, seg: that stretch, 'full', 'spout', 'sill' or None
+    for a break}. Corners are rounded in plan: outer and inner faces each
+    follow an arc of their own radius, sections fanning round between."""
+    if "_par_stations" in cfg:
+        return cfg["_par_stations"]
+    T, sp, Kc = cfg["parapet_thickness"], cfg["spout"], cfg["parapet_corner_steps"]
+    rc_o, rc_i = cfg["parapet_corner_round"]       # outer, inner face
+    re_, K = cfg["parapet_end_round"], cfg["parapet_round_steps"]
+    out = []
     for V, own in cfg["_par_loops"]:
-        if R.id not in own:
-            continue
         Q = _inner_loop(V, T)
         k = len(V)
         E = []
@@ -681,11 +818,10 @@ def _parapet(m, R, cfg, z, rng, spouts, seed, clip=None):
             for p, q in cfg.get("_parapet_gaps", []):
                 tp, tq = ((p - oa) @ u) / L, ((q - oa) @ u) / L
                 off = max(abs((r - oa) @ nin) for r in (p, q))
-                if off < cfg["_t"] and max(tp, tq) > 0 and min(tp, tq) < 1:
-                    stair.append((max(0.0, min(tp, tq)), min(1.0, max(tp, tq))))
-            E.append((oa, e, L, u, nin, stair))
-        # Corners rounded in plan: outer and inner faces each follow an arc
-        # of radius rc, sections fanning round between them.
+                g0, g1 = max(0.0, min(tp, tq)), min(1.0, max(tp, tq))
+                if off < cfg["_t"] and (g1 - g0) * L > re_:
+                    stair.append((g0, g1))
+            E.append((oa, e, L, u, nin, sorted(stair)))
         corners = {}
         for j in range(k):
             A, B = E[j - 1], E[j]
@@ -698,7 +834,7 @@ def _parapet(m, R, cfg, z, rng, spouts, seed, clip=None):
             sg = 1.0 if th > 0 else -1.0
             mv = (na + nb) / (1 + na @ nb)
             arcs = []
-            for d in (0.0, T):
+            for d, rc in ((0.0, rc_o), (T, rc_i)):
                 C = V[j] + mv * (d + sg * rc)
                 arcs.append([C - sg * rc * np.array([na[0] * math.cos(th * i / Kc) - na[1] * math.sin(th * i / Kc),
                                                      na[0] * math.sin(th * i / Kc) + na[1] * math.cos(th * i / Kc)])
@@ -706,81 +842,252 @@ def _parapet(m, R, cfg, z, rng, spouts, seed, clip=None):
             ta = ((arcs[0][0] - A[0]) @ ua) / A[2]
             tb = ((arcs[0][-1] - V[j]) @ ub) / B[2]
             if 0.5 < ta < 1 and 0 < tb < 0.5:
-                corners[j] = (arcs, ta, tb)
-        for j in range(k):
-            if own[j] != R.id or E[j] is None:
-                continue
+                rot = [np.array([na[0] * math.cos(th * i / Kc) - na[1] * math.sin(th * i / Kc),
+                                 na[0] * math.sin(th * i / Kc) + na[1] * math.cos(th * i / Kc)]) for i in range(Kc)]
+                corners[j] = (arcs, ta, tb, rot)
+        st = []
+        real = [j for j in range(k) if E[j] is not None]
+        for n_, j in enumerate(real):
             oa, e, L, u, nin, stair = E[j]
-            j1 = (j + 1) % k
+            j1, nxt, prv = (j + 1) % k, E[real[(n_ + 1) % len(real)]], E[real[n_ - 1]]
             t_lo = corners[j][2] if j in corners else 0.0
             t_hi = corners[j1][1] if j1 in corners else 1.0
             i_lo = corners[j][0][1][-1] if j in corners else Q[j]
             i_hi = corners[j1][0][1][0] if j1 in corners else Q[j1]
-            s_lo, s_hi = (i_lo - oa) @ u, (i_hi - oa) @ u
-            here = []
-            for c in sp_pts:
-                t = ((c - oa) @ u) / L
-                off = abs((c - oa) @ nin)
-                if t_lo < t < t_hi and off < cfg["_t"] + 0.1:
-                    here.append(t)
+            # The inner face is shorter or longer than the outer at a corner:
+            # the sections slant to make that up over a short reach, spread
+            # evenly so none bunch up, and stand square to the wall beyond.
+            sk_lo, sk_hi = (i_lo - oa) @ u - t_lo * L, (i_hi - oa) @ u - t_hi * L
+            reach = min(cfg["parapet_corner_reach"], (t_hi - t_lo) * L)
+
+            def add(t, dlt, kind, seg):
+                po = oa + e * t
+                if abs(t - t_lo) < 1e-9:
+                    pi = i_lo
+                elif abs(t - t_hi) < 1e-9:
+                    pi = i_hi
+                else:
+                    pi = po + nin * T + u * (sk_lo * max(0.0, 1 - (t - t_lo) * L / reach)
+                                             + sk_hi * max(0.0, 1 - (t_hi - t) * L / reach))
+                nn = nin
+                if t < 1e-9:                       # a joint left square: between the two walls
+                    nn = (nin + prv[4]) / np.linalg.norm(nin + prv[4])
+                st.append({"po": po, "pi": pi, "n": nn, "dlt": dlt, "kind": kind, "own": own[j], "seg": seg})
+            if j in corners:
+                (ao, ai), rot = corners[j][0], corners[j][3]
+                st += [{"po": ao[i], "pi": ai[i], "n": rot[i], "dlt": 0.0, "kind": "full", "own": own[j], "seg": "full"}
+                       for i in range(Kc)]
             g = sp["width"] / 2 / L
-            gaps = [(t - g, t + g) for t in here]
-            pieces = [(a, b, 0.0) for a, b in _subtract([(t_lo, t_hi)], gaps)] + \
-                     [(t - g, t + g, sp["gap_height"]) for t in here]
-            if stair:
-                pieces = [(a, b, zl) for s0, s1, zl in pieces for a, b in _subtract([(s0, s1)], stair)]
+            here = []
+            for c in cfg["_spouts"][own[j]]:
+                t = ((c - oa) @ u) / L
+                if t_lo < t < t_hi and abs((c - oa) @ nin) < cfg["_t"] + 0.1:
+                    here.append((t - g, t + g))
             step = cfg["parapet_step"] / L
-            for s0, s1, zl in sorted(pieces):
-                if s1 - s0 < 1e-4:
-                    continue
-                ts = sorted({s0, s1, *np.arange(math.ceil(s0 / step) * step, s1, step)})
-                ts = [t for i_, t in enumerate(ts) if i_ == 0 or t - ts[i_ - 1] > 1e-4]
-                # Ends left open at a stair are rounded off by hand: extra
-                # sections near the end, each a little smaller.
-                re_, K = cfg["parapet_end_round"], cfg["parapet_round_steps"]
-                shrink = {}
-                for end_t, inward in ((s0, 1), (s1, -1)):
-                    if any(abs(end_t - g0) < 1e-6 or abs(end_t - g1) < 1e-6 for g0, g1 in stair):
-                        for kk in range(K + 1):
+            runs = [(a, b, "full") for a, b in _subtract([(t_lo, t_hi)], stair)] + \
+                   [(max(a, t_lo), min(b, t_hi), "sill") for a, b in stair]
+            # Is this edge's end open, because the next one starts (or the
+            # last one ended) with the stair's gap?
+            open_hi = any(g0 < 1e-6 for g0, _ in nxt[5])
+            open_lo = any(g1 > 1 - 1e-6 for _, g1 in prv[5])
+            for s0, s1, kind in sorted(runs):
+                last = abs(s1 - t_hi) < 1e-9
+                ends = [(s0, 1, s0 > t_lo + 1e-9 or open_lo), (s1, -1, not last or open_hi)]
+                ts = {s0, s1, *np.arange(math.ceil(s0 / step) * step, s1, step)}
+                fixed, shrink = {s0, s1}, {}
+                if kind == "full":
+                    for g0, g1 in here:
+                        fixed |= {g0, g1}
+                    for end_t, inward, is_open in ends:
+                        for kk in range(K + 1) if is_open else ():
+                            # Ends left open at a stair are rounded off by hand.
                             ph = math.pi / 2 * kk / K
                             tt = end_t + inward * re_ * (1 - math.cos(ph)) / L
-                            if s0 - 1e-9 <= tt <= s1 + 1e-9:
-                                shrink[round(tt, 9)] = re_ * (1 - math.sin(ph))
-                if shrink:
-                    ts = sorted(set(round(t, 9) for t in ts) | set(shrink))
-                    ts = [t for i_, t in enumerate(ts) if i_ == 0 or t - ts[i_ - 1] > 1e-7]
-                st = []
-                if j in corners and abs(s0 - t_lo) < 1e-9 and zl == 0.0:
-                    ao, ai = corners[j][0]
-                    st += [(ao[i], ai[i], 0.0) for i in range(Kc)]
-                for t in ts:
-                    po = oa + e * t
-                    if abs(t - t_lo) < 1e-9:
-                        pi = i_lo
-                    elif abs(t - t_hi) < 1e-9:
-                        pi = i_hi
-                    else:
-                        pi = po + nin * T              # square to the wall
-                        si = (pi - oa) @ u
-                        pi = pi + u * (min(max(si, s_lo), s_hi) - si)
-                    st.append((po, pi, shrink.get(round(t, 9), 0.0)))
-                if clip is not None:
-                    o, cn = np.asarray(clip[0], float), np.asarray(clip[1], float)
-                    st = [x for x in st if ((x[0] + x[1]) / 2 - o) @ cn >= 0]
-                if len(st) < 2:
-                    continue
-                rings = [ring(po, pi, dlt, zl) for po, pi, dlt in st]
-                M = len(rings[0])
-                for r0, r1 in zip(rings, rings[1:]):
-                    for q in range(M):
-                        q2 = (q + 1) % M
-                        m.face((r0[q], r1[q], r1[q2], r0[q2]), smooth=True)
-                m.face(rings[0][::-1])
-                m.face(rings[-1])
-            if clip is None:
-                for t in here:
-                    po = oa + e * t
-                    _spout(m, po, po + nin * T, cfg, z, rng)
+                            shrink[tt] = re_ * (1 - math.sin(ph))
+                fixed |= set(shrink)
+                near = 0.25 * step              # no slivers beside a fixed section
+                ts = sorted(fixed | {t for t in ts if all(abs(t - f_) > near for f_ in fixed)})
+                for i, t in enumerate(ts):
+                    end = i == len(ts) - 1
+                    if end and last and not open_hi and kind == "full":
+                        break                   # the next edge starts with this section
+                    seg = None if end else kind
+                    if seg == "full" and any(g0 - 1e-9 <= t < g1 - 1e-9 for g0, g1 in here):
+                        seg = "spout"
+                    add(t, shrink.get(t, 0.0), kind, seg)
+        out.append(st)
+    cfg["_par_stations"] = out
+    return out
+
+
+def _parapet(m, R, cfg, z, seed, clip=None):
+    """Packed-mud parapet along the outline of the whole roofed house (see
+    _union_loops), so where two roofs meet the parapet runs on round the
+    corner as one band instead of two overlapping ends. This room builds
+    the stretches that lie along its own walls. The section is moulded by
+    hand: the outer face rises in one piece from a ragged hem bedded on the
+    top stones, past the mud slab's edge, to a flat top with rounded edges;
+    battered sides, a small cove where the inner face meets the roof,
+    corners rounded in plan. _Skin makes it wander, slump and bulge. Holes
+    are left in it for the spouts, and it is open down to the roof mud where
+    a stair arrives."""
+    col = cfg["colors"]
+    sp = cfg["spout"]
+    T = cfg["parapet_thickness"]
+    mt, sink, hem = z["mud_top"], cfg["parapet_sink"], cfg["hem"]
+    bt, k = cfg["parapet_batter"], cfg["parapet_round_steps"]
+    if "_skin" not in cfg:                         # one for the house, and its sections kept:
+        cfg["_skin"], cfg["_rings"] = _Skin(cfg, z, seed), {}      # neighbours look at each other's
+    skin, rings = cfg["_skin"], cfg["_rings"]
+    sp_bed = mt - sp["height"] + sp["groove_depth"] * 0.5 + sp["bed"]   # mud under a spout
+    sp_top = mt - sink + sp["gap_height"]                               # and the lip over it
+    rows = [max(1, int(math.ceil(h / cfg["face_step"])))
+            for h in (sp_bed - z["bed"], sp_top - sp_bed, mt + cfg["parapet_height"] - sp_top)]
+    # Where the rows of a full section are (see section()).
+    q_bed = 2 + rows[0]
+    q_top = q_bed + rows[1]
+    q_in = q_top + rows[2] + 2 * k + 2 + rows[2]
+    q_cove = q_in + 3                              # the cove's end, sunk in the roof mud
+    q_foot = q_cove + 1
+
+    def section(po, dlt, kind):
+        """The closed section at po as (a, z, hidden): a = 0 at the wall
+        face, T at the inner face, from the outer hem up, over and down."""
+        g, sunk = skin.slump(po)
+        top = mt + skin.height(po, sunk) - dlt
+        r = min(cfg["parapet_round"] + cfg["slumps"]["round"] * g, (T - 2 * bt - 2 * dlt) / 2 - 1e-3)
+
+        def lean(zz):
+            return bt * max(0.0, (zz - mt) / (top - mt)) + dlt * min(1.0, max(0.0, (zz - mt) / 0.05))
+        zb = z["wall_top"] - skin.hem(po)
+        pts = [(hem["tuck"], zb, False), (hem["tuck"] * 0.3, zb + hem["feather"] * 0.35, False)]
+        if kind == "sill":
+            zt = mt + cfg["sill_lift"]
+            pts += [(0.0, zz, False) for zz in np.linspace(zb + hem["feather"], zt, rows[0] + 2)]
+            return pts + [(hem["foot"], zt - 0.004, True), (hem["foot"], zb, True)]
+        zs = [*np.linspace(zb + hem["feather"], sp_bed, rows[0] + 1),
+              *np.linspace(sp_bed, sp_top, rows[1] + 1)[1:], *np.linspace(sp_top, top - r, rows[2] + 1)[1:]]
+        pts += [(lean(zz), zz, False) for zz in zs]
+        for c, th0, th1 in ((lean(top) + r, math.pi, math.pi / 2), (T - lean(top) - r, math.pi / 2, 0.0)):
+            for i in range(k + 1):
+                if i == 0 and th0 == math.pi:
+                    continue                        # the face already ends there
+                th = th0 + (th1 - th0) * i / k
+                pts.append((c + r * math.cos(th), top - r + r * math.sin(th), False))
+            if th0 == math.pi:                      # a point on the flat top
+                pts.append((T / 2, top, False))
+        cw, ch = cfg["parapet_cove"]
+        s = 1.0 if dlt == 0 else 0.3                # hardly any cove round an open end
+        pts += [(T - lean(zz), zz, False) for zz in np.linspace(top - r, sp_top, rows[2] + 1)[1:]]
+        return pts + [(T - lean(mt + ch), mt + ch, False), (T + cw * 0.3 * s, mt + ch * 0.35, False),
+                      (T + cw * s, mt - sink, False), (hem["foot"], mt - 0.06, True), (hem["foot"], zb, True)]
+
+    def ring(li, i):
+        """(points, tones, flat section) of station i of loop li."""
+        key = (li, i)
+        if key in rings:
+            return rings[key]
+        st = loops[li][i]
+        po, across = st["po"], st["pi"] - st["po"]
+        dl = st["n"]
+        thick = skin.thick(st["pi"])
+        P, C, flat = [], [], []
+        for a, zz, hidden in section(po, st["dlt"], st["kind"]):
+            f = a / T
+            p = po + across * f
+            tone = 1.0
+            if not hidden:
+                fo = min(1.0, max(0.0, f))
+                d, tone = skin.face((p[0], p[1], zz))
+                if st["kind"] == "sill":
+                    d = min(d, 0.0)                 # keep off the stair's top step
+                # Proud of the outer face outward, of the inner face inward.
+                p = p - dl * (d * (1 - fo) - (d - cfg["face_proud"] + thick) * fo)
+                if zz > mt + 0.3:                   # the top is not dead level across
+                    zz += cfg["top_lump"] * skin.n_f((p[0], p[1], 50.0), 0.35)
+            P.append((p[0], p[1], zz))
+            C.append(tuple(min(1.0, x * tone) for x in col["parapet"]))
+            flat.append(Vector((a, zz, 0.0)))
+        rings[key] = (np.array(P), C, flat)
+        return rings[key]
+
+    def fill(idx, flat, st, ahead):
+        """A flat face through points of the section at st, cut into
+        triangles (it is not convex), facing on along the parapet or back."""
+        across = st["pi"] - st["po"]
+        along = np.array([across[1], -across[0], 0.0]) * (1 if ahead else -1)
+        for t in tessellate_polygon([flat]):
+            a, b, c = (np.array(m.v[idx[q]]) for q in t)
+            m.face([idx[q] for q in (t if np.cross(b - a, c - a) @ along > 0 else t[::-1])])
+
+    # An open strip (the next room carries on from its end) has no inside to
+    # tell its outside by, so every face here is wound to face out.
+    m.wound = True
+    loops = _stations(cfg)
+    for li, st in enumerate(loops):
+        n = len(st)
+        keep = [True] * n
+        if clip is not None:
+            o, cn = np.asarray(clip[0], float), np.asarray(clip[1], float)
+            keep = [((x["po"] + x["pi"]) / 2 - o) @ cn >= 0 for x in st]
+
+        def seg(i):
+            """The stretch from station i on, as far as this room goes."""
+            i %= n
+            return st[i]["seg"] if st[i]["own"] == R.id and keep[i] and keep[(i + 1) % n] else None
+        vid = {}
+
+        def verts(i):
+            i %= n
+            if i not in vid:
+                P, C, _ = ring(li, i)
+                vid[i] = [m.vert(p, c) for p, c in zip(P, C)]
+                before, after = st[i - 1], st[i]
+                if before["own"] != after["own"] and before["seg"] and after["seg"]:
+                    # The next room carries on from here: a normal from
+                    # both sides of the join.
+                    P0, P1 = ring(li, (i - 1) % n)[0], ring(li, (i + 1) % n)[0]
+                    if len(P0) == len(P1) == len(P):
+                        nn = np.cross(P1 - P0, np.roll(P, -1, 0) - np.roll(P, 1, 0))
+                        nn /= np.linalg.norm(nn, axis=1)[:, None]
+                        m.vn.update(zip(vid[i], map(tuple, nn)))
+            return vid[i]
+        for i in range(n):
+            sg = seg(i)
+            if sg is None:
+                continue
+            r0, r1 = verts(i), verts(i + 1)
+            M = len(r0)
+            open_rows = (*range(q_bed, q_top), *range(q_in, q_foot)) if sg == "spout" else ()
+            for q in range(M):
+                if q not in open_rows:
+                    q2 = (q + 1) % M
+                    m.face((r0[q], r1[q], r1[q2], r0[q2]), smooth=True)
+            if sg == "spout":                       # roof and floor of the hole
+                m.face((r0[q_top], r0[q_in], r1[q_in], r1[q_top]))
+                m.face((r0[q_foot], r0[q_bed], r1[q_bed], r1[q_foot]))
+            for at, other in ((i, seg(i - 1)), (i + 1, seg(i + 1))):
+                idx, flat = verts(at), ring(li, at % n)[2]
+                if sg == "spout" and other != "spout":          # its sides
+                    side = [*range(q_bed, q_top + 1), *range(q_in, q_foot + 1)]
+                    fill([idx[q] for q in side], [flat[q] for q in side], st[at % n], at == i)
+                # Close the ends at the stair and on a cutaway; where the
+                # next room carries on there is nothing to close.
+                joins = (st[at % n] if at > i else st[i - 1])["seg"] and keep[(at + 1) % n if at > i else i - 1]
+                if other is None and not joins:
+                    fill(idx, flat, st[at % n], at != i)
+    m.wound = False
+    if clip is None:
+        sp_rng = random.Random(f"{seed}:{R.id}:spouts")
+        for c in cfg["_spouts"][R.id]:
+            # Through the parapet, square to the outline's nearest edge.
+            best = min(((_seg_dist([(V[j], V[(j + 1) % len(V)])], c)[0], tuple(V[j]), tuple(V[(j + 1) % len(V)]))
+                        for V, own in cfg["_par_loops"] for j in range(len(V))
+                        if own[j] == R.id and np.linalg.norm(V[(j + 1) % len(V)] - V[j]) > 1e-4), key=lambda x: x[0])
+            a, b = np.array(best[1]), np.array(best[2])
+            u = (b - a) / np.linalg.norm(b - a)
+            po = a + u * ((c - a) @ u)
+            _spout(m, po, po + np.array([-u[1], u[0]]) * T, cfg, z, sp_rng)
 
 
 def _spout(m, po, pi, cfg, z, rng):
@@ -807,7 +1114,7 @@ def _spout(m, po, pi, cfg, z, rng):
         m.face((ends[0][j], ends[0][j2], ends[1][j2], ends[1][j]))
     # End caps are U shapes: split into convex quads.
     for e in ends:
-        for q in ((0, 1, 2, 7), (7, 6, 5, 0), (5, 4, 1, 0), (4, 3, 2, 1)):
+        for q in ((0, 5, 6, 7), (0, 1, 4, 5), (1, 2, 3, 4)):
             m.face([e[i] for i in q])
     m.mat = prev
 
@@ -901,7 +1208,7 @@ def plan_roofs(params):
     shared = _shared_flags(outlines, cfg["shared_tolerance"])
     roofs = {rid: Roof(rid, P, shared[rid], cfg, cfg["_t"]) for rid, P in outlines.items()}
     # The parapets' inner faces, house-wide: the crown is measured from them.
-    cfg["_par_loops"] = _union_loops({rid: R.outer for rid, R in roofs.items()})
+    cfg["_par_loops"] = _union_loops({rid: R.outer for rid, R in roofs.items()}, cfg["outline_min_edge"])
     segs = []
     for V, own in cfg["_par_loops"]:
         Q = _inner_loop(V, cfg["parapet_thickness"])
@@ -920,6 +1227,13 @@ def plan_roofs(params):
         foot, d, o, n, rise, tread = stairs.plan(st, mud_top)
         cfg["_doors"].append((foot + d * n * tread / 2, n * tread))
         cfg["_doors"].append(((g0 + g1) / 2, float(np.linalg.norm(g1 - g0))))
+    # Every room's spouts, as plan points on the wall centreline.
+    cfg["_spouts"] = {}
+    for spec in cfg["rooms"]:
+        R = roofs[spec["id"]]
+        n = len(R.P)
+        cfg["_spouts"][R.id] = [R.P[i] + (R.P[(i + 1) % n] - R.P[i]) * t
+                                for i, ts in _spout_spots(R, spec, cfg).items() for t in ts]
     return roofs, cfg
 
 
@@ -970,19 +1284,26 @@ def build_roof(R, cfg, z, seed, spec, dug=False, clip=None, roller=False):
     (for the cutaway render). Each roof draws from its own generator seeded
     from --seed and the room id, so the dug variant and the cutaway get
     exactly the same beams as the roof they stand in for."""
+    from . import hatch
     m = _Mesh()
-    R.spec = spec
+    R.spec, R.seed, R.hatch = spec, seed, None
     rng = random.Random(f"{seed}:{R.id}")
     m.mat = "timber"
     u, nrm, beams = _beams(m, R, cfg, z, rng, clip)
     if R.buried:
         print(f"[roofs] {R.id}: {R.buried} beam end(s) bedded in a slanted wall")
     hole = _hole_outline(R, cfg, random.Random(f"{seed}:{R.id}:dug"), u, nrm, beams) if dug else None
+    torn = cfg["dug"]["torn_reed"]
+    if cfg.get("hatch") and cfg["hatch"]["roof"] == R.id and not dug:
+        R.hatch = hatch.plan(R, cfg, z, u, nrm, beams)
+        hole, torn = R.hatch["hole"], (0.0, 0.0)
     m.mat = "reed"
-    _reeds(m, R, cfg, z, rng, u, nrm, hole, clip)
+    _reeds(m, R, cfg, z, rng, u, nrm, hole, clip, torn)
     m.mat = "mud"
     top, V = _mud_slab(m, R, cfg, z, rng, hole, clip)
-    _parapet(m, R, cfg, z, rng, _spout_spots(R, spec, cfg), seed, clip)
+    if R.hatch:
+        hatch.lip(m, R, cfg, V, top, random.Random(f"{seed}:{R.id}:hatch_lip"))
+    _parapet(m, R, cfg, z, seed, clip)
     m.mat = "basalt"
     if roller:
         def top_at(x, y):
@@ -993,9 +1314,11 @@ def build_roof(R, cfg, z, seed, spec, dug=False, clip=None, roller=False):
     return m
 
 
-def build_roofs(params, collection, seed):
+def build_roofs(params, collection, seed, access):
     """Every roof (one object each), plus room 1's hidden dug-through
-    variant. Returns {name: object}."""
+    variant. The hatch's frame, lid and ladder go in the `access`
+    collection, beside the stairs. Returns {name: object} for the roofs."""
+    from . import hatch
     roofs, cfg = plan_roofs(params)
     z = heights(params)
     out = {}
@@ -1003,6 +1326,8 @@ def build_roofs(params, collection, seed):
         R = roofs[spec["id"]]
         m = build_roof(R, cfg, z, seed, spec, roller=cfg["roller"]["roof"] == spec["id"])
         out[f"roof_{R.id}"] = m.to_object(f"roof_{R.id}", collection)
+        if R.hatch:
+            hatch.build(R.hatch, cfg, access, seed)
     d = cfg["dug"]
     spec = next(s for s in cfg["rooms"] if s["id"] == d["roof"])
     R = roofs[d["roof"]]

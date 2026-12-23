@@ -134,10 +134,11 @@ def build_stage3(params, scene, seed):
     """Flat layered roofs, parapets, spouts, roller, and the hidden
     dug-through variant of room 1's roof."""
     col = new_collection(scene, "roofs")
-    objs = roofs.build_roofs(params, col, seed)
+    access = new_collection(scene, "stairs")     # ways up: stairs, hatch and ladder
+    objs = roofs.build_roofs(params, col, seed, access)
     faces = sum(len(o.data.polygons) for o in objs.values())
     print(f"[stage3] {len(objs)} roof objects ({len(objs) - 1} roofs + dug variant), {faces} faces")
-    st = stairs.build_stairs(params, new_collection(scene, "stairs"), random.Random(f"{seed}:stairs"))
+    st = stairs.build_stairs(params, access, random.Random(f"{seed}:stairs"))
     print(f"[stage3] {len(params['stairs'])} stair(s) to the roofs, "
           f"{sum(len(o.data.polygons) for o in st.values())} faces")
     return objs
@@ -328,14 +329,19 @@ def build_stage8(params, scene, seed):
     print(f"[stage8] {counts}; {len(col.objects)} objects")
 
 
-def render_stage8(params, scene):
+STAGE8_VIEWS = ("hero", "lake", "aerial", "roof_edge", "hatch", "hatch_inside")
+
+
+def render_stage8(params, scene, views=STAGE8_VIEWS):
     """Hero shot from the north-east lane, the lake side, and from the air,
-    in Cycles under the physical sky."""
+    then the roof's mud edge and the hatch from above and below, in Cycles
+    under the physical sky. A view may set its own exposure (indoors)."""
     cfg = params["render"]["stage8"]
     setting.setup_sky(scene, params["setting"]["sky"], cfg)
     show_only(scene, STAGE8_SHOW)
-    for name in ("hero", "lake", "aerial"):
+    for name in views:
         c = cfg[name]
+        scene.view_settings.exposure = c.get("exposure", cfg["exposure"])
         cam = render.look_camera(scene, f"cam_{name}", c)
         cam.data.clip_end = cfg["clip_end"]
         render.render_view(scene, cam, c["resolution"], os.path.join(OUT, f"stage8_{name}.png"), shadows=True)
@@ -347,7 +353,7 @@ def build_stage9(params, scene, segs, seed):
     """Export every part to export/ as FBX (cm, pivot at base, UCX_ collision),
     with baked low-poly walls, a manifest and the README."""
     lib = objects.library(params, seed, scene)
-    parts, sizes, placements, checks = export.export_all(params, scene, segs, lib, ROOT, TEX)
+    parts, sizes, placements, checks = export.export_all(params, scene, segs, lib, ROOT, TEX, seed)
     for p in parts.list:
         print(f"[stage9] {p['name']:32s} {p['faces']:9,d} polys {p['tris']:9,d} tris  "
               f"{len(p['ucx']):3d} UCX  {p['physics']}")

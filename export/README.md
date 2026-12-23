@@ -55,22 +55,25 @@ Texture files: 96 (Walls_central_room, Walls_court_walls, Walls_north_range, Wal
 | `SM_Room_se_n_Floor.fbx` | 215 | 215 | M_floor | 5 UCX | static |  |
 | `SM_Room_se_s_Floor.fbx` | 280 | 280 | M_floor | 2 UCX | static |  |
 
-## Roofs
+## Roofs and roof hatch
 
 | File | Polygons | Triangles | Materials | Collision | Physics | Note |
 |---|---:|---:|---|---|---|---|
-| `SM_Roof_central.fbx` | 3,859 | 6,612 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 7 UCX | static |  |
-| `SM_Roof_n_e.fbx` | 2,318 | 4,290 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 5 UCX | static |  |
-| `SM_Roof_n_mid.fbx` | 2,875 | 5,112 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 4 UCX | static |  |
-| `SM_Roof_n_w.fbx` | 3,130 | 5,534 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 6 UCX | static |  |
-| `SM_Roof_room1.fbx` | 5,787 | 9,814 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 8 UCX | static |  |
-| `SM_Roof_room1_dug.fbx` | 6,346 | 11,070 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 8 UCX | static | dug-through variant (collision as the whole roof) |
-| `SM_Roof_se_n.fbx` | 3,443 | 6,220 | M_basalt, M_mud, M_reed, M_timber | 10 UCX | static |  |
-| `SM_Roof_se_s.fbx` | 3,785 | 6,618 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 5 UCX | static |  |
-| `SM_Roof_w1.fbx` | 2,131 | 3,974 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 5 UCX | static |  |
-| `SM_Roof_w2.fbx` | 1,471 | 2,682 | M_mud, M_reed, M_terracotta, M_timber | 5 UCX | static |  |
-| `SM_Roof_w3a.fbx` | 2,184 | 3,944 | M_basalt, M_mud, M_reed, M_timber | 4 UCX | static |  |
-| `SM_Roof_w3b.fbx` | 2,797 | 5,088 | M_basalt, M_mud, M_reed, M_timber | 5 UCX | static |  |
+| `SM_Roof_central.fbx` | 11,313 | 21,077 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 7 UCX | static |  |
+| `SM_Roof_n_e.fbx` | 7,026 | 13,380 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 5 UCX | static |  |
+| `SM_Roof_n_mid.fbx` | 7,649 | 14,358 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 10 UCX | static |  |
+| `SM_Roof_n_w.fbx` | 8,136 | 15,138 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 6 UCX | static |  |
+| `SM_Roof_room1.fbx` | 14,724 | 27,239 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 8 UCX | static |  |
+| `SM_Roof_room1_dug.fbx` | 15,283 | 28,495 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 8 UCX | static | dug-through variant (collision as the whole roof) |
+| `SM_Roof_se_n.fbx` | 9,040 | 17,042 | M_basalt, M_mud, M_reed, M_timber | 10 UCX | static |  |
+| `SM_Roof_se_s.fbx` | 10,585 | 19,804 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 5 UCX | static |  |
+| `SM_Roof_w1.fbx` | 6,295 | 12,044 | M_basalt, M_mud, M_reed, M_terracotta, M_timber | 5 UCX | static |  |
+| `SM_Roof_w2.fbx` | 5,054 | 9,612 | M_mud, M_reed, M_terracotta, M_timber | 5 UCX | static |  |
+| `SM_Roof_w3a.fbx` | 5,381 | 10,066 | M_basalt, M_mud, M_reed, M_timber | 4 UCX | static |  |
+| `SM_Roof_w3b.fbx` | 8,221 | 15,566 | M_mud, M_reed, M_terracotta, M_timber | 5 UCX | static |  |
+| `SM_Hatch_frame_n_mid.fbx` | 104 | 240 | M_wood | 4 UCX | static | hatch frame |
+| `SM_Hatch_lid_n_mid.fbx` | 138 | 316 | M_wood | 1 UCX | movable | hatch lid, lying open beside the hatch |
+| `SM_Hatch_ladder_n_mid.fbx` | 496 | 1,120 | M_wood | 1 UCX | static | ladder up to the hatch |
 
 ## Doors
 
@@ -145,5 +148,5 @@ Texture files: 96 (Walls_central_room, Walls_court_walls, Walls_north_range, Wal
 
 ## Totals
 
-- 80 files, 721,673 polygons (781,949 triangles) counting each prop model once.
+- 83 files, 790,992 polygons (916,488 triangles) counting each prop model once.
 - 181 prop placements: basket 15, bowl 8, casserole 2, cooking_pot 5, cup 4, fish 19, fish_basket 4, fish_hook 4, floor_mat 2, lead_sinker 6, loom_weight 24, low_table 1, net_pile 4, oil_lamp 6, quern_lower 1, quern_peg 1, quern_upper 1, rolled_mat 4, rubbing_stone 1, saddle_quern 1, sleeping_mat 8, stone_anchor 5, stone_jug 3, stone_mug 2, stone_sinker 14, storage_jar 31, wine_jug 5.

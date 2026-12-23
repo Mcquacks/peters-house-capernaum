@@ -125,7 +125,7 @@ Both rest 20–28 cm on the stonework at each side, and the courses break at the
 
 **D36. Which rooms are roofed.** Eleven rooms get a roof, each as one object (`roof_<id>`): the three north rooms, W1, W2, W3a, W3b, the central room, room 1, and SE rooms N and S. The two courtyards (the north one is the spec's walled, unroofed inner court) and the 1.5 m passage between W1 and W2 stay open. Room outlines are the wall centrelines in `params.json` → `roofs.rooms`. Where two rooms share a wall, their roofs meet over its centreline and neither has a parapet there.
 
-**D37. How the roof sits on the walls.** The evidence gives the layers but not how they meet the wall. I chose the plainest build:
+**D37. How the roof sits on the walls.** *(Beam ends and the mud's outer edge were changed later: see D99 and D100.)* The evidence gives the layers but not how they meet the wall. I chose the plainest build:
 - *Beams:* the log beams rest on the wall tops (2.8 m) instead of being set into sockets, so the stone walls stay as built. Their tops are levelled, as if shimmed with mud. A thinner log sits a little higher on its bed.
 - *Beam ends:* at an outside wall each beam end shows 4–10 cm past the face, which is how the spec's "ends visible in the wall tops" reads. Over a shared wall the ends stop just short of the centreline.
 - *Mud:* the mud layer covers the whole roof out to the outer wall faces and beds down onto the wall tops around the beam ends. That makes a mud band about 0.5 m deep above the stonework.
@@ -139,7 +139,7 @@ Both rest 20–28 cm on the stonework at each side, and the courses break at the
 - *Sag:* the spec's slight sagging is a soft, uneven dip and swell of about ±1 cm inside each room, with a small hand-rolled roughness on top. It no longer sags toward the middle, since that would hold water against the crown.
 - *Cracking:* the spec's "cracking" is left to the Stage 6 mud material as a texture. Shallow cracks would only be visible as shading, and real cut geometry would make the roof meshes much heavier for Unreal.
 
-**D40. Parapets and spouts.** The parapets are packed mud, not basalt, because it is the plainer of the two options the spec allows and it is the same material as the roof. Sizes and placement:
+**D40. Parapets and spouts.** *(The height, swell and corner radii below were made more uneven later: see D99.)* The parapets are packed mud, not basalt, because it is the plainer of the two options the spec allows and it is the same material as the roof. Sizes and placement:
 - *Parapet:* 0.6 m high and 0.35 m thick on every roof edge that does not meet another roof.
 - *Shape:* it is moulded by hand, as the user asked. The sides lean in 3.5 cm. The top is flat with its edges rounded at a 4 cm radius: a rounded square, not a half-round, as the user asked. Its corners are rounded in plan, on the outside and the inside faces, with an 8 cm radius. The height wanders ±2.5 cm. Each face swells and dips by up to 1.5 cm, so the band is not ruler-straight. Where the parapet is left open for the stair, its ends are rounded off too.
 - *One band:* the parapet follows the outline of all the roofs together, not each roof on its own. Where two roofs meet at a corner, it turns the corner as one band with a clean diagonal joint, instead of two ends overlapping, which the user flagged at the corner by the stair. Each roof object still holds the stretches along its own walls, and the shared height and swell keep the joins seamless. The crown is measured from this band's inner face.
@@ -387,6 +387,7 @@ Nothing goes within 0.85 m of a doorway, inside a wall, or over another item. Ea
 - *`stage8_hero.png`:* from the north-east lane toward the street entrance, at eye level. The east faces are in the house's own shade.
 - *`stage8_lake.png`:* from the beach south-east of the house. The boat and boulders are in the foreground, and the awning and house are behind.
 - *`stage8_aerial.png`:* about 60 m up from the south-east, over the shore, jetty, boat, lanes and house.
+- *`stage8_roof_edge.png`, `stage8_hatch.png`, `stage8_hatch_inside.png`:* close views of the mud edge and the hatch (D99–D101). The last is lit only by daylight through the hatch, window and doorway, so it has its own exposure (+6 EV).
 
 ## Stage 9: Export to Unreal
 
@@ -501,3 +502,27 @@ Each step's core now runs from 4 cm behind the tread's front (`riser_inset`, so 
 
 Left as they are: the awning's poles going into the ground (posts are dug in), the doors' top pivot pins going into the mud above their lintels, and a sleeping mat edge 1.8 cm under a bulging wall-foot stone in room 1.
 
+## Roofs and wall tops, second pass
+
+The user asked for uneven, slumped mud edges, varied beam ends and a roof hatch, so the house looks less boxy. The layout, walls and room positions are unchanged.
+
+**D99. Mud edges made uneven.** The mud band and the parapet above it were two pieces with a straight ledge between them. They are now one skin of mud, from the top stones up and over the parapet to the roof. It is still a kept-up house, not a ruin. The unevenness comes from the seed and the position on the house, so it runs on without a break from one roof to the next.
+- *Height:* it wanders in long and short waves with soft slumps, 0.50–0.68 m as built (median 0.59). `parapet_limits` keeps it within the spec's 0.5–0.8 m.
+- *Thickness:* 0.32–0.38 m, and the faces swell and dip by 2–3 cm.
+- *Lower edge:* it hangs 0–13 cm down over the top stones, raggedly, instead of ending in a ruled line.
+- *Patches:* some places are smeared with fresh mud and about 40% of them are worn hollows instead.
+- *Kept from D40:* the rounded-square top, rounded corners (now 8–14 cm radius), one continuous band, the stair gap, and the spout positions.
+- *Spouts:* the channel's ends were closed by mistake, so no water could have run through. They are open now. Some spouts changed between clay and basalt.
+- *Cost:* the exported roofs have about 2.5–3.6 times the triangles they had (for example room 1: 9,814 to 27,239).
+
+**D100. Hewn beam ends.** Each log now tapers, is not quite round, and has an axe-cut end at its own slant (2–16°), sometimes with a low ridge where two cuts met. The ends show 5–17 cm past the wall (was 4–10). Logs stay 15–20 cm thick with level tops, no beam has moved, and D97's bedding is unchanged.
+
+**D101. Roof hatch.** There is one hatch, over the north middle room, at (9.61, 24.45).
+- *Evidence:* there is no direct evidence for a roof hatch at Capernaum. The roofs have not survived, and the excavated stairs led up from the courtyards. This is a plausible guess, made for looks and use: a small way up to a roof that no stair reaches. To leave it out, remove `hatch` from `roofs` in `params.json`.
+- *Opening:* 0.58 × 0.75 m, lined with four upright boards, between two beams 0.52 m apart, so no beam is cut or moved. The mud is banked up round it as a lip against rain.
+- *Lid:* three planks on two battens, with no hinges and no iron. It is lifted off and leans on the lip, which lets light in. `lid.open: false` shuts it.
+- *Ladder:* round rungs let through two poles, leaning 15°, standing on the floor. Furnishings keep clear of its foot.
+- *Clearances:* 0.40 m or more from frame to roller, and 1.06 m to the nearest spout.
+- *Export:* frame, lid and ladder are separate files (`SM_Hatch_*`). The lid is movable. The roof's collision is open at the hatch.
+
+The walkthrough video was not rendered again, so it still shows the earlier roofs.

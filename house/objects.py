@@ -18,6 +18,7 @@ import numpy as np
 from mathutils import Matrix
 
 from . import props
+from .hatch import ladder_footprint
 from .roofs import _Mesh, _ccw, _inside, _wave
 
 GREY = (0.5, 0.5, 0.5)
@@ -245,9 +246,12 @@ def furnish(params, walls, collection, seed, lib):
     doors = np.array([o["at"] for o in params["openings"] if o["kind"] == "door"], float)
     z = cfg["floor"]["z"] - cfg["sink"]
     counts, missed = {}, []
+    ladders = ladder_footprint(params, seed)       # kept clear, with room to climb
     for rid, items in cfg["rooms"].items():
         rng = random.Random(f"{seed}:furnish:{rid}")
         room = _Room(rid, outlines[rid], walls, doors, cfg, z)
+        if rid in ladders:
+            room.placed.append((ladders[rid], None))
         E, L = _edges(room.P)
         long_dir = math.atan2(*(lambda e: (e[1][1] - e[0][1], e[1][0] - e[0][0]))(E[int(np.argmax(L))]))
         n_here = 0
