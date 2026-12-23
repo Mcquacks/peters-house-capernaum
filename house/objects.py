@@ -6,8 +6,9 @@ movable thing can be picked up on its own (D62).
 
 Rooms are furnished from lists in params.json -> furnish. A small placer
 puts each item against a wall (back to the wall, facing in), in the open
-floor, or on top of another item, never in a doorway, inside a wall or
-overlapping something else. All choices come from --seed.
+floor, in a set row, or on top of another item, never in a doorway, inside
+a wall or overlapping something else. The floors are then made round them and
+every item is seated on its floor (floors.py). All choices come from --seed.
 """
 
 import math
@@ -17,7 +18,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix
 
-from . import props
+from . import floors, props
 from .hatch import ladder_footprint
 from .roofs import _Mesh, _ccw, _inside, _wave
 
@@ -211,15 +212,16 @@ class _Room:
         self.id, self.P = rid, _ccw(outline)
         self.walls, self.doors, self.cfg, self.z = walls, doors, cfg, z
         self.placed = []          # (footprint, item record) on the floor
+        self.items = []           # what stands on the floor or shelf, to be seated (floors.seat)
         self.tags = {}
 
-    def ok(self, R, clear):
+    def ok(self, R, clear, set_by_hand=False):
         S = _samples(R)
         if not _inside(self.P, S).all():
             return False
         if (_wall_clear(self.walls, S) < clear).any():
             return False
-        if self.doors is not None and len(self.doors):
+        if len(self.doors) and not set_by_hand:
             d = np.linalg.norm(S[:, None, :] - self.doors[None], axis=2)
             if (d < self.cfg["door_clear"]).any():
                 return False
@@ -238,36 +240,50 @@ def _edges(P):
     return E, L
 
 
-def furnish(params, walls, collection, seed, lib):
-    """Place every room's objects (params.json -> furnish.rooms). Returns
-    {room: number placed} and prints any item that found no room."""
+def furnish(params, walls, collection, seed, lib, shelves):
+    """Place every room's objects in plan (params.json -> furnish.rooms).
+    Returns {room: number placed}, the items that found no room (also
+    printed), and {room: items} for the floors and the seating."""
     cfg = params["furnish"]
     outlines = {r["id"]: r["outline"] for r in params["roofs"]["rooms"]}
     doors = np.array([o["at"] for o in params["openings"] if o["kind"] == "door"], float)
-    z = cfg["floor"]["z"] - cfg["sink"]
-    counts, missed = {}, []
+    z = cfg["floor"]["z"]
+    counts, missed, plan = {}, [], {}
     ladders = ladder_footprint(params, seed)       # kept clear, with room to climb
     for rid, items in cfg["rooms"].items():
         rng = random.Random(f"{seed}:furnish:{rid}")
         room = _Room(rid, outlines[rid], walls, doors, cfg, z)
         if rid in ladders:
             room.placed.append((ladders[rid], None))
+        for sh in shelves.values():
+            if sh["room"] == rid:
+                room.placed.append((_rect(sh["c"], sh["half"], sh["yaw"]), None))
+                room.tags[sh["id"]] = (sh["c"], sh["yaw"], sh["half"], sh["top"], [], None, None)
         E, L = _edges(room.P)
         long_dir = math.atan2(*(lambda e: (e[1][1] - e[0][1], e[1][0] - e[0][0]))(E[int(np.argmax(L))]))
         n_here = 0
         for it in items:
-            for _ in range(it.get("n", 1)):
-                if _place_one(room, it, lib, collection, rng, E, L, long_dir):
+            for i in range(it.get("n", 1)):
+                if _place_one(room, it, lib, collection, rng, E, L, long_dir, i):
                     n_here += 1
                 else:
                     missed.append(f"{rid}:{it['model']}")
         counts[rid] = n_here
+        plan[rid] = room.items
     if missed:
         print(f"[stage7] no room for: {missed}")
-    return counts, missed
+    return counts, missed, plan
 
 
-def _place_one(room, it, lib, collection, rng, E, L, long_dir):
+def _record(room, name, obj, c, yaw, half, z, surface="floor", sink=0.0):
+    """Note an item for the floor (what it presses flat) and for seating."""
+    feet = room.cfg["feet"]
+    room.items.append({"model": name, "objs": [obj], "c": np.asarray(c, float), "yaw": yaw, "half": half, "z": z,
+                       "surface": surface, "sink": sink, "foot": np.array(feet.get(name, feet["default"]))})
+    return room.items[-1]
+
+
+def _place_one(room, it, lib, collection, rng, E, L, long_dir, i_of=0):
     cfg = room.cfg
     name = it["model"]
     lib.get(name)
@@ -281,11 +297,11 @@ def _place_one(room, it, lib, collection, rng, E, L, long_dir):
         sup = room.tags.get(where[3:])
         if sup is None:
             return False
-        sc, syaw, shalf, sz, kids, smodel = sup
+        sc, syaw, shalf, sz, kids, smodel, root = sup
         # Inside a container (its model sets floor_share: the floor's radius
         # as a share of the rim's), things lie on the floor disk, clear of a
         # flaring wall; on anything else, anywhere on the top.
-        share = lib._cfg(MODELS[smodel][0]).get("floor_share")
+        share = lib._cfg(MODELS[smodel][0]).get("floor_share") if smodel else None
         for _ in range(cfg["attempts"]):
             yaw = rng.uniform(0, 2 * math.pi)
             if share:
@@ -300,14 +316,26 @@ def _place_one(room, it, lib, collection, rng, E, L, long_dir):
             if all(np.linalg.norm(c - c2) > r + r2 + 0.005 for c2, r2 in kids):
                 kids.append((c, r))
                 M = _rotz(yaw) * k
-                lib.place(name, M, [c[0], c[1], sz], collection, label, model_frame=False)
+                obj = lib.place(name, M, [c[0], c[1], sz], collection, label, model_frame=False)
+                if root is None:          # on a shelf: seated on it by itself
+                    rec = _record(room, name, obj, c, yaw, half, sz, surface=where[3:])
+                else:                     # moves with what it stands on
+                    rec = root
+                    rec["objs"].append(obj)
                 if "tag" in it:
-                    room.tags[it["tag"]] = (c, yaw, half, sz + info["surface"] * k, [], name)
+                    room.tags[it["tag"]] = (c, yaw, half, sz + info["surface"] * k, [], name, rec)
                 return True
         return False
 
     for _ in range(cfg["attempts"]):
-        if where == "wall":
+        if where == "row":     # a set line: from, to, facing (degrees, the item's front)
+            a, b = np.array(it["from"], float), np.array(it["to"], float)
+            c = a + (b - a) * (i_of / max(it.get("n", 1) - 1, 1)) + np.array([rng.uniform(-1, 1), rng.uniform(-1, 1)]) * it.get("stray", 0.0)
+            yaw = math.radians(it["facing"] - 90 + rng.uniform(-1, 1) * it.get("jitter", 4))
+            R = _rect(c, half, yaw)
+            if not room.ok(R, 0.0, set_by_hand=True):
+                continue
+        elif where == "wall":
             i = int(rng.choices(range(len(E)), weights=L)[0])
             a, b = E[i]
             e = (b - a) / L[i]
@@ -334,35 +362,42 @@ def _place_one(room, it, lib, collection, rng, E, L, long_dir):
             if not room.ok(R, cfg["center_clear"]):
                 continue
         M = _rotz(yaw) @ (_rotx(-math.radians(it["lean"])) if it.get("lean") else np.eye(3)) * k
-        zc = room.z - it.get("sink", 0.0)
-        lib.place(name, M, [c[0], c[1], zc], collection, label, model_frame=False)
+        obj = lib.place(name, M, [c[0], c[1], room.z], collection, label, model_frame=False)
+        rec = _record(room, name, obj, c, yaw, half, room.z, sink=it.get("sink", 0.0))
         if not it.get("flat"):          # mats lie flat: other things may stand on them
             room.placed.append((R, it))
         if "tag" in it:
-            room.tags[it["tag"]] = (c, yaw, half, zc + info["surface"] * k, [], name)
+            room.tags[it["tag"]] = (c, yaw, half, room.z + info["surface"] * k, [], name, rec)
         return True
     return False
 
 
-def build_floors(params, collection, seed):
-    """Packed-earth floors in every roofed room, a little darker and more
-    trodden than the courtyards ('floor' material)."""
-    from .courtyard import _earth
-    fc = params["furnish"]["floor"]
-    rng = random.Random(f"{seed}:floors")
-    m = _Mesh()
-    m.mat = "floor"
-    ec = dict(fc, _rng=rng)
-    wave = _wave(rng, n=4, lo=0.8, hi=3.0)
-    for r in params["roofs"]["rooms"]:
-        _earth(m, r["outline"], ec, wave)
-    return m.to_object("room_floors", collection)
+def build_shelves(params, collection, seed):
+    """Low, rough shelves of dry fieldstone against a wall (params.json ->
+    furnish.shelves), laid like the house walls with their own random seed.
+    Returns {id: plan, top and mesh}."""
+    from .layout import _make_wall
+    from .walls import build_stone_walls
+    out = {}
+    for sh in params["furnish"]["shelves"]:
+        w = _make_wall(params, dict(sh, group=sh["id"], kind="stub", extend=0.0))
+        groups, _ = build_stone_walls([w], params, collection, random.Random(f"{seed}:{sh['id']}"))
+        a, b = np.array(w.a), np.array(w.b)
+        out[sh["id"]] = {"id": sh["id"], "room": sh["room"], "c": (a + b) / 2, "yaw": math.atan2(b[1] - a[1], b[0] - a[0]),
+                         "half": np.array([np.linalg.norm(b - a) / 2, w.thickness / 2]), "top": w.height,
+                         "surface": floors.Top(groups[sh["id"]], w.height)}
+    return out
 
 
 def build_objects(params, walls, collection, seed, scene):
+    """Furniture in plan, floors laid round it, then everything seated."""
     lib = library(params, seed, scene)
-    build_floors(params, collection, seed)
-    counts, missed = furnish(params, walls, collection, seed, lib)
+    shelves = build_shelves(params, collection, seed)
+    counts, missed, plan = furnish(params, walls, collection, seed, lib, shelves)
+    laid = floors.lay(params, walls, plan, collection, seed)
+    tops = {k: s["surface"] for k, s in shelves.items()}
+    for rid, items in plan.items():
+        floors.seat(items, {"floor": laid[rid], **tops}, params["furnish"]["floor"])
     return lib, counts, missed
 
 

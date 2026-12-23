@@ -324,9 +324,10 @@ These effects depend on where a surface is in the house, so they are in the scen
   - sleeping mats rolled up for the day;
   - one kind of low table (0.3 m high). There's no other furniture, as the evidence says.
 
-**D71. Room floors.** The rooms had no floor until now. Each roofed room gets a packed-earth floor, uneven by ±1 cm, darker and more trodden than the courtyards (`floor` material). The spec allows basalt cobbles indoors, but earth is the plainer choice for rooms people sleep on mats in.
+**D71. Room floors.** *(Superseded by D102–D104: three rooms now have cobbled floors and the earth floors are no longer flat.)* The rooms had no floor until now. Each roofed room gets a packed-earth floor, uneven by ±1 cm, darker and more trodden than the courtyards (`floor` material). The spec allows basalt cobbles indoors, but earth is the plainer choice for rooms people sleep on mats in.
 
 **D72. What each room is for.** The evidence doesn't say, so these are household guesses (`params.json` → `furnish.rooms`):
+- *(W2 is a storeroom since D105, no longer a sleeping room.)*
 - *Living and sleeping:* Room 1, North room W, North room middle and W2. They have sleeping mats laid out and rolled, lamps, a jar or two and baskets. Room 1 also has a floor mat with the low table set with bowls, cups and a lamp. Each living room has a chalkstone jug or mug for handwashing, the marker of a Jewish household.
 - *Cooking and eating:* the central room, next to the oven court. It has cooking pots and casseroles, and a floor mat with bowls, cups and a lamp.
 - *Stores:* North room E, W1, W3a and SE room S, the south room the spec names as storage. They hold storage jars, baskets and jugs.
@@ -526,3 +527,52 @@ The user asked for uneven, slumped mud edges, varied beam ends and a roof hatch,
 - *Export:* frame, lid and ladder are separate files (`SM_Hatch_*`). The lid is movable. The roof's collision is open at the hatch.
 
 The walkthrough video was not rendered again, so it still shows the earlier roofs.
+
+## Room floors and the storeroom
+
+The user asked (2026-12-23) for floors based on research into what they were probably like, and for the small room W2 to become a storeroom. The layout, walls, roofs and outside are unchanged.
+
+**What the sources say.** They were read as web pages, partly through summaries, not in the full excavation volumes (Corbo, Loffreda, the Gamla reports).
+- *Capernaum* (Matthew J. Grey, "Simon Peter in Capernaum", https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village): living-room floors were either packed dirt or basalt cobbles. The gaps between cobbles often held broken pottery and now and then a coin. People probably sat on mats. Inside walls had no plaster.
+- *Room 1's plastered floor* is late 1st century or later and has no parallel in the village (Grey), so there is no plaster at AD 30.
+- *Gamla* (basalt-built, same region, to AD 67; IAA Reports, https://publications.iaa.org.il/cgi/viewcontent.cgi?article=1032&context=iaareports, and 'Atiqot, https://publications.iaa.org.il/cgi/viewcontent.cgi?article=1166&context=atiqot): beaten-earth floors, and others of fieldstones, some with a flat upper side. Storage jars and cooking pots stood in the houses. The lower part of one stepped wall "may have served as a bench or shelf".
+- *Yodefat* (New Encyclopedia of Archaeological Excavations, https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/yodfat/): floors of levelled rock or beaten earth.
+- *Not found in any source:* which room of this house had which floor, how jars stood in a storeroom, or what W2 was used for.
+
+**D102. Which room has which floor (a guess).** Both kinds are attested, but not room by room.
+- *Cobbles:* Room 1, the central room (cooking) and SE room N (the way in with wet fishing gear). These rooms get the most traffic, spills and wet.
+- *Beaten earth:* the other eight.
+- To change a room, edit `furnish.floor.rooms` in `params.json`.
+
+**D103. Cobbled floors.** Irregular basalt fieldstones, 6–30 cm across, laid flat side up and close-set, with small ones filling in between.
+- *Not squared:* each stone follows its neighbours loosely, with rounded, uneven corners. There are no cut slabs and no lime.
+- *Relief:* the tops lie within about 1–2 cm, far flatter than the courtyards' cobbles (4–6 cm proud, D54). On the ways in from the doors they are 3 mm lower and more often polished.
+- *Gaps:* dark earth, with about one small potsherd per square metre. No coins are placed.
+- *Levels:* tops are about 4–5 cm up, just under the thresholds.
+
+**D104. Beaten-earth floors.** Each room now has its own surface:
+- a gentle unevenness of about ±6 mm;
+- smooth, darker paths from door to door and into the middle of the room, about 1 cm lower;
+- untrodden edges at the wall foot, up to 1.4 cm higher;
+- a few worn hollows, and pebbles and potsherds trodden in.
+
+There is no plaster and no raised sleeping platform. The only parallel found, at Gamla, is of unknown function.
+
+**D105. W2 is a storeroom.** This is the user's choice. No evidence says what W2 was.
+- *Taken out:* the sleeping mat with its blanket, and the rolled mat. The lamp stays, because the room has no window.
+- *Jars:* five storage jars in a row along the south wall, leaning 7° against it, their bases set 4–5 cm into the earth (as D57 and D73).
+- *Shelf:* one low, rough fieldstone shelf along the short west end, 1.15 m long, 0.36 m deep and 0.42 m high. It carries three jugs, a cooking pot and the lamp. Its only support is the possible bench or shelf at Gamla, so it is a guess. To leave it out, empty `furnish.shelves` and take out the items placed on it.
+- *Baskets:* two at the east end.
+- *Walkway:* about 0.8 m wide from the door to the shelf. The room, its walls and its door are unchanged.
+- No barrels, wooden shelves or new kinds of vessel are used.
+
+**D106. Seating things on uneven floors.** Furniture keeps its place in plan (D73). The floors are made round it, then each item is lowered onto the real surface:
+- *Earth* lies flat under a mat or basket.
+- *Cobbles* carry an item on their high points, tilted at most 2.5°.
+- *Round-based jars and pots* are set into the earth, and no cobble is laid under them.
+- *Check:* an automatic check of every item found none floating or buried. Two sleeping mats touch bulging wall-foot stones by 1.4 cm (North room W) and 2.3 cm (Room 1), as D98 already allowed.
+- *Not placed:* two of W3b's stone sinkers find no room in their basket. This was already so before this change.
+
+**Export.** Floors have their own collision height per room (`level_<room>`), and the shelf is a file of its own, `SM_shelf_w2`. The floors grew from 2,357 to 187,861 triangles, nearly all of it the cobbles (Room 1: 90,449). The whole export goes from 916,488 to 1,103,588.
+
+The walkthrough video was not rendered again, so it still shows the old floors.

@@ -290,19 +290,27 @@ def build_stage7(params, scene, segs, seed):
     print(f"[stage7] {len(lib.meshes)} models, {n} instances; per room {counts}; missed {len(missed)}")
 
 
+STAGE7_VIEWS = ("interior", "floor_room1", "floor_central", "floor_earth", "w2_store")
+
+
 def render_stage7(params, scene):
-    """Room 1 from inside, and the object sheet."""
+    """Rooms from inside (room 1, the two kinds of floor, the storeroom), and
+    the object sheet."""
     cfg = params["render"]["stage7"]
     render.setup_eevee_preview(scene, params["render"]["preview"], keep_materials=True)
     show_only(scene, STAGE7_SHOW)
-    c = cfg["interior"]
-    hidden = [bpy.data.objects[n] for n in c.get("hide", [])]
-    for o in hidden:
-        o.hide_render = True
-    render.render_view(scene, render.look_camera(scene, "cam_interior", c), c["resolution"],
-                       os.path.join(OUT, "stage7_interior.png"), shadows=True)
-    for o in hidden:
-        o.hide_render = False
+    base = scene.view_settings.exposure
+    for name in STAGE7_VIEWS:
+        c = cfg[name]
+        hidden = [bpy.data.objects[n] for n in c.get("hide", [])]
+        for o in hidden:
+            o.hide_render = True
+        scene.view_settings.exposure = c.get("exposure", base)
+        render.render_view(scene, render.look_camera(scene, f"cam_{name}", c), c["resolution"],
+                           os.path.join(OUT, f"stage7_{name}.png"), shadows=True)
+        for o in hidden:
+            o.hide_render = False
+    scene.view_settings.exposure = base
     # The sheet: its own collection, far from the house, rendered alone.
     sheet = new_collection(scene, "sheet")
     lib = objects.library(params, 0, scene)
