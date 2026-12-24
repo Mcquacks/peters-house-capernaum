@@ -13,14 +13,17 @@ laid the same way as the house walls (house/walls.py):
   * a mud core inside.
 The top step comes level with the roof's mud, and the parapet straight
 ahead of it is left open, so the climber walks on without turning
-(roofs.plan_roofs).
+(roofs.plan_roofs). A stair with a "landing" has a deeper top step instead:
+the climber turns there and steps over the wall it runs along, so the
+parapet is open on that side, and the flight's far end is a stone face too.
 """
 
 import math
 
 import numpy as np
+from mathutils.bvhtree import BVHTree
 
-from . import roofs
+from . import crooked, roofs
 from .walls import _global_levels, _make_cut_prototypes, _make_prototypes, _StoneMesh
 
 
@@ -35,12 +38,21 @@ def plan(st, mud_top):
     return foot, d, o, n, mud_top / n, st["tread"]
 
 
+def run(st):
+    """Length of the flight; the top step may be deeper, as a landing."""
+    n, t = st["risers"], st["tread"]
+    return (n - 1) * t + st["landing"] if "landing" in st else n * t
+
+
 def gap_segment(st, mud_top):
     """Where the parapet must stay open: straight ahead of the top step, so
     the climber walks on without turning, across the stair's width plus
     st['parapet_gap'] = [extra on the open side, extra on the wall side]."""
     foot, d, o, n, rise, tread = plan(st, mud_top)
     g_open, g_wall = st["parapet_gap"]
+    if "landing" in st:                # beside the landing: extra beyond it, extra before it
+        L = run(st)
+        return foot + d * (L - st["landing"] - g_wall), foot + d * (L + g_open)
     end = foot + d * n * tread
     return end - o * g_wall, end + o * (st["width"] + g_open)
 
@@ -54,6 +66,19 @@ def _rot(roll, tilt, yaw):
     Rx = np.array([[1, 0, 0], [0, ct, -st], [0, st, ct]])
     Rz = np.array([[cy, -sy, 0], [sy, cy, 0], [0, 0, 1]])
     return Rz @ Rx @ Ry
+
+
+def _drop_loose(sm, core):
+    """Leave out the chips that touch neither the mud, the ground nor a
+    stone that does."""
+    trees = [BVHTree.FromPolygons(v.tolist(), f.tolist()) for v, f in zip(sm.verts, sm.faces)]
+    mud = BVHTree.FromPolygons([tuple(v) for v in core.v], core.f)
+    held = [bool(t.overlap(mud)) or v[:, 2].min() < 0.01 for t, v in zip(trees, sm.verts)]
+    lo, hi = np.array([v.min(0) for v in sm.verts]), np.array([v.max(0) for v in sm.verts])
+    for i in [i for i, h in enumerate(held) if not h]:
+        near = np.where(((lo < hi[i]) & (hi > lo[i])).all(1))[0]
+        if not any(held[j] and trees[i].overlap(trees[j]) for j in near):
+            sm.verts[i] = None
 
 
 def build_stairs(params, collection, rng):
@@ -73,7 +98,7 @@ def build_stairs(params, collection, rng):
     for st in params["stairs"]:
         foot, d, o, n, rise, tread = plan(st, mud_top)
         d3, o3 = np.array([*d, 0.0]), np.array([*o, 0.0])
-        W, L, sink = st["width"], n * tread, cfg["sink"]
+        W, L, sink = st["width"], run(st), cfg["sink"]
         sm = _StoneMesh()
 
         def pt(s, w, z):
@@ -107,204 +132,245 @@ def build_stairs(params, collection, rng):
             zt = (j + 1) * rise
             s0 = j * tread - rng.uniform(*cfg["nosing"])
             s1 = (j + 1) * tread
-            w, outer_bottom, bed = 0.0, None, -1e9
-            while W - w > 1e-3:
-                big = rng.random() < cfg["large_share"]
-                wd = rng.uniform(*(cfg["tread_large"] if big else cfg["tread_medium"]))
-                if W - (w + wd) < cfg["tread_medium"][0]:
-                    wd = W - w
-                gap = rng.uniform(*sw["joint_gap"])
-                h = rise * rng.uniform(*cfg["tread_height"]) + (sink if j == 0 else 0.0)
-                ztop = zt + rng.uniform(-0.004, 0.008)
-                R = _rot(rad(rng.uniform(-2, 2)), rad(rng.uniform(-2, 2)), rad(rng.uniform(-3, 3)))
-                m = TF @ R @ np.diag([wd - gap, s1 - s0 - gap, h - gap])
-                sm.add((protos if big else mediums)[rng.randrange(len(protos))], m,
-                       pt((s0 + s1) / 2, w + wd / 2, ztop - h / 2), shade())
-                bed = max(bed, ztop - h)
-                if w + wd >= W - 1e-6:
-                    outer_bottom = ztop - h
-                w += wd
-                if w < W - 1e-3:
-                    # Small stones packed into the joint, on top and in the riser.
-                    if rng.random() < cfg["joint_chink"]:
-                        tread_chink(rng.uniform(s0 + 0.04, s1 - 0.04), w, zt,
-                                    rng.uniform(*sw["pebble_size"]), "top")
-                    if rng.random() < cfg["joint_chink"]:
-                        tread_chink(s0, w, rng.uniform(zt - rise * 0.8, zt - 0.03),
-                                    rng.uniform(*sw["pebble_size"]), "front")
-                # A stone a little shorter than the step leaves a seam under
-                # it in the riser: chink it.
-                if h < rise * 0.93 and j > 0 and rng.random() < sw["void_fill_chance"]:
-                    ps = min(rng.uniform(*sw["pebble_size"]), (zt - h - j * rise) * 1.6 + 0.02)
-                    tread_chink(s0, w - wd / 2, j * rise + (zt - h - j * rise) / 2, ps, "front")
+            outer_bottom, bed = None, -1e9
+            rows = [(s0, s1)]
+            if j == n - 1 and "landing" in st:
+                s1 = L
+                cuts = np.linspace(s0, s1, max(1, round((s1 - s0) / cfg["landing_row"])) + 1)
+                rows = list(zip(cuts, cuts[1:]))
+            for r0, r1 in rows:
+                w = 0.0
+                while W - w > 1e-3:
+                    big = rng.random() < cfg["large_share"]
+                    wd = rng.uniform(*(cfg["tread_large"] if big else cfg["tread_medium"]))
+                    if W - (w + wd) < cfg["tread_medium"][0]:
+                        wd = W - w
+                    gap = rng.uniform(*sw["joint_gap"])
+                    h = rise * rng.uniform(*cfg["tread_height"]) + (sink if j == 0 else 0.0)
+                    ztop = zt + rng.uniform(*cfg.get("tread_uneven", (-0.004, 0.008)))
+                    R = _rot(rad(rng.uniform(-2, 2)), rad(rng.uniform(-2, 2)), rad(rng.uniform(-3, 3)))
+                    m = TF @ R @ np.diag([wd - gap, r1 - r0 - gap, h - gap])
+                    sm.add((protos if big else mediums)[rng.randrange(len(protos))], m,
+                           pt((r0 + r1) / 2, w + wd / 2, ztop - h / 2), shade())
+                    bed = max(bed, ztop - h)
+                    if w + wd >= W - 1e-6:
+                        outer_bottom = ztop - h if outer_bottom is None else min(outer_bottom, ztop - h)
+                    w += wd
+                    if w < W - 1e-3:
+                        # Small stones packed into the joint, on top and in the riser.
+                        if rng.random() < cfg["joint_chink"]:
+                            tread_chink(rng.uniform(r0 + 0.04, r1 - 0.04), w, zt,
+                                        rng.uniform(*sw["pebble_size"]), "top")
+                        if r0 == s0 and rng.random() < cfg["joint_chink"]:
+                            tread_chink(s0, w, rng.uniform(zt - rise * 0.8, zt - 0.03),
+                                        rng.uniform(*sw["pebble_size"]), "front")
+                    # A stone a little shorter than the step leaves a seam under
+                    # it in the riser: chink it.
+                    if r0 == s0 and h < rise * 0.93 and j > 0 and rng.random() < sw["void_fill_chance"]:
+                        ps = min(rng.uniform(*sw["pebble_size"]), (zt - h - j * rise) * 1.6 + 0.02)
+                        tread_chink(s0, w - wd / 2, j * rise + (zt - h - j * rise) / 2, ps, "front")
             body_top.append(outer_bottom)
             bed_top.append(bed)
 
-        # --------------------------------------------------- the open side
-        # Face frame: x along the stair (d), y out of the face (o), z up. The
-        # face is the region under the treads, a staircase in (s, z).
-        SF = np.column_stack([d3, o3, up])
-        laid = []
+        def face(pt, SF, W, L, n, tread, body_top, marks, limits):
+            """Lay one upright rubble face. SF: x along it, y out of it, z up;
+            pt(s, w, z) with the face at w = W. It reaches up to body_top[j]
+            over each tread-long stretch j. marks: stones already standing in
+            it; limits(z0, z1): the stretch still free between two heights."""
+            laid = list(marks)
 
-        def top_at(s):
-            j = min(int(s / tread), n - 1)
-            return body_top[j]
+            def top_at(s):
+                j = min(int(s / tread), n - 1)
+                return body_top[j]
 
-        def chink(sc, zc, ps):
-            c = pt(sc, W - ps / 2 - sw["pebble_recess"], zc)
-            m = SF @ _rot(rad(rng.uniform(-40, 40)), 0, 0) @ \
-                np.diag([ps, ps * sw["pebble_flatten"], ps * rng.uniform(0.6, 1.0)])
-            sm.add(pebbles[rng.randrange(len(pebbles))], m, c, shade(1.25))
-            laid.append((sc, zc, ps / 2, ps * 0.4))
+            def chink(sc, zc, ps):
+                c = pt(sc, W - ps / 2 - sw["pebble_recess"], zc)
+                m = SF @ _rot(rad(rng.uniform(-40, 40)), 0, 0) @ \
+                    np.diag([ps, ps * sw["pebble_flatten"], ps * rng.uniform(0.6, 1.0)])
+                sm.add(pebbles[rng.randrange(len(pebbles))], m, c, shade(1.25))
+                laid.append((sc, zc, ps / 2, ps * 0.4))
 
-        def place(s0, s1, z0, z1):
-            gap = rng.uniform(*sw["joint_gap"])
-            Ls = max(s1 - s0 - gap, 0.04)
-            H = max((z1 - z0) * (1 - rng.uniform(*sw["height_shrink"])) - gap, 0.04)
-            D = rng.uniform(*sw["stone_depth"])
-            off = W - D / 2 + rng.uniform(*sw["bulge"])
-            slack = max(0.0, (z1 - z0) - H - gap)
-            zc = z0 + gap / 2 + H / 2 + rng.uniform(0, slack)
-            zc += rng.uniform(-sw["z_jitter"], sw["z_jitter"])
-            zc = min(zc, z1 - H / 2)
-            R = _rot(rad(rng.uniform(-sw["roll_deg"], sw["roll_deg"])),
-                     rad(rng.uniform(-sw["tilt_deg"], sw["tilt_deg"])),
-                     rad(rng.uniform(-sw["tilt_deg"], sw["tilt_deg"])))
-            sc = (s0 + s1) / 2
-            sm.add(protos[rng.randrange(len(protos))], SF @ R @ np.diag([Ls, D, H]),
-                   pt(sc, off, zc), shade())
-            laid.append((sc, zc, Ls / 2, H / 2))
-            if rng.random() < sw["pebble_chance"]:
-                ps = rng.uniform(*sw["pebble_size"])
-                chink(s1, rng.uniform(z0 + ps / 2, max(z0 + ps / 2, z1 - ps / 2)), ps)
-            void = z1 - (zc + H / 2)
-            if void > sw["pebble_size"][0] * 0.7:
-                for _ in range(max(1, int(Ls / 0.14))):
-                    if rng.random() < sw["void_fill_chance"]:
-                        ps = min(rng.uniform(*sw["pebble_size"]), void * 1.15)
-                        chink(rng.uniform(s0 + ps / 2, max(s0 + ps / 2, s1 - ps / 2)),
-                              z1 - void / 2, ps)
+            def place(s0, s1, z0, z1):
+                gap = rng.uniform(*sw["joint_gap"])
+                Ls = max(s1 - s0 - gap, 0.04)
+                H = max((z1 - z0) * (1 - rng.uniform(*sw["height_shrink"])) - gap, 0.04)
+                D = rng.uniform(*sw["stone_depth"])
+                off = W - D / 2 + rng.uniform(*sw["bulge"])
+                slack = max(0.0, (z1 - z0) - H - gap)
+                zc = z0 + gap / 2 + H / 2 + rng.uniform(0, slack)
+                zc += rng.uniform(-sw["z_jitter"], sw["z_jitter"])
+                zc = min(zc, z1 - H / 2)
+                R = _rot(rad(rng.uniform(-sw["roll_deg"], sw["roll_deg"])),
+                         rad(rng.uniform(-sw["tilt_deg"], sw["tilt_deg"])),
+                         rad(rng.uniform(-sw["tilt_deg"], sw["tilt_deg"])))
+                sc = (s0 + s1) / 2
+                sm.add(protos[rng.randrange(len(protos))], SF @ R @ np.diag([Ls, D, H]),
+                       pt(sc, off, zc), shade())
+                laid.append((sc, zc, Ls / 2, H / 2))
+                if rng.random() < sw["pebble_chance"]:
+                    ps = rng.uniform(*sw["pebble_size"])
+                    chink(s1, rng.uniform(z0 + ps / 2, max(z0 + ps / 2, z1 - ps / 2)), ps)
+                void = z1 - (zc + H / 2)
+                if void > sw["pebble_size"][0] * 0.7:
+                    for _ in range(max(1, int(Ls / 0.14))):
+                        if rng.random() < sw["void_fill_chance"]:
+                            ps = min(rng.uniform(*sw["pebble_size"]), void * 1.15)
+                            chink(rng.uniform(s0 + ps / 2, max(s0 + ps / 2, s1 - ps / 2)),
+                                  z1 - void / 2, ps)
 
-        def run(a, b, z0, z1, lengths=None):
-            lengths = lengths or sw["stone_length"]
-            pos, lmin, lmax = a, sw["min_stone"] * 0.7, lengths[1]
-            while b - pos > 1e-3:
-                rem = b - pos
-                l = rng.uniform(*lengths)
-                if rem - l < lmin:
-                    l = rem if rem <= lmax * 1.3 else rem / 2
-                h = z1 - z0
-                if lengths is sw["stone_length"] and h >= sw["stack_min_course"] \
-                        and rng.random() < sw["stack_chance"]:
-                    zm = z0 + h * rng.uniform(0.38, 0.62)
-                    run(pos, pos + l, z0, zm, sw["stack_length"])
-                    run(pos, pos + l, zm, z1, sw["stack_length"])
-                elif rng.random() < sw["skip_chance"]:
-                    pass                        # left open for the fill pass
-                else:
-                    place(pos, pos + l, z0, z1)
-                pos += l
+            def lay(a, b, z0, z1, lengths=None):
+                lengths = lengths or sw["stone_length"]
+                pos, lmin, lmax = a, sw["min_stone"] * 0.7, lengths[1]
+                while b - pos > 1e-3:
+                    rem = b - pos
+                    l = rng.uniform(*lengths)
+                    if rem - l < lmin:
+                        l = rem if rem <= lmax * 1.3 else rem / 2
+                    h = z1 - z0
+                    if lengths is sw["stone_length"] and h >= sw["stack_min_course"] \
+                            and rng.random() < sw["stack_chance"]:
+                        zm = z0 + h * rng.uniform(0.38, 0.62)
+                        lay(pos, pos + l, z0, zm, sw["stack_length"])
+                        lay(pos, pos + l, zm, z1, sw["stack_length"])
+                    elif rng.random() < sw["skip_chance"]:
+                        pass                        # left open for the fill pass
+                    else:
+                        place(pos, pos + l, z0, z1)
+                    pos += l
 
-        levels = _global_levels(sw, max(body_top), rng)
-        for z0, z1 in zip(levels, levels[1:]):
-            z0 = -sink if z0 == 0.0 else z0
-            # Walk the steps: where the treads stand above the whole course,
-            # one run; under a step that cuts into the course, a shorter
-            # run up to the tread (if there is room); else leave it to fill.
-            a = None
-            for j in range(n + 1):
-                full = j < n and body_top[j] >= z1 - 1e-6
-                if full and a is None:
-                    a = j * tread
-                if not full and a is not None:
-                    run(a, j * tread, z0, z1)
-                    a = None
-                if j < n and not full and body_top[j] - z0 >= sw["min_course"]:
-                    run(j * tread, (j + 1) * tread, z0, body_top[j])
+            levels = _global_levels(sw, max(body_top), rng)
+            for z0, z1 in zip(levels, levels[1:]):
+                z0 = -sink if z0 == 0.0 else z0
+                # Walk the steps: where the treads stand above the whole course,
+                # one run; under a step that cuts into the course, a shorter
+                # run up to the tread (if there is room); else leave it to fill.
+                a, lim = None, limits(z0, z1)
+                for j in range(n + 1):
+                    full = j < n and body_top[j] >= z1 - 1e-6
+                    if full and a is None:
+                        a = max(j * tread, lim[0])
+                    if not full and a is not None:
+                        lay(a, min(j * tread if j < n else L, lim[1]), z0, z1)
+                        a = None
+                    if j < n and not full and body_top[j] - z0 >= sw["min_course"]:
+                        lay(max(j * tread, lim[0]), min((j + 1) * tread if j < n - 1 else L, lim[1]), z0, body_top[j])
 
-        # Fill pass: pack the face still showing mud, as on the walls.
-        res, g = f["cell"], f["gap"]
-        S = np.arange(0.0, L + res, res)
-        Z = np.arange(-sink, max(body_top) + res, res)
-        ns, nz = len(S), len(Z)
-        tops = np.array([top_at(min(s, L - 1e-6)) for s in S])
-        free = Z[None, :] < tops[:, None] - g
-        p = f["outline_power"]
-        for sc, zc, hl, hh in laid:
-            hl, hh = hl * f["outline_scale"] + g, hh * f["outline_scale"] + g
-            i0, i1 = np.searchsorted(S, sc - hl), np.searchsorted(S, sc + hl, "right")
-            j0, j1 = np.searchsorted(Z, zc - hh), np.searchsorted(Z, zc + hh, "right")
-            if i1 <= i0 or j1 <= j0:
-                continue
-            ds = np.abs(S[i0:i1, None] - sc) / hl
-            dz = np.abs(Z[None, j0:j1] - zc) / hh
-            free[i0:i1, j0:j1] &= ds ** p + dz ** p > 1
-        nrng = np.random.default_rng(rng.randrange(2 ** 31))
+            # Fill pass: pack the face still showing mud, as on the walls.
+            res, g = f["cell"], f["gap"]
+            S = np.arange(0.0, L + res, res)
+            Z = np.arange(-sink, max(body_top) + res, res)
+            ns, nz = len(S), len(Z)
+            tops = np.array([top_at(min(s, L - 1e-6)) for s in S])
+            free = Z[None, :] < tops[:, None] - g
+            p = f["outline_power"]
+            for sc, zc, hl, hh in laid:
+                hl, hh = hl * f["outline_scale"] + g, hh * f["outline_scale"] + g
+                i0, i1 = np.searchsorted(S, sc - hl), np.searchsorted(S, sc + hl, "right")
+                j0, j1 = np.searchsorted(Z, zc - hh), np.searchsorted(Z, zc + hh, "right")
+                if i1 <= i0 or j1 <= j0:
+                    continue
+                ds = np.abs(S[i0:i1, None] - sc) / hl
+                dz = np.abs(Z[None, j0:j1] - zc) / hh
+                free[i0:i1, j0:j1] &= ds ** p + dz ** p > 1
+            nrng = np.random.default_rng(rng.randrange(2 ** 31))
 
-        def fits(rx, rz):
-            kx, kz = int(round(rx / res)), int(round(rz / res))
-            if 2 * kx + 1 > ns or 2 * kz + 1 > nz:
-                return np.zeros_like(free)
-            T = np.zeros((ns + 1, nz + 1))
-            T[1:, 1:] = np.cumsum(np.cumsum(~free, 0), 1)
-            ok = np.zeros_like(free)
-            box = (T[2 * kx + 1:, 2 * kz + 1:] - T[:-2 * kx - 1, 2 * kz + 1:]
-                   - T[2 * kx + 1:, :-2 * kz - 1] + T[:-2 * kx - 1, :-2 * kz - 1])
-            ok[kx:ns - kx, kz:nz - kz] = box == 0
-            return ok
+            def fits(rx, rz):
+                kx, kz = int(round(rx / res)), int(round(rz / res))
+                if 2 * kx + 1 > ns or 2 * kz + 1 > nz:
+                    return np.zeros_like(free)
+                T = np.zeros((ns + 1, nz + 1))
+                T[1:, 1:] = np.cumsum(np.cumsum(~free, 0), 1)
+                ok = np.zeros_like(free)
+                box = (T[2 * kx + 1:, 2 * kz + 1:] - T[:-2 * kx - 1, 2 * kz + 1:]
+                       - T[2 * kx + 1:, :-2 * kz - 1] + T[:-2 * kx - 1, :-2 * kz - 1])
+                ok[kx:ns - kx, kz:nz - kz] = box == 0
+                return ok
 
-        def grow(i0, i1, j0, j1, lim_s, lim_z):
-            ki, kj = int(lim_s / res), int(lim_z / res)
-            for _ in range(64):
-                moved = False
-                if i0 > 0 and i1 - i0 < ki and free[i0 - 1, j0:j1].all():
-                    i0 -= 1; moved = True
-                if i1 < ns and i1 - i0 < ki and free[i1, j0:j1].all():
-                    i1 += 1; moved = True
-                if j0 > 0 and j1 - j0 < kj and free[i0:i1, j0 - 1].all():
-                    j0 -= 1; moved = True
-                if j1 < nz and j1 - j0 < kj and free[i0:i1, j1].all():
-                    j1 += 1; moved = True
-                if not moved:
-                    break
-            return i0, i1, j0, j1
+            def grow(i0, i1, j0, j1, lim_s, lim_z):
+                ki, kj = int(lim_s / res), int(lim_z / res)
+                for _ in range(64):
+                    moved = False
+                    if i0 > 0 and i1 - i0 < ki and free[i0 - 1, j0:j1].all():
+                        i0 -= 1; moved = True
+                    if i1 < ns and i1 - i0 < ki and free[i1, j0:j1].all():
+                        i1 += 1; moved = True
+                    if j0 > 0 and j1 - j0 < kj and free[i0:i1, j0 - 1].all():
+                        j0 -= 1; moved = True
+                    if j1 < nz and j1 - j0 < kj and free[i0:i1, j1].all():
+                        j1 += 1; moved = True
+                    if not moved:
+                        break
+                return i0, i1, j0, j1
 
-        def set_stone(i0, i1, j0, j1, pool, shd, proud, small=False):
-            gc = int(math.ceil(g / res))
-            hl = max((i1 - i0) * res / 2 - g, 0.015) * f["grow"]
-            hh = max((j1 - j0) * res / 2 - g, 0.015) * f["grow"]
-            sc = S[0] + (i0 + i1 - 1) * res / 2
-            zc = Z[0] + (j0 + j1 - 1) * res / 2
-            D = (2 * max(hl, hh) if small else max(2 * min(hl, hh) * 1.6, f["min_depth"])) \
-                * rng.uniform(1.0, 1.3)
-            R = _rot(rad(rng.uniform(-f["roll_deg"], f["roll_deg"])),
-                     rad(rng.uniform(-4, 4)), rad(rng.uniform(-4, 4)))
-            sm.add(pool[rng.randrange(len(pool))], SF @ R @ np.diag([2 * hl, D, 2 * hh]),
-                   pt(sc, W - D / 2 + rng.uniform(*proud), zc), shd)
-            free[max(0, i0 - gc):i1 + gc, max(0, j0 - gc):j1 + gc] = False
+            def set_stone(i0, i1, j0, j1, pool, shd, proud, small=False):
+                gc = int(math.ceil(g / res))
+                hl = max((i1 - i0) * res / 2 - g, 0.015) * f["grow"]
+                hh = max((j1 - j0) * res / 2 - g, 0.015) * f["grow"]
+                sc = S[0] + (i0 + i1 - 1) * res / 2
+                zc = Z[0] + (j0 + j1 - 1) * res / 2
+                D = (2 * max(hl, hh) if small else max(2 * min(hl, hh) * 1.6, f["min_depth"])) \
+                    * rng.uniform(1.0, 1.3)
+                R = _rot(rad(rng.uniform(-f["roll_deg"], f["roll_deg"])),
+                         rad(rng.uniform(-4, 4)), rad(rng.uniform(-4, 4)))
+                sm.add(pool[rng.randrange(len(pool))], SF @ R @ np.diag([2 * hl, D, 2 * hh]),
+                       pt(sc, W - D / 2 + rng.uniform(*proud), zc), shd)
+                free[max(0, i0 - gc):i1 + gc, max(0, j0 - gc):j1 + gc] = False
 
-        for rx, rz in f["sizes"]:
-            cand = np.argwhere(fits(rx + g, rz + g))
-            kx, kz = int(round(rx / res)), int(round(rz / res))
+            for rx, rz in f["sizes"]:
+                cand = np.argwhere(fits(rx + g, rz + g))
+                kx, kz = int(round(rx / res)), int(round(rz / res))
+                for ci in nrng.permutation(len(cand)):
+                    i, j = cand[ci]
+                    i0, i1, j0, j1 = i - kx, i + kx + 1, j - kz, j + kz + 1
+                    if i0 < 0 or j0 < 0 or i1 > ns or j1 > nz or not free[i0:i1, j0:j1].all():
+                        continue
+                    i0, i1, j0, j1 = grow(i0, i1, j0, j1, *f["max_size"])
+                    set_stone(i0, i1, j0, j1, mediums, shade(), f["proud"])
+            tx, tz = f["small_size"]
+            cand = np.argwhere(fits(tx + g, tz + g))
+            kx, kz = int(round(tx / res)), int(round(tz / res))
             for ci in nrng.permutation(len(cand)):
                 i, j = cand[ci]
                 i0, i1, j0, j1 = i - kx, i + kx + 1, j - kz, j + kz + 1
                 if i0 < 0 or j0 < 0 or i1 > ns or j1 > nz or not free[i0:i1, j0:j1].all():
                     continue
-                i0, i1, j0, j1 = grow(i0, i1, j0, j1, *f["max_size"])
-                set_stone(i0, i1, j0, j1, mediums, shade(), f["proud"])
-        tx, tz = f["small_size"]
-        cand = np.argwhere(fits(tx + g, tz + g))
-        kx, kz = int(round(tx / res)), int(round(tz / res))
-        for ci in nrng.permutation(len(cand)):
-            i, j = cand[ci]
-            i0, i1, j0, j1 = i - kx, i + kx + 1, j - kz, j + kz + 1
-            if i0 < 0 or j0 < 0 or i1 > ns or j1 > nz or not free[i0:i1, j0:j1].all():
-                continue
-            if rng.random() > f["small_chance"]:
-                free[i, j] = False
-                continue
-            set_stone(i0, i1, j0, j1, fillers, shade(1.15), f["small_proud"], small=True)
+                if rng.random() > f["small_chance"]:
+                    free[i, j] = False
+                    continue
+                set_stone(i0, i1, j0, j1, fillers, shade(1.15), f["small_proud"], small=True)
+
+        # --------------------------------------------------- the open side
+        # Face frame: x along the stair (d), y out of the face (o), z up. The
+        # face is the region under the treads, a staircase in (s, z).
+        SF = np.column_stack([d3, o3, up])
+        if "landing" not in st:
+            face(pt, SF, W, L, n, tread, body_top, [], lambda z0, z1: (0.0, L))
+        else:
+            # Blocky stones up the free corner, long side by turns, then the
+            # open side and the far end up to them.
+            q = sw["quoins"]
+            stack, z = [], -sink
+            while body_top[-1] - z > 1e-3:
+                left = body_top[-1] - z
+                h = rng.uniform(*q["height"])
+                h = left if left < q["height"][1] else min(h, left - q["height"][0]) if left < 2 * q["height"][0] + 0.1 else h
+                legs = rng.uniform(*q["long"]), rng.uniform(*q["short"])
+                stack.append((z, z + h, *(legs if len(stack) % 2 else legs[::-1])))
+                z += h
+            for shape, (z0, z1, ls, lw) in zip(crooked.quoin_shapes(len(stack), q, rng), stack):
+                ps, pw, gap = rng.uniform(*q["proud"]), rng.uniform(*q["proud"]), rng.uniform(*q["gap"])
+                M = SF @ _rot(0, 0, rad(rng.uniform(-q["turn_deg"], q["turn_deg"]))) @ \
+                    np.diag([ls + ps, lw + pw, z1 - z0 - gap])
+                sm.add(shape, M, pt(L - ls / 2 + ps / 2, W - lw / 2 + pw / 2, (z0 + z1) / 2), shade())
+
+            def reach(k, z0, z1):
+                return max(s[k] for s in stack if min(s[1], z1) - max(s[0], z0) > 0.03 or s is stack[-1])
+            face(pt, SF, W, L, n, tread, body_top,
+                 [(L - ls / 2, (z0 + z1) / 2, ls / 2, (z1 - z0) / 2) for z0, z1, ls, _ in stack],
+                 lambda z0, z1: (0.0, L - reach(2, z0, z1)))
+            face(lambda s, w, z: pt(w, W - s, z), np.column_stack([-o3, d3, up]), L, W, 1, W, body_top[-1:],
+                 [(lw / 2, (z0 + z1) / 2, lw / 2, (z1 - z0) / 2) for z0, z1, _, lw in stack],
+                 lambda z0, z1: (reach(3, z0, z1), W))
 
         # ------------------------------------------------------- mud core
         # One slab per step, from just behind the front of its tread
@@ -333,6 +399,8 @@ def build_stairs(params, collection, rng):
             for k in range(4):
                 k2 = (k + 1) % 4
                 core.face((b[k], b[k2], t[k2], t[k]))
+        if "landing" in st:
+            _drop_loose(sm, core)
         name = f"wall_stones_stair_{st['id']}"
         out[name] = sm.to_object(name, sw["colors"]["basalt"], collection)
         out[f"stair_core_{st['id']}"] = core.to_object(f"stair_core_{st['id']}", collection)

@@ -193,7 +193,7 @@ D1–D12 described the first Stage 1 layout, built from the spec's default table
 - *As built:* the street door is shown shut. The other two stand open, at 70° and 35°.
 - *Chinking:* rough jamb stones leave gaps round a flat leaf, and light showed through them. Each plank doorway is packed with mud and small stones on the outer side of the leaf, at the sides, under the lintel and as a low stop on the threshold, as the user asked. The packing is 8 cm deep, runs 8 cm into the jamb stones, and the leaf overlaps it by 3.5 cm, so a shut door closes against it and seals. From outside it shows as a mud border round the door.
 
-**D50. Curtains and mats, and no shutters for now.**
+**D50. Curtains and mats, and no shutters for now.** *(The shutters part is superseded by D168: Peter's six windows now have board shutters.)*
 - *Curtains:* undyed linen or brown wool cloth in soft folds, darker toward the hem.
 - *Curtains and mats:* each hangs from a wooden rod just under the lintel, on the room side, with the rod's ends set into the jamb stones. They are woven rush (D114), rolled up from the foot and held by two cords.
 - *Shutters:* the spec says "some have wooden shutters," but the user asked for none for now, so every window is an open hole. The shutter code is kept, and a window gets one with `"fit": {"shutter": "open"}` or `"closed"`.
@@ -629,3 +629,257 @@ Asked for by the project assistant, as a fix to how these looked: mats and baske
 **The storage jars' pale specks are intended.** They are the grit in the clay, a `specks` layer in the `terracotta` recipe, so they stay.
 
 **Checks.** No basket or handle goes into a wall. Three mats touch wall stones, by 1.7 cm at most (as D98 allows). Export: 83 files, 1,110,735 triangles (1,104,615 before). New picture: `stage7_weaves.png`.
+
+## Hanan's house (the player's home), stage 1: layout
+
+**Approved by Matt on 2026-12-24** ("Build it as drawn"): crooked walls, two rooms, the shed inside the yard. Its numbers are in `presets/hanan_house.json`.
+
+**What the sources say.** The project assistant read these as web pages or summaries, not as full excavation reports, and passed them on. I did not open them myself.
+- *House type:* rooms opening only onto a yard, one lockable street door, mats in the inner doorways, one storey ([Grey](https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village)).
+- *Size:* a small house at Nazareth covers about 51 m² with its courtyard (a secondary source).
+- *Salting:* Magdala has four plastered rectangular pools of about 0.5 × 0.5 × 0.7 m. A link to fish is suggested, not proven ([paper](https://core.ac.uk/download/84363323.pdf)). No household-scale salting place in Galilee was found.
+- *Sleeping platform:* the only parallel is a low platform of unknown use in Gamla Room 4012.
+
+**D117. The house is invented for the story.** It follows the general house type above, not a dig. It is the design doc's "small house" (one or two rooms on a courtyard, the commonest kind, for poorer families) plus a working shed, for a family of five.
+
+**D118. Small and simple, because the family is in debt.** Matt asked on 2026-12-24 whether the player's house should be simpler than Peter's, since the family is in debt and can't pay its taxes. It is about 11 × 11 m, 119 m², against 451 m² for Peter's block measured the same way (walls, rooms and yards). That falls between the Nazareth house and the design doc's small compound (15 × 17 m). The written specs' 14 × 13 m and the design doc's 18 × 24 m are both set aside.
+
+**D119. Where it stands.** West of Peter's house, across the west lane, as in the design doc's Map tab; the written specs put it to the east. The shed is inside the yard, as in the specs; the Map tab has a separate shed on the shore. Matt settled both when he approved the plan on 2026-12-24: west of Peter's, shed inside the yard.
+- *Position:* the south-west corner is at world (-15.5, 0). The target was about -15.4; the extra 0.1 m keeps the east wall off the lane's edge, even where that edge wavers most. The lane is unchanged.
+- *South lane:* a new, slightly crooked lane 2 m wide runs past the south wall and joins the west lane.
+- *For stage 8:* Peter's terrain is only flat near his house, so the flat area must grow to take in this one.
+
+**D120. Rooms and walls.** Walls are 0.5 to 0.6 m thick (D128). Rooms are 2.5 m high (Peter's are 2.8 m) and yard walls 2.3 m.
+- *Main room:* about 6.7 m long inside, 2.3 m deep at the west end and 3.2 m at the east; 18.6 m². Door in the south wall, 0.9 × 1.8 m.
+- *Brothers' room:* about 2.3 to 2.4 × 5.1 m inside, 12.1 m², no window. Its door is in the west wall onto the yard; there is no door between the rooms. The two rooms share one wall, which closes the useless 0.5 m gap in the written specs.
+- *Window:* only one, high in the main room's west wall. Its sill is at 1.7 m, a little under the usual 1.8–2.2 m, so that a lintel still fits under the lower roof.
+- *Yard walls:* they close every open side, including the west side (y 3.5–7), which the written specs leave out although they say there is no other way in.
+
+**D121. Roof steps.** 15 steps of 0.199 m reach the roof's mud top at 2.98 m, which is the wall height plus the same beams, reeds and mud as Peter's. The flight is 0.8 m wide and 4.44 m long, climbs west along the main room's south face, and starts about 0.4 m clear of the door. The top step is 0.8 m deep, because the climber turns right there onto the roof. At Peter's the climber walks straight on, so stage 3 must learn to open the parapet at the side. The roof has about 18 m² free inside the parapets beyond that step, enough for flax mats over a man lying down.
+
+**D122. Salting shed (a guess).** A lean-to with a reed shade on poles, open to the north. The two small basins are about 0.65 m square outside, scaled to the Magdala pools.
+
+**D123. The hiding space.** About 2.0 × 0.6 m of clear floor against the south wall, reached by a gap of about 0.65 m at the east end of the jars. (The ledge was shortened by 7 cm at stage 9, D176, because the finished stones left only 58 cm.) Household storage jars are only 0.56 m tall, too low to hide a crouched man, so the row of six stands on a stone ledge 0.85 m high. For a man up to 0.9 m high in the western part, about 99% of sight lines from the shed's open front are blocked. The rest are slits between the jars' bases, which stage 5 can close with a net or sacking. The ledge is invented.
+
+**D124. Main room floor.** The sleeping area at the west end is about 2.1 × 2.4 m, room for three mats, and only 0.12 m high (a guess, from the project specs). A clear circle 2.3 m across is kept for five people to eat. The hearth is in the north-east corner; with no north window its smoke leaves by the door and the west window.
+
+**D125. Brothers' room floor.** Two mats of 0.7 × 1.8 m lie side by side, the eastern one over the loose floor stone.
+
+**D126. Yard.** Tabun, hand mill, water jar, one drying rack, and the goat tether and lamb pen together in the south-east. The fig tree fits without blocking a path, so it stays. Two repairs are marked: a patch of newer stones in the brothers' room's south wall, and a bulge in the west yard wall braced with a post. Both places are my choice: they can be seen from the yard and are out of the way.
+
+**D127. Presets and checks.** `--preset` picks the house. `params.json` stays Peter's house and the shared settings; a file in `presets/` is laid over it and must bring its own walls, openings, labels, yards, stairs, roofs and ground. A preset stops at its own `max_stage`, because later stages would still use Peter's contents. Every build of this layout measures the paths, clear floors, hiding space, roof and angles (`house/checks.py`). It stops if a path is under 0.8 m, a floor that must be clear is not, the flax mat doesn't fit on the roof, the house touches a lane, or a corner is within 1° of square.
+
+**D128. Nothing is square.** Matt asked for this on 2026-12-24: Peter's rooms aren't square, and a square house next to his would look too perfect. The first drawing was made of rectangles and is replaced.
+- *Measured from the wall centrelines in `params.json` and the preset, in degrees:*
+
+| | Peter's house | Hanan's house |
+| --- | --- | --- |
+| Corners, off 90° | 0 to 11.0, median 0.4 (43 corners) | 1.1 to 11.4, median 5.3 (15 corners) |
+| Facing walls of a room, off parallel | 0 to 7.9, median 1.6 (24 pairs) | 1.9 to 7.9, median 6.2 (5 pairs) |
+
+- *Same range, but no square corners:* many of Peter's inner corners were drawn as exact right angles, which is why his median is low; his outer walls are the crooked ones. Hanan's house is small, so nearly all its walls are outer walls.
+- *Why it is crooked (invented):* the main room came first. The brothers' room was added when the sons grew, at its own angle, so the north wall bends where they meet and the shared wall bends beside the main room's door. The yard walls came last: the east one leans with the west lane's edge and the south one runs along the south lane. The shed's wall is the crookedest.
+- *Fittings:* the steps, basins, wall patch, platform, jar ledge and hiding space follow the real walls. The mats, basins and drying rack are each turned a little.
+- *Corners:* walls that meet share one slanted cut, so there are no gaps or overshooting ends. Peter's walls still use the older square ends.
+- *For later stages:* the stone walls now follow the slanted ends and thicknesses (D129); the roofs (stage 3) still have to.
+
+## Hanan's house, stage 2: stone walls
+
+**Not approved yet.** Numbers are in `presets/hanan_house.json` under `stone_walls`; what isn't there comes from Peter's.
+
+**D129. Same way of building as Peter's, but poorer.** D26 to D35 still hold: uncut basalt fieldstones in mud.
+- *Evidence:* Matthew Grey (https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village) describes Capernaum's house walls as basalt fieldstones of various sizes, not chiselled to fit, held with pebbles and a mortar of marly soil, water and straw, with no plaster inside, and too weak for a second storey. The project's assistant read this as a web page, not as an excavation report.
+- *Poorer (a guess, from the project specs):* stones are smaller and rougher, courses less even, more mud shows, and wall tops waver by up to 5 cm on the rooms, 9 cm on the yard walls and 12 cm in the shed. Only corners and door edges get bigger stones, and they are less squared than Peter's.
+- *Shed and jar ledge:* the roughest work, with more tilted and uneven stones.
+- *Beams:* wooden lintels over the three doors, a rough basalt slab over the one window.
+
+**D130. Crooked corners.** Stones and mud near a corner slant to follow the wall they meet. The mud core is bent by the same rule as the stones, so none come loose from it.
+- *Corner stones:* every outside corner has its own stack of rounded, blocky fieldstones, 0.18 to 0.32 m high, shaped to the corner's real angle. The long side (about 0.5 m) lies along one wall, then the other. The first version bent the walls' own stones round the corner, and they looked like bananas.
+- *Free ends:* the shed wall and the jar ledge end in the same kind of stones: one right through the wall, then two side by side.
+- *Mud:* worn round at corners, free ends and doors, with an uneven radius of 8 to 15 cm, so no straight mud edge shows. Small stones fill what is left.
+- *Door moved:* the brothers' door sits about 0.1 m further south than in the approved plan, so that its lintel rests on wall at both ends. Paths are still at least 0.86 m wide. The stage 1 pictures are redrawn.
+
+**D131. The later room (a guess).** On the outside of the north wall, where it bends, a straight joint runs from the ground to the top. The main room's old corner stones are on one side and the brothers' room's stones stop against them, with their own course heights and nothing interlocked. The old corner stands about 5 cm proud. Mud closes the joint, so there is no gap through the wall. No source found describes how additions were joined.
+
+**D132. Wall patch (a guess).** About 1.3 m wide and 1.5 m high in the brothers' room's south wall, facing the yard: smaller, lighter stones in paler, fresher mud, with an uneven edge. It is on the outer face only. No source found describes repairs.
+
+**D133. Bulge and post (a guess).** The west yard wall leans into the yard by up to 11.5 cm, fading to nothing about 1.2 m away on each side. The whole thickness moves, mud included. A rough pole planted 0.3 m deep leans against the stones where it is worst. The low-poly wall has the same bulge.
+
+**D134. Checks on the stonework.** Every build of this house runs `house/stone_checks.py` on holes, doors, windows, lintels, loose stones, bent corner stones and overlaps, and says so if any but the last fails (it does not stop the build).
+- *Result:* no holes at walls, corners or the bulge; doors at their planned 0.9 and 1.0 x 1.8 m, window 0.30 x 0.49 m; nothing in a lintel; no loose stones. All 107 corner stones are convex (deepest hollow 0.03 mm). In a sample of 1,500 stones, 1.3% are more than a third sunk into a neighbour (Peter's: 7%).
+- *Peter's house is unchanged:* object for object, stages 3, 5 and 7 match the version before this work.
+
+**D135. Hanan's roofs: Peter's layers, poorer.** Matt approved the stone walls on 2026-12-24. D37 to D45 and D99 to D100 still hold: log beams, reeds, rolled mud, a moulded parapet.
+- *Evidence:* Nazareth Village, a modern reconstruction (https://nazarethvillage.com/about/research-and-archaeology/the-houses/roofs), describes trunks as beams, woven cane, wet earth and straw, then dry earth, rolled; each year after the first autumn rain the roof is rolled again, the parapets repaired and the mud renewed. Traditional Palestinian mud and brush roofs also needed yearly upkeep (https://english.noonpost.com/p/how-the-palestinian-peasant-built). The project's assistant read these as web pages. They are modern or later parallels, so the wear and patches are reasonable guesses, not finds.
+- *No tar on the beams:* there is no 1st-century evidence for it here.
+- *Heights:* wall top 2.5 m, roof mud 2.95 m at its edge. The mud beds 12 cm down into the wall tops, because their stones are uneven.
+- *Beams:* 19 logs, 12 to 17 cm thick, more crooked than Peter's, 0.5 to 0.7 m apart. They are shared out along the two walls that carry them, so they fan between walls that are not parallel. Ends stick out 3 to 24 cm. Over the steps they are cut back flush, so nothing catches a climber.
+- *Sag:* beams, reeds and the mud's underside hang up to 3.5 cm in mid-room. The top still rises about 7 cm to the middle, so it drains.
+- *Not built:* no hatch and no dug-through roof.
+
+**D136. Patches, parapet, spouts and roller (guesses).**
+- *Patches:* three re-mudded places with crooked outlines, 0.9 to 1.4 cm proud: a clearly newer light one and a darker one on the main roof, a faint one on the brothers'.
+- *Parapet:* 0.47 to 0.59 m high as built, one band round both roofs, through the bend in the north wall and the inside corner by the doors.
+- *Spouts:* two on each roof. The main roof's both drip on the north side, the brothers' on the north and the east lane. The nearest one to a door, the steps, the shed or the tabun drips more than 2 m away.
+- *Roller:* basalt, 0.48 m long, by the north parapet, 5.6 m from the landing. The 2.0 x 1.2 m flax mat still fits.
+
+**D137. Roof steps.** 15 steps, rising 17 to 23 cm each as built, laid like the walls, with a landing 0.8 m deep. The parapet is open 0.92 m on the north side of the landing, so the climber turns right onto the roof.
+- *Wider:* 0.88 m instead of 0.8, since the house wall's stones and mud stand up to 7 cm into the flight. That leaves 0.81 m clear. The path to the steps is still 0.90 m. The stage 1 pictures are redrawn.
+- *Far end:* it stands free, so it is a stone face too, with blocky corner stones as in D130.
+
+**D138. The shed's reed shade (a guess).** Front yards had shade under trees and trellises (the second page in D135, a later parallel). No find shows a shade over a work shed.
+- *Build:* two forked poles where the plan had them, a cross pole, six thin rafters resting on the back wall, two loose layers of reeds, and long canes on top tied with cord.
+- *Fall:* gently toward the yard. Headroom is 2.09 m at the lowest.
+- *Light:* about a quarter of it is open to the sky, counting the strips beside the walls.
+
+**D139. Who can see the hiding space from above.** From the steps and the roof, about 1% of sight lines to the crouched man get through, 4 to 5% from the worst spot. The jars and the ledge do most of the hiding, so the jars must stay in place; the shade only helps a little.
+
+**D140. Checks on the roofs.** Every stage 3 build of this house runs `house/roof_checks.py`: gaps between walls and roof, anything poking through the mud, beam ends, parapet height, the climb, loose step stones, spouts, flax mat and roller, headroom and sight lines. It says so if any fails (it does not stop the build). All pass. Two builds with the same seed are identical, the stage 2 walls have not changed, and Peter's house matches object for object at stages 3, 5 and 7.
+
+**D141. Hanan's street door.** Matt approved the roofs, steps and shade on 2026-12-24 and asked for the doors and the yard to follow without a stop. The fittings follow D47 to D51, plainer.
+- *Evidence:* Grey (above) describes one lockable street door with threshold and jambs, and inner rooms closed by a mat or curtain.
+- *Leaf:* rough boards on wooden pivots, one board a paler replacement (a guess), chinked like Peter's (D49). It is shown shut.
+- *For the game:* the leaf is its own object and its origin is the foot of its pivot. The bar is its own object with the same origin: it slides back 10 cm, out of its socket, before the door can turn. The mud packing round the frame and the threshold are separate too. The timber over the door stays part of the wall.
+- *Swing:* it opens a full 90 degrees into the yard and touches nothing. For that the leaf reaches only 0.8 cm behind its turning axis; Peter's, at 3 cm, was not tested for this.
+
+**D142. Door mats and thresholds.** Worn rush mats on rods, with wavy sides, dirt low down and ragged hems (a guess): the main room's is rolled partly up on two cords, the brothers' hangs down. Threshold tops are 4.7 to 4.9 cm above the ground, so nobody trips.
+
+**D143. The one window.** *(The shutter is superseded by D167, a cloth cover; two more windows came with D166.)* Splayed like Peter's (D51), with one plain board shutter, open against the slant. The shutter comes from Hanan's own spec; Matt wanted none on Peter's for now (D50). The splay only trims the stones beside the window; none was removed, and every other stone is as approved.
+
+## Hanan's house, stage 5: yard and shed
+
+**D144. The yard, and what the sources say.** Read as web pages, not full excavation reports. Grey (above) describes courtyards with ovens, grinding stones and animals. The Magdala project page (https://www.anahuac.mx/mexico/EscuelasyFacultades/educacion/sites/default/files/inline-files/The-Magdala-Archaeological-Project.pdf) reports pottery tabuns ringed with stones, and compacted-earth floors. No direct 1st-century evidence was found for a family fish-drying rack, a lamb pen or salting basins in a Galilee home, so those three are guesses. The models are Peter's (D52 to D62), smaller and plainer.
+
+**D145. Floor.** Packed earth, with worn basalt cobbles only on the busy paths (street door to rooms, steps and shed) and round the water jar. It falls about 3 cm to the street door; more would bury the thresholds. How the cobbles are spread is a guess.
+
+**D146. Yard things.** Places follow the approved plan.
+- *Tabun:* 0.76 m across, ringed with small stones where there is room, with soot and an ash patch.
+- *Hand mill:* one rotary mill on a mat on the ground. *Water jar:* one, set in the earth and leaning on the wall. *Brushwood:* a small stack.
+- *Fig tree:* 2.7 m high. Its crown stays inside the plan's circle and spreads only above 1.9 m.
+- *Animals:* a goat stake with rope and feed, and a pen of low wattle hurdles with straw. The animals are game characters and are not modelled.
+- *Drying rack:* 1.5 m long, with one patched net and a few split fish.
+
+**D147. The shed.** Two chipped, plastered basins with a salt crust and salt left in one; six storage jars on the ledge, each a different shape, two with chipped rims; a basket of salt and one of fish. All of it is a guess apart from the basins' size (D117 on). Old sacking is pushed between the jars' bases and hangs over the ledge, because it closes the slits a searcher would look through.
+
+**D148. The hiding space.** It stays clear at 2.0 x 0.6 m. For a crouched man up to 0.9 m high, the share of sight lines that get through (all lines, then the worst single spot). The check measures against an invisible box of that size, not a model:
+
+| Seen from | All | Worst spot |
+|---|---|---|
+| Shed's front | 0.1% | 1% |
+| Yard | 0.0% | 1% |
+| Roof steps | 0.2% | 1% |
+| Roof | 0.3% | 2% |
+| Inside the shed | 1.0% | 8% |
+
+Without the sacking the worst spots are 4 to 6% (11% inside the shed). Each jar is its own object, so moving one opens the view. Anyone who walks round the ledge's open end sees him.
+
+**D149. The player's secret spot.** Matt asked for it on 2026-12-24. One of the wall's own stones, in the brothers' room's north wall beside the player's mat and about 0.5 m up, is loose. Behind it is a mud-lined hollow of 0.25 x 0.18 x 0.20 m, with 0.29 m of wall left behind that. Shut, its only clue is a wider, crumbly joint. Eleazar keeps the loose floor stone under his own mat. *Evidence:* coins in a leather pouch were found hidden in or behind a kitchen wall at a roadside station on the ancient Nahal Tirzah road (University of Haifa and Zinman Institute, December 2024; read in a news report, https://www.yahoo.com/news/2-000-old-miracle-coins-124515366.html). This spot is invented.
+
+**D150. Washing place.** Matt asked for it on 2026-12-24. A slightly dished basalt slab beside the water jar slopes to a small pebble soak-away, with a clay basin and a stone cup on it. *Evidence:* Grey says Capernaum's houses had stone vessels, mostly cups, for purity washing, and that no ritual baths were found there. The slab, basin and drain are guesses. It is marked on the plan.
+
+**D151. A place by the door.** Matt asked for it on 2026-12-24. Just inside the brothers' room is a mud-lined niche, 0.25 x 0.25 x 0.20 m and 1.2 m up, holding a clay lamp, with two wooden pegs in the mud joints beside it. The pegs are empty: bag and knife are game items. *Evidence:* a wall niche about 0.4 m wide at Gamla; the pegs come from the project spec.
+
+**D152. Objects and checks.** Everything that can be moved is its own object with its origin at the middle of its base. Every stage 5 build runs `house/yard_checks.py`, and all of it passes: the street door opens 90 degrees, paths past the real objects are 0.86 to 0.90 m wide, nothing hangs in the air or runs into anything else, and the hiding space is clear. The hollows trimmed 12 stones of the brothers' room and took out 3, one of which is the loose stone; no hole goes through. The other walls, and Peter's house at stages 3, 5 and 7, are unchanged. Plaster, salt and sacking need materials of their own in stage 6.
+
+### Hanan's house, stage 6: materials
+
+**D153. Same materials as Peter's.** Basalt, mud, reed, mat, clay and rope use the recipes of D63 to D73 unchanged, so the two houses look like neighbours. New recipes are plaster, salt and sacking, plus a greyer, more weathered wood and timber for this house. A preset can swap one material for another (`materials.swap`); Peter's house swaps nothing. *Evidence:* D63 to D73. The greyer wood is a guess for a poorer family.
+
+**D154. Repairs look fresher.** The replaced door plank keeps its paler, warmer wood, and the mud of the wall patch and of the newest roof patch is lighter than the old mud round it. *A guess* from the project spec.
+
+**D155. Mud wash inside.** The lower 1.2 m of the inside walls has a thin, uneven mud wash, brushed on and worn off the stones that stand out, so the basalt still shows. It is colour only: no stone was moved. *Evidence:* the project spec asks for it. Grey found no inside plaster at Capernaum, so this is a wash of the same mud as the joints, not plaster, and a guess.
+
+**D156. Marks of use.** Soot rises above the hearth, the tabun and the lamp niche. Salt lies in broken tide marks round the two basins and on the wall behind them. The ground is damp round the washing slab and the water jar, and darker and smoother along the trodden ways to the doors, steps and shed. Mud splash stains the foot of the walls. Each mark has a place, size and strength in `materials.grime.stains`. *Guesses*, following how each thing is used.
+
+**D157. Baking.** Only the five new recipes were baked; the maps stay out of git, like the others. The marks and the wash depend on place, so they are in the Blender scene but not in the tiling maps: in Unreal they need decals or vertex colours.
+
+### Hanan's house, stage 7: floors and household things
+
+The evidence below was read as web pages or summaries, or is carried over from Peter's house. *Grey* is the BYU page cited under D117. *Furnishing sets* and *Household props* are tabs of the design doc and hold general knowledge or story needs, so what rests on them alone is a guess.
+
+**D158. Floors.** Both rooms have beaten earth, made as in D104: trodden ways, low hollows, untrodden edges, a few pebbles and sherds. The trodden ways stay level to about 3 cm. The shed keeps the yard's packed earth from stage 5. The main room's west end is a packed-earth sleeping platform about 0.12 m high with a soft, worn edge. *Evidence:* earth floors, D104. The platform is a guess with one weak parallel, the unexplained low platform in Gamla Room 4012 (see the notes from D117 on).
+
+**D159. Eleazar's loose floor stone.** A flat stone over a small mud-lined hollow, under his mat and blanket. It is its own object and sits shut. *Evidence:* the project spec asks for it; coins hidden in a wall at a roadside station (D149) show that people hid valuables in buildings. The player's loose wall stone (D149) now carries the same mud wash as the stones round it, because it stood out without it.
+
+**D160. Main room.** Three rolled mats and folded blankets on the platform, a small clay doll by Tamar's, and an undyed curtain drawn aside on a pole let into the mud joints. A low table stands on a mat with Tamar's bowl on it. Along the walls: a pegged chest, a shelf with five bowls (one chipped and cracked) and four cups, two lidded storage jars, a half-empty sack, baskets of lentils and dried figs, a stool, a broom, firewood, a string of onions, a cloak and a water skin. Three hearth stones hold a cooking pot. *Evidence:* Grey for local pots, jugs, bowls, cups, stone cups and little furniture; Schwartz for a curtain screening a sleeping area (https://lisa.biu.ac.il/files/lisa/shared/Shofar_Jesus__Schwartz_corrected.pdf, cited in the design doc and not opened by us). *Guesses:* everything else, from the two tabs. The doll is a plain toy without a face.
+
+**D161. Brothers' room.** Two mats with a blanket each, two oars and a rolled spare sail on wall pegs, a net heap, a net half mended with its wooden needle, a bowl of eight sinkers, a string of wooden floats, a stone anchor and a fish basket. The two pegs by the door stay empty (D151). *Evidence:* the fishing gear follows Peter's. Keeping it in the bedroom, and the needle's shape, are guesses.
+
+**D162. Shed, yard and roof.** *Shed:* a gutting board across one basin with a knife on it, a wooden scoop in the salt and a second fish basket. *Yard:* a hollowed kneading trough, a bucket hollowed from a log with a rope, flour on the mill and a sitting stone by the street door. *Roof:* a mat of drying flax, 2.0 x 1.2 m and 0.34 m high, and two small wedges that keep the roller still. *Evidence for the flax:* Joshua 2:6, where Rahab hides two men under stalks of flax laid out on her roof. It is a much older story, but it shows the custom. The rest are guesses.
+
+**D163. Poor, not destitute.** The set sits between the doc's "poor" and "ordinary" sets, plus the fishing gear and one child's things. There is no glass, barrel, chair, raised bed, iron hinge or imported pottery. The only iron is the knife blade.
+
+**D164. New models.** `house/household.py` holds 32 new builders that any house can use, and `house/home.py` sets things down: each is lowered until it touches, or pushed back to its wall, so nothing is placed by eye. Peter's models are reused at other sizes for mats, table, bowls, cups, jugs, pots, jars, net heap, sinkers and baskets. Every thing is its own object with its origin at the middle of its base; what hangs has it at the hook. New materials are leather, produce, flour, iron, flax, and plainer wool and linen for this house.
+
+**D165. Checks.** Every stage 7 build measures these, and all pass:
+- Nothing runs into anything else, hangs in the air or is sunk in the floor.
+- Clear ways are at least 0.84 m wide from the main door to the hearth and the sleeping place, and 0.85 m from the brothers' door to both mats and the player's loose stone.
+- Five people fit round the table with 0.53 m clear each.
+- No household thing that burns is within 1 m of the hearth or the tabun. The stage 5 brushwood stack and the mill's mat are closer to the tabun than that, and were left as approved.
+- Both loose stones are free, the street door opens fully and the hiding space's sight lines are as in D148.
+- The same seed gives the same build. Peter's house and Hanan's stage 5 match their earlier builds exactly.
+
+## Window covers, and two more windows for Hanan
+
+**D166. Two more windows for Hanan.** Matt asked whether more could be put in. Both are the size and splay of the first (0.3 x 0.5 m, sill at 1.7 m).
+- *Main room, north wall* (`win_main_north`, x 4.5): Hanan's own spec asks for a high window there. It is 0.6 m clear of the nearest roof spout's drip, above the shelf, and its cloth keeps 0.2 m to the side of the shelf lamp.
+- *Brothers' room, east wall* (`win_brothers_east`, y 9.08): looks onto Peter's west lane, between the oars and the corner. With the sill at 1.7 m a passer-by sees roof beams, not the room.
+- *Let in, not rebuilt:* each is cut into the finished wall, as one would do it in a standing house: the stones in the way come out, their neighbours are dressed back, and a sill, squared jambs and a lintel go in. 96% of the main room's stones and 94% of the brothers' are exactly as approved; the other walls, the shed and the hiding space are untouched. Pegs for the shelf, oars, sail and onions moved by a joint at most.
+- *No window elsewhere:* the shared wall, the yard side and the shed have none.
+
+**D167. Cloth covers for Hanan's windows.** Matt's choice: wood for Peter's, cloth for Hanan's. *Evidence:* a window plug tied on and hanging is discussed in Mishnah Shabbat 17:7 (R. Eliezer, late 1st century), which does not say what it was made of; Nazareth Village thinks both wooden shutters and fabric or skin covers probable for winter, and is still looking into it. So a cover is likely, and wood or cloth is a choice, not a finding.
+- Each is worn wool or undyed cloth, patched and frayed, looped to a peeled stick lying on two pegs on the room side. The three differ in tone and patches (a guess).
+- Each has two states with the same hook: drawn to one side and tied (day), and hanging shut (night). The shut one is kept in the collection `home_other`.
+- Shut, each hangs 8 to 10 cm below the sill, so no strip of light shows under it.
+
+**D168. Board shutters for Peter's windows.** Two or three planks and two battens, turning on wooden pins let into the sill and lintel, no iron. Four stand open; `win_w3b` and `win_n_east` are shut (which ones is a guess).
+- Each is its own object with its origin on the hinge line, and opens 90 degrees into the room side of the opening. Square to the wall, it also clears the straight window sides of the low-poly walls.
+- Shut, each fills its window but for 3 mm on either side. Where the stones beside the window stand a little back from its edge, sky still showed past the leaf, so a thin lath is wedged upright behind each side of it. Only a hairline of light is left. *A guess:* no such lath has been found.
+- Turned through the full swing in 5-degree steps, none touches the stones, the low-poly walls or anything in the rooms. The pins alone go into the stone.
+- Everything else in Peter's house is exactly as before: each shutter draws its own random numbers.
+
+**D169. Looked at from every side.** Matt asked on 2026-12-24 to move the camera about "to make sure there are no errors". Hanan's house was photographed from about 190 places: all round at eye height and from above, along the foot of every wall, inside each room with the roof on, up the steps, along the parapets, and close to every joint and object. What was wrong, and what was done:
+- *Fig tree:* rings showed at the branch joints and leaves floated beside them. The wood now grows in one piece and every leaf has a stalk on a twig.
+- *Curtain, cloak, blankets:* edges were square and the cloth was as stiff as board. They now fold, sag and hang unevenly. The curtain's folds are few, wide and unequal, not a row of ripples.
+- *Family boat:* it looked newly built. See D172.
+- *Far shore:* a dark gap showed between the lake and the hills. The far land now slopes down to the water.
+- *Spare sail:* looked like a sausage. It is now creased cloth with spiral ends and knotted cords, resting on its pegs.
+- *Nets, sack, water skin, bucket, roof roller:* flat facets showed. They are rounder, and netting lies over the heaps. The bucket also looked transparent and is darker at the foot.
+- *Tabun:* the mouth was stepped and its soot was square. It is now an arch, and the soot follows it.
+- *Mud joints:* the cracks looked like netting. This house has its own softer mud.
+- *Flax:* the mat showed bare at its ends. Stalks cover it.
+- *Goat pen:* the lashings were loose hoops. They are tight, and the rods bend. The goat has more to eat.
+- *Thresholds:* straight slabs with floor showing through. They are worn, with uneven edges, and stand 4 to 6 cm above the floor.
+- *Loose wall stone:* its pocket was square. It now follows the stone's outline.
+- *No holes, gaps or floating things* were found. The mug's facets stay: such mugs were cut with a knife.
+Pictures from the last round are in `renders/hanan/inspect_*.png`. The same outside and roof round of Peter's house found no holes, gaps or floating things. Two small things were left as they are: his roof rollers show facets, and a few cobbles trail past the south edge of the paving.
+
+### Hanan's house, stage 8: setting and light
+
+**D170. Where it stands.** Across Peter's west lane, its south-west corner 15.5 m west of his origin, not turned. The ground is made level under Hanan's plot in this preset only (`setting.flat_boxes`); Peter's own terrain is unchanged. Peter's real walls and roofs stand across the lane. *A guess* from the story: no such house is known there.
+
+**D171. Lanes.** Beaten earth, with two worn ruts, wandering edges that run out into the ground and a few small stones, and no footprints. The west lane goes on down towards the shore, the crooked south lane passes the street door, and a path goes from there to the family's boat. *Evidence:* the unpaved lanes of D76. The south lane and the path are guesses.
+
+**D172. The family's boat.** Drawn up about 30 m south of the house, bow up the beach. It is the Galilee boat of D78 (8.2 x 2.3 m), as an older boat, same shape: grey planks of uneven tone, black pitch in the seams and up to a wavering waterline, nailed patches in three other woods, and a furled sail whose loose edge hangs between its ties. *Evidence:* the Galilee boat was itself much repaired, with many kinds of wood (general knowledge; no source opened for this). The family owns this one boat. The neighbouring boat, jetty and awning are Peter's.
+
+**D173. Times of day.** Dawn (sun 5° up in the east, over the lake), midday, and night. The day picture of the main room is taken in the morning, when no sun falls straight through the door. At night three oil lamps burn, coals glow under the cooking pot, the moon is weak and bluish, and the window cloths hang shut. The night pictures are exposed much longer than an eye would see, so that the game artist can read them. Brightness is by eye, not measured.
+
+**D174. Pictures and checks.** `render.stage8` holds every view and its time of day; `--views name,name` renders some of them. Rooms by day need a much longer exposure than the yard, because the windows are small and high. There are no people in any scene. All stage 3 to 7 checks still pass with the setting in place.
+
+### Hanan's house, stage 9: export for Unreal
+
+**D175. What is exported.** To `export/hanan/`, never into Peter's `export/`. Conventions are Peter's (D103 and after): centimetres, pivots at the base, `UCX_` collision, low-poly walls with their stones baked into normal maps.
+- *One frame for both houses:* positions are measured from Peter's origin, so both exports can be placed without any offset. Hanan's own corner is at (-1550, 0, 0) cm, not turned.
+- *Nothing twice:* a thing that has the same shape as one in Peter's export (to 1.5 mm, after stretching) uses his file, and the manifest names it.
+- *Separate and movable:* the street door and its bar (both turn on the hinge line), the two loose stones, every jar, the flax, and all other loose things. Each window cloth has an open and a closed mesh.
+- *Soot, salt, damp and trodden earth* are masks in the vertex colours (red, green, blue, alpha), because tiling maps cannot hold them. On the walls they are baked in, with the mud wash. The masks are smooth: Unreal's material has to break up their edges.
+- *Peter's export* gains only his six shutters, one file each, pivot on the hinge line, and the laths they close against, in one fixed file (`SM_ShutterStops`, no collision).
+- The files have not been opened in Unreal.
+
+**D176. Walked through.** A script moves an upright cylinder 1.8 m tall and 0.6 m wide through the exported collision, from the lane to every room, the shed, the hiding space, the steps and both roofs; then a crouched one 0.9 m tall. It also checks that the shut street door keeps the player out. Places are in `export.walk`.
+- It found the hiding space closed off: a basket of fish stood in the way in, and the gap past the jar ledge was 58 cm. The basket now stands by the gutting board, and the ledge ends 7 cm earlier.
+- The old sacking had then been left sticking out 24 cm past the ledge's stones, with nothing under it. It now folds over the ledge's end and hangs there almost to the floor, as a flap without collision that the player brushes past. It has its own coarse plain weave (`sackcloth`), threads 6 mm wide, dark brown like goat hair. *A guess:* goat-hair sackcloth was common, but nothing shows it used like this.
+- On the level the player may step up 25 cm. On the roof steps he needs Unreal's own default of 45 cm (Max Step Height): the treads are only 26 cm deep, so his body, 30 cm from middle to edge, touches the second step up while he stands on the first.
+- With that done, a player up to 62 cm wide gets through to the back of the hiding space. Seen from outside it is as well hidden as before: 0.1% of sight lines from the shed's front get through, none from the yard, 0.2% from the steps, 0.3% from the roof and 1% from inside the shed (8% from the worst spot there).
+- The doorways are 1.8 m high, as tall as the player, so the collision over them starts 14 cm higher.
+- Crouched, a player sticks out of the flax, which is 34 cm high. He has to lie down.

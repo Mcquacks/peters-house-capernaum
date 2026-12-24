@@ -20,6 +20,7 @@ params.json -> fittings. Distances along a wall are 's', across it 'd'
 """
 
 import math
+import random
 
 import bmesh
 import bpy
@@ -66,11 +67,15 @@ def _leaf(m, o, X, Y, Z, width, height, cfg, rng, rgb, x_start=0.0):
     battens and a diagonal brace on the +Y side. Returns the batten depth."""
     th, gap = cfg["thickness"], cfg["plank_gap"]
     x, x_end = x_start, x_start + width
+    pale, k = cfg.get("replaced_plank"), 0          # one newer, paler board
     while x < x_end - 1e-3:
         pw = rng.uniform(*cfg["plank_width"])
         if x_end - (x + pw) < cfg["plank_width"][0] * 0.6:
             pw = x_end - x
         col = _shade(rgb, cfg["variation"], rng)
+        if pale and k == pale["plank"]:
+            col = tuple(pale["color"])
+        k += 1
         dz = rng.uniform(-1, 1) * cfg["plank_jitter"]
         _box(m, o, X, Y, Z, x + gap / 2, x + pw - gap / 2, -th / 2, th / 2,
              max(0.0, dz), height + min(0.0, dz), col)
@@ -105,6 +110,7 @@ def _threshold(bm, F, op, wall, cfg, rng):
         edges[1] += rng.uniform(-0.1, 0.1) * op.width
     t = wall.thickness / 2 + cfg["proud"]
     for s0, s1 in zip(edges, edges[1:]):
+        whole, bm = bm, bmesh.new() if "worn" in cfg else bm
         r = bmesh.ops.create_cube(bm, size=1.0)
         vs = r["verts"]
         h = cfg["height"] + rng.uniform(-1, 1) * cfg["height_jitter"]
@@ -116,7 +122,36 @@ def _threshold(bm, F, op, wall, cfg, rng):
         geom = list({e for v in vs for e in v.link_edges})
         bmesh.ops.bevel(bm, geom=geom, offset=cfg["bevel"], segments=2, affect="EDGES",
                         clamp_overlap=True)
+        if "worn" in cfg:
+            _wear_slab(bm, F, cfg["worn"], random.Random(f"{op.id}:{s0:.3f}:worn"))
+            tmp = bpy.data.meshes.new("slab")
+            bm.to_mesh(tmp)
+            bm.free()
+            whole.from_mesh(tmp)
+            bpy.data.meshes.remove(tmp)
+            bm = whole
     return n
+
+
+def _wear_slab(bm, F, q, rng):
+    """A slab as feet and weather leave it: edges wandering, a shallow
+    dip where people step. Never higher than it was cut."""
+    for _ in range(3):
+        edges = [e for e in bm.edges if e.calc_length() > q["step"]]
+        bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True)
+    vs = list(bm.verts)
+    W = [(rng.uniform(4, 16), rng.uniform(4, 16), rng.uniform(0, 6)) for _ in range(5)]
+    top = max(v.co.z for v in vs)
+    P = np.array([v.co for v in vs])
+    s, d = (P[:, :2] - F.a) @ F.u, (P[:, :2] - F.a) @ F.v
+    mid, hw, hd = (s.max() + s.min()) / 2, np.ptp(s) / 2, np.ptp(d) / 2
+    wave = sum(np.sin(a * s + b * d + c) for a, b, c in W) / 5
+    dip = q["dip"] * np.clip(1 - ((s - mid) / hw) ** 2, 0, 1) * np.exp(-np.maximum(top - P[:, 2], 0) / 0.02)
+    for v, dz, w, a, b in zip(vs, dip, wave, (s - mid) / hw, d / hd):
+        v.co.z -= dz + q["rough"] * (0.5 + 0.5 * w) * (v.co.z > 0)
+        inn = -q["edge"] * (0.5 + 0.5 * w)                 # sides only ever drawn in
+        v.co.x += F.v[0] * inn * b ** 5
+        v.co.y += F.v[1] * inn * b ** 5
 
 
 def _ring_strip(m, pts_fn, ts, rgb):
@@ -182,9 +217,11 @@ def _door_chinking(m, bm, F, op, wall, dcfg, cfg, rng):
             z += rng.uniform(0.6, 1.4) * cfg["pebble_step"]
 
 
-def _plank_door(m, F, op, wall, cfg, wood, rng):
+def _plank_door(m, F, op, wall, cfg, wood, rng, bar=None):
     """Plank door on wooden pivots, inside the opening near its inside face,
-    and a sliding wooden bar. Open doors swing into the inside."""
+    and a sliding wooden bar. Open doors swing into the inside. bar: a mesh
+    of its own for the bar. Returns the foot of the leaf's turning axis and
+    how far it turns to stand square to the wall (degrees about z)."""
     eg, r = cfg["edge_gap"], cfg["pivot_radius"]
     thr = cfg["_thr_top"]
     hinge = op.closure.get("hinge", "lo")
@@ -199,7 +236,8 @@ def _plank_door(m, F, op, wall, cfg, wood, rng):
     Z = np.array([0, 0, 1.0])
     o = F.p(s_piv, d_piv, z0)
     wl = op.width - 2 * eg                    # leaf width
-    front = _leaf(m, o, X, Y, Z, wl, z1 - z0, cfg, rng, wood, x_start=-r)
+    heel = cfg.get("heel", r)                 # how far the leaf reaches behind its axis
+    front = _leaf(m, o, X, Y, Z, wl - r + heel, z1 - z0, cfg, rng, wood, x_start=-heel)
     # Pivot pins into the lintel and the threshold.
     pin = cfg["pin"]
     axis = F.p(s_piv, d_piv, 0)
@@ -214,7 +252,7 @@ def _plank_door(m, F, op, wall, cfg, wood, rng):
     zb = b["z"] - z0
     yb0 = front + b["clear"]
     bar_rgb = _shade(wood, 0.25, rng)
-    _box(m, o, X, Y, Z, end - L, end, yb0, yb0 + b["size"], zb - b["size"] / 2, zb + b["size"] / 2, bar_rgb)
+    _box(bar or m, o, X, Y, Z, end - L, end, yb0, yb0 + b["size"], zb - b["size"] / 2, zb + b["size"] / 2, bar_rgb)
     kw, kd, kh = b["keeper"]
     for xk in (x_free - b["retract"] - kw, x_free + b["socket"] - L + kw * 0.5):
         _box(m, o, X, Y, Z, xk - kw / 2, xk + kw / 2, cfg["thickness"] / 2, yb0 + b["size"] + kd,
@@ -223,6 +261,7 @@ def _plank_door(m, F, op, wall, cfg, wood, rng):
              zb - b["size"] / 2 - 0.002, zb + b["size"] / 2 + 0.002, bar_rgb)
         _box(m, o, X, Y, Z, xk - kw / 2, xk + kw / 2, cfg["thickness"] / 2, yb0 + b["size"] + kd,
              zb + b["size"] / 2 + 0.002, zb + kh / 2, bar_rgb)
+    return o, math.copysign(90 - math.degrees(th), X0[0] * F.V[1] - X0[1] * F.V[0])
 
 
 def _rod(m, F, op, cfg, d, rgb, rng):
@@ -333,6 +372,80 @@ def _mat(m, F, op, wall, cfg, ccfg, rng):
             _prism(m, p0, p1, cr, 5, cfg["cord_color"], rng)
 
 
+def _worn_mat(m, F, op, wall, cfg, ccfg, rng):
+    """An old rush mat on the rod: its sides wavy, its hem worn ragged with
+    loose rush ends hanging, and, rolled up, the roll hanging a little askew
+    on its two cords."""
+    c, q = op.closure, cfg["wear"]
+    d = wall.thickness / 2 - ccfg["inset"]
+    zr = _rod(m, F, op, ccfg, d, ccfg["rod_color"], rng)
+    tile, m.mat = cfg["_tile"], "rush_mat"
+    x0, x1 = op.lo + ccfg["side_gap"], op.hi - ccfg["side_gap"]
+    z_top = zr - ccfg["rod_radius"] * 0.5
+    full = z_top - (ccfg["_thr_top"] + ccfg["hem_clear"])
+    rolled = c.get("rolled", 0.0) * full
+    R = math.sqrt(rolled * cfg["thickness"] / math.pi + cfg["core_radius"] ** 2) if rolled else 0.0
+    zc = z_top - (full - rolled) - R                       # the roll's axis, or the hem
+    askew = q["askew"] * rng.choice((-1, 1)) if rolled else 0.0
+    nx, nz = max(4, round((x1 - x0) / q["step"])), max(4, round((z_top - zc) / q["step"]))
+    side = [_wave_1d(rng), _wave_1d(rng)]
+    hem, belly = _wave_1d(rng, n=4, lo=0.05, hi=0.35), _wave_1d(rng, lo=0.5, hi=1.4)
+    grid, uvs = [], []
+    for iz in range(nz + 1):
+        f, row, uvr = iz / nz, [], []
+        for ix in range(nx + 1):
+            g = ix / nx
+            z = z_top + (zc - z_top) * f + askew * (g - 0.5) * f
+            if iz == nz and not rolled:
+                z += abs(hem(x0 + (x1 - x0) * g)) * q["ragged"]
+            x = x0 + (x1 - x0) * g
+            if ix in (0, nx):
+                x += (1 if ix == 0 else -1) * abs(side[ix > 0](z)) * q["side"]
+            dd = d + q["belly"] * belly(z + g * 0.4) * math.sin(math.pi * f) * (0.4 + 0.6 * math.sin(math.pi * g))
+            k = 1 - q["dirt"] * (f if not rolled else 0.3 * f) ** 3
+            row.append(m.vert(F.p(x, dd, z), tuple(ch * k for ch in _shade(cfg["color"], 0.05, rng))))
+            uvr.append((-z / tile, x / tile))
+        grid.append(row)
+        uvs.append(uvr)
+    for iz in range(nz):
+        for ix in range(nx):
+            at = [(iz, ix), (iz, ix + 1), (iz + 1, ix + 1), (iz + 1, ix)]
+            m.face([grid[a][b] for a, b in at], smooth=True, uv=np.array([uvs[a][b] for a, b in at]))
+    if not rolled:                                         # loose rush ends along the hem
+        for _ in range(q["fringe"]):
+            g = rng.uniform(0.01, 0.99)
+            top = np.array(m.v[grid[nz][round(g * nx)]]) + [0, 0, 0.012]
+            a = top + F.U * (g * nx - round(g * nx)) * (x1 - x0) / nx
+            b = a + F.U * rng.uniform(-0.01, 0.01) + F.V * rng.uniform(-0.008, 0.008) - np.array([0, 0, rng.uniform(*q["fringe_length"])])
+            b[2] = max(b[2], ccfg["_thr_top"] + 0.004)
+            _prism(m, a, b, 0.0016, 4, _shade(cfg["color"], 0.2, rng), rng)
+        return
+    V, Fc, UV = props.mat_roll(x1 - x0, R, cfg["thickness"], cfg["core_radius"])
+    base = len(m.v)
+    for x, y, z in V:
+        m.vert(F.p((x0 + x1) / 2 + x, d + R + y, zc + z + askew * x / (x1 - x0)), cfg["color"])
+    for f, uv in zip(Fc, UV):
+        m.face([base + i for i in f], smooth=True, uv=uv / tile)
+    m.mat = "twine"
+    cr = cfg["cord_width"] / 2
+    for g in (0.18, 0.82):
+        x, z = x0 + (x1 - x0) * g, zc + askew * (g - 0.5)
+        pts = [F.p(x, d + ccfg["rod_radius"] + cr, zr), F.p(x, d + 2 * R + cr, z),
+               F.p(x, d + R, z - R - cr), F.p(x, d - cr, z)]
+        for p0, p1 in zip(pts, pts[1:]):
+            _prism(m, p0, p1, cr, 5, cfg["cord_color"], rng)
+
+
+def _hung_object(m, name, foot, collection, **facts):
+    """A mesh as its own object with its origin at foot, so it turns about it."""
+    m.v = [tuple(np.array(v) - foot) for v in m.v]
+    obj = m.to_object(name, collection)
+    obj.location = foot
+    for k, v in facts.items():
+        obj[k] = v
+    return obj
+
+
 def _shutter(m, F, op, wall, cfg, scfg, wood, rng):
     """A small board shutter on the inside of the window's throat. Shut,
     it closes the throat on pivots into the sill and lintel; open, it lies
@@ -360,6 +473,46 @@ def _shutter(m, F, op, wall, cfg, scfg, wood, rng):
     _leaf(m, o, X, Y, Z, min(w, reveal - 2 * cfg["gap"]), z1 - z0, cfg, rng, wood)
 
 
+def _hung_shutter(op, F, wall, cfg, scfg, wood, rng, name, collection):
+    """A board shutter that really turns: its own object, hung on wooden pins
+    let into the sill and the lintel at the hinge side, just past the throat.
+    Built shut, with its origin on the turning axis; opens_deg brings it round
+    into the room side of the opening, where it stands square to the wall."""
+    h = cfg["hung"]
+    sg = 1 if op.closure.get("hinge", "lo") == "lo" else -1
+    d0, _ = _splay_box(wall, op, 1, scfg)
+    U, V, Z = F.U * sg, F.V, np.array([0, 0, 1.0])
+    axis = F.p((op.lo if sg > 0 else op.hi) + sg * h["axis"], d0 + h["face"] + cfg["thickness"] / 2, 0.0)
+    z0, z1 = op.sill + h["foot"], op.sill + op.height - h["head"]
+    m = _Mesh()
+    m.mat = "wood"
+    heel = h["axis"] - h["side"]
+    c = dict(cfg, plank_width=[w * op.width / 0.3 for w in cfg["plank_width"]])
+    rgb = _shade(wood, h["tone"], rng)
+    _leaf(m, axis + Z * z0, U, V, Z, op.width - 2 * h["side"], z1 - z0, c, rng, rgb, x_start=-heel)
+    for a, b in ((op.sill - cfg["pin"], z0 + 0.03), (z1 - 0.03, op.sill + op.height + cfg["pin"])):
+        _prism(m, axis + Z * a, axis + Z * b, h["pin_radius"], 8, rgb, rng)
+    turn = math.copysign(h["opens_deg"], U[0] * V[1] - U[1] * V[0])
+    shut = op.closure["shutter"] == "closed"
+    o = _hung_object(m, name, axis + Z * z0, collection, opens_deg=turn, state="closed" if shut else "open",
+                     window=op.id)
+    o.rotation_euler.z = 0.0 if shut else math.radians(turn)
+    return o
+
+
+def _shutter_stops(m, op, F, wall, cfg, scfg, wood, rng):
+    """Two laths wedged between sill and lintel, just outside the shut leaf.
+    The stones beside a window do not all come up to its edge; the laths close
+    what the leaf cannot."""
+    c = cfg["hung"]["stop"]
+    d0, _ = _splay_box(wall, op, 1, scfg)
+    Z = np.array([0, 0, 1.0])
+    for s, sg in ((op.lo, 1), (op.hi, -1)):
+        x0, x1 = sorted((-c["into_wall"] * sg, c["inside"] * sg))
+        _box(m, F.p(s, d0, op.sill), F.U, F.V, Z, x0, x1, *c["behind"], -0.005, op.height + 0.005,
+             _shade(wood, cfg["hung"]["tone"], rng))
+
+
 def _hurdle(m, op, wall, cfg, rng):
     """A wattle hurdle across a doorway between two courts (built as the
     pen's gate): it stands on the threshold just inside the wall face on the
@@ -376,19 +529,18 @@ def _hurdle(m, op, wall, cfg, rng):
     _gate(m, dict(cfg, a=a[:2], b=b[:2]), rng)
 
 
-def build_openings(params, walls, collection, rng):
+def build_openings(params, walls, collection, rng, seed=0):
     """Thresholds, doors, curtains, mats and shutters for every opening."""
     fc = params["fittings"]
     by_id = {o["id"]: o for o in params["openings"]}
     thr = fc["threshold"]
-    for c in (fc["plank_door"], fc["curtain"]):
-        c["_thr_top"] = thr["height"]
     fc["mat"]["_tile"] = params["materials"]["recipes"]["rush_mat"]["tile"]
     wood = fc["wood_color"]
     stone_bm = bmesh.new()
-    m_doors, m_cloth, m_shut, m_chink = _Mesh(), _Mesh(), _Mesh(), _Mesh()
+    m_doors, m_cloth, m_shut, m_chink, m_stop = _Mesh(), _Mesh(), _Mesh(), _Mesh(), _Mesh()
     m_doors.mat, m_shut.mat, m_chink.mat = "wood", "wood", "mud_wall"
     chink_bm = bmesh.new()
+    hung = {}
     counts = {"threshold": 0, "plank": 0, "curtain": 0, "mat": 0, "hurdle": 0, "shutter": 0, "open": 0}
     for w in walls:
         for op in w.openings:
@@ -397,25 +549,47 @@ def build_openings(params, walls, collection, rng):
             kind = op.closure.get("closure", "none")
             if op.kind == "door":
                 F = _Frame(w, sign if sign else 1)
-                counts["threshold"] += _threshold(stone_bm, F, op, w, thr, rng)
+                sill = dict(thr, height=op.closure.get("threshold", thr["height"]))
+                fc["plank_door"]["_thr_top"] = fc["curtain"]["_thr_top"] = sill["height"]
+                counts["threshold"] += _threshold(stone_bm, F, op, w, sill, rng)
                 if kind not in ("none", "hurdle") and not sign:
                     raise ValueError(f"{op.id}: a {kind} needs a room or courtyard on one side only")
-                if kind == "plank":
+                if kind == "plank" and op.closure.get("own_object"):
+                    leaf, bar = _Mesh(), _Mesh()
+                    leaf.mat = bar.mat = "wood"
+                    foot, turn = _plank_door(leaf, F, op, w, fc["plank_door"], wood, rng, bar)
+                    _door_chinking(m_chink, chink_bm, F, op, w, fc["plank_door"], fc["door_chinking"], rng)
+                    # The bar slides back into the leaf before the door can turn.
+                    hung[op.id] = _hung_object(leaf, f"door_{op.id}", foot, collection, opens_deg=turn)
+                    hung[f"{op.id}_bar"] = _hung_object(bar, f"door_{op.id}_bar", foot, collection, opens_deg=turn,
+                                                        slides=fc["plank_door"]["bar"]["socket"] + fc["plank_door"]["bar"]["retract"])
+                elif kind == "plank":
                     _plank_door(m_doors, F, op, w, fc["plank_door"], wood, rng)
                     _door_chinking(m_chink, chink_bm, F, op, w, fc["plank_door"], fc["door_chinking"], rng)
                 elif kind == "curtain":
                     _curtain(m_cloth, F, op, w, fc["curtain"], rng)
                 elif kind == "mat":
-                    _mat(m_cloth, F, op, w, fc["mat"], fc["curtain"], rng)
+                    (_worn_mat if "wear" in fc["mat"] else _mat)(m_cloth, F, op, w, fc["mat"], fc["curtain"], rng)
                 elif kind == "hurdle":
                     _hurdle(m_doors, op, w, fc["hurdle"], rng)
                 else:
                     kind = "open"
                 counts[kind] += 1
+            elif op.closure.get("shutter") and sign and "hung" in fc["shutter"]:
+                hung[f"shutter_{op.id}"] = _hung_shutter(op, _Frame(w, sign), w, fc["shutter"], fc["window_splay"], wood,
+                                                         random.Random(f"{seed}:shutter:{op.id}"), f"shutter_{op.id}", collection)
+                m_stop.mat = "wood"
+                _shutter_stops(m_stop, op, _Frame(w, sign), w, fc["shutter"], fc["window_splay"], wood, random.Random(f"{seed}:stops:{op.id}"))
+                counts["shutter"] += 1
+            elif op.closure.get("had_shutter") and sign:
+                # A cloth hangs here now (home.py). The board shutter it took
+                # the place of is still drawn up, unused, so that the random
+                # numbers, and with them the doors after it, stay the same.
+                _shutter(_Mesh(), _Frame(w, sign), op, w, fc["shutter"], fc["window_splay"], wood, rng)
             elif op.closure.get("shutter") and sign:
                 _shutter(m_shut, _Frame(w, sign), op, w, fc["shutter"], fc["window_splay"], wood, rng)
                 counts["shutter"] += 1
-    objs = {}
+    objs = dict(hung)
     mesh = bpy.data.meshes.new("wall_stones_thresholds")
     stone_bm.to_mesh(mesh)
     stone_bm.free()
@@ -430,7 +604,7 @@ def build_openings(params, walls, collection, rng):
         collection.objects.link(objs["chinks"])
     chink_bm.free()
     for name, m in (("doors", m_doors), ("door_chinking", m_chink), ("door_cloths", m_cloth),
-                    ("shutters", m_shut)):
+                    ("shutters", m_shut), ("window_stops", m_stop)):
         if m.f:
             objs[name] = m.to_object(name, collection)
     return objs, counts

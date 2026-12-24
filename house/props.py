@@ -149,14 +149,20 @@ def _handle(c, r0, r1, z0, z1, ang, thick, bulge):
     return tube(pts, thick, 6)
 
 
+def jar_outline(c, H, R):
+    """Outer outline of a storage jar H high and R wide: [(r, z), ...] from the base up."""
+    nr, w = c["neck"], c["wall"]
+    return [(0.0, 0.0), (R * 0.45, 0.012), (R * 0.85, H * 0.1), (R, H * 0.32), (R * 0.97, H * 0.58),
+            (R * 0.78, H * 0.8), (nr * 1.25, H * 0.92), (nr, H * 0.95), (nr * 1.05, H - 0.012),
+            (nr + w * 1.6, H - 0.006), (nr + w * 1.5, H)]
+
+
 def storage_jar(c, rng):
     """A bag-shaped Galilean storage jar: rounded base, wide body, short
     neck with a thickened rim, two small loop handles on the shoulder."""
     H, R, nr = c["height"] * rng.uniform(0.94, 1.06), c["radius"] * rng.uniform(0.94, 1.06), c["neck"]
     w = c["wall"]
-    out = [(0.0, 0.0), (R * 0.45, 0.012), (R * 0.85, H * 0.1), (R, H * 0.32), (R * 0.97, H * 0.58),
-           (R * 0.78, H * 0.8), (nr * 1.25, H * 0.92), (nr, H * 0.95), (nr * 1.05, H - 0.012),
-           (nr + w * 1.6, H - 0.006), (nr + w * 1.5, H)]
+    out = jar_outline(c, H, R)
     inner = [(nr + w * 0.2, H + 0.002), (nr - w * 0.2, H - 0.004), (nr - w * 0.4, H * 0.85)]
     V, F = lathe(inner + out[::-1], c["segments"])
     parts = [(V, F)]

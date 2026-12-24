@@ -72,6 +72,7 @@ class RoomFloor:
         if self.kind not in ("earth", "cobbles"):
             raise ValueError(f"furnish.floor.rooms.{self.id}: unknown floor '{self.kind}'")
         self.P = _ccw(spec["outline"])
+        self.pits = [_ccw(p) for p in cfg.get("pits", {}).get(self.id, [])]    # openings left in the floor
         self.walls = walls
         self.rng = rng = random.Random(f"{seed}:floor:{self.id}")
         self.wave = _field(rng, *cfg["wave"])
@@ -214,8 +215,14 @@ class RoomFloor:
         # Nothing under the walls but the outline itself.
         G = G[_inside(P, G) & (_dist(P, G) > step * 0.45)]
         G = G[self.clear(G) > -step]
+        for q in self.pits:
+            G = G[~_inside(q, G) & (_dist(q, G) > step * 0.3)]
         n = len(P)
-        co, _, faces, *_ = delaunay_2d_cdt([Vector(p) for p in list(P) + list(G)], [(i, (i + 1) % n) for i in range(n)],
+        rims, k = [], n
+        for q in self.pits:
+            rims += [(k + i, k + (i + 1) % len(q)) for i in range(len(q))]
+            k += len(q)
+        co, _, faces, *_ = delaunay_2d_cdt([Vector(p) for p in [*P, *(p for q in self.pits for p in q), *G]], [(i, (i + 1) % n) for i in range(n)] + rims,
                                            [list(range(n))], 1, 1e-6)
         V = np.array([(c.x, c.y) for c in co])
         z = self.height(V)
@@ -227,7 +234,8 @@ class RoomFloor:
         S.mat = "floor"
         idx = [S.vert((x, y, h), tuple(c * s for c in cfg["color"])) for (x, y), h, s in zip(V, z, k)]
         for f in faces:
-            if len(f) == 3 and _inside(P, V[list(f)].mean(0)[None])[0]:
+            if len(f) == 3 and _inside(P, V[list(f)].mean(0)[None])[0] and \
+                    not any(_inside(q, V[list(f)].mean(0)[None])[0] for q in self.pits):
                 a, b, c = V[list(f)]
                 f = f if (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0 else f[::-1]
                 S.face([idx[i] for i in f], smooth=True)

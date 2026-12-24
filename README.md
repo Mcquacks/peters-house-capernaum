@@ -1,6 +1,6 @@
 # Peter's House, Capernaum (c. AD 30)
 
-Procedural Blender (bpy) build of the house block traditionally identified as Peter's house in Capernaum, as it stood around AD 30. It's made for accuracy-check renders and as Unreal Engine 5 assets.
+Procedural Blender (bpy) build of the house block traditionally identified as Peter's house in Capernaum, as it stood around AD 30, and of a fictional poor neighbour's house across the lane. It's made for accuracy-check renders and as Unreal Engine 5 assets.
 
 - Spec: [PETERSHOUSE.md](PETERSHOUSE.md)
 - Assumptions where the evidence is silent: [DECISIONS.md](DECISIONS.md)
@@ -11,5 +11,26 @@ Build (headless):
 ```
 blender --background --python build_house.py -- --stage 1
 ```
+
+The script can build other houses from the same parts. `--preset` picks one (default `peters_house`, which is `params.json` itself); any other name is a file in `presets/` holding only what differs.
+
+## The two houses
+
+| | Peter's house | Hanan's house |
+|---|---|---|
+| Who | Simon Peter's family block | the player's family: poor fishermen across the lane |
+| Build | `--stage 1` to `--stage 9` | `--preset hanan_house --stage 1` to `--stage 9` |
+| Settings | [params.json](params.json) | [presets/hanan_house.json](presets/hanan_house.json) |
+| Windows | board shutters on wooden hinges | cloths on a stick |
+| Pictures | [renders/](renders/) | [renders/hanan/](renders/hanan/) |
+| Unreal export | [export/README.md](export/README.md) | [export/hanan/README.md](export/hanan/README.md) |
+
+```
+blender --background --python build_house.py -- --preset hanan_house --stage 9
+```
+
+Stages: 1 plan, 2 stone walls, 3 roofs and steps, 4 doors and windows, 5 yard, 6 materials, 7 floors and objects, 8 setting and light, 9 Unreal export. Stage 8 of Hanan's house also builds Peter's walls and roofs across the lane. Useful switches: `--no-render`, `--no-bake`, `--views name,name`.
+
+**For Unreal:** the FBX files and textures are too large for git. Run stage 9 of both houses; the files appear in `export/` and `export/hanan/`. Both manifests use the same coordinates, so the houses fit together without any offset. Hanan's export leaves out what Peter's already has and names it instead.
 
 Check renders are written to `renders/`. Reference images in `reference/` are copyrighted and are not included in this repository.

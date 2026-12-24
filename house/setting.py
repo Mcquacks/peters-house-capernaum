@@ -91,6 +91,9 @@ class Terrain:
         dx = np.maximum(np.maximum(x0 - X, X - x1), 0)
         dy = np.maximum(np.maximum(y0 - Y, Y - y1), 0)
         away = np.clip((np.hypot(dx, dy) - c["flat_margin"]) / c["roll_ramp"], 0, 1)
+        for (a0, b0), (a1, b1), margin in c.get("flat_boxes", ()):    # other houses' plots
+            dx, dy = np.maximum(np.maximum(a0 - X, X - a1), 0), np.maximum(np.maximum(b0 - Y, Y - b1), 0)
+            away = np.minimum(away, np.clip((np.hypot(dx, dy) - margin) / c["roll_ramp"], 0, 1))
         # ...and none at the edge of the local area, where the flat far land joins.
         (ax0, ax1), (ay0, ay1) = c["area"]["x"], c["area"]["y"]
         edge = np.minimum(np.minimum(X - ax0, ax1 - X), np.minimum(Y - ay0, ay1 - Y))
@@ -142,19 +145,39 @@ def _far_land(cfg, shore):
     poly = edge + [[edge[-1][0], R], [edge[0][0], R]]
     (x0, x1), (y0, y1) = cfg["area"]["x"], cfg["area"]["y"]
     hole = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]       # meets the terrain's edge exactly
-    pts = poly + hole
     n, h = len(poly), len(hole)
     edges = [(i, (i + 1) % n) for i in range(n)] + [(n + i, n + (i + 1) % h) for i in range(h)]
+    pts = poly + hole
+    E = np.array(edge, float)
+
+    def off_shore(q):                                      # distance to the carried-on shore line
+        a, d = E[:-1], np.diff(E, axis=0)
+        t = np.clip(((q - a) * d).sum(1) / (d * d).sum(1), 0, 1)
+        return np.hypot(*(q - a - d * t[:, None]).T).min()
+    rise = lambda q: 0.0
+    if "beach" in far:                                     # slopes to the water, as the local ground does
+        top, wl = -cfg["below"], cfg["water_level"] + cfg["beach_above"]
+        u = np.diff(E, axis=0) / np.linalg.norm(np.diff(E, axis=0), axis=1)[:, None]
+        N = np.stack([-u[:, 1], u[:, 0]], 1)
+        N = np.vstack([N[:1], (N[:-1] + N[1:]) / (1 + (N[:-1] * N[1:]).sum(1))[:, None], N[-1:]])
+        for k in range(1, far["beach"] + 1):
+            line = E + N * cfg["beach"] * k / far["beach"]
+            edges += [(len(pts) + i, len(pts) + i + 1) for i in range(len(line) - 1)]
+            pts = pts + line.tolist()
+
+        def rise(q):
+            t = min(1.0, off_shore(q) / cfg["beach"])
+            return (wl - top) * (1 - t * t * (3 - 2 * t))
     co, _, faces, *_ = delaunay_2d_cdt([Vector(p) for p in pts], edges, [], 1, 1e-6)
     V = np.array([(c.x, c.y) for c in co])
     P, H = np.array(poly, float), np.array(hole, float)
     m = _Mesh()
     m.mat = "field"
-    ids = [m.vert((x, y, -cfg["below"] - 0.003), GREY) for x, y in V]
+    ids = [m.vert((x, y, -cfg["below"] - 0.003 + rise(np.array([x, y]))), GREY) for x, y in V]
     for f in faces:
         c = V[list(f)].mean(axis=0)[None]
         if _inside(P, c)[0] and not _inside(H, c)[0]:
-            m.face([ids[i] for i in f])
+            m.face([ids[i] for i in f], smooth="beach" in far)
     return m
 
 
@@ -180,7 +203,7 @@ def _shore_strip(cfg, terr, rng):
         row = []
         for a in np.linspace(-sc["water"], out, sc["across"]):
             q = p + n * a
-            z = float(terr.z(np.array([q[0]]), np.array([q[1]]))[0]) + sc["lift"]
+            z = float(terr.z(np.array([q[0]]), np.array([q[1]]))[0]) + sc["lift"] - sc.get("edge_sink", 0.0) * (a == out)
             row.append(m.vert((q[0], q[1], z), GREY))
         rows.append(row)
     for r0, r1 in zip(rows[:-1], rows[1:]):
@@ -223,20 +246,113 @@ def _lanes(cfg, terr, rng):
     return m
 
 
+def _lane_field(cfg, terr, seed):
+    """The lanes as one fine height field, for a house whose player walks
+    them: worn ruts, a low crown, wavering edges that sink under the
+    ground so nothing shows a seam, and junctions that run together."""
+    lc, q = cfg["lanes"], cfg["lanes"]["field"]
+    rng = random.Random(f"{seed}:lane_field")
+    h, (x0, x1), (y0, y1) = q["step"], cfg["area"]["x"], cfg["area"]["y"]
+    xs, ys = np.arange(x0, x1 + 1e-6, h), np.arange(y0, y1 + 1e-6, h)
+    H = np.full((len(ys), len(xs)), -np.inf)
+    sm = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+    for path in lc["paths"]:
+        P = np.asarray(path["points"], float)
+        cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+        S = np.arange(0, cum[-1], 0.1)
+        C = np.stack([np.interp(S, cum, P[:, k]) for k in (0, 1)], 1)
+        n = int(q["bend"] / 0.1)                           # corners walked round, not turned on the spot
+        pad = np.vstack([C[0] - (C[1] - C[0]) * np.arange(n, 0, -1)[:, None], C, C[-1] + (C[-1] - C[-2]) * np.arange(1, n + 1)[:, None]])
+        C = np.stack([np.convolve(pad[:, k], np.ones(2 * n + 1) / (2 * n + 1), "valid") for k in (0, 1)], 1)
+        T = np.gradient(C, axis=0)
+        T /= np.linalg.norm(T, axis=1)[:, None]
+        half, edge = path["width"] / 2, q["edge"]
+        reach = half * (1 + lc["wobble"]) + edge
+        i0, i1 = np.searchsorted(xs, (C[:, 0].min() - reach, C[:, 0].max() + reach))
+        j0, j1 = np.searchsorted(ys, (C[:, 1].min() - reach, C[:, 1].max() + reach))
+        X, Y = np.meshgrid(xs[i0:i1], ys[j0:j1])
+        Q = np.stack([X.ravel(), Y.ravel()], 1)
+        near, best = np.zeros(len(Q), int), np.full(len(Q), np.inf)
+        for k in range(0, len(C), 4):
+            d = np.hypot(*(Q - C[k]).T)
+            up = d < best
+            best[up], near[up] = d[up], k
+        for off in (-3, -2, -1, 1, 2, 3):
+            k = np.clip(near + off, 0, len(C) - 1)
+            d = np.hypot(*(Q - C[k]).T)
+            up = d < best
+            best[up], near[up] = d[up], k[up]
+        D = Q - C[near]
+        a = -D[:, 0] * T[near, 1] + D[:, 1] * T[near, 0]
+        s = S[near]
+        wav = [sum(np.sin(2 * math.pi * s / rng.uniform(lo, hi) + rng.uniform(0, 6)) for _ in range(3)) / 3 for lo, hi in ((3, 9), (3, 9), (4, 12), (1.2, 3))]
+        w = half * (1 + lc["wobble"] * np.where(a < 0, wav[0], wav[1])) + 0.07 * wav[3]
+        inn = w - best
+        z = -q["sink"] + (q["lift"] + q["sink"]) * sm((inn + edge) / (2 * edge))
+        for sg in (-1, 1):
+            r = a - sg * q["rut"]["offset"] - q["rut"]["wander"] * wav[2]
+            z -= q["rut"]["depth"] * (0.65 + 0.35 * wav[3] * sg) * np.exp(-(r / q["rut"]["width"]) ** 2) * sm(inn / 0.4)
+        z[inn < -edge] = -np.inf
+        H[j0:j1, i0:i1] = np.maximum(H[j0:j1, i0:i1], z.reshape(X.shape))
+    ok = np.isfinite(H)
+    X, Y = np.meshgrid(xs, ys)
+    # The ground as the coarse terrain grid really lies, not the ideal surface.
+    g = cfg["area"]["step"]
+    gx, gy = np.arange(x0, x1 + 1e-6, g), np.arange(y0, y1 + 1e-6, g)
+    G = terr.z(*np.meshgrid(gx, gy))
+    fx, fy = (X[ok] - x0) / g, (Y[ok] - y0) / g
+    i, j = np.minimum(fx.astype(int), len(gx) - 2), np.minimum(fy.astype(int), len(gy) - 2)
+    fx, fy = fx - i, fy - j
+    base = (G[j, i] * (1 - fx) + G[j, i + 1] * fx) * (1 - fy) + (G[j + 1, i] * (1 - fx) + G[j + 1, i + 1] * fx) * fy
+    bump = _wave2(rng, 7, 0.5, 2.2)
+    Z = np.zeros_like(H)
+    Z[ok] = base + H[ok] + q["rough"] * bump(X[ok], Y[ok])
+    m = _Mesh()
+    m.mat = q["material"]
+    ids = np.full(H.shape, -1)
+    for j, i in zip(*np.where(ok)):
+        ids[j, i] = m.vert((X[j, i], Y[j, i], Z[j, i]), GREY)
+    a, b, c, d = ids[:-1, :-1], ids[:-1, 1:], ids[1:, 1:], ids[1:, :-1]
+    good = (a >= 0) & (b >= 0) & (c >= 0) & (d >= 0)
+    for f in zip(a[good].tolist(), b[good].tolist(), c[good].tolist(), d[good].tolist()):
+        m.face(f, smooth=True)
+    # A few stones, trodden half into the dirt; none before a door.
+    sc = q["stones"]
+    protos = _make_prototypes(sc["prototypes"], cfg["boulders"]["shape"], rng)
+    st = _StoneMesh()
+    J, I = np.where(ok & (H > 0))
+    n = 0
+    for _ in range(int(len(J) * h * h * sc["per_m2"])):
+        k = rng.randrange(len(J))
+        p, r = np.array([X[J[k], I[k]], Y[J[k], I[k]]]), rng.uniform(*sc["radius"]) * (rng.random() ** 1.5 * 0.7 + 0.6)
+        if any(math.dist(p, q_) < sc["door_clear"] for q_ in sc["doors"]):
+            continue
+        yaw, flat = rng.uniform(0, 2 * math.pi), rng.uniform(0.45, 0.8)
+        R = np.array([[math.cos(yaw), -math.sin(yaw), 0], [math.sin(yaw), math.cos(yaw), 0], [0, 0, 1.0]])
+        R0 = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0.0]])
+        st.add(protos[rng.randrange(len(protos))], R @ np.diag([2 * r * rng.uniform(0.8, 1.5), 2 * r * flat, 2 * r]) @ R0,
+               np.array([*p, Z[J[k], I[k]] - r * flat * rng.uniform(0.25, 0.7)]), rng.uniform(0.85, 1.3))
+        n += 1
+    return m, st, n
+
+
 def _boulders(sm, cfg, terr, rng, protos):
     """Rough basalt along the water's edge, partly sunk in sand and water,
     kept out of the beached boat's footprint (its length and beam, plus
     boulders.boat_clear)."""
     bc = cfg["boulders"]
     sh = terr.shore
-    bt = cfg["boat"]
-    ba = math.radians(bt["dir_deg"])
-    bu, bv = np.array([math.cos(ba), math.sin(ba)]), np.array([-math.sin(ba), math.cos(ba)])
+    boats = [cfg["boat"]] + ([dict(cfg["boat"], **cfg["family_boat"])] if "family_boat" in cfg else [])
 
     def under_boat(q, r):
-        d = q - np.array(bt["at"])
-        return (abs(d @ bu) < bt["length"] / 2 + r + bc["boat_clear"]
-                and abs(d @ bv) < bt["beam"] / 2 + r + bc["boat_clear"])
+        for bt in boats:
+            ba = math.radians(bt["dir_deg"])
+            bu, bv = np.array([math.cos(ba), math.sin(ba)]), np.array([-math.sin(ba), math.cos(ba)])
+            d = q - np.array(bt["at"])
+            if (abs(d @ bu) < bt["length"] / 2 + r + bc["boat_clear"]
+                    and abs(d @ bv) < bt["beam"] / 2 + r + bc["boat_clear"]):
+                return True
+        return False
     s = 0.0
     n = 0
     while s < sh.length:
@@ -414,6 +530,164 @@ def build_boat(bc, rng):
         y0, y1 = -sw / 2 + sw * i / k, -sw / 2 + sw * (i + 1) / k
         f = 1 - abs((i + 0.5) / k * 2 - 1) * 0.55
         _beam(m, (xm + 0.09, y0, zy - r * f - 0.03), (xm + 0.09, y1, zy - r * f - 0.03), r * f, 8)
+    return m
+
+
+def _family_boat(bc, seed):
+    """The family's own boat: the same Galilee type, older and mended:
+    grey timbers, planks let over the worst places, a patched sail."""
+    rng = random.Random(f"{seed}:family_boat")
+    m = build_boat(bc, rng)
+    grey = {"timber": "timber_grey", "wood": "wood_grey", "linen": "linen_undyed"}
+    for f, k in zip(m.f, m.fm):                             # spars, oars and thwarts weathered too
+        if k == "wood":
+            for i in f:
+                m.c[i] = (*bc["spar_color"], 1.0)
+    m.fm = [grey[k] for k in m.fm]
+    L, B, D = bc["length"], bc["beam"], bc["depth"]
+
+    def skin(f, ph):                                        # the outside of the hull, as _hull shapes it
+        c = 2 * f - 1
+        half = B / 2 * max((1 - abs(c) ** bc["fullness"]) ** 0.55, 0.012)
+        keel = bc["rocker"] * c * c
+        return np.array([-L / 2 + L * f, half * math.sin(ph), keel + (D + bc["sheer"] * c * c - keel) * (1 - math.cos(ph)) ** 0.75])
+    def out_of(f, ph, off):
+        a, b, c = skin(f, ph), skin(f + 0.004, ph), skin(f, ph + 0.01)
+        n = np.cross(b - a, c - a)
+        n /= max(np.linalg.norm(n), 1e-9)
+        return a + (n if n @ (a - [a[0], 0, D]) > 0 else -n) * off
+    # Its strakes: planks laid edge to edge from stem to stern, each run in
+    # two or three lengths, with the seams showing.
+    m.mat, q, half_turn = "boat_wood", bc["strakes"], math.pi / 2
+    pitch, wave = np.array(bc["pitch"]["color"]), [(rng.uniform(1.5, 9), rng.uniform(0, 6)) for _ in range(5)]
+    wander = lambda x: sum(math.sin(a * x + b) for a, b in wave) / 3
+
+    def weathered(p, rgb, seam):
+        """The plank's own colour, black with pitch at its seams and, wavering,
+        below the waterline; bleached toward the gunwale."""
+        w = bc["pitch"]["waterline"] + bc["pitch"]["waver"] * wander(p[0] + 3 * (p[1] > 0))
+        k = max(seam, bc["pitch"]["cover"] * min(1.0, max(0.0, (w - p[2]) / bc["pitch"]["soft"])))
+        up = min(1.0, max(0.0, p[2] / (D + bc["sheer"])))
+        return tuple((np.array(rgb) * (0.78 + 0.34 * up)) * (1 - k) + pitch * k)
+    for side in (-1, 1):
+        for k in range(q["count"]):
+            lo, hi = half_turn * k / q["count"], half_turn * (k + 1) / q["count"]
+            cuts = [0.012, *sorted(rng.uniform(0.25, 0.75) for _ in range(rng.randint(1, 2))), 0.988]
+            if len(cuts) == 4 and cuts[2] - cuts[1] < 0.12:
+                del cuts[2]
+            for f0, f1 in zip(cuts, cuts[1:]):
+                rgb = _shade(tuple(q["color"]), q["variation"], rng)
+                n, prev = max(4, int((f1 - f0) * 44)), None
+                butt = 0.012 / L                             # plank ends turn in sharply, not over a whole station
+                along = [f0 + 0.0006, *np.linspace(f0 + 0.0006 + butt, f1 - 0.0006 - butt, n), f1 - 0.0006]
+                for f in along:
+                    end = f in (along[0], along[-1])
+                    row, s = [], q["seam"] * (1 + 0.6 * wander(2.3 * f * L + k))
+                    for t in (0.0, 0.05, 0.05 + s, 0.35, 0.65, 0.95 - s, 0.95, 1.0):
+                        p = out_of(f, side * (lo + (hi - lo) * t), -0.004 if end or t in (0.0, 1.0) else q["thick"])
+                        row.append(m.vert(p, weathered(p, rgb, 0.95 if end or t in (0.0, 0.05, 0.95, 1.0) else 0.0)))
+                    if prev:
+                        for i in range(7):
+                            m.face((prev[i], row[i], row[i + 1], prev[i + 1]), True)
+                    prev = row
+    posts = len(m.v)
+    for end in (0.012, 0.988):                              # stem and stern posts close the plank ends
+        rgb = _shade(tuple(q["color"]), 0.1, rng)
+        P = [skin(end, t) for t in np.linspace(half_turn, 0, 9)]
+        for a, b in zip(P, P[1:]):
+            a, b = (np.array([p[0] + math.copysign(0.02, end - 0.5), 0, p[2]]) for p in (a, b))
+            if np.linalg.norm(b - a) > 1e-3:
+                _beam(m, a, b, q["post"], 8)
+    for i in range(posts, len(m.v)):
+        m.c[i] = (*weathered(m.v[i], bc["spar_color"], 0.0), 1.0)
+    rows_done = []
+    for p in bc["patches"]:                                 # [along 0..1, up the side in degrees (- = right), length, width]
+        f0, ph0, ln, wd = p[0], math.radians(p[1]), p[2] / L, p[3] / (B / 2 + D)
+        m.mat = "boat_wood"
+        rows, nx, ny = [], 9, 4
+        skew, tone = rng.uniform(-0.12, 0.12), _shade(tuple(bc["patch_woods"][len(rows_done) % len(bc["patch_woods"])]), 0.15, rng)
+        rows_done.append(p)
+        for i in range(nx):
+            row = []
+            for j in range(ny):
+                f, ph = f0 + ln * (i / (nx - 1) - 0.5), ph0 + wd * ((j / (ny - 1) - 0.5) * (1 + skew * (i / (nx - 1) - 0.5)) + skew * (i / (nx - 1) - 0.5))
+                a, b, c = skin(f, ph), skin(f + 0.004, ph), skin(f, ph + 0.01)
+                n = np.cross(b - a, c - a)
+                n /= np.linalg.norm(n)
+                n = n if n @ (a - [a[0], 0, D]) > 0 else -n
+                row.append((m.vert(a + n * bc["patch_thick"], tone), m.vert(a - n * 0.02, tone)))
+            rows.append(row)
+        for r0, r1 in zip(rows, rows[1:]):
+            for j in range(ny - 1):
+                m.face((r0[j][0], r1[j][0], r1[j + 1][0], r0[j + 1][0]), True)
+            for j in (0, ny - 1):
+                m.face((r0[j][0], r1[j][0], r1[j][1], r0[j][1]))
+        for r in (rows[0], rows[-1]):
+            for j in range(ny - 1):
+                m.face((r[j][0], r[j + 1][0], r[j + 1][1], r[j][1]))
+        m.mat = "iron"                                      # its nails
+        for i in range(0, nx, 2):
+            for j in (0, ny - 1):
+                c0, c1 = np.array(m.v[rows[i][j][0]]), np.array(m.v[rows[i][1 if j == 0 else ny - 2][0]])
+                q = c0 + (c1 - c0) * 0.35
+                n = q - np.array(m.v[rows[i][j][1]])
+                n /= np.linalg.norm(n)
+                _beam(m, q - n * 0.004, q + n * 0.004, 0.007, 6)
+    # The furled sail: turns of cloth, not a round pole, with patches and ties.
+    xm, zy = -L / 2 + L * bc["mast_at"] + 0.09, bc["mast_height"] - 0.35
+    keep = [i for i, k in enumerate(m.fm) if k != "linen_undyed"]
+    m.f, m.smooth, m.fm, m.fw = ([v[i] for i in keep] for v in (m.f, m.smooth, m.fm, m.fw))
+    sw, r, ns, nk = bc["sail"][0], bc["furl_radius"], 96, 30
+    wr = [(rng.randint(2, 6), rng.uniform(2, 9), rng.uniform(0, 6)) for _ in range(5)]
+    ties = np.linspace(0.06, 0.94, bc["ties"])
+
+    def cloth(t, a, up=0.0):
+        d = np.abs(ties - t).min()
+        R = r * (1 - 0.5 * abs(2 * t - 1) ** 1.5) * (1 - 0.35 * math.exp(-(d / 0.012) ** 2)) + up
+        fold = bc["sail_folds"]
+        R *= 1 + 0.07 * sum(math.sin(k * a + q * t * 4 + s) for k, q, s in wr) / 3
+        # Layers of cloth lying along the yard: creases that wander and run out.
+        c = fold["count"] * (a + 0.35 * math.sin(3.1 * t + 1) + 0.12 * math.sin(17 * t)) + 1.3 * math.sin(6 * t)
+        R *= 1 - fold["deep"] * (1 - abs(math.sin(c / 2))) ** 2.5 * (0.6 + 0.4 * math.sin(9 * t + 2 * a))
+        sag = fold["sag"] * math.sin(math.pi * min(1, d / 0.1)) * (0.6 + 0.4 * math.sin(11 * t + 1))
+        return (xm + R * math.cos(a), -sw / 2 + sw * t, zy - r * 0.9 - 0.02 - sag + R * 1.15 * math.sin(a))
+    m.mat = "linen_undyed"
+    rows = [[m.vert(cloth(i / ns, 2 * math.pi * k / nk), bc["sail_color"]) for k in range(nk)] for i in range(ns + 1)]
+    for a, b in zip(rows, rows[1:]):
+        for k in range(nk):
+            m.face((a[k], a[(k + 1) % nk], b[(k + 1) % nk], b[k]), True)
+    m.face(rows[0])
+    m.face(rows[-1][::-1])
+    # Its loose lower edge, hanging out of the furl between the ties.
+    fold, wv = bc["sail_folds"], [(rng.uniform(5, 40), rng.uniform(0, 6)) for _ in range(7)]
+    prev = None
+    for i in range(ns + 1):
+        t = ties[0] + (ties[-1] - ties[0]) * i / ns
+        d, x = math.sin(math.pi / 2 * min(1.0, np.abs(ties - t).min() / 0.063)), sum(math.sin(a * t + b) for a, b in wv) / 4
+        top = np.array(cloth(t, -math.pi * 0.62, -0.012))
+        drop = fold["edge"][0] + (fold["edge"][1] - fold["edge"][0]) * d * (0.55 + 0.45 * math.sin(7 * t + wv[0][1]))
+        row = []
+        for j in range(5):
+            s = j / 4
+            row.append((m.vert(top + [0.05 * x * s + 0.03 * s * s + 0.002, 0.02 * s * x, -drop * s], bc["sail_color"]),
+                        m.vert(top + [0.05 * x * s + 0.03 * s * s - 0.002, 0.02 * s * x, -drop * s], bc["sail_color"])))
+        if prev:
+            for j in range(4):
+                m.face((prev[j][0], row[j][0], row[j + 1][0], prev[j + 1][0]), True)
+                m.face((prev[j][1], prev[j + 1][1], row[j + 1][1], row[j][1]), True)
+            m.face((prev[4][0], row[4][0], row[4][1], prev[4][1]))
+        prev = row
+    for t, a0, dt, da, rgb in bc["sail_patches"]:
+        g = [[m.vert(cloth(t + dt * (i / 5 - 0.5), a0 + da * (j / 5 - 0.5), 0.004), rgb) for j in range(6)] for i in range(6)]
+        for a, b in zip(g, g[1:]):
+            for j in range(5):
+                m.face((a[j], a[j + 1], b[j + 1], b[j]), True)
+    m.mat = "twine"
+    for t in ties:
+        ring = [np.array(cloth(t, a, 0.006)) for a in np.linspace(0, 2 * math.pi, 13)]
+        ring[3] = ring[3] + [0, 0, 0.1]                     # over the yard
+        for p, q in zip(ring, ring[1:]):
+            _beam(m, p, q, 0.008, 5)
     return m
 
 
@@ -597,7 +871,13 @@ def build_setting(params, collection, seed, scene):
     _terrain_mesh(tc, terr, rng).to_object("terrain", collection)
     _far_land(dict(tc, far=cfg["far"]), shore).to_object("far_land", collection)
     _shore_strip(dict(cfg, area=cfg["area"]), terr, rng).to_object("shore", collection)
-    _lanes(cfg, terr, rng).to_object("lanes", collection)
+    strips = _lanes(cfg, terr, rng)
+    if "field" in cfg["lanes"]:
+        m, st, counts["lane_stones"] = _lane_field(cfg, terr, seed)
+        m.to_object("lanes", collection)
+        st.to_object("wall_stones_lane", params["court"]["basalt"], collection)
+    else:
+        strips.to_object("lanes", collection)
 
     protos = _make_prototypes(cfg["boulders"]["prototypes"], cfg["boulders"]["shape"], rng)
     sm = _StoneMesh()
@@ -613,6 +893,12 @@ def build_setting(params, collection, seed, scene):
     a = math.radians(bc["dir_deg"])
     boat.location = (bc["at"][0], bc["at"][1], bc["z"])
     boat.rotation_euler = (math.radians(bc["heel_deg"]), math.radians(-bc["trim_deg"]), a)
+
+    if "family_boat" in cfg:
+        fb = dict(bc, **cfg["family_boat"])
+        boat = _family_boat(fb, seed).to_object("family_boat", collection)
+        boat.location = (*fb["at"], fb["z"])
+        boat.rotation_euler = (math.radians(fb["heel_deg"]), math.radians(-fb["trim_deg"]), math.radians(fb["dir_deg"]))
 
     # Water and the lake bed beyond the local area.
     wc = cfg["water"]
@@ -707,3 +993,113 @@ def setup_sky(scene, cfg, rcfg):
     out = nt.nodes.new("ShaderNodeOutputWorld")
     nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
     nt.links.new(bg.outputs[0], out.inputs["Surface"])
+
+
+# ------------------------------------------------------------ night
+
+def _glow(name, color, strength):
+    mat = bpy.data.materials.new(name)
+    if hasattr(mat, "use_nodes") and not mat.use_nodes:
+        mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    em, out = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeOutputMaterial")
+    em.inputs[0].default_value, em.inputs[1].default_value = (*color, 1.0), strength
+    nt.links.new(em.outputs[0], out.inputs["Surface"])
+    return mat
+
+
+def build_night(cfg, collection, seed):
+    """What gives light after dark: a flame on each lamp's nozzle, live coals
+    in the hearth, and the moon. Hidden by day (collection 'night')."""
+    rng = random.Random(f"{seed}:night")
+    flame, coal = _glow("flame", cfg["flame"]["color"], cfg["flame"]["glow"]), _glow("coals", cfg["coals"]["color"], cfg["coals"]["glow"])
+
+    def light(name, at, q):
+        li = bpy.data.lights.new(name, "POINT")
+        li.energy, li.color, li.shadow_soft_size = q["watts"], q["light"], q["size"]
+        o = bpy.data.objects.new(name, li)
+        o.location = at
+        collection.objects.link(o)
+    for name in cfg["lamps"]:
+        o = bpy.data.objects[name]
+        V = np.array([o.matrix_world @ v.co for v in o.data.vertices])
+        c = (V.max(0) + V.min(0)) / 2
+        d = np.linalg.norm(V[:, :2] - c[:2], axis=1)
+        tip = V[d > d.max() - 0.006]                       # the nozzle reaches out furthest
+        u = tip.mean(0)[:2] - c[:2]
+        p = np.array([*(tip.mean(0)[:2] - u / np.linalg.norm(u) * 0.012), tip[:, 2].max()])
+        m, H, prev = _Mesh(), cfg["flame"]["height"], None
+        lean = np.array([rng.uniform(-0.1, 0.1), rng.uniform(-0.1, 0.1)])
+        for t in np.linspace(0, 1, 9):
+            r = max(0.0004, cfg["flame"]["width"] / 2 * math.sin(math.pi * min(1, t * 0.86 + 0.14)) ** 1.1 * (1.15 - 0.5 * t))
+            ring = [m.vert((r * math.cos(a) + lean[0] * H * t * t, r * math.sin(a) + lean[1] * H * t * t, H * t), GREY) for a in np.arange(10) * math.pi / 5]
+            if prev:
+                for k in range(10):
+                    m.face((prev[k], prev[(k + 1) % 10], ring[(k + 1) % 10], ring[k]), True)
+            prev = ring
+        f = m.to_object(f"flame_{name}", collection)
+        f.location = p
+        f.data.materials.clear()
+        f.data.materials.append(flame)
+        f.visible_shadow = False
+        light(f"light_{name}", p + [0, 0, H * 0.6], cfg["flame"])
+    # Coals: embers between the ashes, brightest in the middle.
+    h, q = bpy.data.objects[cfg["coals"]["in"]], cfg["coals"]
+    V = np.array([h.matrix_world @ v.co for v in h.data.vertices])
+    c = (V.max(0) + V.min(0)) / 2
+    m = _Mesh()
+    for _ in range(q["count"]):
+        a, rr = rng.uniform(0, 2 * math.pi), q["radius"] * math.sqrt(rng.random())
+        x, y, s = c[0] + rr * math.cos(a), c[1] + rr * math.sin(a), rng.uniform(*q["lump"])
+        hit = h.ray_cast(h.matrix_world.inverted() @ Vector((x, y, 2.0)), Vector((0, 0, -1)))
+        z = (h.matrix_world @ hit[1]).z if hit[0] else c[2]
+        pts = [np.array([math.sin(t) * math.cos(b), math.sin(t) * math.sin(b), math.cos(t) * 0.7]) * s * rng.uniform(0.75, 1.2) for t in (0.9, 2.1) for b in np.arange(6) * math.pi / 3]
+        ids = [m.vert(np.array([x, y, z + s * 0.2]) + p, GREY) for p in pts]
+        for k in range(6):
+            m.face((ids[k], ids[(k + 1) % 6], ids[6 + (k + 1) % 6], ids[6 + k]))
+        m.face(ids[:6][::-1])
+        m.face(ids[6:])
+    o = m.to_object("coals", collection)
+    o.data.materials.clear()
+    o.data.materials.append(coal)
+    o.visible_shadow = False
+    light("light_coals", (c[0], c[1], V[:, 2].max() + q["above"]), q)
+
+
+def set_time(scene, params, time, rcfg):
+    """Dress the scene for a time of day: sky or night, lamps, window cloths."""
+    t = params["setting"]["times"][time]
+    setup_sky(scene, dict(params["setting"]["sky"], **t.get("sky", {})), dict(rcfg, exposure=t["exposure"]))
+    old = bpy.data.objects.get("moon")
+    if old:
+        bpy.data.objects.remove(old)
+    if "haze" in t:                                        # the far hills: how bright the air before them is
+        nt = bpy.data.materials["hills"].node_tree
+        node = lambda k: next(n for n in nt.nodes if n.type == k)
+        next(s for s in node("MIX").inputs if s.identifier == "B_Color").default_value = (*t["haze"]["color"], 1.0)
+        glow = nt.nodes.get("haze_glow")
+        if glow is None:
+            glow = nt.nodes.new("ShaderNodeMath")
+            glow.name, glow.operation = "haze_glow", "MULTIPLY"
+            nt.links.new(node("MAP_RANGE").outputs[0], glow.inputs[0])
+            nt.links.new(glow.outputs[0], node("BSDF_PRINCIPLED").inputs["Emission Strength"])
+        glow.inputs[1].default_value = t["haze"]["glow"]
+    night = "night" in t
+    if night:
+        q, nt = t["night"], scene.world.node_tree
+        bg = next(n for n in nt.nodes if n.type == "BACKGROUND")
+        for l in list(bg.inputs["Color"].links):
+            nt.links.remove(l)
+        bg.inputs["Color"].default_value, bg.inputs["Strength"].default_value = (*q["sky_color"], 1.0), q["sky_strength"]
+        li = bpy.data.lights.new("moon", "SUN")
+        li.energy, li.color, li.angle = q["moon"]["strength"], q["moon"]["color"], math.radians(0.6)
+        o = bpy.data.objects.new("moon", li)
+        el, az = math.radians(q["moon"]["elevation_deg"]), math.radians(q["moon"]["azimuth_deg"])
+        o.rotation_euler = Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el))).to_track_quat("Z", "Y").to_euler()
+        scene.collection.objects.link(o)
+    for o in bpy.data.objects:
+        if "state_of" in o:                                 # closed cloths hang at night, open ones by day
+            o.hide_render = not night
+            bpy.data.objects[o["state_of"]].hide_render = night
+    return night

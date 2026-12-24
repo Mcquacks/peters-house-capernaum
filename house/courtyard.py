@@ -151,6 +151,8 @@ def _cobbles(sm, poly, court, cfg, walls, exclude, rng, protos):
             else:
                 ok &= ~_inside(ex[0], C) & (_dist(ex[0], C) > r * 0.5)
         ok &= _wave_v(patch, C) < cfg["earth_patch"]
+        if "mask" in cfg:                     # paved only here and there
+            ok &= cfg["mask"](C)
         if court in cfg["thin_courts"]:
             dw = _wall_clear(walls, C)
             ok &= dw < cfg["thin_reach"] * (1 + 0.5 * _wave_v(thin, C))
@@ -164,6 +166,8 @@ def _cobbles(sm, poly, court, cfg, walls, exclude, rng, protos):
     for x, y, rr in placed:
         h = rng.uniform(*cfg["height"])
         top = rng.uniform(*cfg["top"])
+        if "ground" in cfg:                   # over sloping earth
+            top += cfg["ground"]((x, y))
         M = _rotz(rng.uniform(0, 2 * math.pi)) @ np.diag(
             [2 * rr, 2 * rr * rng.uniform(0.7, 0.95), h]) @ R0
         sm.add(protos[rng.randrange(len(protos))], M, np.array([x, y, top - h / 2]),
@@ -179,7 +183,7 @@ def _oven(m, cfg, rng):
     faces, the opening's edges closed across the wall."""
     cx, cy = cfg["at"]
     R, H, w, top = cfg["radius"], cfg["height"], cfg["wall"], cfg["top_hole"]
-    K, J = 12, 28
+    K, J = cfg.get("rows", 12), cfg.get("columns", 28)
     ang0 = math.atan2(cfg["opening_dir"][1], cfg["opening_dir"][0])
     half = cfg["opening"][0] / 2 / R
     hop = cfg["opening"][1]
@@ -209,6 +213,19 @@ def _oven(m, cfg, rng):
         d = math.atan2(math.sin(a - ang0), math.cos(a - ang0))
         z = H * t_top * (k + 0.5) / K
         return abs(d) < half and z < hop * math.sqrt(max(0.0, 1 - (d / half) ** 2))
+    if cfg.get("smooth_mouth"):                 # the opening's edge follows a true arch
+        for k in range(K + 1):
+            for j in range(J):
+                c4 = [hole(k + a, (j + b) % J) for a in (-1, 0) for b in (-1, 0)]
+                if not any(c4) or all(c4) or (k == 0 and sum(c4) == 2):
+                    continue
+                for S_ in (O, I):
+                    x, y, z = m.v[S_[k][j]]
+                    d = math.atan2(y - cy, x - cx) - ang0
+                    d = math.atan2(math.sin(d), math.cos(d))
+                    f = math.hypot(d / half, z / hop)
+                    r_ = math.hypot(x - cx, y - cy)
+                    m.v[S_[k][j]] = (cx + r_ * math.cos(ang0 + d / f), cy + r_ * math.sin(ang0 + d / f), z / f)
     for k in range(K):
         for j in range(J):
             j2 = (j + 1) % J
@@ -363,11 +380,12 @@ def _tree(m, cfg, rng):
 
 # ------------------------------------------------------------ drying rack
 
-def _rack(m, cfg, rng, inst):
+def _rack(m, cfg, rng, inst, net_mesh=None):
     """A drying rack: crossed poles at each end carrying a ridge pole, a
     fishing net hung over one part to dry, split fish hung in pairs over
-    the rest."""
-    c = np.array([*cfg["at"], 0.0])
+    the rest. net_mesh: a mesh of its own for the net."""
+    frame, netm = m, net_mesh or m
+    c = np.array([*cfg["at"], cfg.get("z", 0.0)])
     a = math.radians(cfg["dir_deg"])
     u, v, Z = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0]), np.array([0, 0, 1.0])
     L, h, sp = cfg["length"], cfg["height"], cfg["spread"]
@@ -396,6 +414,7 @@ def _rack(m, cfg, rng, inst):
     S = np.linspace(s0, s1, ns + 1)
     T = np.linspace(-1, 1, nt + 1)
     tw = nc["color"]
+    m = netm
     m.mat = "twine"
     for t in T:
         _add(m, props.tube([P(s, t) for s in S], nc["twine"], 3), np.eye(3), 0, tw, smooth=False)
@@ -409,6 +428,7 @@ def _rack(m, cfg, rng, inst):
     for s in np.arange(s0 + 0.08, s1, nc["sinker_step"]):
         _prism(m, P(s, 1) - Z * 0.01, P(s, 1) - Z * 0.045, 0.016, 7, nc["sinker_color"], rng)
     # Fish in pairs, tied tail to tail over the pole.
+    m = frame
     fc = cfg["fish"]
     for s in np.arange(s1 + 0.15, L / 2 - 0.1, fc["step"]):
         for side in (-1, 1):
@@ -444,6 +464,10 @@ def _gate(m, cfg, rng):
     for j, z in enumerate(np.arange(0.12, cfg["height"] - 0.04, cfg["withy_step"])):
         path = [a + u * x + n * 0.025 * (1 if (i + j) % 2 else -1) + Z * (z0 + z)
                 for i, x in enumerate(np.linspace(0.0, L, 2 * k - 1))]
+        if "bend" in cfg:                       # rods that bend smoothly round the stakes
+            sg, (w0, w1) = 1 if j % 2 else -1, (rng.uniform(0, 6), rng.uniform(3, 7))
+            path = [a + u * (0.04 + (L - 0.08) * q / (k - 1)) + n * 0.031 * sg * math.cos(math.pi * q) +
+                    Z * (z0 + z + 0.007 * math.sin(w1 * q + w0)) for q in np.linspace(-cfg["tail"], k - 1 + cfg["tail"], cfg["bend"] * (k - 1) + 1)]
         _add(m, props.tube(path, 0.011, 5), np.eye(3), 0, _shade(cfg["withy"], 0.1, rng))
 
 
