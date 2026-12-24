@@ -1,10 +1,10 @@
 {
-  "_comment": "Hanan's house, the player's family home (DECISIONS.md D117-D134). Only what differs from params.json is here: dicts are merged into it, lists and numbers replace. Sizes in metres in the house's own frame: origin at the outer south-west corner, x east, y north. 'preset' holds the build's own settings.",
+  "_comment": "Hanan's house, the player's family home (DECISIONS.md D117-D140). Only what differs from params.json is here: dicts are merged into it, lists and numbers replace. Sizes in metres in the house's own frame: origin at the outer south-west corner, x east, y north. 'preset' holds the build's own settings.",
   "preset": {
     "title": "Hanan's house",
     "blend": "house_hanan",
     "renders": "hanan",
-    "max_stage": 2,
+    "max_stage": 3,
     "_origin_comment": "World position of the local origin. The east wall's outer face then stands on the west edge of Peter's west lane.",
     "origin": [-15.5, 0.0],
     "neighbour": "peters_house",
@@ -103,16 +103,57 @@
       "outline": [[0.42, 3.5], [0.3, 7.44], [7.65, 7.1], [7.95, 5.05], [10.62, 5.19], [11.05, 0.0], [4.0, 0.4], [3.55, 3.55]] }
   ],
 
-  "_stairs_comment": "Climbs west along the main room's south wall, at that wall's angle ('toward' -1 = toward the wall's start). 'landing' is the depth of the top step: the climber turns north there onto the roof, so the parapet must open on the wall side of the landing, not straight ahead as at Peter's (stage 3 work).",
+  "_stairs_comment": "Climbs west along the main room's south wall, at that wall's angle ('toward' -1 = toward the wall's start). 'landing' is the depth of the top step: the climber turns north there onto the roof, so the parapet must open on the wall side of the landing, not straight ahead as at Peter's. 'parapet_gap': extra width [beyond the landing, before it].",
+  "stair_stones": { "tread_uneven": [-0.018, 0.018], "core_inset": 0.09, "joint_mud": 0.04, "riser_inset": 0.05, "landing_row": 0.28, "tread_large": [0.34, 0.55], "large_share": 0.45, "nosing": [0.0, 0.03] },
   "stairs": [
-    { "id": "main_south", "roof": "main", "wall": "m_south", "at": [5.65, 6.9], "toward": -1, "width": 0.8, "risers": 15, "tread": 0.26, "landing": 0.8, "parapet_gap": [0.0, 0.0] }
+    { "id": "main_south", "roof": "main", "wall": "m_south", "at": [5.65, 6.9], "toward": -1, "width": 0.88, "risers": 15, "tread": 0.26, "landing": 0.8, "parapet_gap": [0.06, 0.06] }
   ],
 
+  "_roofs_comment": "Stage 3 (DECISIONS D135-D137): Peter's layers, poorer. 'bearing': the two walls that carry the beams, as corner numbers of the outline, so the beams fan between walls that are not parallel. 'spouts': [edge, share of the way along it]. beam_bow: how far a log curves sideways; beam_sag: how far beams, reeds and the mud's underside hang in mid-room; beam_flush: how far beam ends stop short of the wall face over the steps. remud: places mudded again (at, half sizes, angle, how proud, how light), 'ragged' = how uneven the outline is, 'feather' = how far it is smeared out, as a share of its size.",
   "roofs": {
     "rooms": [
-      { "id": "main", "label": "Main room", "outline": [[0.4, 10.3], [0.2, 7.45], [7.65, 7.1], [7.5, 10.95]] },
-      { "id": "brothers", "label": "Brothers' room", "outline": [[7.5, 10.95], [7.65, 7.1], [7.95, 5.05], [10.8, 5.2], [10.4, 10.7]] }
-    ]
+      { "id": "main", "label": "Main room", "outline": [[0.4, 10.3], [0.2, 7.45], [7.65, 7.1], [7.5, 10.95]], "bearing": [[1, 2], [0, 3]], "spouts": [[3, 0.3], [3, 0.74]] },
+      { "id": "brothers", "label": "Brothers' room", "outline": [[7.5, 10.95], [7.65, 7.1], [7.95, 5.05], [10.8, 5.2], [10.4, 10.7]], "bearing": [[0, 1, 2], [4, 3]], "spouts": [[3, 0.42], [4, 0.45]] }
+    ],
+    "beam_diameter": [0.12, 0.17], "beam_wobble": 0.02, "beam_radius_jitter": 0.13, "beam_taper": 0.24, "beam_bow": [0.015, 0.06],
+    "beam_sag": 0.035, "beam_sag_reach": 1.3, "beam_proud": [0.03, 0.24], "beam_flush": [0.03, 0.08], "beam_cut_deg": [3.0, 24.0],
+    "reed_gap": [0.0, 0.01], "reed_ring_step": 0.4,
+    "mud_bed_drop": 0.12, "sill_lift": 0.004, "mud_grid": 0.12, "mud_sag": 0.02, "mud_noise": 0.004, "mud_variation": 0.05, "crown_height": 0.075,
+    "remud": {
+      "ragged": [0.2, 0.15, 0.1, 0.07], "feather": 0.2,
+      "patches": [
+        { "roof": "main", "at": [3.1, 9.2], "size": [0.95, 0.6], "angle_deg": 20.0, "raise": 0.014, "tone": 1.42 },
+        { "roof": "main", "at": [5.5, 8.2], "size": [0.6, 0.45], "angle_deg": -35.0, "raise": 0.009, "tone": 0.76 },
+        { "roof": "brothers", "at": [9.2, 7.6], "size": [0.6, 0.85], "angle_deg": 12.0, "raise": 0.01, "tone": 1.18 }
+      ]
+    },
+    "parapet_height": 0.52, "parapet_limits": [0.475, 0.62], "parapet_waves": [[0.06, 2.6], [0.035, 0.9], [0.012, 0.3]],
+    "face_proud": 0.05, "face_lumps": [[0.028, 0.7], [0.013, 0.24]], "thick_wave": [0.035, 1.5], "parapet_round": 0.055, "parapet_corner_round": [0.12, 0.18],
+    "hem": { "hang": [0.05, 0.19] },
+    "slumps": { "spacing": [1.4, 3.6], "depth": [0.04, 0.09], "width": [0.35, 0.8] },
+    "spout": { "per_roof": 2 },
+    "roller": { "roof": "main", "at": [6.35, 10.1], "angle_deg": 28.0, "length": 0.48, "diameter": 0.27, "sides": 30 },
+    "hatch": null, "dug": null,
+    "cutaway": { "roof": "main", "origin": [3.4, 8.9], "normal": [-1.0, 0.0] }
+  },
+
+  "_shade_comment": "The shed's reed shade (D138). walls: which walls stand left, right and behind. front_clear: height under the cross pole. poles: same places as on the plan. reeds: 'layers' from the back (0) to the front (1); the second one thickens the shade over the jars and the hiding space. Lengths in m.",
+  "shade": {
+    "walls": { "left": "yard_west", "right": "shed_east", "back": "yard_south" },
+    "rests_on": ["wall_stones_yard_walls", "wall_stones_shed"],
+    "front_clear": 2.03, "side_gap": 0.06, "bearing": 0.36,
+    "poles": { "at": [[1.5, 3.42], [3.22, 3.5]], "radius": [0.055, 0.045], "sides": 10, "planted": 0.35, "bend": 0.03, "fork": 0.2 },
+    "cross": { "radius": 0.042, "bend": 0.04 },
+    "rafters": { "count": 6, "radius": [0.024, 0.034], "sides": 8, "inset": 0.13, "jitter": 0.16, "overhang": [0.18, 0.4], "bite": 0.008, "sag": 0.05, "bend": 0.05, "taper": 0.75 },
+    "reeds": {
+      "radius": [0.007, 0.013], "sides": 5, "sag": 0.008, "skew": 0.045, "short_share": 0.3, "end_jitter": 0.14, "variation": 0.28, "hole": [0.03, 0.075],
+      "layers": [
+        { "from": 0.0, "to": 1.0, "gap": [0.0, 0.009], "hole_chance": 0.09, "lift": 0.0 },
+        { "from": 0.0, "to": 0.93, "gap": [0.0, 0.012], "hole_chance": 0.05, "lift": 0.021 }
+      ]
+    },
+    "canes": { "over": [0, 2, 3, 5], "radius": 0.013, "lift": 0.03, "tie_every": 2 },
+    "cord": { "radius": 0.004, "turns": 3, "color": [0.45, 0.36, 0.22] }
   },
 
   "_sheds_comment": "Open sheds: ground the house covers that is neither room nor yard.",
@@ -182,10 +223,21 @@
     "from": [5.5, 0.32],
     "to": { "main room door": [6.5, 7.15], "brothers' room door": [7.796, 6.1], "roof steps": [6.03, 6.5], "salting shed": [2.3, 2.75] },
     "hiding": { "body": [[0.85, 2.0], [0.87, 1.42], [0.0, 0.9]], "eyes": { "x": [0.7, 3.3], "y": 3.5, "z": [1.4, 1.75] }, "samples": 9 },
-    "roof_mat": { "roof": "main", "size": [2.0, 1.2] }
+    "roof_mat": { "roof": "main", "size": [2.0, 1.2] },
+    "roof": { "rays": 60, "bearing": 0.2, "parapet_min": 0.45, "max_step": 0.25, "min_climb": 0.8, "min_gap": 0.8, "spout_clear": 0.6, "headroom": 1.8, "eye": 1.65, "sight_samples": 150, "seen_max": 0.05 }
   },
 
   "render": {
+    "stage3": {
+      "aerial": { "target": [5.6, 5.3, 0.8], "tilt_deg": 48.0, "heading_deg": 38.0, "distance": 70.0, "ortho_scale": 18.5, "resolution": [1920, 1500] },
+      "views": {
+        "steps": { "location": [6.9, 3.3, 1.65], "target": [3.35, 7.0, 1.72], "lens": 23.0, "resolution": [1920, 1300], "sun_rotation_deg": [45.0, 0.0, -30.0] },
+        "roof": { "location": [1.7, 8.9, 4.65], "target": [9.5, 9.0, 3.55], "lens": 22.0, "resolution": [1920, 1200], "sun_rotation_deg": [55.0, 0.0, -40.0], "neighbour": true },
+        "cutaway": { "location": [6.3, 8.4, 3.75], "target": [3.4, 8.92, 2.72], "lens": 24.0, "resolution": [1600, 1200], "cutaway": true, "sun_rotation_deg": [50.0, 0.0, 75.0] },
+        "shade": { "location": [2.75, 5.95, 1.65], "target": [2.0, 2.2, 1.4], "lens": 21.0, "resolution": [1600, 1200], "sun_rotation_deg": [32.0, 0.0, 165.0] },
+        "room": { "location": [6.4, 7.75, 1.5], "target": [2.9, 9.2, 2.35], "lens": 18.0, "resolution": [1600, 1200], "lamp": { "at": [3.8, 8.8, 0.3], "size": 2.5, "power": 60.0 } }
+      }
+    },
     "stage2": {
       "full": { "target": [5.6, 5.3, 0.8], "tilt_deg": 48.0, "heading_deg": 38.0, "distance": 70.0, "ortho_scale": 18.5, "resolution": [1920, 1500] },
       "views": {

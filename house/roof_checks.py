@@ -1,0 +1,232 @@
+"""Checks on a preset's finished roofs, roof steps and shed shade: gaps over
+the walls, things poking through the mud, the climb, the parapet's height,
+where the spouts drip, headroom, and who can see into the hiding space."""
+
+import math
+import random
+
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+from . import checks, roofs, stairs
+from .stone_checks import _arrays, _islands, floating
+
+DOWN, UP = Vector((0, 0, -1)), Vector((0, 0, 1))
+
+
+def _tree(objs, slot=None):
+    V, F, n = [], [], 0
+    for o in objs:
+        v, f = _arrays(o)
+        if slot is not None:
+            names = [m.name for m in o.data.materials]
+            f = [q for q, p in zip(f, o.data.polygons) if names[p.material_index] in slot]
+        V.append(v)
+        F += [tuple(i + n for i in q) for q in f]
+        n += len(v)
+    return BVHTree.FromPolygons(np.concatenate(V).tolist(), F)
+
+
+def _poly(P, step, inset=0.0):
+    lo, hi = P.min(0), P.max(0)
+    G = np.stack(np.meshgrid(np.arange(lo[0], hi[0], step), np.arange(lo[1], hi[1], step)), -1).reshape(-1, 2)
+    return G[roofs._inside(P, G) & (roofs._dist(P, G) > inset)]
+
+
+def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts, seed):
+    c, z = params["checks"]["roof"], roofs.heights(params)
+    bad = []
+
+    def say(name, ok, text):
+        print(f"[roof] {name}: {text}{'' if ok else '   <-- FAILS'}")
+        if not ok:
+            bad.append(name)
+    walls_t = _tree(col_walls)
+    roof_t = _tree(roof_objs)
+    solid = _tree([*col_walls, *roof_objs, *stair_objs])
+    mt = z["mud_top"]
+
+    # Light: from inside each room, look at everything above door height.
+    rng = random.Random(0)
+    leaks = []
+    for r in R.values():
+        G = _poly(r.inner, 0.5, 0.35)
+        for g in G:
+            for _ in range(c["rays"]):
+                a, t = rng.uniform(0, 2 * math.pi), rng.uniform(0.02, 1.4)
+                d = Vector((math.cos(a) * math.cos(t), math.sin(a) * math.cos(t), math.sin(t)))
+                if solid.ray_cast(Vector((*g, 2.25)), d, 30.0)[0] is None:
+                    leaks.append((r.id, *np.round(g, 1).tolist(), round(math.degrees(a)), round(math.degrees(t))))
+    say("gaps", not leaks, f"{len(leaks)} sight lines out between walls and roof {leaks[:5]}")
+
+    # From above, the first thing met inside the parapets is mud.
+    beams_t = _tree(roof_objs, {"mat_timber", "mat_reed"})
+    poke, n = [], 0
+    for r in R.values():
+        for g in _poly(r.outer, 0.04):
+            a = roof_t.ray_cast(Vector((*g, 6.0)), DOWN)
+            b = beams_t.ray_cast(Vector((*g, 6.0)), DOWN)
+            w = walls_t.ray_cast(Vector((*g, 6.0)), DOWN)
+            n += 1
+            if a[0] is None or (b[0] is not None and b[0].z > a[0].z - 0.02) or (w[0] is not None and w[0].z > a[0].z):
+                poke.append((*g.round(2).tolist(), *[None if x[0] is None else round(x[0].z, 2) for x in (a, b, w)]))
+    say("poking through", not poke, f"{len(poke)} of {n} spots show wood, reeds or stone from above {poke[:4]}")
+
+    # Beams: both ends on a wall, and none in a door's or window's beam.
+    off, spans, prouds = [], [], []
+    for r in R.values():
+        for a, b, D in r.beam_ends:
+            spans.append(float(np.linalg.norm(b - a)))
+            u = (b - a) / np.linalg.norm(b - a)
+            for p, s in ((a, 1), (b, -1)):
+                rest = max(0.0, *(iv[1] - iv[0] for iv in roofs._clip_line(r.inner, a, u)))
+                bearing = roofs._dist(r.inner, (p)[None])[0]
+                if roofs._inside(r.inner, p[None])[0] or bearing < c["bearing"]:
+                    off.append((r.id, p.round(2).tolist()))
+    lint = max((o.sill + o.height for w in segs if w.kind == "room" for o in w.openings))
+    lh = params["stone_walls"]["lintel"]
+    top = lint + max(lh["door_height"], lh["window_height"])
+    say("beams", not off and z["beam_top"] - cfg["beam_diameter"][1] >= top - 1e-6,
+        f"{sum(len(r.beam_ends) for r in R.values())} logs, {min(spans):.1f} to {max(spans):.1f} m long; not resting on a wall: {off}; "
+        f"undersides {z['wall_top']:.2f} m or higher, highest lintel top {top:.2f} m")
+
+    # The parapet's height above the roof beside it, all the way round.
+    hs = []
+    for V, own in cfg["_par_loops"]:
+        Q = roofs._inner_loop(V, cfg["parapet_thickness"])
+        for j in range(len(V)):
+            a, b = (V[j] + Q[j]) / 2, (V[(j + 1) % len(V)] + Q[(j + 1) % len(V)]) / 2
+            for t in np.arange(0, 1, 0.05 / np.linalg.norm(b - a)):
+                p = a + (b - a) * t
+                if any(np.linalg.norm(p - (g0 + (g1 - g0) * np.clip((p - g0) @ (g1 - g0) / ((g1 - g0) @ (g1 - g0)), 0, 1)))
+                       < cfg["parapet_thickness"] / 2 + 0.16 for g0, g1 in cfg["_parapet_gaps"]):
+                    continue
+                h = roof_t.ray_cast(Vector((*p, 6.0)), DOWN)[0]
+                hs.append(h.z - mt)
+    say("parapet", min(hs) >= c["parapet_min"], f"{min(hs):.2f} to {max(hs):.2f} m high, median {np.median(hs):.2f}")
+
+    # The climb.
+    st = params["stairs"][0]
+    foot, d, o, n, rise, tread = stairs.plan(st, mt)
+    L, W = stairs.run(st), st["width"]
+    st_t = _tree([*stair_objs, *roof_objs])
+    levels, head = [0.0], []
+    ss = [(j + 0.55) * tread for j in range(n - 1)] + [L - st["landing"] / 2]
+    route = [foot + d * s + o * W * 0.5 for s in ss]
+    e = foot + d * (L - st["landing"] / 2)
+    route += [e - o * k for k in (0.15, 0.45, 0.8)]          # over the wall onto the roof
+    for p in route:
+        zs = [h.z for q in np.linspace(-0.25, 0.25, 7) if (h := st_t.ray_cast(Vector((*(p + o * q * (p is not None and len(levels) <= n)), 6.0)), DOWN)[0])]
+        levels.append(float(np.median(zs)))
+        head.append(solid.ray_cast(Vector((*p, levels[-1] + 0.3)), UP)[0] is None and
+                    (shade is None or _tree([shade]).ray_cast(Vector((*p, levels[-1])), UP)[0] is None))
+    steps = np.diff(levels)
+    say("steps", steps.max() <= c["max_step"] and all(head), f"{n} steps, rises {steps[:n].min():.3f} to {steps[:n].max():.3f} m, "
+        f"then {', '.join(f'{x:+.3f}' for x in steps[n:])} onto the roof; open sky over all of it: {all(head)}")
+    V, F = _arrays(next(x for x in stair_objs if x.name.startswith("wall_stones")))
+    core = _tree([*[x for x in stair_objs if not x.name.startswith("wall_stones")], *col_walls])
+    dry, loose = floating(V, np.array(F), _islands(len(V), F), core)
+    say("step stones", not loose, f"{_islands(len(V), F).max() + 1} stones, {len(loose)} loose {loose[:4]}")
+    # What stands into the flight from the house wall, at body height.
+    poke_in = []
+    for s, zz in zip(ss, levels[1:]):
+        for q in np.linspace(-0.3 * tread, 0.3 * tread, 3):
+            for h in np.arange(0.3, 1.8, 0.1):          # above the next step's edge
+                p = foot + d * (s + q) + o * W * 0.95
+                hit = solid.ray_cast(Vector((*p, zz + h)), Vector((*-o, 0)), W)
+                if hit[0] is not None:
+                    poke_in.append(W * 0.95 - hit[3])
+    say("room on the steps", W - max(poke_in, default=0) >= c["min_climb"], f"{W - max(poke_in, default=0):.2f} m clear at the tightest")
+    g0, g1 = cfg["_parapet_gaps"][0]
+    gap_w = []
+    for h in np.arange(0.08, 0.4, 0.08):
+        for k in np.arange(0.03, cfg["parapet_thickness"], 0.06):
+            p = Vector((*(e - o * k), mt + h))
+            a, b = (solid.ray_cast(p, Vector((*(d * s), 0)), 3.0)[3] for s in (1, -1))
+            gap_w.append((a or 9) + (b or 9))
+    say("parapet opening", min(gap_w) >= c["min_gap"], f"{min(gap_w):.2f} m wide at the tightest")
+
+    # Spouts.
+    near = {}
+    marks = {m["id"]: m for m in params["marks"]}
+    flight = np.array(checks.stair_poly(st))
+    keep = [("steps", flight)] + [("shed", np.array(s, float)) for s in params["sheds"]]
+    wet = []
+    for rid, pts in cfg["_spouts"].items():
+        r = R[rid]
+        for p in pts:
+            i = int(np.argmin([roofs._seg_dist([(r.P[j], r.P[(j + 1) % len(r.P)])], p[None])[0] for j in range(len(r.P))]))
+            u = (r.P[(i + 1) % len(r.P)] - r.P[i])
+            u /= np.linalg.norm(u)
+            tip = p + np.array([u[1], -u[0]]) * (r.half[i] + cfg["spout"]["overhang"])
+            wet.append(tip.round(1).tolist())
+            for name, q in keep:
+                near[name] = min(near.get(name, 9), 0.0 if roofs._inside(q, tip[None])[0] else roofs._dist(q, tip[None])[0])
+            for op in params["openings"]:
+                near[op["id"]] = min(near.get(op["id"], 9), np.linalg.norm(tip - op["at"]) - params["doors"]["width"] / 2)
+            near["tabun"] = min(near.get("tabun", 9), np.linalg.norm(tip - marks["tabun"]["at"]) - marks["tabun"]["r"])
+    say("spouts", min(near.values()) >= c["spout_clear"], f"drip at {wet}; nearest: " + ", ".join(f"{k} {v:.1f} m" for k, v in near.items()))
+
+    # Room on the roof, clear of the roller.
+    rc = cfg["roller"]
+    area, fits = checks.roof_room(params, avoid=(rc["at"], math.hypot(rc["length"], rc["diameter"]) / 2 + 0.05))
+    say("flax mats", fits, f"{area:.1f} m2 free on the main roof; mat {params['checks']['roof_mat']['size']} fits: {fits}")
+    say("roller", np.linalg.norm(e - np.array(rc["at"])) > 1.5, f"{np.linalg.norm(e - np.array(rc['at'])):.1f} m from the landing")
+
+    # The shade.
+    sh = _tree([shade])
+    shed = np.array(params["sheds"][0], float)
+    low = []
+    for g in _poly(shed, 0.03, 0.27):
+        if min(np.linalg.norm(g - p) for p in facts["poles"]) < 0.16:
+            continue
+        h = sh.ray_cast(Vector((*g, 0.05)), UP)[0]
+        if h is not None:
+            low.append((h.z, g))
+    low.sort(key=lambda x: x[0])
+    front = [h for h, g in low if g[1] > shed[:, 1].max() - 0.35]
+    say("headroom", low[0][0] >= c["headroom"], f"{low[0][0]:.2f} m at the lowest, {np.median(front):.2f} m at the front")
+    G = _poly(shed, 0.02, 0.27)
+    cover = np.mean([sh.ray_cast(Vector((*g, 0.05)), UP)[0] is not None for g in G])
+    say("light through", 0.02 < 1 - cover < 0.4, f"{1 - cover:.0%} of the shade is open to the sky")
+
+    # Who can see the crouched man, past walls, shade and jars?
+    h = params["checks"]["hiding"]
+    (x0, x1), (y0, y1), (z0, z1) = h["body"]
+    walls_shade = _tree([*col_walls, shade])
+    walls_only = walls_t
+    radius = checks._jar_radius(params)
+    jars = [m for m in params["marks"] if m.get("jar")]
+
+    def behind_jar(a, b):
+        q = np.array(a) + np.linspace(0, 1, 500)[:, None] * (np.array(b) - np.array(a))
+        for j in jars:
+            f = (q[:, 2] - j["z"]) / j["h"]
+            if ((f >= 0) & (f <= 1) & (np.hypot(*(q[:, :2] - j["at"]).T) <= radius(f))).any():
+                return True
+        return False
+    out = {}
+    eye = params["checks"]["roof"]["eye"]
+    spots = {"the steps": [(p, lv + eye) for p, lv in zip(route[:n], levels[1:])],
+             "the roof": [(g, mt + eye) for g in _poly(R[st["roof"]].inner, 0.4, 0.2)]}
+    for name, E in spots.items():
+        seen, bare, worst = 0, 0, 0.0
+        total = 0
+        for p, ez in E:
+            s_ = 0
+            for _ in range(c["sight_samples"]):
+                b = Vector((rng.uniform(x0, x1), rng.uniform(y0, y1), rng.uniform(z0, z1)))
+                a = Vector((*p, ez))
+                v = b - a
+                if walls_only.ray_cast(a, v.normalized(), v.length)[0] is not None or behind_jar(a, b):
+                    continue
+                bare += 1
+                s_ += walls_shade.ray_cast(a, v.normalized(), v.length)[0] is None
+            seen, worst, total = seen + s_, max(worst, s_ / c["sight_samples"]), total + c["sight_samples"]
+        out[name] = worst
+        print(f"[roof] hiding space from {name}: {seen / total:.1%} of sight lines get through, {worst:.0%} from the worst spot "
+              f"({bare / total:.0%} without the shade)")
+    say("hidden from above", max(out.values()) <= c["seen_max"], f"worst {max(out.values()):.0%}")
+    print(f"[roof] failures: {bad or 'none'}")
+    return bad

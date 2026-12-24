@@ -708,3 +708,30 @@ Asked for by the project assistant, as a fix to how these looked: mats and baske
 **D134. Checks on the stonework.** Every build of this house runs `house/stone_checks.py` on holes, doors, windows, lintels, loose stones, bent corner stones and overlaps, and says so if any but the last fails (it does not stop the build).
 - *Result:* no holes at walls, corners or the bulge; doors at their planned 0.9 and 1.0 x 1.8 m, window 0.30 x 0.49 m; nothing in a lintel; no loose stones. All 107 corner stones are convex (deepest hollow 0.03 mm). In a sample of 1,500 stones, 1.3% are more than a third sunk into a neighbour (Peter's: 7%).
 - *Peter's house is unchanged:* object for object, stages 3, 5 and 7 match the version before this work.
+
+**D135. Hanan's roofs: Peter's layers, poorer.** Matt approved the stone walls on 2026-12-24. D37 to D45 and D99 to D100 still hold: log beams, reeds, rolled mud, a moulded parapet.
+- *Evidence:* Nazareth Village, a modern reconstruction (https://nazarethvillage.com/about/research-and-archaeology/the-houses/roofs), describes trunks as beams, woven cane, wet earth and straw, then dry earth, rolled; each year after the first autumn rain the roof is rolled again, the parapets repaired and the mud renewed. Traditional Palestinian mud and brush roofs also needed yearly upkeep (https://english.noonpost.com/p/how-the-palestinian-peasant-built). The project's assistant read these as web pages. They are modern or later parallels, so the wear and patches are reasonable guesses, not finds.
+- *No tar on the beams:* there is no 1st-century evidence for it here.
+- *Heights:* wall top 2.5 m, roof mud 2.95 m at its edge. The mud beds 12 cm down into the wall tops, because their stones are uneven.
+- *Beams:* 19 logs, 12 to 17 cm thick, more crooked than Peter's, 0.5 to 0.7 m apart. They are shared out along the two walls that carry them, so they fan between walls that are not parallel. Ends stick out 3 to 24 cm. Over the steps they are cut back flush, so nothing catches a climber.
+- *Sag:* beams, reeds and the mud's underside hang up to 3.5 cm in mid-room. The top still rises about 7 cm to the middle, so it drains.
+- *Not built:* no hatch and no dug-through roof.
+
+**D136. Patches, parapet, spouts and roller (guesses).**
+- *Patches:* three re-mudded places with crooked outlines, 0.9 to 1.4 cm proud: a clearly newer light one and a darker one on the main roof, a faint one on the brothers'.
+- *Parapet:* 0.47 to 0.59 m high as built, one band round both roofs, through the bend in the north wall and the inside corner by the doors.
+- *Spouts:* two on each roof. The main roof's both drip on the north side, the brothers' on the north and the east lane. The nearest one to a door, the steps, the shed or the tabun drips more than 2 m away.
+- *Roller:* basalt, 0.48 m long, by the north parapet, 5.6 m from the landing. The 2.0 x 1.2 m flax mat still fits.
+
+**D137. Roof steps.** 15 steps, rising 17 to 23 cm each as built, laid like the walls, with a landing 0.8 m deep. The parapet is open 0.92 m on the north side of the landing, so the climber turns right onto the roof.
+- *Wider:* 0.88 m instead of 0.8, since the house wall's stones and mud stand up to 7 cm into the flight. That leaves 0.81 m clear. The path to the steps is still 0.90 m. The stage 1 pictures are redrawn.
+- *Far end:* it stands free, so it is a stone face too, with blocky corner stones as in D130.
+
+**D138. The shed's reed shade (a guess).** Front yards had shade under trees and trellises (the second page in D135, a later parallel). No find shows a shade over a work shed.
+- *Build:* two forked poles where the plan had them, a cross pole, six thin rafters resting on the back wall, two loose layers of reeds, and long canes on top tied with cord.
+- *Fall:* gently toward the yard. Headroom is 2.09 m at the lowest.
+- *Light:* about a quarter of it is open to the sky, counting the strips beside the walls.
+
+**D139. Who can see the hiding space from above.** From the steps and the roof, about 1% of sight lines to the crouched man get through, 4 to 5% from the worst spot. The jars and the ledge do most of the hiding, so the jars must stay in place; the shade only helps a little.
+
+**D140. Checks on the roofs.** Every stage 3 build of this house runs `house/roof_checks.py`: gaps between walls and roof, anything poking through the mud, beam ends, parapet height, the climb, loose step stones, spouts, flax mat and roller, headroom and sight lines. It says so if any fails (it does not stop the build). All pass. Two builds with the same seed are identical, the stage 2 walls have not changed, and Peter's house matches object for object at stages 3, 5 and 7.

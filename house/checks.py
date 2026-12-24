@@ -187,9 +187,10 @@ def hidden_share(params, walls):
     return float(hit.mean())
 
 
-def roof_room(params, step=0.05):
+def roof_room(params, step=0.05, avoid=None):
     """The roof inside its parapets, beyond the stair's landing: (free area,
-    whether checks.roof_mat fits there lying along the stair's wall)."""
+    whether checks.roof_mat fits there lying along the stair's wall).
+    avoid = (point, radius): something standing on the roof."""
     c = params["checks"]["roof_mat"]
     t, p = params["walls_default"]["thickness"], params["roofs"]["parapet_thickness"]
     P = np.array(next(r["outline"] for r in params["roofs"]["rooms"] if r["id"] == c["roof"]), float)
@@ -204,14 +205,16 @@ def roof_room(params, step=0.05):
         ok = (Q - foot) @ d <= limit
         for a, m in zip(P, n):
             ok &= (Q - a) @ m >= p - t / 2
-        return ok
+        return ok if avoid is None else ok & (np.linalg.norm(Q - avoid[0], axis=1) > avoid[1])
 
     gx, gy = np.arange(P[:, 0].min(), P[:, 0].max(), step), np.arange(P[:, 1].min(), P[:, 1].max(), step)
     C = np.stack(np.meshgrid(gx, gy), -1).reshape(-1, 2)
     e = np.array([-d[1], d[0]])
     fits = np.ones(len(C), bool)
     for i, j in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
-        fits &= free(C + d * i * c["size"][0] / 2 + e * j * c["size"][1] / 2)
+        for f in (0.0, 0.25, 0.5, 0.75, 1.0):       # along every side, not only the corners
+            fits &= free(C + d * i * c["size"][0] / 2 * f + e * j * c["size"][1] / 2)
+            fits &= free(C + d * i * c["size"][0] / 2 + e * j * c["size"][1] / 2 * f)
     return float(free(C).sum() * step * step), bool(fits.any())
 
 
