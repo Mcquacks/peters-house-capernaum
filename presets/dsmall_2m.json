@@ -1,0 +1,53 @@
+{
+  "_comment": "Type D-small, version 2 mirrored: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "dsmall_2",
+  "preset": {"title": "The new couple's house, mirrored", "blend": "house_dsmall_2m", "seed": 72},
+  "_tweak_comment": "What this house has otherwise than the first one, written in the first house's own places (they are mirrored afterwards).",
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "relaid": [
+          {"wall": "yard_south", "s": [3.4, 4.95], "z": [1.05, 2.3], "tone": 1.35, "length": [0.36, 0.6]}
+        ],
+        "colors": {"mud": [0.267, 0.196, 0.121]}
+      },
+      "roofs": {
+        "remud": {
+          "patches": [
+            {"roof": "new", "at": [4.9, 6.2], "size": [1.3, 1.9], "angle_deg": 5, "raise": 0.006, "tone": 1.2},
+            {"roof": "old", "at": [2.4, 6.6], "size": [0.7, 0.45], "angle_deg": -20, "raise": 0.012, "tone": 0.8},
+            {"roof": "old", "at": [1.2, 4.9], "size": [0.4, 0.3], "angle_deg": 60, "raise": 0.01, "tone": 1.25}
+          ]
+        },
+        "colors": {"mud": [0.374, 0.259, 0.142], "parapet": [0.337, 0.235, 0.129]}
+      },
+      "materials": {
+        "recipes": {
+          "mud_joint": {
+            "base": {"colors": [ [0.224, 0.165, 0.102], [0.346, 0.255, 0.158] ]}
+          },
+          "mud_roof": {
+            "base": {"colors": [ [0.254, 0.177, 0.097], [0.382, 0.265, 0.145] ]}
+          }
+        }
+      },
+      "fittings": {"wood_color": [0.295, 0.21, 0.135]}
+    },
+    "things": {
+      "sitting_stone": {"at": [0.95, 3.2]},
+      "jar_1": {"at": [0.82, 5.18]},
+      "basket_figs": {"at": [0.82, 4.68]},
+      "firewood": {"at": [3.15, 5.45]},
+      "casserole": {"at": [3.15, 5.88]},
+      "stone_mug": {"at": [2.85, 6.45]},
+      "blanket_1": {"turn": -14},
+      "blanket_2": {"turn": 12},
+      "dyed_cloth": {"at": [1.84, 7.05], "turn": -15},
+      "cloak_1": {"hook": "peg_row_4"},
+      "cloak_2": {"hook": "peg_row_2"},
+      "cup": {"at": [3.1, 7.15]},
+      "stool": {"at": [5.45, 5.75], "turn": 70},
+      "bucket": {"at": [2.55, 3.05], "turn": 60}
+    }
+  }
+}

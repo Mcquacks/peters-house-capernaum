@@ -24,7 +24,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from house import walkthrough as walk  # noqa: E402
-from house import checks, courtyard, crooked, export, export_checks, export_preset, hollows, home, layout, marks, materials, objects, openings, render, roof_checks, roofs, setting, shade, stairs, stone_checks, walls, yard, yard_checks  # noqa: E402
+from house import checks, courtyard, crooked, export, export_checks, export_preset, hollows, home, layout, look_round, marks, materials, objects, openings, render, roof_checks, roofs, setting, shade, sheet, stairs, stone_checks, village, village_yard, walls, yard, yard_checks  # noqa: E402
 
 MAX_STAGE = 9   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
@@ -38,7 +38,13 @@ def parse_args():
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--preset", default=layout.DEFAULT_PRESET, choices=layout.preset_names(ROOT),
                    help="which house: peters_house is params.json; others are presets/<name>.json")
+    p.add_argument("--sheet", default=None, help="the pictures of all versions of one house type (presets/sheets/NAME.json)")
+    p.add_argument("--sheet-house", type=int, default=None, help="used by --sheet itself: only this house's part, in --sheet-folder")
+    p.add_argument("--sheet-folder", default=None)
+    p.add_argument("--village-export", default=None, help="Unreal export of many small houses (presets/exports/NAME.json): with --bake textures, "
+                   "with --preset one house from its saved stage 7 file, alone: join the lists and check the folder")
     p.add_argument("--no-render", action="store_true")
+    p.add_argument("--look-round", action="store_true", help="photograph the saved house from every side, for checking")
     p.add_argument("--walkthrough", action="store_true",
                    help="build to stage 8 and render the eye-level walkthrough frames")
     p.add_argument("--frames", default=None, help="walkthrough: only frames A-B (or a list A,B,C)")
@@ -60,7 +66,9 @@ def new_collection(scene, name):
 def reset_scene():
     """Start from a truly empty file so every run is identical."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    return bpy.context.scene
+    scene = bpy.context.scene
+    scene.render.use_stamp_filename = False      # or every picture holds this computer's folder names
+    return scene
 
 
 def show_only(scene, visible):
@@ -116,6 +124,7 @@ def build_preset_stage1(params, scene, segs):
     both = new_collection(scene, "marks")
     marks.build_marks(params, new_collection(scene, "marks_plan"), new_collection(scene, "marks_iso"), both)
     marks.build_steps(params, both, roofs.heights(params)["mud_top"])
+    marks.build_ladders(params, both, roofs.heights(params)["mud_top"])
     if checks.report(params, segs):
         raise SystemExit("[check] the layout does not pass its own checks")
 
@@ -182,7 +191,14 @@ def build_preset_stage2(params, scene, segs, rng, seed, splay=False, hollow=Fals
     plan = crooked.Plan(segs, params, seed)
     col = new_collection(scene, "walls_stone")
     groups, count = walls.build_stone_walls(segs, params, col, rng, splay=splay, plan=plan)
-    cuts = hollows.cut(params, plan, col, seed) if hollow else {}
+    if "seat_loose" in sw:
+        print(f"[stage2] {stone_checks.seat_loose(col, **sw['seat_loose'])} loose stones made to fit; "
+              f"{stone_checks.clear_beams(col, sw['lintel']['clear_gap'], sw['lintel'].get('dress_reach'))} points dressed off door beams")
+    if "smear" in sw:
+        village.build_smear(sw["smear"], segs, col, seed)
+    if "party_walls" in params:
+        print(f"[stage2] {village.flatten_party(params, col.objects)} points pressed flat against the neighbour's wall")
+    cuts = hollows.cut(params, plan, col, seed) if hollow and "hollows" in params else {}
     if "prop" in sw:
         crooked.build_post(params, col, seed)
     low = bpy.data.collections["walls_lowpoly"]
@@ -221,15 +237,20 @@ def build_preset_stage3(params, scene, segs, seed):
     stones = [o for o in bpy.data.collections["walls_stone"].objects]
     col, access = new_collection(scene, "roofs"), new_collection(scene, "stairs")
     objs = roofs.build_roofs(params, col, seed, access)
+    if "party_walls" in params:
+        village.flatten_party(params, objs.values(), flush=True)
     st = stairs.build_stairs(params, access, random.Random(f"{seed}:stairs"))
-    cover, facts = shade.build(params, segs, [o for o in stones if o.name in params["shade"]["rests_on"]],
-                               new_collection(scene, "shade"), seed)
+    shaded = new_collection(scene, "shade")
+    cover, facts = (shade.build(params, segs, [o for o in stones if o.name in params["shade"]["rests_on"]], shaded, seed)
+                    if "shade" in params else (None, {}))
+    extra = build_village_stage3(params, stones, [*objs.values(), *st.values()], col, access, seed)
 
     def tris(objs):
         return sum(len(p.vertices) - 2 for o in objs for p in o.data.polygons)
-    for name, o in (*objs.items(), *st.items(), (cover.name, cover)):
+    more = [*extra.values(), *([cover] if cover else [])]
+    for name, o in (*objs.items(), *st.items(), *((o.name, o) for o in more)):
         print(f"[stage3] {name}: {tris([o]):,} triangles")
-    print(f"[stage3] in all {tris([*objs.values(), *st.values(), cover]):,} triangles; {facts['reeds']} reeds in the shade")
+    print(f"[stage3] in all {tris([*objs.values(), *st.values(), *more]):,} triangles; {facts.get('reeds', 0)} reeds in the shade")
     R, cfg = roofs.plan_roofs(params)
     for spec in cfg["rooms"]:                    # plan again, only for where the beams lie
         R[spec["id"]].spec, R[spec["id"]].seed = spec, seed
@@ -237,6 +258,23 @@ def build_preset_stage3(params, scene, segs, seed):
     if roof_checks.report(params, segs, R, cfg, stones, list(objs.values()), list(st.values()), cover, facts, seed):
         print("[roof] CHECKS FAILED")
     return objs
+
+
+def build_village_stage3(params, stones, built, roof_col, access, seed):
+    """Ladders, a roof post and a fallen roof, for the houses that have them."""
+    if "village" not in params["preset"]:
+        return {}
+    solid, facts, out = village.tree([*stones, *built]), {}, {}
+    if params["ladders"]:
+        lad, facts["ladders"] = village.build_ladders(params, solid, access, seed)
+        out.update(lad)
+    if "roof_post" in params:
+        out["roof_post"], facts["post"] = village.build_post(params, solid, access, seed)
+    if "fallen_roof" in params:
+        out["fallen_roof"], _ = village.build_fallen(params, village.tree(stones), roof_col, seed)
+    if village.report(params, solid, facts):
+        print("[village] CHECKS FAILED")
+    return out
 
 
 def render_preset_stage3(params, scene, objs, out, seed):
@@ -301,6 +339,8 @@ def render_preset_views(params, scene, stage, house, objs, out, seed):
 def build_preset_stage6(params, scene, seed):
     """A preset's materials, its mud-washed walls and its stains."""
     cfg = params["materials"]
+    if "village" in params["preset"]:
+        village_yard.stains(params)
     if "wash" in cfg:
         materials.write_wash([o for o in bpy.data.objects if o.name.startswith(("wall_stones_", "loose_stone_player"))],
                              params["roofs"]["rooms"], cfg["wash"], seed)
@@ -329,7 +369,7 @@ def build_preset_stage4(params, scene, segs, seed):
 def build_preset_stage5(params, scene, segs, seed, doors, cuts):
     """A preset's yard and shed, and what goes in its walls' hollows."""
     col = new_collection(scene, "yard")
-    facts = yard.build(params, segs, col, seed)
+    facts = (village_yard if "village" in params["preset"] else yard).build(params, segs, col, seed)
     rooms = new_collection(scene, "rooms")
     hollows.build_fittings(params, cuts, rooms, seed)
     print(f"[stage5] {len(col.objects)} objects in the yard, {len(rooms.objects)} in the rooms, {facts['cobbles']} cobbles, "
@@ -347,10 +387,12 @@ def build_preset_stage7(params, scene, segs, seed, doors, facts):
     """A preset's floors and household things. Returns those in the yard and shed."""
     col = new_collection(scene, "home")
     h = home.build(params, segs, col, seed, new_collection(scene, "home_other"))
+    if "village" in params["preset"]:
+        print(f"[stage7] earth pressed down under the doorsteps: {village_yard.clear_steps(params['yard']['steps'])}")
     tri = lambda objs: sum(len(p.vertices) - 2 for o in objs for p in o.data.polygons)
     print(f"[stage7] {len(h.models)} models; {len(h.things)} things; {len(col.objects)} objects, {tri(col.objects):,} triangles "
           f"({tri([bpy.data.objects['room_floors']]):,} in the floors)")
-    for name in params["render"]["stage7"]["sheet"]["order"]:
+    for name in [] if "village" in params["preset"] else params["render"]["stage7"]["sheet"]["order"]:
         h.get(name)
         i = h.info[name]
         print(f"[model] {name}: {i['half'][0] * 2:.2f} x {i['half'][1] * 2:.2f} x {i['height']:.2f} m, {sum(len(f) - 2 for f in i['F']):,} triangles")
@@ -935,7 +977,7 @@ def build_preset(args, params):
     if args.stage > ps["max_stage"] or args.walkthrough or args.encode:
         raise SystemExit(f"{args.preset} is only ready for stages 1..{ps['max_stage']} so far "
                          "(later stages and the walkthrough still use Peter's contents)")
-    if args.stage >= 6 and not args.no_bake:
+    if args.stage >= 6 and not args.no_bake and "village" not in ps:
         bake_preset(params, args.seed, args.bake.split(",") if args.bake else None)
     scene = reset_scene()
     around = build_neighbourhood(params, scene, args.seed) if args.stage >= 8 else []
@@ -958,10 +1000,14 @@ def build_preset(args, params):
         check_preset_yard(params, segs, args.seed, doors, facts, fittings, things)
     if args.stage >= 6:
         build_preset_stage6(params, scene, args.seed)
-    if args.stage == 1 and not args.no_render:
+    if args.stage == 1 and "neighbour" not in ps:
+        print(f"[render] the pictures of this type are made together: --sheet {ps['renders']}")
+    elif args.stage == 1 and not args.no_render:
         render_preset_stage1(params, scene, segs, out)      # ends with the house in its place
     else:
-        if not args.no_render and args.stage == 2:
+        if "neighbour" not in ps:
+            print(f"[render] the pictures of this type are made together: --sheet {ps['renders']} --stage {args.stage}")
+        elif not args.no_render and args.stage == 2:
             render_preset_stage2(params, scene, out)
         elif not args.no_render and args.stage == 3:
             render_preset_stage3(params, scene, roof_objs, out, args.seed)
@@ -993,8 +1039,25 @@ def main():
         raise SystemExit(f"stage {args.stage} not implemented yet (have 1..{MAX_STAGE})")
     rng = random.Random(args.seed)   # every random choice in the build comes from here
 
+    if args.sheet:                   # all versions of one house type, together
+        if args.stage >= 2:
+            if args.sheet_house is not None:
+                return sheet.tile_house(ROOT, OUT, args.sheet, args.stage, args.views, args.sheet_house, args.sheet_folder)
+            return sheet.build_tiles(ROOT, OUT, args.sheet, args.stage, args.views, show_only)
+        return sheet.build(ROOT, OUT, args.sheet, reset_scene(), show_only)
+    if args.village_export:
+        from house import export_village
+        if args.bake == "textures":
+            reset_scene()
+            return export_village.textures(ROOT, args.village_export, TEX, args.seed)
+        if args.preset != layout.DEFAULT_PRESET:
+            return export_village.house(ROOT, args.village_export, args.preset, TEX, args.seed, args.no_bake)
+        return export_village.finish(ROOT, args.village_export)
+    if args.look_round:
+        return look_round.run(ROOT, OUT, args.preset, args.stage, args.views, show_only)
     params = layout.load_params(ROOT, args.preset)
     if "preset" in params:           # any house but Peter's
+        args.seed += params["preset"].get("seed", 0)      # no two village houses are laid alike
         return build_preset(args, params)
     if args.encode:
         wc = params["walkthrough"]

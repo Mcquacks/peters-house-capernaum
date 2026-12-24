@@ -6,6 +6,26 @@ Procedural Blender (bpy) build of the house block traditionally identified as Pe
 - Assumptions where the evidence is silent: [DECISIONS.md](DECISIONS.md)
 - All dimensions: [params.json](params.json)
 
+## Links and downloads
+
+Full addresses, so that a person or an AI tool that is only given this page can fetch everything. The repository is public; no login is needed.
+
+| What | Link |
+|---|---|
+| Repository | https://github.com/Mcquacks/peters-house-capernaum |
+| Copy it with git | `git clone https://github.com/Mcquacks/peters-house-capernaum.git` |
+| Unreal files, both houses | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-24 |
+| Peter's house, FBX and textures (488 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-24/peters-house-export.zip |
+| Hanan's house, FBX and textures (239 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-24/hanan-house-export.zip |
+| Ten tiny village houses (type D-small), FBX and textures (622 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-dsmall-2026-12-24/village-houses-dsmall.zip |
+| Notes for the ten tiny houses | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-dsmall-2026-12-24 |
+| Peter's house: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/README.md |
+| Peter's house: list of parts | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/manifest.json |
+| Hanan's house: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/hanan/README.md |
+| Hanan's house: list of parts | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/hanan/manifest.json |
+| Spec | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/PETERSHOUSE.md |
+| Decisions and guesses | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/DECISIONS.md |
+
 Build (headless):
 
 ```
@@ -31,6 +51,36 @@ blender --background --python build_house.py -- --preset hanan_house --stage 9
 
 Stages: 1 plan, 2 stone walls, 3 roofs and steps, 4 doors and windows, 5 yard, 6 materials, 7 floors and objects, 8 setting and light, 9 Unreal export. Stage 8 of Hanan's house also builds Peter's walls and roofs across the lane. Useful switches: `--no-render`, `--no-bake`, `--views name,name`.
 
-**For Unreal:** the FBX files and textures are too large for git. Run stage 9 of both houses; the files appear in `export/` and `export/hanan/`. Both manifests use the same coordinates, so the houses fit together without any offset. Hanan's export leaves out what Peter's already has and names it instead.
+**For Unreal:** the FBX files and textures are too large for git; download them as zips from [Links and downloads](#links-and-downloads), or run stage 9 of both houses, and the files appear in `export/` and `export/hanan/`. Both manifests use the same coordinates, so the houses fit together without any offset. Hanan's export leaves out what Peter's already has and names it instead.
+
+## Village houses
+
+Ordinary houses for the rest of the village, built from the same parts. So far: the five smallest (type D-small) and a mirror of each, ten in all, built, furnished and exported. Pictures: [renders/dsmall/](renders/dsmall/), each mirror beside its original: [mirrors.png](renders/dsmall/mirrors.png). Their evidence and guesses are in DECISIONS.md from D177 on.
+
+```
+blender --background --python build_house.py -- --sheet dsmall
+blender --background --python build_house.py -- --preset dsmall_1
+```
+
+The first line makes the plan pictures of all five together, the second builds one of them (`dsmall_1` to `dsmall_5`). For later stages build each house with `--stage N` first, then `--sheet dsmall --stage N` sets their pictures side by side. What they share is in `presets/shared/village_base.json`.
+
+A mirror (`dsmall_1m` to `dsmall_5m`) turns only the layout around. Its stones, repairs, mud, wear and the places of its things are its own.
+
+The Unreal export of all ten goes to one folder, `export/village/`, with its own README. The zip in [Links and downloads](#links-and-downloads) works by itself, without the other two:
+
+```
+blender --background --python build_house.py -- --village-export dsmall --preset dsmall_1
+blender --background --python build_house.py -- --village-export dsmall
+```
+
+The first line exports one house from its saved stage 7 (repeat it for each house), the second joins the lists, checks the whole folder and writes the README. Settings: `presets/exports/dsmall.json`.
+
+Before a house counts as finished it is photographed from every side, about 200 places, and the pictures are looked at:
+
+```
+blender --background --python build_house.py -- --preset dsmall_1 --stage 7 --look-round
+```
+
+This works for any preset. `--views out,room` takes only some groups. The contact sheets go to the preset's `renders` folder as `look_*.jpg`, the single pictures to the computer's temporary folder.
 
 Check renders are written to `renders/`. Reference images in `reference/` are copyrighted and are not included in this repository.

@@ -456,6 +456,12 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
         wall_beams = []
         areas = []
 
+        # Stretches of this wall laid again later, with stones of their own.
+        again = [q for q in sw.get("relaid", ()) if q["wall"] == w.id]
+
+        def newer(s, z):
+            return next((q for q in again if q["s"][0] < s < q["s"][1] and q["z"][0] < z < q["z"][1]), None)
+
         def place(s0, s1, z0, z1, side, pebble=True, top=False, dressed_block=False):
             """One stone filling s0..s1, z0..z1. side = -1/+1 face, 0 through-stone.
             top=True seats the stone flush with the wall top. dressed_block:
@@ -509,8 +515,9 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
                 zc = z0 + H / 2
             center = np.array([*w.point(sc, off), zc])
             pool = dressed if dressed_block else (bigs if side == 0 else protos)
+            fresh = newer(sc, zc) if again else None
             lay(pool[rng.randrange(len(pool))], mat, center,
-                1 + var * rng.uniform(-1, 1))
+                (1 + var * rng.uniform(-1, 1)) * (fresh["tone"] if fresh else 1.0))
             if plan:
                 center = plan.world(w, center[None, :])[0]
             count += 1
@@ -554,6 +561,8 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
             f = repair["fill"] if repair else sw["fill"]
             tone = repair["tone"] if repair else 1.0
             res, g = f["cell"], f["gap"]
+            if repair and "over" in repair:
+                areas.append(repair["over"])
             if not areas:
                 return
             s_min = min(a for a, _, _, _ in areas)
@@ -712,6 +721,13 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
             pos, lmin, lmax = a, sw["min_stone"] * 0.7, lengths[1]
             while b - pos > 1e-3:
                 rem = b - pos
+                fresh = newer(pos + 0.05, (z0 + z1) / 2) if again else None
+                if fresh and "length" in fresh:
+                    l = min(rem, rng.uniform(*fresh["length"]))
+                    l = rem if rem - l < lmin else l
+                    place(pos, pos + l, z0, z1, side, top=top)
+                    pos += l
+                    continue
                 l = rng.uniform(*lengths)
                 if rem - l < lmin:                   # don't leave a sliver
                     l = rem if rem <= lmax * 1.3 else rem / 2
@@ -850,20 +866,21 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
                 # Jambs: long and short blocks in turn, course by course.
                 long_short = sw["jamb_long"], sw["jamb_short"]
 
-                def end_len(kind, parity):
+                def end_len(kind, parity, at_end=None):
                     if kind == "jamb":
-                        return rng.uniform(*long_short[parity % 2])
+                        fresh = again and next((q for q in again if "jamb" in q and q["jamb"] == at_end), None)
+                        return rng.uniform(*(fresh["jamb_length"] if fresh else long_short)[parity % 2])
                     return rng.uniform(*tl)
 
                 if big_a and big_b and span < 2 * tl[0]:
                     place(a, b, z0, z1, 0, dressed_block="jamb" in (ea, eb))
                     continue
                 if big_a:
-                    l = min(end_len(ea, ci), span if plan and b_end else span / 2)
+                    l = min(end_len(ea, ci, "right"), span if plan and b_end else span / 2)
                     place(a, a + l, z0, z1, 0, dressed_block=ea == "jamb")
                     a += l
                 if big_b:
-                    l = min(end_len(eb, ci + 1), b - a)
+                    l = min(end_len(eb, ci + 1, "left"), b - a)
                     place(b - l, b, z0, z1, 0, pebble=False, dressed_block=eb == "jamb")
                     b -= l
                 for side in (-1, 1):                 # the two independent faces
@@ -935,6 +952,15 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
     fills = [build_wall(w) for w in walls]       # lay every wall first,
     if plan and plan.patch:                      # (a repair gets its own stones)
         fills[[w.id for w in walls].index(plan.patch["wall"])](plan.patch["side"], plan.patch)
+    if plan:                                     # old doorways are walled up with small stones
+        for w, fill in zip(walls, fills):
+            for op in [o for o in w.openings if o.blocked]:
+                w.openings.remove(op)
+                b = plan.styles[w.id]["blocked"]
+                g = b["joint"]
+                outline = [(op.lo + g, 0.0), (op.hi - g, 0.0), (op.hi - g, op.height - g), (op.lo + g, op.height - g)]
+                for side in (-1, 1):
+                    fill(side, dict(b, outline=outline, over=(op.lo, op.hi, 0.0, op.height)))
     for fill in fills:                           # then fill all the gaps
         for side in (-1, 1):
             fill(side)

@@ -36,6 +36,7 @@ class Home:
         self.params, self.c, self.col, self.seed = params, params["home"], collection, seed
         self.walls = {w.id: w for w in segs}
         self.models, self.info, self.things, self.trees, self.states = {}, {}, {}, [], []
+        self.shape = {}                              # which shape of each model this house has
         self.other = None                            # a collection for things in their other state
         built = [o for n in ("walls_stone", "roofs", "stairs", "shade", "openings", "yard", "rooms") for o in bpy.data.collections[n].objects]
         self.static = tree_of([o for o in built if o.type == "MESH"])
@@ -49,7 +50,11 @@ class Home:
             return self.models[name]
         c = dict(self.c["models"].get(name, {}))
         kind = c.pop("as", name)
-        rng = random.Random(f"{self.seed}:home:{name}")
+        # Village houses draw each shape from a few, so that several houses can
+        # share one file and yet no two rooms hold all the same shapes.
+        few = self.c.get("shape_seeds")
+        self.shape[name] = random.Random(f"{self.seed}:shape:{name}").choice(few) if few else self.seed
+        rng = random.Random(f"{self.shape[name]}:home:{name}")
         if kind in objects.MODELS:
             path, build, _ = objects.MODELS[kind]
             q = self.params
@@ -190,6 +195,11 @@ class Home:
         if "hook" in it:                             # hung by its loop
             t = self.hooks[it["hook"]] + R @ info["off"]
             V = info["V"] @ R.T + t
+            out, most = self.slides.get(it["hook"], (0, 0))
+            for _ in range(most):
+                if not BVHTree.FromPolygons(V.tolist(), info["F"]).overlap(self.static):
+                    break
+                t, V = t + out, V + out
         else:
             W = info["V"] @ R.T
             t = np.array([*at, high - W[:, 2].min()], float)
@@ -219,6 +229,12 @@ class Home:
                     if q < 0.6:
                         t[:3] += way * (q - it.get("off_wall", 0.006))
                     t[2] -= self.meet(W + t, info["F"], (0, 0, -1)) - 0.001
+                    for _ in range(45 if self.c.get("back_off") and "roller" not in it else 0):
+                        if t[2] + W[:, 2].min() < self.c["caught"] and not BVHTree.FromPolygons((W + t + [0, 0, 0.012]).tolist(), info["F"]).overlap(self.static):
+                            break                    # else it caught on the wall's face: draw it out
+                        t[:3] -= way * 0.01
+                        t[2] = high - W[:, 2].min()
+                        t[2] -= self.meet(W + t, info["F"], (0, 0, -1)) - 0.001
                 if not it.get("sink"):               # edge on edge: ease it up the last hair
                     near = self._near(W + t)
                     for _ in range(12):
@@ -242,11 +258,13 @@ class Home:
 
     # ---------------------------------------------------------- pegs and the pole
 
-    def _joint(self, fr, s, z, r, search, only_s=False):
+    def _joint(self, fr, s, z, r, search, only_s=False, apart=()):
         """The roomiest mud joint near a wished place: (room, s, z, face)."""
         best = None
         for es in np.arange(-search, search + 1e-6, 0.01):
             for ez in [0.0] if only_s else np.arange(-search, search + 1e-6, 0.01):
+                if any(abs(s + es - q) < 0.16 for q in apart):
+                    continue
                 room = []
                 for a in np.arange(9) * 2 * math.pi / 8:
                     q = r * 1.25 * (a < 6.2)
@@ -263,12 +281,16 @@ class Home:
     def pegs(self):
         """Wooden pegs driven into the mud joints, never into a stone. Those
         of one group that carry a board or pole are level with each other."""
-        self.hooks, made = {}, []
+        self.hooks, self.slides, made = {}, {}, []
         for g in self.c["pegs"]:
             fr, r = hollows._Frame(self.walls[g["wall"]], g["at"]), g["radius"]
             rng = random.Random(f"{self.seed}:pegs:{g['id']}")
             along = g.get("along", [0.0])
-            if len(along) > 1:
+            if g.get("loose"):                       # each in the best joint near it: they needn't be level
+                spots = []
+                for a in along:
+                    spots.append(self._joint(fr, fr.s0 + a, g["z"], r, g["search"], apart=[q[1] for q in spots if q]))
+            elif len(along) > 1:
                 best = None
                 for ez in np.arange(-g.get("search_z", g["search"]), g.get("search_z", g["search"]) + 1e-6, 0.01):
                     J = [self._joint(fr, fr.s0 + a, g["z"] + ez, r, g["search"], True) for a in along]
@@ -293,11 +315,13 @@ class Home:
                 made.append(o)
                 d = g["out"] * g.get("hang", 0.75)
                 self.hooks[name] = fr.out([(s, fr.half + face + d, z + up * d + r * 1.04)])[0]
+                if g.get("loose"):                   # what hangs here may slide out until it clears the wall
+                    self.slides[name] = np.array([*fr.n, up]) * 0.004, int((g["out"] - 0.012 - d) / 0.004)
         for o in made:
             V, F = mesh_of(o)
             self.trees.append((BVHTree.FromPolygons(V.tolist(), F), V.min(0), V.max(0), V))
             self.things[o.name] = o
-        for p in self.c["poles"]:                    # let into a joint of the wall at each end
+        for p in self.c.get("poles", []):                    # let into a joint of the wall at each end
             ends = []
             for wall, at in zip(p["walls"], p["ends"]):
                 fr = hollows._Frame(self.walls[wall], at)
@@ -421,14 +445,15 @@ def build(params, segs, collection, seed, other=None):
     home.other = other or collection
     c = home.c
     # The floors first: flat under what is wide, banked round the set-in jars.
-    st = c["floor_stone"]
-    P, Q = _pit(home, st)
-    at = np.array(st["at"], float)
+    st = c.get("floor_stone")
     cfg = params["furnish"]["floor"]
-    cfg["pits"] = {st["room"]: [Q + at]}
+    if st:
+        P, Q = _pit(home, st)
+        at = np.array(st["at"], float)
+        cfg["pits"] = {st["room"]: [Q + at]}
     plan = {}
     for it in c["items"]:
-        if it.get("on_floor"):
+        if it.get("on_floor") and it["room"] in {r["id"] for r in params["roofs"]["rooms"]}:
             home.get(it["model"])
             info = home.info[it["model"]]
             turn = it.get("turn", 0.0)
@@ -437,17 +462,21 @@ def build(params, segs, collection, seed, other=None):
                 turn += math.degrees(math.atan2(-n[0], n[1]))
             plan.setdefault(it["room"], []).append({"surface": "floor", "c": np.array(it["at"], float), "yaw": math.radians(turn), "half": info["half"],
                                                     "sink": it.get("sink", 0.0), "foot": np.array([1.0, 1.0])})
-    plan.setdefault(st["room"], []).insert(0, {"surface": "floor", "c": at, "yaw": 0.0, "half": np.array(st["size"]) / 2 + 0.05, "sink": 0.0, "foot": np.array([1.0, 1.0])})
+    if st:
+        plan.setdefault(st["room"], []).insert(0, {"surface": "floor", "c": at, "yaw": 0.0, "half": np.array(st["size"]) / 2 + 0.05, "sink": 0.0, "foot": np.array([1.0, 1.0])})
     laid = floors.lay(params, segs, plan, collection, seed)
-    z = float(laid[st["room"]].height((Q + at).copy()).mean())
-    base = [bpy.data.objects["room_floors"], _platform(home, c["platform"]), *_floor_stone(home, st, z)]
-    _open_ground(Q + at)
+    base = [bpy.data.objects["room_floors"]]
+    if "platform" in c:
+        base.append(_platform(home, c["platform"]))
+    if st:
+        base += _floor_stone(home, st, float(laid[st["room"]].height((Q + at).copy()).mean()))
+        _open_ground(Q + at)
     for o in base:
         V, F = mesh_of(o)
         home.trees.append((BVHTree.FromPolygons(V.tolist(), F), V.min(0), V.max(0), V))
     home.pegs()
     for it in c["items"]:
-        if it.get("hook") in {p["id"] for p in c["poles"]}:
+        if it.get("hook") in {p["id"] for p in c.get("poles", [])}:
             it = dict(it, turn=home.pole_turn + it.get("turn", 0.0))
         home.set(it)
     home.levels = {k: f.level for k, f in laid.items()}
@@ -463,8 +492,11 @@ def report(params, segs, home, doors, facts):
     T = {k: o for k, o in home.things.items() if o.type == "MESH"}
     trees = {k: tree_of([o]) for k, o in T.items()}
     built = {"walls": tree_of(bpy.data.collections["walls_stone"].objects), "roof and steps": tree_of([*bpy.data.collections["roofs"].objects, *bpy.data.collections["stairs"].objects]),
-             "doors": tree_of(list(doors.values())), "fittings": tree_of(bpy.data.collections["rooms"].objects), "platform": tree_of([bpy.data.objects["sleeping_platform"]]),
-             "shade": tree_of(bpy.data.collections["shade"].objects)}
+             "doors": tree_of(list(doors.values())), "fittings": tree_of(bpy.data.collections["rooms"].objects)}
+    if "platform" in home.c:
+        built["platform"] = tree_of([bpy.data.objects["sleeping_platform"]])
+    if bpy.data.collections["shade"].objects:
+        built["shade"] = tree_of(bpy.data.collections["shade"].objects)
     ground = tree_of([bpy.data.objects[n] for n in ("room_floors", "yard_earth")])
     yard = {o.name: tree_of([o]) for o in bpy.data.collections["yard"].objects if o.name != "yard_earth"}
     ok = lambda a, b: any((a.startswith(p) and b.startswith(q)) or (b.startswith(p) and a.startswith(q)) for p, q in c["touching"])
@@ -480,7 +512,7 @@ def report(params, segs, home, doors, facts):
     air, low = [], []
     hooks = {it["id"] for it in home.c["items"] if "hook" in it}
     for k, o in T.items():
-        if k in hooks or k.startswith("peg_") or k in {p["id"] for p in home.c["poles"]}:
+        if k in hooks or k.startswith("peg_") or k in {p["id"] for p in home.c.get("poles", [])}:
             continue
         V, _ = mesh_of(o)
         P = home._foremost(V, (0, 0, -1))
@@ -492,10 +524,15 @@ def report(params, segs, home, doors, facts):
                 continue
             air.append((k, round(g, 3)))
         sunk = next((it.get("sink", 0) for it in home.c["items"] if it["id"] == k), 0)
-        d = min((h[3] - up for p in P for t in (ground, built["platform"]) if (h := t.ray_cast(Vector(p) + Vector((0, 0, up)), DOWN, 1.0))[0] is not None), default=0)
+        d = min((h[3] - up for p in P for t in (ground, *([built["platform"]] if "platform" in built else [])) if (h := t.ray_cast(Vector(p) + Vector((0, 0, up)), DOWN, 1.0))[0] is not None), default=0)
         if d < -0.004 - sunk:
             low.append((k, round(d, 3)))
     say("standing", not air and not low, f"{len(T)} things; hanging in the air {air}; sunk {low}")
+    if "caught" in home.c:                       # set on the ground, yet resting on a stone of the wall
+        aloft = {it["id"] for it in home.c["items"] if {"hook", "rack", "over", "roller"} & set(it)}
+        high = [(k, round(z, 2)) for k, o in T.items() if k not in aloft and not k.startswith("peg_")
+                and (z := float(mesh_of(o)[0][:, 2].min())) > home.c["caught"]]
+        say("on the ground", not high, f"caught on a wall or on something else: {high}")
 
     # Clear ways through each room, past everything taller than a shin.
     y = params["checks"]["yard"]
@@ -507,16 +544,17 @@ def report(params, segs, home, doors, facts):
     say("ways", min(widths.values()) >= y["path_min"], ", ".join(f"{k} {v:.2f} m" for k, v in widths.items()))
 
     # Five people round the table.
-    s = c["sitters"]
-    low = _points([o for k, o in T.items() if k not in s["table"]], s["above"], 1.0)
-    dist = _nearest(low)
-    best = (0, None)
-    for a0 in np.arange(0, 360, 5):
-        A = np.radians(a0 + np.arange(s["people"]) * 360 / s["people"])
-        X, Y = s["at"][0] + s["radius"][0] * np.cos(A), s["at"][1] + s["radius"][1] * np.sin(A)
-        d = min(dist(X, Y).min(), checks.obstacle_distance(params, segs, X, Y).min())
-        best = max(best, (d, a0))
-    say("five at table", best[0] >= s["room"], f"each has {best[0]:.2f} m clear all round")
+    if "sitters" in c:
+        s = c["sitters"]
+        low = _points([o for k, o in T.items() if k not in s["table"]], s["above"], 1.0)
+        dist = _nearest(low)
+        best = (0, None)
+        for a0 in np.arange(0, 360, 5):
+            A = np.radians(a0 + np.arange(s["people"]) * 360 / s["people"])
+            X, Y = s["at"][0] + s["radius"][0] * np.cos(A), s["at"][1] + s["radius"][1] * np.sin(A)
+            d = min(dist(X, Y).min(), checks.obstacle_distance(params, segs, X, Y).min())
+            best = max(best, (d, a0))
+        say("five at table", best[0] >= s["room"], f"each has {best[0]:.2f} m clear all round")
 
     # Fire.
     for f in c["fires"]:
@@ -534,16 +572,17 @@ def report(params, segs, home, doors, facts):
                 if len(Q):
                     worst.append((float(np.linalg.norm(Q[:, :2] - f["at"], axis=1).min() - f["r"]), k))
         worst.sort()
-        say(f"away from the {f['id']}", worst[0][0] >= f["clear"], ", ".join(f"{k} {d:.2f} m" for d, k in worst[:3]))
+        say(f"away from the {f['id']}", not worst or worst[0][0] >= f["clear"], ", ".join(f"{k} {d:.2f} m" for d, k in worst[:3]))
 
     # The loose stones can be got at.
     heavy = []
-    for q in c["keep_light"]:
+    for q in c.get("keep_light", []):
         for k, o in T.items():
             V, _ = mesh_of(o)
             d = np.linalg.norm(V - np.array(q["at"]), axis=1).min()
             if d < q["r"] and not k.startswith(tuple(q["but"])):
                 heavy.append((q["id"], k, round(float(d), 2)))
-    say("loose stones", not heavy, f"free to open; in the way: {heavy}")
+    if "keep_light" in c:
+        say("loose stones", not heavy, f"free to open; in the way: {heavy}")
     print(f"[home] walking level: {', '.join(f'{k} {v * 100:.1f} cm' for k, v in home.levels.items())}")
     return say.done()

@@ -607,6 +607,8 @@ def _fan_beams(m, R, cfg, z, clip=None):
             p = a + u * t
             if R.edge_on_shared(p):
                 t -= sgn * cfg["beam_end_shared_inset"]
+            elif any(_dist(np.array([R.P[k], R.P[(k + 1) % len(R.P)]]), p[None])[0] < max(R.half) + 0.06 for k in R.spec.get("blind", ())):
+                t -= sgn * lr.uniform(*cfg["beam_blind"])            # a neighbour's wall stands against this one
             elif any(-0.2 < (p - f) @ d < L + 0.2 and abs((p - f) @ o) < 0.3 for f, d, o, L in cfg["_flights"]):
                 t -= sgn * lr.uniform(*cfg["beam_flush"])
             else:
@@ -1271,7 +1273,7 @@ def _roller(m, cfg, top_at, rng):
     # Lay it on its side along ax.
     rot = np.array([[ax[0], -ax[1], 0], [ax[1], ax[0], 0], [0, 0, 1]]) @ \
         np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]])
-    rgb = _shade(cfg["colors"]["basalt"], 0.15, rng)
+    rgb = _shade([q * rc.get("tone", 1.0) for q in cfg["colors"]["basalt"]], 0.15, rng)
     idx = {}
     for v in bm.verts:
         idx[v.index] = m.vert(rot @ np.array(v.co) + c, rgb)
@@ -1366,6 +1368,13 @@ def plan_roofs(params):
         cfg["_doors"].append((foot + d * n * tread / 2, n * tread))
         cfg["_flights"].append((foot, d, o, stairs.run(st)))
         cfg["_doors"].append(((g0 + g1) / 2, float(np.linalg.norm(g1 - g0))))
+    for ld in params.get("ladders", []):         # a way through the parapet beside each ladder's head
+        if "gap" in cfg.get("ladder", {}):
+            top, u = np.array(ld["top"], float), np.array([-ld["out"][1], ld["out"][0]])
+            w = cfg["ladder"]["gap"]
+            cfg["_parapet_gaps"].append((top - u * w / 2, top + u * w / 2))
+            cfg["_flights"].append((top - u * w / 2, u, np.array(ld["out"], float), w))
+            cfg["_doors"].append((top, w))
     # Every room's spouts, as plan points on the wall centreline.
     cfg["_spouts"] = {}
     for spec in cfg["rooms"]:
@@ -1463,7 +1472,7 @@ def build_roofs(params, collection, seed, access):
     out = {}
     for spec in cfg["rooms"]:
         R = roofs[spec["id"]]
-        m = build_roof(R, cfg, z, seed, spec, roller=cfg["roller"]["roof"] == spec["id"])
+        m = build_roof(R, cfg, z, seed, spec, roller=bool(cfg["roller"]) and cfg["roller"]["roof"] == spec["id"])
         out[f"roof_{R.id}"] = m.to_object(f"roof_{R.id}", collection)
         if R.hatch:
             hatch.build(R.hatch, cfg, access, seed)

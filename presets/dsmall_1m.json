@@ -1,0 +1,51 @@
+{
+  "_comment": "Type D-small, version 1 mirrored: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "dsmall_1",
+  "preset": {"title": "The widow's house, mirrored", "blend": "house_dsmall_1m", "seed": 71},
+  "_tweak_comment": "What this house has otherwise than the first one, written in the first house's own places (they are mirrored afterwards).",
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "patch": {"outline": [ [1.35, -0.1], [1.28, 0.24], [1.5, 0.5], [1.95, 0.44], [2.2, 0.62], [2.7, 0.7], [2.95, 0.52], [3.3, 0.56], [3.75, 0.3], [3.8, 0.1], [3.72, -0.1] ]},
+        "colors": {"mud": [0.305, 0.248, 0.174]}
+      },
+      "roofs": {
+        "remud": {
+          "patches": [
+            {"roof": "main", "at": [3.3, 6.3], "size": [0.8, 0.55], "angle_deg": -25, "raise": 0.012, "tone": 0.8},
+            {"roof": "main", "at": [2.0, 5.1], "size": [0.4, 0.35], "angle_deg": 40, "raise": 0.01, "tone": 1.3},
+            {"roof": "main", "at": [1.2, 6.6], "size": [0.35, 0.25], "angle_deg": 5, "raise": 0.01, "tone": 1.18}
+          ]
+        },
+        "colors": {"mud": [0.388, 0.316, 0.219], "parapet": [0.349, 0.285, 0.199]}
+      },
+      "materials": {
+        "recipes": {
+          "mud_joint": {
+            "base": {"colors": [ [0.256, 0.209, 0.145], [0.396, 0.324, 0.225] ]}
+          },
+          "mud_roof": {
+            "base": {"colors": [ [0.264, 0.214, 0.148], [0.395, 0.322, 0.223] ]}
+          }
+        }
+      },
+      "fittings": {"wood_color": [0.21, 0.165, 0.125]}
+    },
+    "things": {
+      "staff": {"at": [2.34, 4.5]},
+      "broom": {"at": [1.2, 4.6]},
+      "casserole": {"at": [4.1, 6.5]},
+      "firewood": {"at": [4.15, 6.08]},
+      "blanket_1": {"at": [1.04, 5.9], "turn": -12},
+      "sandals": {"at": [2.55, 4.98], "turn": 40},
+      "cloak": {"hook": "peg_row_4"},
+      "water_skin": {"hook": "peg_row_1"},
+      "stool": {"at": [3.0, 1.3], "turn": 65},
+      "wool_basket": {"at": [2.55, 1.2]},
+      "sitting_stone": {"at": [1.0, 2.2]},
+      "rubbing_stone": {"at": [1.0, 2.85], "turn": 60},
+      "bowl": {"at": [3.55, 6.75]},
+      "cup": {"at": [3.65, 6.98], "turn": 120}
+    }
+  }
+}

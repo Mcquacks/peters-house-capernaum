@@ -883,3 +883,139 @@ Pictures from the last round are in `renders/hanan/inspect_*.png`. The same outs
 - With that done, a player up to 62 cm wide gets through to the back of the hiding space. Seen from outside it is as well hidden as before: 0.1% of sight lines from the shed's front get through, none from the yard, 0.2% from the steps, 0.3% from the roof and 1% from inside the shed (8% from the worst spot there).
 - The doorways are 1.8 m high, as tall as the player, so the collision over them starts 14 cm higher.
 - Crouched, a player sticks out of the flax, which is 34 cm high. He has to lie down.
+
+## Village houses
+
+### Type D-small: five small houses, floor plans (stage 1)
+
+**D177. What these plans are.** The five plans are our own designs, built from the evidence below. None is a copy of an excavated house. The type itself (one family, about 7 x 8 m with its yard, one or two rooms at the back of a small yard, one storey) comes from the project's house list, and its size is an estimate.
+
+*Found or written down (what the plans rest on):*
+- *Room sizes.* Mishnah Bava Batra 6:4, written about AD 200, gives a small house as 6 x 8 cubits and a large one as 8 x 10. R. Akiva allows 4 x 6 for a newlywed son or a widowed daughter; R. Ishmael calls that size a cattle shed. The height is half of length plus width. [Text](https://www.jewishvirtuallibrary.org/tractate-bava-batra-chapter-6). It is a rule about contracts, about 170 years later than our date, not a measured house.
+- *Floor area.* A typical Galilean house held five to seven people in 15-20 m2, perhaps with an upper or side room; fieldstone, mud, wood for doors and roofs, earth floors; people slept on mats. [Fiensy and Strange, Galilee 1-2, conclusions](https://jamestabor.com/wp-content/uploads/2018/07/Fiensy-and-Strange-Galilee-Vols-1-2-Conclusions.pdf).
+- *A small house with its yard.* One in Nazareth had about 35 m2 of rooms (377 sq ft) and 51 m2 with the yard (546 sq ft). At the Sisters of Nazareth site a stairway led from the yard to a flat roof. Yard walls stood at least 2 m high. [Article](https://thewaterfieldsjournal.substack.com/p/nazareths-houses-village-layout-and), a secondary source.
+- *Capernaum.* Basalt fieldstone, one storey, no inner plaster in the walls sampled, a lockable wooden door from the street into the yard, mats or curtains in most inner doorways, windows high in the wall, crude stone steps to the roofs, ovens and hand mills in the yards, some animal pens. [Grey](https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village).
+
+*Guessed:*
+- A cubit of 0.46 m, so 6 x 8 is about 2.8 x 3.7 m, 8 x 10 about 3.7 x 4.6 m and 4 x 6 about 1.8 x 2.8 m.
+- Every outline, angle and position, who lives in which house, and the oven, mill, jars and mats (stand-ins for now).
+- *Room height 2.4 m.* The Mishnah's rule would give 3.2 m for a 6 x 8 room. We stay near Hanan's 2.5 m, because the Capernaum walls were weak and high walls would make the steps too long for these yards. Yard walls are 2.1 m.
+- *Windows.* One to three small high ones in each house. The Nazareth article notes that no window has been found in a first-century wall there, so even these are a guess for the poorest houses.
+- *Ladders.* The pages above speak of stone steps only. Ladders in houses 1 and 3 are our guess for people who had no room or money for steps.
+- *The reed lean-to, the straight joint, the fallen outhouse and the walled-up doorway* are our own ways to show use and age.
+
+**D178. The five houses.** Sizes are the widest outside measures; areas include walls and yard. Room sizes are the usual distance between facing walls, since no room is square.
+
+| | House | Over all | Rooms inside | Way to the roof |
+|---|---|---|---|---|
+| 1 | The widow's | 7.2 x 7.8 m, 47 m2 | 2.8 x 3.8 m | ladder |
+| 2 | The new couple's | 6.9 x 8.4 m, 50 m2 | old 2.8 x 3.8 m, new 1.9 x 2.8 m | 12 steps along the yard wall |
+| 3 | The laborer's | 6.4 x 8.4 m, 46 m2 | 2.5 x 5.7 m | ladder |
+| 4 | The corner house | 7.3 x 8.4 m, 45 m2 | 2.7 x 4.0 m, store 1.8 x 3.0 m | 12 steps in the angle |
+| 5 | The old house | 7.3 x 8.4 m, 52 m2 | 3.6 x 4.5 m | 12 steps along the room |
+
+- The new couple's second room only touches the old wall, so a straight joint shows. Its size is the one R. Akiva allows for a newlywed son.
+- The laborer's house has a wall of its own on the plot's edge, without openings, so it also stands without the neighbour. A neighbour must be placed against it.
+- The Nazareth article gives 2.5 m as the width beyond which a room needed a post. We use it as a reason for the old house's post, not as a rule: our beams already span more in Hanan's and Peter's houses.
+- Steps rise 24 cm each with 25 cm treads. In houses 2 and 4 the second roof is reached over the first.
+- All five differ from square by at least 1 degree at every corner.
+
+**D179. Checks.** Each plan is refused unless a player 0.6 m wide can walk from the street door to every spot of floor he fits on (narrowest way 0.73 m), every roof has a way up, and the house stays inside a plot of 7.5 x 8.5 m, so two fit side by side on a 15 x 17 m plot. Doorways are 1.8 m high, as tall as the player, so the collision above them must start higher, as at Hanan's (D176).
+
+**D180. Shared settings.** `presets/shared/village_base.json` holds what village houses have in common; a preset names it with `"base"` and holds only its own layout. `presets/sheets/dsmall.json` describes the three pictures. Peter's and Hanan's houses do not use these files, and their stage 1 is unchanged, object by object.
+
+**D181. Placing, turning and mirroring.** A house's origin is the south-west corner of its plot, at ground level, and the house lies entirely to the north and east of it.
+- *Turning* to any angle is safe in Unreal: doors, collision and all else turn with it.
+- *Mirroring* is to be done by the build script, not by a negative scale in Unreal. The script will mirror the plan (x becomes plot width minus x) before anything is built and export it as its own set of files. Stones and collision are then built the normal way round. A negative scale would also flip the collision shapes and turn a door's opening direction round.
+- *Doors:* a mirrored door gets its hinge on the other side, with its own pivot on that hinge line, and still opens into the yard. The opening angle in the manifest changes sign.
+- *Collision* is made anew from the mirrored walls, so it always fits them.
+- The mirrored build is a rule for the later stages. It has not been built yet.
+
+### Type D-small: walls and roofs (stages 2 and 3)
+
+**D182. One stonework, five hands.** All five use Hanan's rules for stone, mud and corners (D129-D134). Each house has a seed of its own and its own stone sizes, share of mud, mud colour, waver of the wall tops, bulges and mended places, in its own preset. `stone_walls.palette` picks the local stone: `basalt` (used here, as at Capernaum) or `limestone` for hill towns later. The limestone colours are a guess and have not been rendered yet. The seeds and all differences between the houses are our own choice.
+
+**D183. Traces of age and repair** (all our own design, no find behind any one of them):
+- *New couple:* the new room's two walls butt against the old wall with an open straight joint of 3.5 cm instead of bonding with it.
+- *Old house:* a walled-up doorway in the south wall. The old jambs and lintel still show; the filling is of smaller stones in paler mud. An opening gets this with `"blocked": true`.
+- *Old house:* the outhouse walls have slumped (`stone_walls.slumps`). Its south wall is 2.1 m high, not 1.9 m as first noted in the plan's file: the lintel of the pen's door needs it. No wall line has moved.
+
+**D184. Roofs.** Hanan's roof (D135-D141) with thinner beams (11-16 cm) and a lower parapet (about 48 cm; 42 cm and worn at the old house). A low earthen edge of this height is kept for the reason in Deuteronomy 22:8; its height is a guess. Each house has its own mud colour, patches, sag, spout and a roof roller held by a stone. In the laborer's house the beams stop inside the west wall, where the neighbour stands. The parapet's mud there bulges about 5 cm over the plot's edge, so leave a small gap to the neighbour.
+
+**D185. Ladders** (houses 1 and 3): two peeled poles with 11 rungs lashed on with cord, no nails, standing in the earth and leant until they touch the roof's edge (77 degrees). The parapet is open in front of them. That these houses had ladders is a guess (D177).
+
+**D186. Roof post, fallen roof, lean-to.**
+- *Post:* a forked trunk with a short cross-piece under the beams of the old house.
+- *Fallen roof:* two broken beams leaning on the walls, with reeds and clods of roof mud below them. The way in and the middle of the pen stay free.
+- *Widow's lean-to:* reeds on light poles over the oven corner, as in the approved plan. Reeds over an oven are a fire risk, so this is a guess that can be argued with. The oven is small, stands in the open side and the reeds are more than 2 m up.
+
+**D187. Checks.** As for Hanan's: no view through a wall, planned size of every door and window, no stone in a beam, nothing loose, beams bearing on both walls, steps of at most 27 cm, a way onto each roof at least 70 cm wide, ladders touching ground and roof. Peter's and Hanan's houses were built again before and after: every object is the same, point for point. Only the threshold slabs' points come out numbered in another order from one build to the next, as they always have (Blender's bevel does that); their shape is identical.
+
+### Type D-small: yards, colors and homes (stages 4 to 7)
+
+**D188. Repairs differ from house to house** (replaces the one round pale patch that D182 gave all five):
+
+| House | Repair |
+|---|---|
+| 1, widow | a low, wide patch at the foot of the street wall |
+| 2, new couple | larger, newer stones along the top of the street wall |
+| 3, laborer | one rebuilt side of the street door |
+| 4, corner house | a patch high up near the west corner |
+| 5, old house | mud smeared over the joints of the east wall |
+
+Settings: `stone_walls.relaid` and `stone_walls.smear`. All of this is our own design.
+
+**D189. Doors, mats and cloths.** One plank door on the street, with its own width of boards, wood color and battens in each house; the widow's has one newer board. Reed mats hang in the inner doorways, a cloth in the couple's new room. Four houses have one window cloth, the widow has none. The laborer's yard window was let into the wall later, like two of Hanan's (D166).
+
+**D190. An oven in every yard, a mill in three.** Poor homes often shared a neighbour's oven, so five ovens for five houses may be more than there were. They are kept because the approved plans show them. Houses 3 and 5 have no mill and use only the old rubbing stone. The goat pen has rails, bedding, a trough and a tether but no animal, because nothing alive is modelled.
+
+**D191. Poor homes.** Each home has the poor set of the project's list (one mat and blanket for each adult, one pot, one casserole, a bowl each, a cup for two people, one lamp) plus what tells its story:
+- *Widow:* one mat, one bowl, one cup, staff, stool, spindle, wool basket. The other side of the room is bare.
+- *New couple:* an old mat and a new one, one dyed cloth, a cradle in a nearly empty new room.
+- *Laborer, wife and two children:* mattock, carrying basket, gleaned barley (Leviticus 19:9-10; Ruth 2), three toys, goat pen.
+- *Corner house, spinners:* spindles, hanks of yarn, wool, clay loom weights, two jars in the store.
+- *Old couple in hard times:* two jars standing open and empty, half the food, a patched mat, a pale patch on the floor where something was sold.
+
+The families, the amounts and every position are guesses. Fourteen small models are new, with their sizes in [new_props.png](renders/dsmall/new_props.png); their shapes follow common ancient types, not one particular find. The cradle and the buzzing disc are the least certain. Kitchens, pegs, jars and beds stand in different places in each house.
+
+**D192. Roof rollers: about one house in three** (Matt's choice). Only the corner house and the old house have one, each with its own size, stone and resting place. Neighbours would share. Peter's and Hanan's keep theirs. The same goes for the types that follow.
+
+**D193. Things are set down on what is really there.** A thing against a wall is moved out until it reaches the floor. The old check missed things caught on a wall stone 36 to 52 cm up; a new one, "on the ground", catches that. A peg looks for a mud joint near its place.
+
+**D194. Every house is looked at from all sides before it counts as finished** (Matt's rule). `--look-round` takes about 200 pictures of any finished house: from eight directions at eye height and from above, along the foot of every wall, in the yard at two heights, in every corner of every room with the roof on, up at the beams, on roof and steps, and close to every joint, opening, repair and thing. Only contact sheets are kept, in `renders/<type>/look_*.jpg`. What it found is listed in D195.
+
+**D195. What the look-round found in the five small houses.** Fixed, then photographed again from the same places.
+- All five: a thin strip of yard earth or floor showed through the middle of the doorsteps (clearest in the new couple's house and the corner house). The ground is now pressed down 3 cm under each slab (`yard.steps`).
+- All five: the doorstep edge ended in a sharp cut step; it is now worn round.
+- All five: the firewood looked like straight pipes; it is now bent, broken branches.
+- Laborer's house: bare mud under the late yard window; it is now filled with small stones like the other late openings.
+- Corner house: the cord of the loom weights ended in the air between the holes; it now runs through all of them.
+- Nothing was found wrong with walls, corners, roofs, beams, steps or repairs. Places where the camera would have stood inside a wall or a thing are skipped and named in the log.
+- Old house (found later, on a second look at the pictures): one point of a corner stone was drawn out 42 cm into a needle beside the room door's beam. The step that dresses stones off door beams took a point diagonally off the beam's corner for one inside it. In the village houses only points truly inside the beam are moved now, and none farther than 15 cm (`stone_walls.lintel.dress_reach`); the check for stones in beams uses the same test.
+
+**D196. More difference between the five small houses.** All guesses of taste within what the evidence allows, set per house.
+- Corner stones (`stone_walls.quoins`): widow, small stones with much mud; new couple, squarer picked blocks; laborer, thick and thin by turns; corner house, low flat slabs; old house, rounded and shifted with the mud washed out.
+- Mud: pale straw, brown, grey-brown, reddish, pale grey. Kept close together: all are earths of one village.
+- Wood: weathered wood was almost the color of the ground. It is now darker and browner, a little different in every house. No material of the houses is see-through.
+- Door mats: each its own tone, wear and rolled height. The laborer's room door has an old wool cloth instead of a mat.
+- Changing the corner stones lays the walls again, so a hearth, two ovens, a blanket, a rubbing stone, a curtain rod and some pegs were moved by up to 12 cm. No wall moved.
+
+**D197. Mirrored houses are houses of their own.** A mirror has the plan of its original with left and right changed over, and nothing else in common: its own stones, roof, repairs, mud tone, wear and places for things (`mirror_of`, with its own differences under `tweak`). Things that are held or used by hand are turned, not reflected. Which side a door is hung on does change over.
+
+**D198. Three shapes of every small thing.** Pots, jars, baskets, mats and tools exist in up to three shapes for all ten houses (`home.shape_seeds`), so the export holds each once and still no two neighbours have the same set in the same spot.
+
+**D199. Which sides may touch a neighbour** (`plot_sides`). A side is free when it has no door, window or roof spout. Every export measures this again on the built house and stops if the preset says something else.
+
+| House | Street door looks | A neighbour may stand |
+|---|---|---|
+| 1, widow | south | east, west |
+| 2, new couple | south | nowhere |
+| 3, laborer | south | east, west |
+| 4, corner house | south-east | nowhere |
+| 5, old house | east | south |
+
+In a mirror east and west change over. The laborer's long closed wall is flat, stones and roof mud too, and lies on the edge of its plot, so a neighbour can stand right against it (`party_walls`). Shared walls between poor houses are common in the dug village; which of our houses share one is a guess.
+
+**D200. The old house's pen.** A fallen beam lay across the way in. Its foot was moved 30 cm in the mirrored house so that a player can get through; in the original there was room.
+
+**D201. How the village houses are exported.** All in one folder that works alone (`export/village`), with the few maps it shares with the other two exports copied in unchanged. Building and furniture are separate; the furniture of the five families is the default set. Ladders and steps: a script walks a player 1.80 m tall and 0.60 m wide from the street through every door, room and yard and up to the roof of every house. Two things are eased for the player and not seen: collision over doors starts 14 cm above the 1.80 m opening, and the roof's collision laps 12 cm over the top step, where a narrow slit was left.

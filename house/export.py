@@ -31,6 +31,7 @@ Sizes and choices come from params["export"].
 import json
 import math
 import os
+import re
 import shutil
 
 import bmesh
@@ -657,6 +658,24 @@ def _counts(me):
     return int(len(tot)), int(np.sum(tot - 2))
 
 
+# A folder in front of a texture's name, up to the export's own textures/.
+_FOLDER = re.compile(rb'(?:[A-Za-z]:|\.\.)[\\/][^\x00-\x1f"<>|]*?[\\/](?=(?:textures[\\/])?[\w-]+\.png|[\w-]+\.blend)')
+
+
+def strip_folders(path):
+    """Blender writes each texture's full path on this computer into the FBX,
+    and that of the saved scene it was exported from.
+    Put the same number of characters of "this folder" (.\\.\\) in its place, so
+    only textures\\<name> is left and nothing else in the file moves."""
+    def here(m):
+        n = len(m.group())
+        return b".\\" * (n // 2) if n % 2 == 0 else b".\\" * ((n - 3) // 2) + b".\\\\"
+    with open(path, "rb") as f:
+        data = f.read()
+    with open(path, "wb") as f:
+        f.write(_FOLDER.sub(here, data))
+
+
 def write_fbx(part, path, **how):
     """Write one part and its UCX shapes, moved to the origin so the pivot
     (the base centre) is the file's origin. Blender's own unit handling
@@ -675,6 +694,7 @@ def write_fbx(part, path, **how):
                              bake_space_transform=True, axis_forward="-Z", axis_up="Y",
                              mesh_smooth_type="FACE", use_mesh_modifiers=False, use_custom_props=True,
                              path_mode="RELATIVE", embed_textures=False, add_leaf_bones=False, bake_anim=False, **how)
+    strip_folders(path)
     for o, loc in zip(objs, keep):
         o.location = loc
         o.select_set(False)

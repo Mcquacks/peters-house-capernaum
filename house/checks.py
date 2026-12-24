@@ -22,7 +22,7 @@ def _solid_rects(walls):
     for w in walls:
         s = 0.0
         for op in w.openings:
-            if op.sill == 0 and op.height >= HEAD:
+            if op.sill == 0 and op.height >= min(HEAD, w.height):      # a gap as high as its wall is open to the sky
                 yield w, s, op.lo
                 s = op.hi
         yield w, s, w.length
@@ -46,6 +46,13 @@ def stair_poly(st):
 def stair_run(st):
     """Length of the flight; the top step may be deeper, as a landing."""
     return (st["risers"] - 1) * st["tread"] + st.get("landing", st["tread"])
+
+
+def ladder_poly(ld):
+    """The ground under a leaning ladder."""
+    f, t, o = (np.array(ld[k], float) for k in ("foot", "top", "out"))
+    s = np.array([-o[1], o[0]]) * ld["width"] / 2
+    return [t - s, t + s, f + s, f - s][::-1]
 
 
 def _poly_dist(X, Y, P):
@@ -88,6 +95,8 @@ def obstacle_distance(params, walls, X, Y, skip=()):
     D = wall_distance(walls, X, Y)
     for st in params["stairs"]:
         D = np.minimum(D, _poly_dist(X, Y, stair_poly(st)))
+    for ld in params.get("ladders", []):
+        D = np.minimum(D, _poly_dist(X, Y, ladder_poly(ld)))
     for m in params["marks"]:
         if not m.get("block") or m["id"] in skip:
             continue
@@ -303,6 +312,125 @@ def areas(params, walls, step=0.05):
     return float(total.sum() * step * step), rooms
 
 
+def extent(walls):
+    """Width and depth over all, wall faces included."""
+    (x0, y0), (x1, y1) = _corners(walls)
+    return x1 - x0, y1 - y0
+
+
+def _corners(walls):
+    P = np.array([w.point(s, k * w.thickness / 2) for w in walls
+                  for s, k in ((w.skew_a * w.thickness / 2, 1), (-w.skew_a * w.thickness / 2, -1),
+                               (w.length + w.skew_b * w.thickness / 2, 1), (w.length - w.skew_b * w.thickness / 2, -1))])
+    return P.min(0), P.max(0)
+
+
+def _in_room(outline, walls, X, Y):
+    inside = np.zeros(X.shape, bool)
+    for i in np.ndindex(X.shape):
+        inside[i] = _inside_poly(outline, (X[i], Y[i]))
+    return inside & (wall_distance([_closed(w) for w in walls], X, Y) > 0)
+
+
+def _closed(w):
+    """The wall without its openings."""
+    from dataclasses import replace
+    return replace(w, openings=[])
+
+
+def room_sizes(params, walls, step=0.03):
+    """{room: (shorter, longer) inside}: the usual distance between facing
+    walls, measured along and across the room's longest side."""
+    out = {}
+    for r in params["roofs"]["rooms"]:
+        P = np.array(r["outline"], float)
+        E = np.roll(P, -1, 0) - P
+        u = E[np.argmax(np.linalg.norm(E, axis=1))]
+        u /= np.linalg.norm(u)
+        half = np.linalg.norm(P - P.mean(0), axis=1).max()
+        a = np.arange(-half, half + step, step)
+        A, B = np.meshgrid(a, a, indexing="ij")
+        c = P.mean(0)
+        ins = _in_room(r["outline"], walls, c[0] + A * u[0] - B * u[1], c[1] + A * u[1] + B * u[0])
+        dims = [float(np.median(n[n > 0])) * step for n in (ins.sum(0), ins.sum(1))]
+        out[r["id"]] = tuple(sorted(dims))
+    return out
+
+
+def player_everywhere(params, walls):
+    """Floor a player of checks.player's width could stand on but can't walk
+    to from the street door: (square metres in all, largest pocket)."""
+    cfg = params["checks"]
+    gx, gy = _grid(params, cfg["grid"])
+    X, Y = np.meshgrid(gx, gy, indexing="ij")
+    free = obstacle_distance(params, walls, X, Y) >= cfg["player"]["width"] / 2
+    todo, seen = [], np.zeros(X.shape, bool)
+    sizes = []
+
+    def flood(i, j):
+        todo.append((i, j))
+        seen[i, j] = True
+        n = 0
+        while todo:
+            a, b = todo.pop()
+            n += 1
+            for c, d in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                if 0 <= c < len(gx) and 0 <= d < len(gy) and free[c, d] and not seen[c, d]:
+                    seen[c, d] = True
+                    todo.append((c, d))
+        return n * cfg["grid"] ** 2
+    flood(int(np.argmin(np.abs(gx - cfg["from"][0]))), int(np.argmin(np.abs(gy - cfg["from"][1]))))
+    inside = np.zeros(X.shape, bool)
+    for r in [*params["roofs"]["rooms"], *params["courtyards"]]:
+        for i in np.ndindex(X.shape):
+            inside[i] |= _inside_poly(r["outline"], (X[i], Y[i]))
+    for i, j in zip(*np.where(free & inside)):
+        if not seen[i, j]:
+            sizes.append(flood(i, j))
+    return sum(sizes), max(sizes, default=0.0)
+
+
+def roof_access(params, walls):
+    """{roof: how it is reached, or None}: by steps or a ladder that end at
+    its edge, or from a roof beside it that is."""
+    cfg = params["checks"]
+    rooms = {r["id"]: np.array(r["outline"], float) for r in params["roofs"]["rooms"]}
+    half = max(w.thickness for w in walls) / 2
+
+    def off(p, P):
+        return min(_seg_dist(np.array(p, float), a, b) for a, b in zip(P, np.roll(P, -1, 0)))
+    how = dict.fromkeys(rooms)
+    for st in params["stairs"]:
+        f, a, b, c = stair_poly(st)
+        d, land = np.array(st["dir"]), st.get("landing", st["tread"])
+        top = [a, b, a - d * land, b - d * land]
+        head_on = max(off(a, rooms[st["roof"]]), off(b, rooms[st["roof"]]))
+        beside = max(off(a, rooms[st["roof"]]), off(top[2], rooms[st["roof"]]))
+        if min(head_on, beside) <= half + cfg["roof_reach"]:
+            how[st["roof"]] = f"steps {st['id']}"
+    for ld in params.get("ladders", []):
+        if off(ld["top"], rooms[ld["roof"]]) <= half + cfg["roof_reach"]:
+            how[ld["roof"]] = f"ladder {ld['id']}"
+    for _ in rooms:
+        for k, P in rooms.items():
+            if how[k]:
+                continue
+            for o, Q in rooms.items():
+                if how[o] and o != k and _shared(P, Q) >= cfg["roof_joined"]:
+                    how[k] = f"over the {o} roof"
+    return how
+
+
+def _shared(P, Q, step=0.05):
+    """Length of the edge two outlines have in common."""
+    n = 0
+    for a, b in zip(P, np.roll(P, -1, 0)):
+        L = np.linalg.norm(b - a)
+        for s in np.arange(step / 2, L, step):
+            n += min(_seg_dist(a + (b - a) * s / L, c, d) for c, d in zip(Q, np.roll(Q, -1, 0))) < 0.05
+    return n * step
+
+
 def describe_angles(ang):
     out = []
     for key, text in (("corners", "corners off 90"), ("opposite", "facing walls off parallel")):
@@ -322,12 +450,36 @@ def report(params, walls):
     for mid, share in blocked_marks(params, walls).items():
         print(f"[check] {mid}: {share:.0%} of it is blocked")
         bad.append(mid)
-    print(f"[check] hiding space: {hidden_share(params, walls):.1%} of sight lines from the open front are stopped")
-    free, ok = roof_room(params)
-    print(f"[check] main roof inside the parapets, past the landing: {free:.1f} m2; mat fits: {ok}")
-    bad += [] if ok else ["roof mat"]
+    if "hiding" in cfg:
+        print(f"[check] hiding space: {hidden_share(params, walls):.1%} of sight lines from the open front are stopped")
+    if "roof_mat" in cfg:
+        free, ok = roof_room(params)
+        print(f"[check] main roof inside the parapets, past the landing: {free:.1f} m2; mat fits: {ok}")
+        bad += [] if ok else ["roof mat"]
+    if "player" in cfg:
+        lost, pocket = player_everywhere(params, walls)
+        print(f"[check] a player {cfg['player']['width']} m wide can't get to {lost:.2f} m2 of floor he would fit on")
+        bad += [] if pocket <= cfg["player"]["pocket_max"] else ["floor out of reach"]
+    if "roof_reach" in cfg:
+        for roof, how in roof_access(params, walls).items():
+            print(f"[check] roof {roof}: {how or 'NO WAY UP'}")
+            bad += [] if how else [f"no way onto the {roof} roof"]
+    if "plot" in params["preset"]:
+        W, D = params["preset"]["plot"]
+        lo, hi = _corners(walls)
+        ok = min(lo) >= -1e-6 and hi[0] <= W and hi[1] <= D
+        print(f"[check] stands from ({lo[0]:.2f}, {lo[1]:.2f}) to ({hi[0]:.2f}, {hi[1]:.2f}) on its {W} x {D} m plot; "
+              f"{areas(params, walls)[0]:.1f} m2; rooms inside " +
+              ", ".join(f"{k} {a:.2f} x {b:.2f} m" for k, (a, b) in room_sizes(params, walls).items()))
+        bad += [] if ok else ["runs off its plot"]
     from .roofs import heights
     for st in params["stairs"]:
+        F = np.array(stair_poly(st))
+        T = np.stack(np.meshgrid(np.linspace(0.02, 0.98, 60), np.linspace(0.05, 0.95, 12)), -1).reshape(-1, 2)
+        Q = F[0] + T[:, :1] * (F[1] - F[0]) + T[:, 1:] * (F[3] - F[0])
+        if (wall_distance([_closed(w) for w in walls], Q[:, 0], Q[:, 1]) <= 0).mean() > 0.04:      # a slanted wall may clip a corner
+            print(f"[check] steps {st['id']} run into a wall")
+            bad.append(f"steps {st['id']} in a wall")
         top = heights(params)["mud_top"]
         print(f"[check] steps {st['id']}: roof {top:.3f} m / {st['risers']} risers = {top / st['risers']:.3f} m; "
               f"run {stair_run(st):.2f} m; footprint {[np.round(p, 2).tolist() for p in stair_poly(st)]}")

@@ -94,6 +94,30 @@ class _Yard:
 
 # ------------------------------------------------------------ ground
 
+def _ring(y, sm, protos):
+    """Small stones ringed round the oven's foot, except at its mouth."""
+    o, rng = y.c["oven"], y.rng("ring")
+    at, mouth = np.array(y.marks["tabun"]["at"]), math.radians(o["mouth_deg"])
+    a = 0.0
+    while a < 2 * math.pi:
+        r = rng.uniform(*o["ring_stone"])
+        p = at + (o["radius"] + r * 0.75) * np.array([math.cos(a), math.sin(a)])
+        off = math.atan2(math.sin(a - mouth), math.cos(a - mouth))
+        if abs(off) > o["ring_open"] and courtyard._wall_clear(y.segs, p[None])[0] > r * 0.9:
+            M = _rotz(a + rng.uniform(-0.3, 0.3)) @ np.diag([1.7 * r, 2 * r, 2 * r * rng.uniform(0.7, 1.0)])
+            sm.add(protos[rng.randrange(len(protos))], M, np.array([*p, y.ground(p) + r * 0.45]), 1 + rng.uniform(-0.3, 0.3))
+        a += 1.75 * r / o["radius"]
+
+
+def _chocks(y, sm, protos, rng):
+    """Stones that steady the water jar."""
+    c, jar = y.c["water_jar"], np.array(y.marks["water_jar"]["at"])
+    for k in range(c["chocks"]):
+        t = math.radians(c["chock_from"]) + k * 2.1 + rng.uniform(-0.2, 0.2)
+        p = jar + 0.13 * np.array([math.cos(t), math.sin(t)])
+        sm.add(protos[k], _rotz(t) @ np.diag([0.07, 0.08, 0.06]), np.array([*p, y.ground(p) + 0.018]), 1.1)
+
+
 def _ground(y):
     """The earth over the yard and the shed, and cobbles where feet wear it."""
     c, rng = y.c, y.rng("earth")
@@ -120,24 +144,10 @@ def _ground(y):
     sm = _StoneMesh()
     n = courtyard._cobbles(sm, poly, "yard", dict(q, earth_patch=9.0, thin_courts=[], mask=mask, ground=y.ground),
                            y.segs, keep, rng, protos)
-    # Small stones ringed round the oven's foot, except at its mouth.
-    o, rng = c["oven"], y.rng("ring")
-    at, mouth = np.array(y.marks["tabun"]["at"]), math.radians(o["mouth_deg"])
-    a = 0.0
-    while a < 2 * math.pi:
-        r = rng.uniform(*o["ring_stone"])
-        p = at + (o["radius"] + r * 0.75) * np.array([math.cos(a), math.sin(a)])
-        off = math.atan2(math.sin(a - mouth), math.cos(a - mouth))
-        if abs(off) > o["ring_open"] and courtyard._wall_clear(y.segs, p[None])[0] > r * 0.9:
-            M = _rotz(a + rng.uniform(-0.3, 0.3)) @ np.diag([1.7 * r, 2 * r, 2 * r * rng.uniform(0.7, 1.0)])
-            sm.add(protos[rng.randrange(len(protos))], M, np.array([*p, y.ground(p) + r * 0.45]), 1 + rng.uniform(-0.3, 0.3))
-        a += 1.75 * r / o["radius"]
+    _ring(y, sm, protos)
     # Chocks that steady the water jar, and the soak-away's pebbles.
     rng = y.rng("pebbles")
-    for k in range(c["water_jar"]["chocks"]):
-        t = math.radians(c["water_jar"]["chock_from"]) + k * 2.1 + rng.uniform(-0.2, 0.2)
-        p = jar + 0.13 * np.array([math.cos(t), math.sin(t)])
-        sm.add(protos[k], _rotz(t) @ np.diag([0.07, 0.08, 0.06]), np.array([*p, y.ground(p) + 0.018]), 1.1)
+    _chocks(y, sm, protos, rng)
     for _ in range(w["drain_pebbles"]):
         rr, t, r = w["drain_radius"] * math.sqrt(rng.random()), rng.uniform(0, 2 * math.pi), rng.uniform(*w["pebble"])
         p = np.array(w["drain"]) + rr * np.array([math.cos(t), math.sin(t)])
@@ -269,7 +279,7 @@ def _brushwood(y):
     """A small stack of thin branches for the oven, against the wall."""
     c, rng = y.c["brushwood"], y.rng("brushwood")
     m = _Mesh()
-    m.mat = "bark"
+    m.mat = c.get("mat", "bark")
     a = math.radians(c["dir_deg"])
     u, v = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
     n, z, row = c["across"], 0.0, 0

@@ -7,6 +7,7 @@ need not be axis-aligned: the excavated block is skewed. Distances along a
 wall ("s") are measured from a, after a is pulled back by the end extension.
 """
 
+import copy
 import json
 import math
 import os
@@ -23,6 +24,7 @@ class Opening:
     height: float      # height of the gap
     label: str = ""
     late: bool = False # let into the wall after its stones were laid
+    blocked: bool = False  # an old doorway, walled up again: jambs and lintel show
 
     @property
     def lo(self):
@@ -47,6 +49,7 @@ class Wall:
     skew_a: float = 0.0     # slanted ends: metres further along the wall per metre
     skew_b: float = 0.0     # across it (0 = cut square)
     openings: list = field(default_factory=list)
+    blocked: list = field(default_factory=list)     # openings walled up again
 
     @property
     def ends(self):
@@ -104,15 +107,44 @@ def _merge(base, over):
     return out
 
 
+def tweaked(params, tweak):
+    """What a mirrored house has otherwise than the first, written in the
+    first house's own places: "set" is laid over its settings, "things" over
+    its household things by id (null leaves the thing out), "pegs" over its pegs."""
+    out = copy.deepcopy(_merge(params, tweak.get("set", {})))
+    todo, items = dict(tweak.get("things", {})), []
+    for it in out["home"]["items"]:
+        new = todo.pop(it["id"], {})
+        if new is not None:
+            items.append({**it, **new})
+    for g in out["home"]["pegs"]:
+        g.update(tweak.get("pegs", {}).get(g["id"], {}))
+    if todo:
+        raise ValueError(f"no such things to change: {sorted(todo)}")
+    out["home"]["items"] = items
+    return out
+
+
 def load_params(root, preset=DEFAULT_PRESET):
     """params.json holds the shared settings and Peter's layout; any other
-    preset is presets/<name>.json laid over it."""
+    preset is presets/<name>.json laid over it. A preset with a "base" is laid
+    over presets/shared/<base>.json first."""
     with open(os.path.join(root, "params.json"), encoding="utf-8") as f:
         params = json.load(f)
     if preset == DEFAULT_PRESET:
         return params
     with open(os.path.join(root, "presets", f"{preset}.json"), encoding="utf-8") as f:
         over = json.load(f)
+    if "mirror_of" in over:         # the same plan with left and right changed over
+        from .mirror import mirrored
+        first = tweaked(load_params(root, over["mirror_of"]), over.pop("tweak", {}))
+        return _merge(mirrored(first, {w.id: w.length for w in build_layout(copy.deepcopy(first))}), over)
+    if "base" in over:              # settings shared by several houses
+        with open(os.path.join(root, "presets", "shared", f"{over['base']}.json"), encoding="utf-8") as f:
+            over = _merge(json.load(f), over)
+    sw = over.get("stone_walls", {})
+    if "palette" in sw:             # the local stone: basalt by the lake, limestone in the hills
+        over = _merge(over, sw["palettes"][sw["palette"]])
     missing = [k for k in HOUSE_KEYS if k not in over] + \
         ([] if "rooms" in over.get("roofs", {}) else ["roofs.rooms"])
     if missing:
@@ -224,7 +256,7 @@ def attach(params, walls):
     side their point is on, at the wall's own angle. "gap" is the space left
     to the face and "turn" an extra turn in degrees."""
     by_id = {w.id: w for w in walls}
-    for it in [*params.get("marks", []), *params["stairs"]]:
+    for it in [*params.get("marks", []), *params["stairs"], *params.get("ladders", [])]:
         if "wall" not in it:
             continue
         w = by_id[it["wall"]]
@@ -238,6 +270,9 @@ def attach(params, walls):
             k = it["toward"]
             it["foot"], it["out"] = [c[0] + n[0] * off, c[1] + n[1] * off], list(n)
             it["dir"] = [w.u[0] * k, w.u[1] * k]
+        elif "lean" in it:              # a ladder: its foot stands "lean" away from the wall
+            it["top"], it["out"] = [c[0] + n[0] * off, c[1] + n[1] * off], list(n)
+            it["foot"] = [it["top"][0] + n[0] * it["lean"], it["top"][1] + n[1] * it["lean"]]
         else:
             off += it["size"][1] / 2
             it["at"] = [c[0] + n[0] * off, c[1] + n[1] * off]
@@ -271,11 +306,13 @@ def build_layout(params):
             raise ValueError(f"opening {op.id} runs past the end of {wall.id}")
         if op.sill + op.height > wall.height:
             raise ValueError(f"opening {op.id} is taller than {wall.id}")
-        wall.openings.append(op)
+        op.blocked = o.get("blocked", False)
+        (wall.blocked if op.blocked else wall.openings).append(op)
 
     for wall in walls:
         wall.openings.sort(key=lambda o: o.lo)
-        for p, q in zip(wall.openings, wall.openings[1:]):
+        every = sorted(wall.openings + wall.blocked, key=lambda o: o.lo)
+        for p, q in zip(every, every[1:]):
             if p.hi > q.lo:
                 raise ValueError(f"openings {p.id} and {q.id} overlap in {wall.id}")
     return walls

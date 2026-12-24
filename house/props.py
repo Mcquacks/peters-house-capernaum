@@ -33,8 +33,10 @@ def lathe(profile, segments, closed=False):
 
 
 def tube(path, radius, sides=6):
-    """A thin round tube along a polyline (handles, cords, threads)."""
+    """A thin round tube along a polyline (handles, cords, threads). radius:
+    one number, or one for each point."""
     path = [np.asarray(p, float) for p in path]
+    R = radius if isinstance(radius, (list, tuple, np.ndarray)) else [radius] * len(path)
     V, F = [], []
     for i, p in enumerate(path):
         d = path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]
@@ -43,7 +45,7 @@ def tube(path, radius, sides=6):
         a = np.cross(d, up)
         a /= np.linalg.norm(a)
         b = np.cross(d, a)
-        V += [p + radius * (a * math.cos(2 * math.pi * k / sides) + b * math.sin(2 * math.pi * k / sides))
+        V += [p + R[i] * (a * math.cos(2 * math.pi * k / sides) + b * math.sin(2 * math.pi * k / sides))
               for k in range(sides)]
     for i in range(len(path) - 1):
         for k in range(sides):
