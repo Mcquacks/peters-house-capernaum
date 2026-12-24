@@ -24,7 +24,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from house import walkthrough as walk  # noqa: E402
-from house import checks, courtyard, crooked, export, layout, marks, materials, objects, openings, render, roof_checks, roofs, setting, shade, stairs, stone_checks, walls  # noqa: E402
+from house import checks, courtyard, crooked, export, layout, marks, materials, objects, openings, render, roof_checks, roofs, setting, shade, stairs, stone_checks, walls, yard_checks  # noqa: E402
 
 MAX_STAGE = 9   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
@@ -173,12 +173,13 @@ def render_preset_stage1(params, scene, segs, out):
                        os.path.join(out, "stage1_side_by_side.png"), shadows=False, flat=True)
 
 
-def build_preset_stage2(params, scene, segs, rng, seed):
-    """A preset's stone walls: crooked, in its own style, with its repairs."""
+def build_preset_stage2(params, scene, segs, rng, seed, splay=False):
+    """A preset's stone walls: crooked, in its own style, with its repairs.
+    From stage 4 on, the window's sides are splayed."""
     sw = params["stone_walls"]
     plan = crooked.Plan(segs, params, seed)
     col = new_collection(scene, "walls_stone")
-    groups, count = walls.build_stone_walls(segs, params, col, rng, plan=plan)
+    groups, count = walls.build_stone_walls(segs, params, col, rng, splay=splay, plan=plan)
     if "prop" in sw:
         crooked.build_post(params, col, seed)
     low = bpy.data.collections["walls_lowpoly"]
@@ -239,12 +240,17 @@ def render_preset_stage3(params, scene, objs, out, seed):
     """From the south-east, then each camera in render.stage3.views. A view
     may cut a roof open ('cutaway'), add a lamp ('lamp') or show the
     neighbour's own stage 3 build ('neighbour')."""
-    cfg = params["render"]["stage3"]
+    render_preset_views(params, scene, 3, {"site", "walls_stone", "roofs", "stairs", "shade"}, objs, out, seed)
+
+
+def render_preset_views(params, scene, stage, house, objs, out, seed):
+    """The aerial view, if the stage has one, then every camera in its views."""
+    cfg = params["render"][f"stage{stage}"]
     render.setup_eevee_preview(scene, params["render"]["preview"])
-    house = {"site", "walls_stone", "roofs", "stairs", "shade"}
     show_only(scene, house)
-    f = cfg["aerial"]
-    render.render_view(scene, render.iso_camera(scene, f), f["resolution"], os.path.join(out, "stage3_aerial.png"), shadows=True)
+    if "aerial" in cfg:
+        f = cfg["aerial"]
+        render.render_view(scene, render.iso_camera(scene, f), f["resolution"], os.path.join(out, f"stage{stage}_aerial.png"), shadows=True)
     sun = bpy.data.objects["preview_sun"]
     usual = sun.rotation_euler.copy()
     for name, c in cfg["views"].items():
@@ -256,7 +262,8 @@ def render_preset_stage3(params, scene, objs, out, seed):
         if "lamp" in c:
             lamp = bpy.data.objects.new("view_lamp", bpy.data.lights.new("view_lamp", "AREA"))
             lamp.data.energy, lamp.data.size, lamp.location = c["lamp"]["power"], c["lamp"]["size"], c["lamp"]["at"]
-            lamp.rotation_euler = (math.pi, 0, 0)        # shining up at the ceiling
+            if not c["lamp"].get("down"):
+                lamp.rotation_euler = (math.pi, 0, 0)        # shining up at the ceiling
             scene.collection.objects.link(lamp)
             extra.append(lamp)
         if c.get("neighbour"):
@@ -271,12 +278,22 @@ def render_preset_stage3(params, scene, objs, out, seed):
         show_only(scene, house | {"neighbour"})
         sun.rotation_euler = [math.radians(a) for a in c["sun_rotation_deg"]] if "sun_rotation_deg" in c else usual
         render.render_view(scene, render.look_camera(scene, f"cam_{name}", c), c["resolution"],
-                           os.path.join(out, f"stage3_{name}.png"), shadows=True)
+                           os.path.join(out, f"stage{stage}_{name}.png"), shadows=True)
         for o in extra:
             bpy.data.objects.remove(o)
         for o in hidden:
             o.hide_render = False
     sun.rotation_euler = usual
+
+
+def build_preset_stage4(params, scene, segs, seed):
+    """A preset's thresholds, street door, door mats and shutter."""
+    col = new_collection(scene, "openings")
+    objs, counts = openings.build_openings(params, segs, col, random.Random(f"{seed}:openings"))
+    print(f"[stage4] {counts}; {sum(len(p.vertices) - 2 for o in objs.values() for p in o.data.polygons):,} triangles")
+    if yard_checks.openings_report(params, segs, objs, list(bpy.data.collections["walls_stone"].objects)):
+        print("[doors] CHECKS FAILED")
+    return objs
 
 
 def build_neighbour(params, scene, seed):
@@ -679,6 +696,9 @@ def run_walkthrough(params, scene, frames, check_path=False):
     print(f"[walk] rendered {n} frames")
 
 
+PRESET_SHOW = {"site", "walls_stone", "roofs", "stairs", "shade", "openings", "yard"}
+
+
 def build_preset(args, params):
     """Build a house from presets/. Its files get their own names, and it stops
     at the last stage its layout is ready for."""
@@ -691,9 +711,11 @@ def build_preset(args, params):
     build_preset_stage1(params, scene, segs)
     out = os.path.join(OUT, ps["renders"])
     if args.stage >= 2:
-        build_preset_stage2(params, scene, segs, random.Random(args.seed), args.seed)
+        build_preset_stage2(params, scene, segs, random.Random(args.seed), args.seed, splay=args.stage >= 4)
     if args.stage >= 3:
         roof_objs = build_preset_stage3(params, scene, segs, args.seed)
+    if args.stage >= 4:
+        doors = build_preset_stage4(params, scene, segs, args.seed)
     if args.stage == 1 and not args.no_render:
         render_preset_stage1(params, scene, segs, out)      # ends with the house in its place
     else:
@@ -701,8 +723,10 @@ def build_preset(args, params):
             render_preset_stage2(params, scene, out)
         elif not args.no_render and args.stage == 3:
             render_preset_stage3(params, scene, roof_objs, out, args.seed)
+        elif not args.no_render and args.stage >= 4:
+            render_preset_views(params, scene, args.stage, PRESET_SHOW, roof_objs, out, args.seed)
         place_in_world(scene, params)
-    show_only(scene, {"site", "walls_stone", "roofs", "stairs", "shade"} if args.stage >= 2 else {"site", "walls_lowpoly", "marks", "marks_iso"})
+    show_only(scene, PRESET_SHOW if args.stage >= 2 else {"site", "walls_lowpoly", "marks", "marks_iso"})
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, f"{ps['blend']}_stage{args.stage}.blend"))
 
 

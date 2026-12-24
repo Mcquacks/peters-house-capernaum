@@ -735,3 +735,13 @@ Asked for by the project assistant, as a fix to how these looked: mats and baske
 **D139. Who can see the hiding space from above.** From the steps and the roof, about 1% of sight lines to the crouched man get through, 4 to 5% from the worst spot. The jars and the ledge do most of the hiding, so the jars must stay in place; the shade only helps a little.
 
 **D140. Checks on the roofs.** Every stage 3 build of this house runs `house/roof_checks.py`: gaps between walls and roof, anything poking through the mud, beam ends, parapet height, the climb, loose step stones, spouts, flax mat and roller, headroom and sight lines. It says so if any fails (it does not stop the build). All pass. Two builds with the same seed are identical, the stage 2 walls have not changed, and Peter's house matches object for object at stages 3, 5 and 7.
+
+**D141. Hanan's street door.** Matt approved the roofs, steps and shade on 2026-12-24 and asked for the doors and the yard to follow without a stop. The fittings follow D47 to D51, plainer.
+- *Evidence:* Grey (above) describes one lockable street door with threshold and jambs, and inner rooms closed by a mat or curtain.
+- *Leaf:* rough boards on wooden pivots, one board a paler replacement (a guess), chinked like Peter's (D49). It is shown shut.
+- *For the game:* the leaf is its own object and its origin is the foot of its pivot. The bar is its own object with the same origin: it slides back 10 cm, out of its socket, before the door can turn. The mud packing round the frame and the threshold are separate too. The timber over the door stays part of the wall.
+- *Swing:* it opens a full 90 degrees into the yard and touches nothing. For that the leaf reaches only 0.8 cm behind its turning axis; Peter's, at 3 cm, was not tested for this.
+
+**D142. Door mats and thresholds.** Worn rush mats on rods, with wavy sides, dirt low down and ragged hems (a guess): the main room's is rolled partly up on two cords, the brothers' hangs down. Threshold tops are 4.7 to 4.9 cm above the ground, so nobody trips.
+
+**D143. The one window.** Splayed like Peter's (D51), with one plain board shutter, open against the slant. The shutter comes from Hanan's own spec; Matt wanted none on Peter's for now (D50). The splay only trims the stones beside the window; none was removed, and every other stone is as approved.

@@ -1,10 +1,10 @@
 {
-  "_comment": "Hanan's house, the player's family home (DECISIONS.md D117-D140). Only what differs from params.json is here: dicts are merged into it, lists and numbers replace. Sizes in metres in the house's own frame: origin at the outer south-west corner, x east, y north. 'preset' holds the build's own settings.",
+  "_comment": "Hanan's house, the player's family home (DECISIONS.md D117-D143). Only what differs from params.json is here: dicts are merged into it, lists and numbers replace. Sizes in metres in the house's own frame: origin at the outer south-west corner, x east, y north. 'preset' holds the build's own settings.",
   "preset": {
     "title": "Hanan's house",
     "blend": "house_hanan",
     "renders": "hanan",
-    "max_stage": 3,
+    "max_stage": 4,
     "_origin_comment": "World position of the local origin. The east wall's outer face then stands on the west edge of Peter's west lane.",
     "origin": [-15.5, 0.0],
     "neighbour": "peters_house",
@@ -83,10 +83,13 @@
   },
 
   "openings": [
-    { "id": "street_door",   "wall": "yard_south", "kind": "door", "at": [5.5, 0.315], "width": 1.0 },
-    { "id": "door_main",     "wall": "m_south",    "kind": "door", "at": [6.5, 7.15] },
-    { "id": "door_brothers", "wall": "b_west",     "kind": "door", "at": [7.796, 6.1] },
-    { "id": "win_main_west", "wall": "m_west",     "kind": "window", "at": [0.31, 8.95] }
+    { "id": "street_door",   "wall": "yard_south", "kind": "door", "at": [5.5, 0.315], "width": 1.0,
+      "fit": { "closure": "plank", "hinge": "lo", "open_deg": 0, "own_object": true, "threshold": 0.045 } },
+    { "id": "door_main",     "wall": "m_south",    "kind": "door", "at": [6.5, 7.15],
+      "fit": { "closure": "mat", "rolled": 0.45 } },
+    { "id": "door_brothers", "wall": "b_west",     "kind": "door", "at": [7.796, 6.1],
+      "fit": { "closure": "mat" } },
+    { "id": "win_main_west", "wall": "m_west",     "kind": "window", "at": [0.31, 8.95], "fit": { "shutter": "open" } }
   ],
 
   "labels": [
@@ -135,6 +138,22 @@
     "roller": { "roof": "main", "at": [6.35, 10.1], "angle_deg": 28.0, "length": 0.48, "diameter": 0.27, "sides": 30 },
     "hatch": null, "dug": null,
     "cutaway": { "roof": "main", "origin": [3.4, 8.9], "normal": [-1.0, 0.0] }
+  },
+
+  "_fittings_comment": "Stage 4 (DECISIONS D141-D143): what differs from Peter's doors and window. replaced_plank: which board of the street door is newer. mat.wear: how worn the rush mats are; heel: how far the leaf reaches behind its turning axis, small so it can swing wide; 'askew' = how much lower one end of a roll hangs.",
+  "fittings": {
+    "wood_color": [0.25, 0.18, 0.12],
+    "threshold": { "height": 0.05, "height_jitter": 0.004, "bevel": 0.022 },
+    "plank_door": {
+      "inset": 0.085, "heel": 0.008, "plank_width": [0.15, 0.27], "plank_gap": 0.007, "plank_jitter": 0.016, "variation": 0.22,
+      "batten_inset": 0.1, "replaced_plank": { "plank": 2, "color": [0.46, 0.35, 0.22] }
+    },
+    "door_chinking": { "leaf_gap": 0.006 },
+    "mat": {
+      "color": [0.44, 0.36, 0.22],
+      "wear": { "step": 0.05, "side": 0.012, "ragged": 0.05, "belly": 0.02, "dirt": 0.45, "askew": 0.035, "fringe": 60, "fringe_length": [0.015, 0.05] }
+    },
+    "curtain": { "side_gap": 0.02, "hem_clear": 0.03 }
   },
 
   "_shade_comment": "The shed's reed shade (D138). walls: which walls stand left, right and behind. front_clear: height under the cross pole. poles: same places as on the plan. reeds: 'layers' from the back (0) to the front (1); the second one thickens the shade over the jars and the hiding space. Lengths in m.",
@@ -224,10 +243,19 @@
     "to": { "main room door": [6.5, 7.15], "brothers' room door": [7.796, 6.1], "roof steps": [6.03, 6.5], "salting shed": [2.3, 2.75] },
     "hiding": { "body": [[0.85, 2.0], [0.87, 1.42], [0.0, 0.9]], "eyes": { "x": [0.7, 3.3], "y": 3.5, "z": [1.4, 1.75] }, "samples": 9 },
     "roof_mat": { "roof": "main", "size": [2.0, 1.2] },
-    "roof": { "rays": 60, "bearing": 0.2, "parapet_min": 0.45, "max_step": 0.25, "min_climb": 0.8, "min_gap": 0.8, "spout_clear": 0.6, "headroom": 1.8, "eye": 1.65, "sight_samples": 150, "seen_max": 0.05 }
+    "roof": { "rays": 60, "bearing": 0.2, "parapet_min": 0.45, "max_step": 0.25, "min_climb": 0.8, "min_gap": 0.8, "spout_clear": 0.6, "headroom": 1.8, "eye": 1.65, "sight_samples": 150, "seen_max": 0.05 },
+    "yard": { "swing_step": 3.0, "min_swing": 85.0, "threshold_max": 0.06 }
   },
 
   "render": {
+    "stage4": {
+      "views": {
+        "street": { "location": [3.75, -2.75, 1.65], "target": [5.45, 0.3, 1.15], "lens": 30.0, "resolution": [1600, 1200], "sun_rotation_deg": [50.0, 0.0, -35.0] },
+        "doors": { "location": [5.0, 3.2, 1.65], "target": [7.0, 6.9, 1.05], "lens": 24.0, "resolution": [1920, 1300], "sun_rotation_deg": [42.0, 0.0, -30.0] },
+        "door_inside": { "location": [6.3, 3.4, 1.65], "target": [5.45, 0.6, 1.0], "lens": 30.0, "resolution": [1600, 1200], "sun_rotation_deg": [38.0, 0.0, 165.0] },
+        "window": { "location": [2.5, 8.35, 1.6], "target": [0.3, 8.95, 1.95], "lens": 30.0, "resolution": [1600, 1200], "lamp": { "at": [2.6, 9.2, 0.4], "size": 1.5, "power": 45.0 } }
+      }
+    },
     "stage3": {
       "aerial": { "target": [5.6, 5.3, 0.8], "tilt_deg": 48.0, "heading_deg": 38.0, "distance": 70.0, "ortho_scale": 18.5, "resolution": [1920, 1500] },
       "views": {

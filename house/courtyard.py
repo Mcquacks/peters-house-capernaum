@@ -151,6 +151,8 @@ def _cobbles(sm, poly, court, cfg, walls, exclude, rng, protos):
             else:
                 ok &= ~_inside(ex[0], C) & (_dist(ex[0], C) > r * 0.5)
         ok &= _wave_v(patch, C) < cfg["earth_patch"]
+        if "mask" in cfg:                     # paved only here and there
+            ok &= cfg["mask"](C)
         if court in cfg["thin_courts"]:
             dw = _wall_clear(walls, C)
             ok &= dw < cfg["thin_reach"] * (1 + 0.5 * _wave_v(thin, C))
@@ -164,6 +166,8 @@ def _cobbles(sm, poly, court, cfg, walls, exclude, rng, protos):
     for x, y, rr in placed:
         h = rng.uniform(*cfg["height"])
         top = rng.uniform(*cfg["top"])
+        if "ground" in cfg:                   # over sloping earth
+            top += cfg["ground"]((x, y))
         M = _rotz(rng.uniform(0, 2 * math.pi)) @ np.diag(
             [2 * rr, 2 * rr * rng.uniform(0.7, 0.95), h]) @ R0
         sm.add(protos[rng.randrange(len(protos))], M, np.array([x, y, top - h / 2]),
@@ -363,11 +367,12 @@ def _tree(m, cfg, rng):
 
 # ------------------------------------------------------------ drying rack
 
-def _rack(m, cfg, rng, inst):
+def _rack(m, cfg, rng, inst, net_mesh=None):
     """A drying rack: crossed poles at each end carrying a ridge pole, a
     fishing net hung over one part to dry, split fish hung in pairs over
-    the rest."""
-    c = np.array([*cfg["at"], 0.0])
+    the rest. net_mesh: a mesh of its own for the net."""
+    frame, netm = m, net_mesh or m
+    c = np.array([*cfg["at"], cfg.get("z", 0.0)])
     a = math.radians(cfg["dir_deg"])
     u, v, Z = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0]), np.array([0, 0, 1.0])
     L, h, sp = cfg["length"], cfg["height"], cfg["spread"]
@@ -396,6 +401,7 @@ def _rack(m, cfg, rng, inst):
     S = np.linspace(s0, s1, ns + 1)
     T = np.linspace(-1, 1, nt + 1)
     tw = nc["color"]
+    m = netm
     m.mat = "twine"
     for t in T:
         _add(m, props.tube([P(s, t) for s in S], nc["twine"], 3), np.eye(3), 0, tw, smooth=False)
@@ -409,6 +415,7 @@ def _rack(m, cfg, rng, inst):
     for s in np.arange(s0 + 0.08, s1, nc["sinker_step"]):
         _prism(m, P(s, 1) - Z * 0.01, P(s, 1) - Z * 0.045, 0.016, 7, nc["sinker_color"], rng)
     # Fish in pairs, tied tail to tail over the pole.
+    m = frame
     fc = cfg["fish"]
     for s in np.arange(s1 + 0.15, L / 2 - 0.1, fc["step"]):
         for side in (-1, 1):
