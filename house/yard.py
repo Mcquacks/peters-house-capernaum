@@ -681,26 +681,6 @@ def _baskets(y, fish_mesh):
                 y.item(f"basket_fish_{i + 1}", parts, p + d[:2], Rm, z + d[2], fish_mesh)
 
 
-def crouched_figure(params, collection):
-    """A plain grey man crouching in the hiding space, for one check picture."""
-    c = params["yard"]["figure"]
-    m = _Mesh()
-    grey = tuple(c["color"])
-    at, a = np.array([*c["at"], 0.0]), _rotz(math.radians(c["turn"]))
-    for pts, r in c["limbs"]:
-        P = np.array(pts, float)
-        for side in ((1, -1) if P[:, 1].any() else (1,)):
-            Q = P * [1, side, 1]
-            t = np.linspace(0, 1, 4 * (len(Q) - 1) + 1) * (len(Q) - 1)
-            C = np.column_stack([np.interp(t, range(len(Q)), Q[:, k]) for k in range(3)])
-            R = np.interp(t, range(len(Q)), r)
-            d0, d1 = (C[0] - C[1]) / np.linalg.norm(C[0] - C[1]), (C[-1] - C[-2]) / np.linalg.norm(C[-1] - C[-2])
-            C = np.vstack([C[0] + d0 * R[0] * 0.9, C[0] + d0 * R[0] * 0.6, C, C[-1] + d1 * R[-1] * 0.6, C[-1] + d1 * R[-1] * 0.9])
-            R = np.concatenate([[R[0] * 0.35, R[0] * 0.8], R, [R[-1] * 0.8, R[-1] * 0.35]])
-            tube(m, C @ a.T + at, R, 14, grey)
-    return m.to_object("check_figure", collection)
-
-
 def build(params, segs, collection, seed):
     y = _Yard(params, segs, collection, seed)
     cobbles = _ground(y)

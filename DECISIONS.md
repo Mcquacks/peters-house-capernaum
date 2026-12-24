@@ -761,7 +761,7 @@ Asked for by the project assistant, as a fix to how these looked: mats and baske
 
 **D147. The shed.** Two chipped, plastered basins with a salt crust and salt left in one; six storage jars on the ledge, each a different shape, two with chipped rims; a basket of salt and one of fish. All of it is a guess apart from the basins' size (D117 on). Old sacking is pushed between the jars' bases and hangs over the ledge, because it closes the slits a searcher would look through.
 
-**D148. The hiding space.** It stays clear at 2.0 x 0.6 m. For a crouched man up to 0.9 m high, the share of sight lines that get through (all lines, then the worst single spot):
+**D148. The hiding space.** It stays clear at 2.0 x 0.6 m. For a crouched man up to 0.9 m high, the share of sight lines that get through (all lines, then the worst single spot). The check measures against an invisible box of that size, not a model:
 
 | Seen from | All | Worst spot |
 |---|---|---|

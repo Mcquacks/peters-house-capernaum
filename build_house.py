@@ -270,8 +270,6 @@ def render_preset_views(params, scene, stage, house, objs, out, seed):
             extra.append(lamp)
         if c.get("neighbour"):
             extra += build_neighbour(params, scene, seed)
-        if c.get("figure"):                             # the hidden man, for this picture only
-            extra.append(yard.crouched_figure(params, scene.collection))
         pulled = [o for o in scene.objects if "pull" in o and c.get("pull")]
         for o in pulled:                                # the loose stone, drawn out a little
             o.location += Vector(o["pull"]) * c["pull"]
