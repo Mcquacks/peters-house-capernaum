@@ -4,7 +4,9 @@ Not a roof: two forked poles carry a cross pole along the open front, thin
 rafters run from it back onto the wall, and a loose layer of reeds lies
 across them, held down by long canes and tied with cord. Gaps are left, so
 spots of light come through. It falls gently toward the front. Every size
-comes from params["shade"].
+comes from params["shade"]. "walls" names the walls to its left, right and
+back, as seen from the back; an open side is given as a "line" of two plan
+points instead, and a back wall that bends as a "path" of plan points.
 """
 
 import math
@@ -53,16 +55,24 @@ def build(params, segs, stones, collection, seed):
     mid = np.mean(params["sheds"][0], axis=0)
 
     def face(wid):
+        if isinstance(wid, dict):
+            p, q = (np.array(x, float) for x in wid["line"])
+            return p, (q - p) / np.linalg.norm(q - p)
         w = by[wid]
         side = 1 if (mid - np.array(w.a)) @ np.array(w.n) > 0 else -1
         return _line(w, side)
     W, E = face(c["walls"]["left"]), face(c["walls"]["right"])
-    back = by[c["walls"]["back"]]
+    path = np.array(c["walls"]["back"]["path"], float) if isinstance(c["walls"]["back"], dict) else None
+    back = by[c["walls"]["back"]] if path is None else None
     trees = [BVHTree.FromPolygons([v.co[:] for v in o.data.vertices], [p.vertices[:] for p in o.data.polygons]) for o in stones]
 
-    def ground_top(p, r):
-        """The highest stone under a rafter's end."""
+    def ground_top(p, r, u=None):
+        """The highest stone under a rafter's end (running along u)."""
         z = []
+        if u is not None:
+            q = [p + u * k + np.array([-u[1], u[0]]) * e for k in np.linspace(-c["bearing"] / 2, c["bearing"] / 2, 5) for e in (-r, 0, r)]
+            hits = [t.ray_cast(Vector((*x, 5.0)), Vector((0, 0, -1)))[0] for x in q for t in trees]
+            return max(h.z for h in hits if h is not None)
         for dx in (-r, 0, r):
             for dy in np.linspace(-c["bearing"] / 2, c["bearing"] / 2, 5):
                 for t in trees:
@@ -115,13 +125,23 @@ def build(params, segs, stones, collection, seed):
 
     # -------------------------------------------------------------- rafters
     q = c["rafters"]
-    bp, bu = np.array(back.a), np.array(back.u)
+    if path is None:
+        bp, bu = np.array(back.a), np.array(back.u)
+        lines = ((bp, bu, q["inset"]), (f0, fu, q["inset"]))
+    else:                                      # a bent wall: measured along its bend
+        unit = lambda v: v / np.linalg.norm(v)
+        path[0], path[-1] = (_cross(path[0], unit(path[1] - path[0]), *W), _cross(path[-1], unit(path[-1] - path[-2]), *E))
+        run = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))])
+        lines = ((f0, fu, q["inset"]),)
     n, rafters = q["count"], []
     for i in range(n):
         t = (i + (rng.uniform(-q["jitter"], q["jitter"]) if 0 < i < n - 1 else 0.0)) / (n - 1)
         r = rng.uniform(*q["radius"])
         ends = []
-        for p, u, inset in ((bp, bu, q["inset"]), (f0, fu, q["inset"])):
+        if path is not None:
+            d = q["inset"] + (run[-1] - 2 * q["inset"]) * t
+            ends.append(np.array([np.interp(d, run, path[:, k]) for k in (0, 1)]))
+        for p, u, inset in lines:
             a, b = _cross(p, u, *W), _cross(p, u, *E)
             e = (b - a) / np.linalg.norm(b - a)
             ends.append(a + e * inset + (b - a - 2 * e * inset) * t)
@@ -129,7 +149,7 @@ def build(params, segs, stones, collection, seed):
         a = ends[0] - u * c["bearing"] / 2
         L0 = np.linalg.norm(ends[1] - a)
         L = L0 + rng.uniform(*q["overhang"])
-        z0 = ground_top(ends[0], r) + r - q["bite"]
+        z0 = ground_top(ends[0], r, None if path is None else u) + r - q["bite"]
         z1 = cross_at(ends[1], u)[2] + rc + r - q["bite"] / 2
         s = np.unique(np.concatenate([np.linspace(0, L, 12), [c["bearing"], L0]]))
         v = np.clip((s - c["bearing"]) / (L0 - c["bearing"]), 0, None)
@@ -171,7 +191,7 @@ def build(params, segs, stones, collection, seed):
             R += [a, (a + b) / 2 - [0, 0, c_r["sag"]]]
         R = np.array(R + [Q[-1]]) + off
         skew = rng.uniform(-1, 1) * c_r["skew"]
-        R[:, 1] += np.linspace(-skew, skew, len(R))
+        R[:, 1 if path is None else 0] += np.linspace(-skew, skew, len(R))
         tube(m, R, r, c_r["sides"], _shade(col["reed"], c_r["variation"], rng))
     layers = 0
     for layer in c_r["layers"]:

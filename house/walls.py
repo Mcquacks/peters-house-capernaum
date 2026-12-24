@@ -395,6 +395,7 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
         junctions = plan.ends
         group_levels = {g: _global_levels(sw, max(w.height for w in walls), rng)
                         for g in dict.fromkeys(w.group for w in walls)}
+        plan.levels = group_levels
     else:
         junctions = find_junctions(walls, sw["junction_tolerance"])
         shared_levels = _global_levels(sw, max(w.height for w in walls), rng)
@@ -763,7 +764,13 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
                 # than its course, and the stones above sit on it.
                 if op.sill > 0.05 and -1e-4 < op.sill - z1 < sw["min_course"]:
                     lo, hi = max(op.lo - se, s_lo), min(op.hi + se, s_hi)
-                    place(lo, hi, z0, max(z1, op.sill), 0, pebble=False, dressed_block=True)
+                    if op.beam:                 # a wide one stands on several
+                        n_ = math.ceil((hi - lo) / 0.75)
+                        for i_ in range(n_):
+                            place(lo + (hi - lo) * i_ / n_ + 0.006, lo + (hi - lo) * (i_ + 1) / n_ - 0.006, z0, max(z1, op.sill), 0,
+                                  pebble=False, dressed_block=True)
+                    else:
+                        place(lo, hi, z0, max(z1, op.sill), 0, pebble=False, dressed_block=True)
                     if op.sill > z1 + 1e-4:
                         wall_beams.append((lo, hi, z1, op.sill))
                     cuts.append((lo, hi, "plain"))
@@ -776,7 +783,7 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
                     bl, br = rng.uniform(*lint["bearing"]), rng.uniform(*lint["bearing"])
                     m0, m1 = (plan.beam_margin(w, 0), plan.beam_margin(w, 1)) if plan else (0.0, 0.0)
                     lo, hi = max(op.lo - bl, s_lo + m0), min(op.hi + br, s_hi - m1)
-                    if op.sill > 0.05:
+                    if op.sill > 0.05 and not op.beam:
                         # Seated a touch low so its eased edges still cover
                         # the head of the opening.
                         place(lo, hi, z0 - lint["slab_seat"], z1, 0, pebble=False,
@@ -1083,7 +1090,7 @@ def window_splays(walls, params):
     out = {}
     for w in walls:
         for op in w.openings:
-            if op.kind == "window":
+            if op.kind == "window" and not op.beam:
                 sign = opening_sides(params, w, op)[2]
                 if sign:
                     out[op.id] = (w, op, sign)

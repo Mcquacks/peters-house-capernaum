@@ -16,6 +16,7 @@ ahead of it is left open, so the climber walks on without turning
 (roofs.plan_roofs). A stair with a "landing" has a deeper top step instead:
 the climber turns there and steps over the wall it runs along, so the
 parapet is open on that side, and the flight's far end is a stone face too.
+"both_faces" is for a flight beside a wall lower than itself.
 """
 
 import math
@@ -372,6 +373,9 @@ def build_stairs(params, collection, rng):
                  [(lw / 2, (z0 + z1) / 2, lw / 2, (z1 - z0) / 2) for z0, z1, _, lw in stack],
                  lambda z0, z1: (reach(3, z0, z1), W))
 
+        if st.get("both_faces"):        # the wall beside it is low: stones on that side too
+            face(lambda s, w, z: pt(s, W - w, z), np.column_stack([-d3, -o3, up]), W, L, n, tread, body_top, [], lambda z0, z1: (0.0, L))
+
         # ------------------------------------------------------- mud core
         # One slab per step, from just behind the front of its tread
         # (riser_inset, so the stones' fronts make the riser) to the top of
@@ -381,6 +385,7 @@ def build_stairs(params, collection, rng):
         # pebbles sit in mud and none hangs in an open joint.
         core = roofs._Mesh()
         i = cfg["core_inset"]
+        w0 = i if st.get("both_faces") else 0.0
         bed = cfg["core_bed"]
         rgb = sw["colors"]["mud"]
         tops = [max((j + 1) * rise - cfg["joint_mud"], bed_top[j] + bed) for j in range(n)]
@@ -391,7 +396,7 @@ def build_stairs(params, collection, rng):
                 continue
             ring = []
             for zz in (z0, z1):
-                for ss, ww in ((a0, 0.0), (a1, 0.0), (a1, W - i), (a0, W - i)):
+                for ss, ww in ((a0, w0), (a1, w0), (a1, W - i), (a0, W - i)):
                     ring.append(core.vert(tuple(pt(ss, ww, zz)), rgb))
             b, t = ring[:4], ring[4:]
             core.face(b[::-1])

@@ -1,896 +1,185 @@
 {
- "_comment": "Type D, version 1: the farmer. Three rooms in a row that bends outward like a bow, a big yard, a walled fold in the street corner and a reed-roofed animal shed over it.",
- "base": "village_base",
- "preset": {
-  "title": "The farmer",
-  "blend": "house_d_1",
-  "renders": "type_d",
-  "plot": [
-   15.0,
-   17.0
+  "_comment": "Type D, version 1: the farmer. Three rooms in a row that bends outward like a bow, a big yard, a walled fold in the street corner and a reed-roofed animal shed over it.",
+  "base": "village_base",
+  "preset": {"title": "The farmer", "blend": "house_d_1", "renders": "type_d", "plot": [15.0, 17.0], "seed": 101},
+  "plot_sides": {"street_door": "south", "may_touch": ["east", "west"]},
+  "ground": {"x": [-4.0, 19.0], "y": [-4.0, 21.0]},
+  "walls": [
+    {"id": "r_n1", "group": "rooms", "kind": "room", "a": [0.5, 14.9], "b": [4.75, 16.15]},
+    {"id": "r_n2", "group": "rooms", "kind": "room", "a": [4.75, 16.15], "b": [9.35, 16.5]},
+    {"id": "r_n3", "group": "rooms", "kind": "room", "a": [9.35, 16.5], "b": [14.0, 15.5]},
+    {"id": "r_w", "group": "rooms", "kind": "room", "a": [0.5, 14.9], "b": [1.25, 11.2]},
+    {"id": "r_p1", "group": "rooms", "kind": "room", "a": [4.75, 16.15], "b": [5.25, 12.35]},
+    {"id": "r_p2", "group": "rooms", "kind": "room", "a": [9.35, 16.5], "b": [9.45, 12.7]},
+    {"id": "r_e", "group": "rooms", "kind": "room", "a": [14.0, 15.5], "b": [13.35, 11.75]},
+    {"id": "r_s1", "group": "rooms", "kind": "room", "a": [1.25, 11.2], "b": [5.25, 12.35]},
+    {"id": "r_s2", "group": "rooms", "kind": "room", "a": [5.25, 12.35], "b": [9.45, 12.7]},
+    {"id": "r_s3", "group": "rooms", "kind": "room", "a": [9.45, 12.7], "b": [13.35, 11.75]},
+    {"id": "y_w1", "group": "yard_walls", "kind": "court", "a": [1.25, 11.2], "b": [0.45, 6.2], "thickness": 0.45},
+    {"id": "y_w2", "group": "yard_walls", "kind": "court", "a": [0.45, 6.2], "b": [1.3, 0.85], "thickness": 0.45},
+    {"id": "y_s", "group": "yard_walls", "kind": "court", "a": [1.3, 0.85], "b": [13.55, 0.75], "thickness": 0.45},
+    {"id": "y_e2", "group": "yard_walls", "kind": "court", "a": [13.55, 0.75], "b": [14.45, 6.5], "thickness": 0.45},
+    {"id": "y_e1", "group": "yard_walls", "kind": "court", "a": [14.45, 6.5], "b": [13.35, 11.75], "thickness": 0.45},
+    {"id": "fold_w", "group": "fold_walls", "kind": "court", "a": [8.65, 0.79], "b": [8.95, 4.75], "thickness": 0.45, "height": 1.3},
+    {"id": "fold_n", "group": "fold_walls", "kind": "court", "a": [8.95, 4.75], "b": [14.288, 5.465], "thickness": 0.45, "height": 1.3}
   ],
-  "max_stage": 1,
-  "seed": 101
- },
- "plot_sides": {
-  "street_door": "south",
-  "may_touch": [
-   "east",
-   "west"
-  ]
- },
- "ground": {
-  "x": [
-   -4.0,
-   19.0
+  "stone_walls": {
+    "_comment": "Fields stones cleared from his own land: rounded, of every size, in thick yellowish mud; the foot of the street wall mended.",
+    "quoins": {"height": [0.17, 0.36], "long": [0.42, 0.6], "knock": [0.05, 0.38], "round": 5.0, "turn_deg": 4.0, "gap": [0.006, 0.02]},
+    "stone_length": [0.14, 0.56],
+    "course_height": [0.17, 0.36],
+    "joint_gap": [0.012, 0.028],
+    "roll_deg": 9.0,
+    "skip_chance": 0.27,
+    "cut_shape": {"kinds": {"rect": 1, "trapezoid": 3, "polygon": 6}},
+    "colors": {"mud": [0.37, 0.283, 0.17], "basalt_variation": 0.55},
+    "waver": {"top": 0.07, "course": 0.04},
+    "styles": {"yard_walls": {"waver": {"top": 0.13}}, "fold_walls": {"waver": {"top": 0.12, "course": 0.05}, "skip_chance": 0.34, "joint_gap": [0.014, 0.034]}},
+    "bulge_out": {"wall": "y_s", "at": [10.2, 1.0], "reach": [1.5, 0.95], "depth": -0.1, "fullness": 1.5, "low_poly_step": 0.25},
+    "patch": {
+      "wall": "y_s",
+      "side": -1,
+      "tone": 1.3,
+      "mud": [0.44, 0.35, 0.23],
+      "mud_inset": 0.045,
+      "outline": [[1.0, -0.1], [0.95, 0.35], [1.25, 0.62], [1.7, 0.55], [2.05, 0.8], [2.5, 0.72], [2.9, 0.46], [3.15, 0.2], [3.1, -0.1]],
+      "fill": {"max_size": [0.2, 0.14], "sizes": [[0.08, 0.055], [0.065, 0.05], [0.05, 0.04], [0.04, 0.034]], "small_chance": 0.6, "roll_deg": 14.0}
+    }
+  },
+  "openings": [
+    {"id": "street_door", "wall": "y_s", "kind": "door", "at": [5.465, 0.816], "width": 1.1, "fit": {"closure": "plank", "hinge": "lo", "open_deg": 0, "own_object": true, "threshold": 0.045}},
+    {"id": "door_store", "wall": "r_s1", "kind": "door", "at": [3.73, 11.913], "fit": {"closure": "mat"}},
+    {"id": "door_main", "wall": "r_s2", "kind": "door", "at": [7.35, 12.525], "fit": {"closure": "curtain", "color": 1, "drawn": 0.5}},
+    {"id": "door_east", "wall": "r_s3", "kind": "door", "at": [10.854, 12.358], "fit": {"closure": "mat", "rolled": 0.55}},
+    {"id": "gate_fold", "wall": "fold_w", "kind": "door", "at": [8.836, 3.245], "width": 0.95, "height": 1.3, "fit": {"closure": "hurdle", "face": 1, "hinge": "hi", "open_deg": 92}},
+    {"id": "win_store", "wall": "r_n1", "kind": "window", "at": [3.135, 15.675]},
+    {"id": "win_main", "wall": "r_n2", "kind": "window", "at": [6.59, 16.29]},
+    {"id": "win_east", "wall": "r_n3", "kind": "window", "at": [12.605, 15.8]}
   ],
-  "y": [
-   -4.0,
-   21.0
-  ]
- },
- "walls": [
-  {
-   "id": "r_n1",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    0.5,
-    14.9
-   ],
-   "b": [
-    4.75,
-    16.15
-   ]
-  },
-  {
-   "id": "r_n2",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    4.75,
-    16.15
-   ],
-   "b": [
-    9.35,
-    16.5
-   ]
-  },
-  {
-   "id": "r_n3",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    9.35,
-    16.5
-   ],
-   "b": [
-    14.0,
-    15.5
-   ]
-  },
-  {
-   "id": "r_w",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    0.5,
-    14.9
-   ],
-   "b": [
-    1.25,
-    11.2
-   ]
-  },
-  {
-   "id": "r_p1",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    4.75,
-    16.15
-   ],
-   "b": [
-    5.25,
-    12.35
-   ]
-  },
-  {
-   "id": "r_p2",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    9.35,
-    16.5
-   ],
-   "b": [
-    9.45,
-    12.7
-   ]
-  },
-  {
-   "id": "r_e",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    14.0,
-    15.5
-   ],
-   "b": [
-    13.35,
-    11.75
-   ]
-  },
-  {
-   "id": "r_s1",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    1.25,
-    11.2
-   ],
-   "b": [
-    5.25,
-    12.35
-   ]
-  },
-  {
-   "id": "r_s2",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    5.25,
-    12.35
-   ],
-   "b": [
-    9.45,
-    12.7
-   ]
-  },
-  {
-   "id": "r_s3",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    9.45,
-    12.7
-   ],
-   "b": [
-    13.35,
-    11.75
-   ]
-  },
-  {
-   "id": "y_w1",
-   "group": "yard_walls",
-   "kind": "court",
-   "a": [
-    1.25,
-    11.2
-   ],
-   "b": [
-    0.45,
-    6.2
-   ],
-   "thickness": 0.45
-  },
-  {
-   "id": "y_w2",
-   "group": "yard_walls",
-   "kind": "court",
-   "a": [
-    0.45,
-    6.2
-   ],
-   "b": [
-    1.3,
-    0.85
-   ],
-   "thickness": 0.45
-  },
-  {
-   "id": "y_s",
-   "group": "yard_walls",
-   "kind": "court",
-   "a": [
-    1.3,
-    0.85
-   ],
-   "b": [
-    13.55,
-    0.75
-   ],
-   "thickness": 0.45
-  },
-  {
-   "id": "y_e2",
-   "group": "yard_walls",
-   "kind": "court",
-   "a": [
-    13.55,
-    0.75
-   ],
-   "b": [
-    14.45,
-    6.5
-   ],
-   "thickness": 0.45
-  },
-  {
-   "id": "y_e1",
-   "group": "yard_walls",
-   "kind": "court",
-   "a": [
-    14.45,
-    6.5
-   ],
-   "b": [
-    13.35,
-    11.75
-   ],
-   "thickness": 0.45
-  },
-  {
-   "id": "fold_w",
-   "group": "fold_walls",
-   "kind": "court",
-   "a": [
-    8.65,
-    0.79
-   ],
-   "b": [
-    8.95,
-    4.75
-   ],
-   "thickness": 0.45,
-   "height": 1.3
-  },
-  {
-   "id": "fold_n",
-   "group": "fold_walls",
-   "kind": "court",
-   "a": [
-    8.95,
-    4.75
-   ],
-   "b": [
-    14.288,
-    5.465
-   ],
-   "thickness": 0.45,
-   "height": 1.3
-  }
- ],
- "openings": [
-  {
-   "id": "street_door",
-   "wall": "y_s",
-   "kind": "door",
-   "at": [
-    5.465,
-    0.816
-   ],
-   "width": 1.1
-  },
-  {
-   "id": "door_store",
-   "wall": "r_s1",
-   "kind": "door",
-   "at": [
-    3.73,
-    11.913
-   ]
-  },
-  {
-   "id": "door_main",
-   "wall": "r_s2",
-   "kind": "door",
-   "at": [
-    7.35,
-    12.525
-   ]
-  },
-  {
-   "id": "door_east",
-   "wall": "r_s3",
-   "kind": "door",
-   "at": [
-    10.854,
-    12.358
-   ]
-  },
-  {
-   "id": "gate_fold",
-   "wall": "fold_w",
-   "kind": "door",
-   "at": [
-    8.836,
-    3.245
-   ],
-   "width": 0.95,
-   "height": 1.3
-  },
-  {
-   "id": "win_store",
-   "wall": "r_n1",
-   "kind": "window",
-   "at": [
-    3.135,
-    15.675
-   ]
-  },
-  {
-   "id": "win_main",
-   "wall": "r_n2",
-   "kind": "window",
-   "at": [
-    6.59,
-    16.29
-   ]
-  },
-  {
-   "id": "win_east",
-   "wall": "r_n3",
-   "kind": "window",
-   "at": [
-    12.605,
-    15.8
-   ]
-  }
- ],
- "labels": [
-  {
-   "text": "STORE\n{store}",
-   "at": [
-    3.0,
-    13.75
-   ]
-  },
-  {
-   "text": "ROOM\n{main}",
-   "at": [
-    7.2,
-    14.35
-   ]
-  },
-  {
-   "text": "ROOM\n{east}",
-   "at": [
-    11.55,
-    13.55
-   ]
-  },
-  {
-   "text": "street door",
-   "at": [
-    5.465,
-    -0.05
-   ]
-  },
-  {
-   "text": "ANIMAL SHED\n(reed roof)",
-   "at": [
-    12.35,
-    7.75
-   ],
-   "size": 0.36
-  },
-  {
-   "text": "fold gate",
-   "at": [
-    7.75,
-    2.9
-   ],
-   "size": 0.34
-  },
-  {
-   "text": "a neighbor may stand here",
-   "at": [
-    15.3,
-    7.6
-   ],
-   "size": 0.4,
-   "rot": 90
-  },
-  {
-   "text": "a neighbor may stand here",
-   "at": [
-    -0.45,
-    7.6
-   ],
-   "size": 0.4,
-   "rot": 90
-  }
- ],
- "courtyards": [
-  {
-   "id": "yard",
-   "label": "YARD",
-   "label_at": [
-    5.4,
-    8.6
-   ],
-   "outline": [
-    [
-     1.25,
-     11.2
-    ],
-    [
-     0.45,
-     6.2
-    ],
-    [
-     1.3,
-     0.85
-    ],
-    [
-     8.65,
-     0.79
-    ],
-    [
-     8.95,
-     4.75
-    ],
-    [
-     14.288,
-     5.465
-    ],
-    [
-     14.45,
-     6.5
-    ],
-    [
-     13.35,
-     11.75
-    ],
-    [
-     9.45,
-     12.7
-    ],
-    [
-     5.25,
-     12.35
-    ]
-   ]
-  },
-  {
-   "id": "fold",
-   "label": "FOLD",
-   "label_at": [
-    11.4,
-    2.7
-   ],
-   "outline": [
-    [
-     8.65,
-     0.79
-    ],
-    [
-     13.55,
-     0.75
-    ],
-    [
-     14.288,
-     5.465
-    ],
-    [
-     8.95,
-     4.75
-    ]
-   ]
-  }
- ],
- "sheds": [
-  [
-   [
-    10.872,
-    5.007
-   ],
-   [
-    14.288,
-    5.465
-   ],
-   [
-    14.45,
-    6.5
-   ],
-   [
-    14.25,
-    8.0
-   ],
-   [
-    10.9,
-    8.75
-   ]
-  ]
- ],
- "stairs": [
-  {
-   "id": "steps",
-   "label": "12 steps",
-   "label_at": [
-    3.05,
-    9.7
-   ],
-   "roof": "store",
-   "wall": "y_w1",
-   "at": [
-    1.094,
-    8.329
-   ],
-   "toward": -1,
-   "width": 0.8,
-   "risers": 12,
-   "tread": 0.25,
-   "parapet_gap": [
-    0.06,
-    0.06
-   ]
-  }
- ],
- "roofs": {
-  "rooms": [
-   {
-    "id": "store",
-    "label": "Store",
-    "outline": [
-     [
-      0.5,
-      14.9
-     ],
-     [
-      1.25,
-      11.2
-     ],
-     [
-      5.25,
-      12.35
-     ],
-     [
-      4.75,
-      16.15
-     ]
-    ]
-   },
-   {
-    "id": "main",
-    "label": "Room",
-    "outline": [
-     [
-      4.75,
-      16.15
-     ],
-     [
-      5.25,
-      12.35
-     ],
-     [
-      9.45,
-      12.7
-     ],
-     [
-      9.35,
-      16.5
-     ]
-    ]
-   },
-   {
-    "id": "east",
-    "label": "East room",
-    "outline": [
-     [
-      9.35,
-      16.5
-     ],
-     [
-      9.45,
-      12.7
-     ],
-     [
-      13.35,
-      11.75
-     ],
-     [
-      14.0,
-      15.5
-     ]
-    ]
-   }
-  ]
- },
- "marks": [
-  {
-   "id": "mat_1",
-   "shape": "rect",
-   "at": [
-    6.6,
-    15.4
-   ],
-   "size": [
-    1.75,
-    0.65
-   ],
-   "rot": 4,
-   "h": 0.05,
-   "color": "mat",
-   "label": "mats",
-   "label_at": [
-    6.6,
-    15.4
-   ]
-  },
-  {
-   "id": "mat_2",
-   "shape": "rect",
-   "at": [
-    8.2,
-    15.55
-   ],
-   "size": [
-    1.75,
-    0.65
-   ],
-   "rot": -3,
-   "h": 0.05,
-   "color": "mat"
-  },
-  {
-   "id": "mat_e1",
-   "shape": "rect",
-   "at": [
-    11.0,
-    15.05
-   ],
-   "size": [
-    0.65,
-    1.75
-   ],
-   "rot": -8,
-   "h": 0.05,
-   "color": "mat"
-  },
-  {
-   "id": "mat_e2",
-   "shape": "rect",
-   "at": [
-    11.9,
-    14.95
-   ],
-   "size": [
-    0.65,
-    1.75
-   ],
-   "rot": 3,
-   "h": 0.05,
-   "color": "mat"
-  },
-  {
-   "id": "jar_1",
-   "shape": "circle",
-   "at": [
-    1.35,
-    14.7
-   ],
-   "r": 0.18,
-   "h": 0.6,
-   "color": "clay",
-   "block": true
-  },
-  {
-   "id": "jar_2",
-   "shape": "circle",
-   "at": [
-    1.8,
-    14.88
-   ],
-   "r": 0.18,
-   "h": 0.6,
-   "color": "clay",
-   "block": true
-  },
-  {
-   "id": "jar_3",
-   "shape": "circle",
-   "at": [
-    2.3,
-    14.98
-   ],
-   "r": 0.18,
-   "h": 0.6,
-   "color": "clay",
-   "block": true
-  },
-  {
-   "id": "water_jar",
-   "shape": "circle",
-   "at": [
-    6.0,
-    11.85
-   ],
-   "r": 0.18,
-   "h": 0.6,
-   "color": "water",
-   "block": true
-  },
-  {
-   "id": "tabun",
-   "shape": "circle",
-   "at": [
-    3.5,
-    2.1
-   ],
-   "r": 0.36,
-   "h": 0.5,
-   "color": "fire",
-   "block": true,
-   "label": "oven",
-   "label_at": [
-    3.5,
-    2.85
-   ]
-  },
-  {
-   "id": "mill",
-   "shape": "circle",
-   "at": [
-    2.2,
-    3.6
-   ],
-   "r": 0.22,
-   "h": 0.22,
-   "color": "stone",
-   "block": true
-  },
-  {
-   "id": "post_1",
-   "shape": "circle",
-   "at": [
-    10.95,
-    8.65
-   ],
-   "r": 0.07,
-   "h": 1.9,
-   "color": "wood",
-   "block": true
-  },
-  {
-   "id": "post_2",
-   "shape": "circle",
-   "at": [
-    10.75,
-    5.35
-   ],
-   "r": 0.07,
-   "h": 1.9,
-   "color": "wood",
-   "block": true
-  },
-  {
-   "id": "shed_roof",
-   "shape": "poly",
-   "points": [
-    [
-     10.872,
-     5.007
-    ],
-    [
-     14.288,
-     5.465
-    ],
-    [
-     14.45,
-     6.5
-    ],
-    [
-     14.25,
-     8.0
-    ],
-    [
-     10.9,
-     8.75
-    ]
-   ],
-   "z": 1.95,
-   "h": 0.1,
-   "color": "reed",
-   "view": "iso"
-  },
-  {
-   "id": "trough",
-   "shape": "rect",
-   "at": [
-    13.6,
-    7.6
-   ],
-   "size": [
-    0.4,
-    1.1
-   ],
-   "rot": 3,
-   "h": 0.35,
-   "color": "stone",
-   "block": true
-  },
-  {
-   "id": "sledge",
-   "shape": "rect",
-   "at": [
-    1.5,
-    5.0
-   ],
-   "size": [
-    0.16,
-    1.5
-   ],
-   "rot": 8,
-   "h": 1.1,
-   "color": "wood",
-   "block": true,
-   "label": "threshing\nsledge, forks",
-   "label_at": [
-    2.6,
-    5.2
-   ]
-  },
-  {
-   "id": "straw",
-   "shape": "rect",
-   "at": [
-    12.6,
-    1.7
-   ],
-   "size": [
-    1.3,
-    0.8
-   ],
-   "rot": 8,
-   "h": 0.3,
-   "color": "straw",
-   "block": true
-  }
- ],
- "checks": {
-  "from": [
-   5.465,
-   0.816
+  "labels": [
+    {"text": "STORE\n{store}", "at": [3.0, 13.75]},
+    {"text": "ROOM\n{main}", "at": [7.2, 14.35]},
+    {"text": "ROOM\n{east}", "at": [11.55, 13.55]},
+    {"text": "street door", "at": [5.465, -0.05]},
+    {"text": "ANIMAL SHED\n(reed roof)", "at": [12.35, 7.75], "size": 0.36},
+    {"text": "fold gate", "at": [7.75, 2.9], "size": 0.34},
+    {"text": "a neighbor may stand here", "at": [15.3, 7.6], "size": 0.4, "rot": 90},
+    {"text": "a neighbor may stand here", "at": [-0.45, 7.6], "size": 0.4, "rot": 90}
   ],
-  "to": {
-   "store door": [
-    3.73,
-    11.913
-   ],
-   "room door": [
-    7.35,
-    12.525
-   ],
-   "east room door": [
-    10.854,
-    12.358
-   ],
-   "middle of the store": [
-    3.0,
-    13.2
-   ],
-   "middle of the room": [
-    7.2,
-    14.2
-   ],
-   "middle of the east room": [
-    11.3,
-    13.6
-   ],
-   "fold": [
-    11.2,
-    2.6
-   ],
-   "shed": [
-    12.3,
-    7.0
-   ],
-   "roof steps": [
-    1.35,
-    7.9
-   ]
+  "courtyards": [
+    {"id": "yard", "label": "YARD", "label_at": [5.4, 8.6], "outline": [[1.25, 11.2], [0.45, 6.2], [1.3, 0.85], [8.65, 0.79], [8.95, 4.75], [14.288, 5.465], [14.45, 6.5], [13.35, 11.75], [9.45, 12.7], [5.25, 12.35]]},
+    {"id": "fold", "label": "FOLD", "label_at": [11.4, 2.7], "outline": [[8.65, 0.79], [13.55, 0.75], [14.288, 5.465], [8.95, 4.75]]}
+  ],
+  "sheds": [[[10.872, 5.007], [14.288, 5.465], [14.45, 6.5], [14.25, 8.0], [10.9, 8.75]]],
+  "stairs": [
+    {"id": "steps", "label": "12 steps", "label_at": [3.05, 9.7], "roof": "store", "wall": "y_w1", "at": [1.094, 8.329], "toward": -1, "width": 0.8, "gap": 0.03, "risers": 12, "tread": 0.25, "parapet_gap": [0.06, 0.06]}
+  ],
+  "roofs": {
+    "rooms": [
+      {"id": "store", "label": "Store", "outline": [[0.5, 14.9], [1.25, 11.2], [5.25, 12.35], [4.75, 16.15]], "bearing": [[1, 2], [0, 3]], "spouts": [[3, 0.75]]},
+      {"id": "main", "label": "Room", "outline": [[4.75, 16.15], [5.25, 12.35], [9.45, 12.7], [9.35, 16.5]], "bearing": [[1, 2], [0, 3]], "spouts": [[3, 0.25]]},
+      {"id": "east", "label": "East room", "outline": [[9.35, 16.5], [9.45, 12.7], [13.35, 11.75], [14.0, 15.5]], "bearing": [[1, 2], [0, 3]], "spouts": [[1, 0.86]]}
+    ],
+    "colors": {"mud": [0.43, 0.332, 0.2], "parapet": [0.387, 0.299, 0.18]},
+    "parapet_height": 0.5, "parapet_bend_round": 3.0,
+    "roller": null,
+    "mud_sag": 0.025,
+    "remud": {
+      "patches": [
+        {"roof": "store", "at": [2.9, 13.6], "size": [0.9, 0.6], "angle_deg": 25, "raise": 0.012, "tone": 1.25},
+        {"roof": "main", "at": [6.4, 15.0], "size": [0.6, 0.5], "angle_deg": -15, "raise": 0.011, "tone": 0.82},
+        {"roof": "east", "at": [12.1, 14.2], "size": [1.1, 0.8], "angle_deg": 10, "raise": 0.012, "tone": 1.18}
+      ]
+    }
+  },
+  "shade": {
+    "walls": {"left": {"line": [[14.25, 8.15], [10.9, 8.9]]}, "right": "fold_n", "back": {"path": [[14.06, 8.36], [14.45, 6.5], [14.27, 5.35]]}},
+    "rests_on": ["wall_stones_yard_walls"],
+    "front_clear": 1.93,
+    "side_gap": 0.06,
+    "bearing": 0.34,
+    "poles": {"at": [[10.95, 8.65], [10.75, 5.35]], "radius": [0.075, 0.06], "sides": 10, "planted": 0.4, "bend": 0.045, "fork": 0.24},
+    "cross": {"radius": 0.058, "bend": 0.06},
+    "rafters": {
+      "count": 7,
+      "radius": [0.036, 0.05],
+      "sides": 8,
+      "inset": 0.13,
+      "jitter": 0.16,
+      "overhang": [0.2, 0.45],
+      "bite": 0.008,
+      "sag": 0.07,
+      "bend": 0.07,
+      "taper": 0.75
+    },
+    "reeds": {
+      "radius": [0.008, 0.014],
+      "sides": 5,
+      "sag": 0.008,
+      "skew": 0.07,
+      "short_share": 0.3,
+      "end_jitter": 0.22,
+      "variation": 0.28,
+      "hole": [0.03, 0.075],
+      "layers": [
+        {"from": 0.0, "to": 1.0, "gap": [0.0, 0.009], "hole_chance": 0.09, "lift": 0.0},
+        {"from": 0.0, "to": 0.93, "gap": [0.0, 0.012], "hole_chance": 0.05, "lift": 0.021}
+      ]
+    },
+    "canes": {"over": [0, 2, 4, 6], "radius": 0.014, "lift": 0.03, "tie_every": 2},
+    "cord": {"radius": 0.004, "turns": 3, "color": [0.45, 0.36, 0.22]},
+    "_comment": "The animal shed leans on the east yard wall and is open to the west; its south side stands on the fold's low wall."
+  },
+  "marks": [
+    {"id": "mat_1", "shape": "rect", "at": [6.6, 15.4], "size": [1.75, 0.65], "rot": 4, "h": 0.05, "color": "mat", "label": "mats", "label_at": [6.6, 15.4]},
+    {"id": "mat_2", "shape": "rect", "at": [8.2, 15.55], "size": [1.75, 0.65], "rot": -3, "h": 0.05, "color": "mat"},
+    {"id": "mat_e1", "shape": "rect", "at": [11.0, 15.05], "size": [0.65, 1.75], "rot": -8, "h": 0.05, "color": "mat"},
+    {"id": "mat_e2", "shape": "rect", "at": [11.9, 14.95], "size": [0.65, 1.75], "rot": 3, "h": 0.05, "color": "mat"},
+    {"id": "jar_1", "shape": "circle", "at": [1.35, 14.7], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "jar_2", "shape": "circle", "at": [1.8, 14.88], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "jar_3", "shape": "circle", "at": [2.3, 14.98], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "water_jar", "shape": "circle", "at": [6.0, 11.85], "r": 0.18, "h": 0.6, "color": "water", "block": true},
+    {"id": "tabun", "shape": "circle", "at": [3.5, 2.1], "r": 0.36, "h": 0.5, "color": "fire", "block": true, "label": "oven", "label_at": [3.5, 2.85]},
+    {"id": "mill", "shape": "circle", "at": [2.2, 3.6], "r": 0.22, "h": 0.22, "color": "stone", "block": true},
+    {"id": "post_1", "shape": "circle", "at": [10.95, 8.65], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "post_2", "shape": "circle", "at": [10.75, 5.35], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "shed_roof", "shape": "poly", "points": [[10.872, 5.007], [14.288, 5.465], [14.45, 6.5], [14.25, 8.0], [10.9, 8.75]], "z": 1.95, "h": 0.1, "color": "reed", "view": "iso"},
+    {"id": "trough", "shape": "rect", "at": [13.6, 7.6], "size": [0.4, 1.1], "rot": 3, "h": 0.35, "color": "stone", "block": true},
+    {"id": "sledge", "shape": "rect", "at": [1.5, 5.0], "size": [0.16, 1.5], "rot": 8, "h": 1.1, "color": "wood", "block": true, "label": "threshing\nsledge, forks", "label_at": [2.6, 5.2]},
+    {"id": "straw", "shape": "rect", "at": [12.6, 1.7], "size": [1.3, 0.8], "rot": 8, "h": 0.3, "color": "straw", "block": true}
+  ],
+  "checks": {
+    "from": [5.465, 0.816],
+    "to": {
+      "store door": [3.73, 11.913],
+      "room door": [7.35, 12.525],
+      "east room door": [10.854, 12.358],
+      "middle of the store": [3.0, 13.2],
+      "middle of the room": [7.2, 14.2],
+      "middle of the east room": [11.3, 13.6],
+      "fold": [11.2, 2.6],
+      "shed": [12.3, 7.0],
+      "roof steps": [1.35, 7.9]
+    }
+  },
+  "fittings": {
+    "wood_color": [0.27, 0.2, 0.125],
+    "plank_door": {"plank_width": [0.17, 0.28], "variation": 0.26, "replaced_plank": {"plank": 2, "color": [0.42, 0.32, 0.2]}},
+    "mat": {"color": [0.43, 0.35, 0.19], "wear": {"dirt": 0.55, "ragged": 0.06, "fringe": 70}},
+    "curtain": {"colors": [[0.42, 0.34, 0.23], [0.24, 0.17, 0.11], [0.42, 0.34, 0.23]]}
+  },
+  "materials": {
+    "recipes": {
+      "mud_joint": {"base": {"scale": 3.0, "colors": [[0.311, 0.238, 0.143], [0.481, 0.368, 0.221]]}},
+      "mud_roof": {"base": {"scale": 3.0, "colors": [[0.292, 0.226, 0.136], [0.439, 0.339, 0.204]]}},
+      "wood_grey": {
+        "base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.108, 0.08, 0.05], [0.2, 0.148, 0.092]]},
+        "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.7, "color": [0.162, 0.12, 0.075]}]
+      },
+      "timber_grey": {
+        "base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.072, 0.052, 0.034], [0.15, 0.108, 0.07]]},
+        "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.65, "color": [0.108, 0.078, 0.05]}]
+      }
+    }
   }
- }
 }

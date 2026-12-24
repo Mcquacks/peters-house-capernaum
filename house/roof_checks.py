@@ -62,6 +62,7 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
 
     # From above, the first thing met inside the parapets is mud.
     beams_t = _tree(roof_objs, {"mat_timber", "mat_reed"})
+    steps_t = _tree(stair_objs) if stair_objs else None
     poke, n = [], 0
     for r in R.values():
         for g in _poly(r.outer, 0.04):
@@ -69,8 +70,11 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
             b = beams_t.ray_cast(Vector((*g, 6.0)), DOWN)
             w = walls_t.ray_cast(Vector((*g, 6.0)), DOWN)
             n += 1
-            if not (a[0] or b[0] or w[0]) and np.linalg.norm(np.array(r.outer) - g, axis=1).min() < 0.2:
+            if not (a[0] or b[0] or (w[0] and w[0].z > z["wall_top"] - 0.05)) and np.linalg.norm(np.array(r.outer) - g, axis=1).min() < 0.26:
                 continue                             # open air beside a rounded corner
+            s = steps_t.ray_cast(Vector((*g, 6.0)), DOWN) if steps_t else (None,)
+            if a[0] is None and s[0] is not None and s[0].z > mt - 0.08:
+                continue                             # the landing, bedded into the wall
             if a[0] is None or (b[0] is not None and b[0].z > a[0].z - 0.02) or (w[0] is not None and w[0].z > a[0].z):
                 poke.append((*g.round(2).tolist(), *[None if x[0] is None else round(x[0].z, 2) for x in (a, b, w)]))
     say("poking through", not poke, f"{len(poke)} of {n} spots show wood, reeds or stone from above {poke[:4]}")
@@ -213,7 +217,9 @@ def _shade_checks(params, c, segs, R, shade, facts, col_walls, walls_t, st, mt, 
         if h is not None:
             low.append((h.z, g))
     low.sort(key=lambda x: x[0])
-    front = [h for h, g in low if g[1] > shed[:, 1].max() - 0.35]
+    P = [np.array(p) for p in facts["poles"]]
+    front = [h for h, g in low if g[1] > shed[:, 1].max() - 0.35] if not isinstance(params["shade"]["walls"]["back"], dict) else \
+        [h for h, g in low if roofs._seg_dist([(P[0], P[1])], np.array(g)[None])[0] < 0.35]
     say("headroom", low[0][0] >= c["headroom"], f"{low[0][0]:.2f} m at the lowest, {np.median(front):.2f} m at the front")
     G = _poly(shed, 0.02, 0.27)
     cover = np.mean([sh.ray_cast(Vector((*g, 0.05)), UP)[0] is not None for g in G])

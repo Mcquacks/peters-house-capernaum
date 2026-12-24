@@ -1,827 +1,137 @@
 {
- "_comment": "Type D, version 3: the craftsman. Store and living room in a row, a deep workshop pushed forward into the yard with a wide open front, and a small shop at the street corner that sells over a counter.",
- "base": "village_base",
- "preset": {
-  "title": "The craftsman",
-  "blend": "house_d_3",
-  "renders": "type_d",
-  "plot": [
-   15.0,
-   17.0
+  "_comment": "Type D, version 3: the craftsman. Store and living room in a row, a deep workshop pushed forward into the yard with a wide open front, and a small shop at the street corner that sells over a counter.",
+  "base": "village_base",
+  "preset": {"title": "The craftsman", "blend": "house_d_3", "renders": "type_d", "plot": [15.0, 17.0], "seed": 103},
+  "plot_sides": {"street_door": "south", "may_touch": ["west"]},
+  "ground": {"x": [-4.0, 19.0], "y": [-4.0, 21.0]},
+  "walls": [
+    {"id": "r_n1", "group": "rooms", "kind": "room", "a": [0.85, 15.0], "b": [4.35, 15.9]},
+    {"id": "r_n2", "group": "rooms", "kind": "room", "a": [4.35, 15.9], "b": [8.75, 16.2]},
+    {"id": "r_w", "group": "rooms", "kind": "room", "a": [0.85, 15.0], "b": [0.5, 11.4]},
+    {"id": "r_p1", "group": "rooms", "kind": "room", "a": [4.35, 15.9], "b": [4.45, 12.25]},
+    {"id": "r_s1", "group": "rooms", "kind": "room", "a": [0.5, 11.4], "b": [4.45, 12.25]},
+    {"id": "r_s2", "group": "rooms", "kind": "room", "a": [4.45, 12.25], "b": [9.11, 12.48]},
+    {"id": "w_w", "group": "rooms", "kind": "room", "a": [8.75, 16.2], "b": [9.35, 10.0]},
+    {"id": "w_n", "group": "workshop", "kind": "room", "a": [8.81, 15.58], "b": [14.1, 15.0]},
+    {"id": "w_e", "group": "workshop", "kind": "room", "a": [14.1, 15.0], "b": [13.65, 9.3]},
+    {"id": "w_s", "group": "workshop", "kind": "room", "a": [9.35, 10.0], "b": [13.65, 9.3]},
+    {"id": "p_s", "group": "shop", "kind": "room", "a": [0.95, 0.95], "b": [4.5, 0.5], "thickness": 0.45},
+    {"id": "p_e", "group": "shop", "kind": "room", "a": [4.5, 0.5], "b": [4.85, 3.75], "thickness": 0.45},
+    {"id": "p_n", "group": "shop", "kind": "room", "a": [0.6, 4.05], "b": [4.85, 3.75], "thickness": 0.45},
+    {"id": "p_w", "group": "shop", "kind": "room", "a": [0.6, 4.05], "b": [0.95, 0.95], "thickness": 0.45},
+    {"id": "y_w", "group": "yard_walls", "kind": "court", "a": [0.5, 11.4], "b": [0.6, 4.05], "thickness": 0.45},
+    {"id": "y_s", "group": "yard_walls", "kind": "court", "a": [4.528, 0.76], "b": [10.7, 1.15], "thickness": 0.45},
+    {"id": "y_e2", "group": "yard_walls", "kind": "court", "a": [10.7, 1.15], "b": [12.35, 5.3], "thickness": 0.45},
+    {"id": "y_e1", "group": "yard_walls", "kind": "court", "a": [12.35, 5.3], "b": [13.65, 9.3], "thickness": 0.45}
   ],
-  "max_stage": 1,
-  "seed": 103
- },
- "plot_sides": {
-  "street_door": "south",
-  "may_touch": [
-   "west"
-  ]
- },
- "ground": {
-  "x": [
-   -4.0,
-   19.0
+  "stone_walls": {
+    "_comment": "The tidiest of the four: stones picked and knocked square in even courses, reddish-brown mud; the workshop and shop are newer than the rooms. The top of the street wall was laid again.",
+    "quoins": {"height": [0.2, 0.33], "long": [0.46, 0.6], "knock": [0.0, 0.2], "round": 8.0, "bumps": 9, "turn_deg": 2.0, "gap": [0.004, 0.012]},
+    "stone_length": [0.18, 0.58],
+    "course_height": [0.17, 0.3],
+    "joint_gap": [0.009, 0.02],
+    "height_shrink": [0.0, 0.1],
+    "roll_deg": 5.0,
+    "skip_chance": 0.2,
+    "cut_shape": {"kinds": {"rect": 4, "trapezoid": 4, "polygon": 2}},
+    "colors": {"mud": [0.352, 0.243, 0.152], "basalt_variation": 0.42},
+    "waver": {"top": 0.045, "course": 0.03},
+    "styles": {"yard_walls": {"waver": {"top": 0.09}, "roll_deg": 7.0}, "shop": {"stone_length": [0.2, 0.54], "colors": {"basalt_variation": 0.32}}},
+    "bulge_out": {"wall": "y_e2", "at": [2.2, 1.0], "reach": [1.4, 1.0], "depth": -0.09, "fullness": 1.5, "low_poly_step": 0.25},
+    "relaid": [{"wall": "y_s", "s": [3.75, 5.6], "z": [1.4, 2.3], "tone": 1.4, "length": [0.4, 0.64]}]
+  },
+  "openings": [
+    {"id": "shop_front", "wall": "p_s", "kind": "window", "at": [2.725, 0.725], "width": 1.7, "sill": 0.9, "height": 0.95, "beam": true},
+    {"id": "street_door", "wall": "y_s", "kind": "door", "at": [7.12, 0.924], "width": 1.05, "fit": {"closure": "plank", "hinge": "hi", "open_deg": 0, "own_object": true, "threshold": 0.045}},
+    {"id": "door_shop", "wall": "p_n", "kind": "door", "at": [2.938, 3.885], "width": 0.8, "fit": {"closure": "plank", "hinge": "lo", "open_deg": 0, "own_object": true, "threshold": 0.045}},
+    {"id": "door_store", "wall": "r_p1", "kind": "door", "at": [4.41, 13.71], "width": 0.8, "fit": {"closure": "none"}},
+    {"id": "door_main", "wall": "r_s2", "kind": "door", "at": [5.242, 12.289], "fit": {"closure": "curtain", "color": 1}},
+    {"id": "work_front", "wall": "w_s", "kind": "door", "at": [11.5, 9.65], "width": 2.6, "fit": {"closure": "none"}},
+    {"id": "win_store", "wall": "r_n1", "kind": "window", "at": [3.3, 15.63]},
+    {"id": "win_main", "wall": "r_n2", "kind": "window", "at": [6.55, 16.05]},
+    {"id": "win_work", "wall": "w_e", "kind": "window", "at": [13.942, 13.005]}
   ],
-  "y": [
-   -4.0,
-   21.0
-  ]
- },
- "walls": [
-  {
-   "id": "r_n1",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    0.85,
-    15.0
-   ],
-   "b": [
-    4.35,
-    15.9
-   ]
-  },
-  {
-   "id": "r_n2",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    4.35,
-    15.9
-   ],
-   "b": [
-    8.75,
-    16.2
-   ]
-  },
-  {
-   "id": "r_w",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    0.85,
-    15.0
-   ],
-   "b": [
-    0.5,
-    11.4
-   ]
-  },
-  {
-   "id": "r_p1",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    4.35,
-    15.9
-   ],
-   "b": [
-    4.45,
-    12.25
-   ]
-  },
-  {
-   "id": "r_s1",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    0.5,
-    11.4
-   ],
-   "b": [
-    4.45,
-    12.25
-   ]
-  },
-  {
-   "id": "r_s2",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    4.45,
-    12.25
-   ],
-   "b": [
-    9.11,
-    12.48
-   ]
-  },
-  {
-   "id": "w_w",
-   "group": "rooms",
-   "kind": "room",
-   "a": [
-    8.75,
-    16.2
-   ],
-   "b": [
-    9.35,
-    10.0
-   ]
-  },
-  {
-   "id": "w_n",
-   "group": "workshop",
-   "kind": "room",
-   "a": [
-    8.81,
-    15.58
-   ],
-   "b": [
-    14.1,
-    15.0
-   ]
-  },
-  {
-   "id": "w_e",
-   "group": "workshop",
-   "kind": "room",
-   "a": [
-    14.1,
-    15.0
-   ],
-   "b": [
-    13.65,
-    9.3
-   ]
-  },
-  {
-   "id": "w_s",
-   "group": "workshop",
-   "kind": "room",
-   "a": [
-    9.35,
-    10.0
-   ],
-   "b": [
-    13.65,
-    9.3
-   ]
-  },
-  {
-   "id": "p_s",
-   "group": "shop",
-   "kind": "room",
-   "a": [
-    0.95,
-    0.95
-   ],
-   "b": [
-    4.5,
-    0.5
-   ],
-   "thickness": 0.45
-  },
-  {
-   "id": "p_e",
-   "group": "shop",
-   "kind": "room",
-   "a": [
-    4.5,
-    0.5
-   ],
-   "b": [
-    4.85,
-    3.75
-   ],
-   "thickness": 0.45
-  },
-  {
-   "id": "p_n",
-   "group": "shop",
-   "kind": "room",
-   "a": [
-    0.6,
-    4.05
-   ],
-   "b": [
-    4.85,
-    3.75
-   ],
-   "thickness": 0.45
-  },
-  {
-   "id": "p_w",
-   "group": "shop",
-   "kind": "room",
-   "a": [
-    0.6,
-    4.05
-   ],
-   "b": [
-    0.95,
-    0.95
-   ],
-   "thickness": 0.45
-  },
-  {
-   "id": "y_w",
-   "group": "yard_walls",
-   "kind": "court",
-   "a": [
-    0.5,
-    11.4
-   ],
-   "b": [
-    0.6,
-    4.05
-   ],
-   "thickness": 0.45
-  },
-  {
-   "id": "y_s",
-   "group": "yard_walls",
-   "kind": "court",
-   "a": [
-    4.528,
-    0.76
-   ],
-   "b": [
-    10.7,
-    1.15
-   ],
-   "thickness": 0.45
-  },
-  {
-   "id": "y_e2",
-   "group": "yard_walls",
-   "kind": "court",
-   "a": [
-    10.7,
-    1.15
-   ],
-   "b": [
-    12.35,
-    5.3
-   ],
-   "thickness": 0.45
-  },
-  {
-   "id": "y_e1",
-   "group": "yard_walls",
-   "kind": "court",
-   "a": [
-    12.35,
-    5.3
-   ],
-   "b": [
-    13.65,
-    9.3
-   ],
-   "thickness": 0.45
-  }
- ],
- "openings": [
-  {
-   "id": "shop_front",
-   "wall": "p_s",
-   "kind": "window",
-   "at": [
-    2.725,
-    0.725
-   ],
-   "width": 1.7,
-   "sill": 0.9,
-   "height": 0.95
-  },
-  {
-   "id": "street_door",
-   "wall": "y_s",
-   "kind": "door",
-   "at": [
-    7.12,
-    0.924
-   ],
-   "width": 1.05
-  },
-  {
-   "id": "door_shop",
-   "wall": "p_n",
-   "kind": "door",
-   "at": [
-    2.938,
-    3.885
-   ],
-   "width": 0.8
-  },
-  {
-   "id": "door_store",
-   "wall": "r_p1",
-   "kind": "door",
-   "at": [
-    4.41,
-    13.71
-   ],
-   "width": 0.8
-  },
-  {
-   "id": "door_main",
-   "wall": "r_s2",
-   "kind": "door",
-   "at": [
-    5.242,
-    12.289
-   ]
-  },
-  {
-   "id": "work_front",
-   "wall": "w_s",
-   "kind": "door",
-   "at": [
-    11.5,
-    9.65
-   ],
-   "width": 2.6
-  },
-  {
-   "id": "win_store",
-   "wall": "r_n1",
-   "kind": "window",
-   "at": [
-    3.3,
-    15.63
-   ]
-  },
-  {
-   "id": "win_main",
-   "wall": "r_n2",
-   "kind": "window",
-   "at": [
-    6.55,
-    16.05
-   ]
-  },
-  {
-   "id": "win_work",
-   "wall": "w_e",
-   "kind": "window",
-   "at": [
-    13.942,
-    13.005
-   ]
-  }
- ],
- "labels": [
-  {
-   "text": "STORE\n{store}",
-   "at": [
-    2.5,
-    13.4
-   ]
-  },
-  {
-   "text": "ROOM\n{main}",
-   "at": [
-    6.45,
-    14.2
-   ]
-  },
-  {
-   "text": "WORKSHOP\n{work}",
-   "at": [
-    11.45,
-    13.3
-   ]
-  },
-  {
-   "text": "wide open front",
-   "at": [
-    11.2,
-    9.05
-   ],
-   "size": 0.36
-  },
-  {
-   "text": "SHOP\n{shop}",
-   "at": [
-    2.75,
-    2.85
-   ],
-   "size": 0.36
-  },
-  {
-   "text": "counter to the street",
-   "at": [
-    2.5,
-    -0.05
-   ],
-   "size": 0.36
-  },
-  {
-   "text": "street door",
-   "at": [
-    7.4,
-    0.0
-   ]
-  },
-  {
-   "text": "a neighbor may stand here",
-   "at": [
-    -0.45,
-    7.6
-   ],
-   "size": 0.4,
-   "rot": 90
-  }
- ],
- "courtyards": [
-  {
-   "id": "yard",
-   "label": "YARD",
-   "label_at": [
-    7.0,
-    7.6
-   ],
-   "outline": [
-    [
-     0.5,
-     11.4
-    ],
-    [
-     0.6,
-     4.05
-    ],
-    [
-     4.85,
-     3.75
-    ],
-    [
-     4.528,
-     0.76
-    ],
-    [
-     10.7,
-     1.15
-    ],
-    [
-     12.35,
-     5.3
-    ],
-    [
-     13.65,
-     9.3
-    ],
-    [
-     9.35,
-     10.0
-    ],
-    [
-     9.11,
-     12.48
-    ],
-    [
-     4.45,
-     12.25
-    ]
-   ]
-  }
- ],
- "stairs": [
-  {
-   "id": "steps",
-   "label": "12 steps",
-   "label_at": [
-    7.0,
-    10.7
-   ],
-   "roof": "work",
-   "wall": "r_s2",
-   "at": [
-    5.878,
-    11.72
-   ],
-   "toward": 1,
-   "width": 0.8,
-   "risers": 12,
-   "tread": 0.25,
-   "parapet_gap": [
-    0.06,
-    0.06
-   ]
-  }
- ],
- "ladders": [
-  {
-   "id": "ladder",
-   "label": "ladder",
-   "label_at": [
-    6.2,
-    1.75
-   ],
-   "roof": "shop",
-   "wall": "p_e",
-   "at": [
-    5.3,
-    2.3
-   ],
-   "lean": 0.75,
-   "width": 0.42,
-   "past": 0.75,
-   "rungs": 9
-  }
- ],
- "roofs": {
-  "rooms": [
-   {
-    "id": "store",
-    "label": "Store",
-    "outline": [
-     [
-      0.85,
-      15.0
-     ],
-     [
-      0.5,
-      11.4
-     ],
-     [
-      4.45,
-      12.25
-     ],
-     [
-      4.35,
-      15.9
-     ]
-    ]
-   },
-   {
-    "id": "main",
-    "label": "Room",
-    "outline": [
-     [
-      4.35,
-      15.9
-     ],
-     [
-      4.45,
-      12.25
-     ],
-     [
-      9.11,
-      12.48
-     ],
-     [
-      8.81,
-      15.58
-     ],
-     [
-      8.75,
-      16.2
-     ]
-    ]
-   },
-   {
-    "id": "work",
-    "label": "Workshop",
-    "outline": [
-     [
-      8.81,
-      15.58
-     ],
-     [
-      9.11,
-      12.48
-     ],
-     [
-      9.35,
-      10.0
-     ],
-     [
-      13.65,
-      9.3
-     ],
-     [
-      14.1,
-      15.0
-     ]
-    ]
-   },
-   {
-    "id": "shop",
-    "label": "Shop",
-    "outline": [
-     [
-      0.95,
-      0.95
-     ],
-     [
-      4.5,
-      0.5
-     ],
-     [
-      4.85,
-      3.75
-     ],
-     [
-      0.6,
-      4.05
-     ]
-    ]
-   }
-  ]
- },
- "marks": [
-  {
-   "id": "mat_1",
-   "shape": "rect",
-   "at": [
-    5.65,
-    15.3
-   ],
-   "size": [
-    1.75,
-    0.65
-   ],
-   "rot": 4,
-   "h": 0.05,
-   "color": "mat",
-   "label": "mats",
-   "label_at": [
-    5.65,
-    15.3
-   ]
-  },
-  {
-   "id": "mat_2",
-   "shape": "rect",
-   "at": [
-    7.45,
-    15.4
-   ],
-   "size": [
-    1.75,
-    0.65
-   ],
-   "rot": 2,
-   "h": 0.05,
-   "color": "mat"
-  },
-  {
-   "id": "jar_1",
-   "shape": "circle",
-   "at": [
-    1.35,
-    14.55
-   ],
-   "r": 0.18,
-   "h": 0.6,
-   "color": "clay",
-   "block": true
-  },
-  {
-   "id": "jar_2",
-   "shape": "circle",
-   "at": [
-    1.8,
-    14.65
-   ],
-   "r": 0.18,
-   "h": 0.6,
-   "color": "clay",
-   "block": true
-  },
-  {
-   "id": "jar_3",
-   "shape": "circle",
-   "at": [
-    1.3,
-    14.05
-   ],
-   "r": 0.18,
-   "h": 0.6,
-   "color": "clay",
-   "block": true
-  },
-  {
-   "id": "water_jar",
-   "shape": "circle",
-   "at": [
-    5.35,
-    3.6
-   ],
-   "r": 0.18,
-   "h": 0.6,
-   "color": "water",
-   "block": true
-  },
-  {
-   "id": "tabun",
-   "shape": "circle",
-   "at": [
-    1.45,
-    9.9
-   ],
-   "r": 0.36,
-   "h": 0.5,
-   "color": "fire",
-   "block": true,
-   "label": "oven",
-   "label_at": [
-    1.5,
-    9.15
-   ]
-  },
-  {
-   "id": "mill",
-   "shape": "circle",
-   "at": [
-    1.3,
-    7.6
-   ],
-   "r": 0.22,
-   "h": 0.22,
-   "color": "stone",
-   "block": true
-  },
-  {
-   "id": "bench",
-   "shape": "rect",
-   "at": [
-    13.05,
-    12.5
-   ],
-   "size": [
-    0.6,
-    1.9
-   ],
-   "rot": 7.5,
-   "h": 0.7,
-   "color": "wood",
-   "block": true,
-   "label": "bench",
-   "label_at": [
-    12.2,
-    11.9
-   ]
-  },
-  {
-   "id": "timber",
-   "shape": "rect",
-   "at": [
-    11.6,
-    6.3
-   ],
-   "size": [
-    0.4,
-    2.3
-   ],
-   "rot": -22,
-   "h": 0.35,
-   "color": "wood",
-   "block": true
-  },
-  {
-   "id": "goods",
-   "shape": "rect",
-   "at": [
-    1.45,
-    2.4
-   ],
-   "size": [
-    0.35,
-    1.2
-   ],
-   "rot": 6,
-   "h": 0.8,
-   "color": "wood",
-   "block": true
-  }
- ],
- "checks": {
-  "from": [
-   7.12,
-   0.924
+  "labels": [
+    {"text": "STORE\n{store}", "at": [2.5, 13.4]},
+    {"text": "ROOM\n{main}", "at": [6.45, 14.2]},
+    {"text": "WORKSHOP\n{work}", "at": [11.45, 13.3]},
+    {"text": "wide open front", "at": [11.2, 9.05], "size": 0.36},
+    {"text": "SHOP\n{shop}", "at": [2.75, 2.85], "size": 0.36},
+    {"text": "counter to the street", "at": [2.5, -0.05], "size": 0.36},
+    {"text": "street door", "at": [7.4, 0.0]},
+    {"text": "a neighbor may stand here", "at": [-0.45, 7.6], "size": 0.4, "rot": 90}
   ],
-  "to": {
-   "room door": [
-    5.242,
-    12.289
-   ],
-   "store door": [
-    4.41,
-    13.71
-   ],
-   "middle of the store": [
-    2.5,
-    13.5
-   ],
-   "middle of the room": [
-    6.4,
-    14.2
-   ],
-   "workshop": [
-    11.2,
-    11.6
-   ],
-   "shop": [
-    2.8,
-    2.2
-   ],
-   "roof steps": [
-    5.35,
-    11.5
-   ]
+  "courtyards": [
+    {"id": "yard", "label": "YARD", "label_at": [7.0, 7.6], "outline": [[0.5, 11.4], [0.6, 4.05], [4.85, 3.75], [4.528, 0.76], [10.7, 1.15], [12.35, 5.3], [13.65, 9.3], [9.35, 10.0], [9.11, 12.48], [4.45, 12.25]]}
+  ],
+  "stairs": [
+    {"id": "steps", "label": "12 steps", "label_at": [7.0, 10.7], "roof": "work", "wall": "r_s2", "at": [5.878, 11.72], "toward": 1, "width": 0.8, "risers": 12, "tread": 0.25, "parapet_gap": [0.06, 0.06]}
+  ],
+  "ladders": [
+    {"id": "ladder", "label": "ladder", "label_at": [6.2, 1.75], "roof": "shop", "wall": "p_e", "at": [5.3, 2.3], "lean": 0.75, "width": 0.42, "past": 0.75, "rungs": 9}
+  ],
+  "roofs": {
+    "rooms": [
+      {"id": "store", "label": "Store", "outline": [[0.85, 15.0], [0.5, 11.4], [4.45, 12.25], [4.35, 15.9]], "bearing": [[1, 2], [0, 3]], "spouts": [[3, 0.75]]},
+      {"id": "main", "label": "Room", "outline": [[4.35, 15.9], [4.45, 12.25], [9.11, 12.48], [8.81, 15.58], [8.75, 16.2]], "bearing": [[1, 2], [0, 4]], "spouts": [[4, 0.15]]},
+      {"id": "work", "label": "Workshop", "outline": [[8.81, 15.58], [9.11, 12.48], [9.35, 10.0], [13.65, 9.3], [14.1, 15.0]], "bearing": [[0, 1, 2], [4, 3]], "spouts": [[4, 0.4]]},
+      {"id": "shop", "label": "Shop", "outline": [[0.95, 0.95], [4.5, 0.5], [4.85, 3.75], [0.6, 4.05]], "bearing": [[0, 1], [3, 2]], "spouts": [[2, 0.85]]}
+    ],
+    "colors": {"mud": [0.408, 0.287, 0.178], "parapet": [0.367, 0.258, 0.16]},
+    "parapet_height": 0.5, "parapet_bend_round": 3.0,
+    "roller": null,
+    "slumps": {"spacing": [2.2, 4.6], "depth": [0.03, 0.07]},
+    "remud": {
+      "patches": [
+        {"roof": "work", "at": [12.0, 13.0], "size": [1.3, 0.9], "angle_deg": 80, "raise": 0.01, "tone": 1.2},
+        {"roof": "main", "at": [6.2, 14.6], "size": [0.8, 0.5], "angle_deg": 5, "raise": 0.011, "tone": 0.84},
+        {"roof": "shop", "at": [2.2, 2.6], "size": [0.6, 0.45], "angle_deg": -20, "raise": 0.011, "tone": 1.22}
+      ]
+    }
+  },
+  "marks": [
+    {"id": "mat_1", "shape": "rect", "at": [5.65, 15.3], "size": [1.75, 0.65], "rot": 4, "h": 0.05, "color": "mat", "label": "mats", "label_at": [5.65, 15.3]},
+    {"id": "mat_2", "shape": "rect", "at": [7.45, 15.4], "size": [1.75, 0.65], "rot": 2, "h": 0.05, "color": "mat"},
+    {"id": "jar_1", "shape": "circle", "at": [1.35, 14.55], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "jar_2", "shape": "circle", "at": [1.8, 14.65], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "jar_3", "shape": "circle", "at": [1.3, 14.05], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "water_jar", "shape": "circle", "at": [5.35, 3.6], "r": 0.18, "h": 0.6, "color": "water", "block": true},
+    {"id": "tabun", "shape": "circle", "at": [1.45, 9.9], "r": 0.36, "h": 0.5, "color": "fire", "block": true, "label": "oven", "label_at": [1.5, 9.15]},
+    {"id": "mill", "shape": "circle", "at": [1.3, 7.6], "r": 0.22, "h": 0.22, "color": "stone", "block": true},
+    {"id": "bench", "shape": "rect", "at": [13.05, 12.5], "size": [0.6, 1.9], "rot": 7.5, "h": 0.7, "color": "wood", "block": true, "label": "bench", "label_at": [12.2, 11.9]},
+    {"id": "timber", "shape": "rect", "at": [11.6, 6.3], "size": [0.4, 2.3], "rot": -22, "h": 0.35, "color": "wood", "block": true},
+    {"id": "goods", "shape": "rect", "at": [1.45, 2.4], "size": [0.35, 1.2], "rot": 6, "h": 0.8, "color": "wood", "block": true}
+  ],
+  "checks": {
+    "from": [7.12, 0.924],
+    "to": {
+      "room door": [5.242, 12.289],
+      "store door": [4.41, 13.71],
+      "middle of the store": [2.5, 13.5],
+      "middle of the room": [6.4, 14.2],
+      "workshop": [11.2, 11.6],
+      "shop": [2.8, 2.2],
+      "roof steps": [5.35, 11.5]
+    }
+  },
+  "fittings": {
+    "wood_color": [0.33, 0.235, 0.145],
+    "plank_door": {"plank_width": [0.16, 0.22], "variation": 0.13, "plank_jitter": 0.008},
+    "mat": {"color": [0.46, 0.36, 0.2], "wear": {"dirt": 0.4, "ragged": 0.04, "fringe": 45}},
+    "curtain": {"colors": [[0.46, 0.38, 0.27], [0.34, 0.2, 0.12], [0.46, 0.38, 0.27]]}
+  },
+  "materials": {
+    "recipes": {
+      "mud_joint": {"base": {"scale": 3.0, "colors": [[0.296, 0.204, 0.128], [0.458, 0.316, 0.198]]}},
+      "mud_roof": {"base": {"scale": 3.0, "colors": [[0.277, 0.195, 0.121], [0.416, 0.293, 0.182]]}},
+      "wood_grey": {
+        "base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.132, 0.094, 0.058], [0.244, 0.174, 0.107]]},
+        "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.7, "color": [0.198, 0.141, 0.087]}]
+      },
+      "timber_grey": {
+        "base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.082, 0.058, 0.036], [0.17, 0.12, 0.076]]},
+        "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.65, "color": [0.122, 0.086, 0.055]}]
+      }
+    }
   }
- }
 }

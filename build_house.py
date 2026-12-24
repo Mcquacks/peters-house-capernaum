@@ -240,6 +240,8 @@ def build_preset_stage3(params, scene, segs, seed):
     if "party_walls" in params:
         village.flatten_party(params, objs.values(), flush=True)
     st = stairs.build_stairs(params, access, random.Random(f"{seed}:stairs"))
+    for c in params.get("front_beams", []):
+        objs[f"front_{c['id']}"] = village.build_front(c, col, seed)
     shaded = new_collection(scene, "shade")
     cover, facts = (shade.build(params, segs, [o for o in stones if o.name in params["shade"]["rests_on"]], shaded, seed)
                     if "shade" in params else (None, {}))

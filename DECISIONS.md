@@ -1037,7 +1037,7 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 | | House | Over all | Rooms inside | Way to the roof | A neighbor may stand |
 |---|---|---|---|---|---|
 | 1 | The farmer | 14.5 x 16.2 m, 211 m2 | store 3.3 x 3.8, room 3.3 x 3.9, room 3.2 x 3.9 m | 12 steps along the yard wall | east, west |
-| 2 | The fisherman | 13.3 x 16.4 m, 166 m2 | room 3.2 x 4.0, inner room 3.1 x 3.4, net shed 3.2 x 3.7 m | 12 steps along the inner room | east |
+| 2 | The fisherman | 13.3 x 16.4 m, 166 m2 | room 3.2 x 4.0, inner room 3.1 x 3.4, net shed 3.2 x 3.7 m | 12 steps along the inner room, foot by the net shed (changed, D208) | east |
 | 3 | The craftsman | 14.1 x 16.2 m, 193 m2 | store 3.0 x 3.3, room 3.2 x 4.0, workshop 4.3 x 5.1, shop 2.7 x 3.4 m | 12 steps in the angle by the workshop; a ladder to the shop's roof | west |
 | 4 | The two brothers | 14.8 x 16.6 m, 205 m2 | old rooms 3.0 x 3.2 and 3.0 x 3.3, new rooms 2.7 x 3.2 and 2.8 x 3.3 m | 12 steps beside the low wall | west |
 
@@ -1047,3 +1047,25 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 - Yard and side walls bend, so against a straight neighbor a narrow wedge of ground stays open.
 
 **D204. Checks.** The same as D179, with a new one: steps may not run into a wall. It was added because the first draft of the brothers' steps ran into their new room.
+
+### Type D: walls, openings, roofs, steps (stages 2 and 3)
+
+**D205. What was looked up before building.**
+- *Reed roofs on posts.* Mishnah Maasrot 3:7 speaks of the shelters of the people of Ginosar, the plain beside Capernaum, with hand mills and fowl in them; the commentaries explain them as light shelters put up for shade in the hot season. [Text and commentary](https://www.mishnah.org/?p=3653). *Guessed:* that a farmer roofed his animals' corner the same way, and every size of it.
+- *A shop front with boards.* Mishnah Beitzah 1:5 speaks of taking down and putting back a shop's shutters (*terisin*), and a commentary there says the wares were spread out on them. [Text and commentary](https://www.mishnah.org/?p=3732). *Guessed:* a waist-high opening in a house wall, its width, and the timber over it.
+- *Nets.* Three kinds were used on the lake, and thousands of net weights have come out of it. [Article after Mendel Nun](https://www.christianitytoday.com/history/issues/issue-59/fishers-of-fish.html). *Guessed:* an open-fronted room in the yard to keep them in, and poles to dry them on.
+- *A joint between old and new rooms.* As at the new couple's house (D178 and after): the new wall only stands against the old one.
+- Roof timbers over the workshop span 4.3 m, the widest of these four. *Guessed:* that a carpenter could get logs that long.
+
+**D206. The stone of each house.** The farmer: rounded field stones of every size in yellowish mud, the foot of the street wall mended. The fisherman: rolled shore stones in grey-brown mud, a stretch smeared over by hand, a yard wall that leans out. The craftsman: stones picked and knocked square, reddish mud, part of the street wall laid again. The brothers: dark worn stones in the father's rooms, longer and better sorted ones in the younger brother's. All of it guessed, to keep them apart. Only the brothers keep a roof roller.
+
+**D207. New in the builder.**
+- *Walls that bend.* A wall bending by less than 45 degrees is no longer built as a corner. Its two halves meet on the bend and their courses interlock; a third wall that ends there stands against them. The first try treated the bends as corners and ran walls on over some windows.
+- *Roof edges* follow such a bend in a wide curve of 3 m, so no hard line shows.
+- *Open front.* The net shed's roof edge lies on two hewn beams from wall to wall.
+- *Wide window.* A shop front has a timber over it and several stones under it, and no slanted sides.
+- *Shed against a side wall.* A reed roof can lean on a wall that bends and be open at one side.
+- *Steps beside a low wall* get stones on both sides.
+- The brothers' low wall starts 13 cm farther east than on the plan, because the corner of the old house narrowed the steps to 61 cm. They are now 76 cm wide at the tightest.
+
+**D208. The fisherman's steps turned round.** Matt's change, 2026-12-24: "Let's change the fisherman house staircase to run the other direction". They stand against the same wall, the inner room's, but now start at the east end beside the net shed's open front and climb west, to a landing on the inner room's roof near the joint with the main room. The flight also moved about 30 cm west along the wall, so that its foot does not stick out in front of the net shed. The main room's door, 1.7 m from the landing's end, stays free, and the way to the first step is 86 cm wide at its narrowest. The steps themselves are 71 cm wide at the tightest. Their landing is bedded 2 cm into the wall, which closed a thin slit beside it.

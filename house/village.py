@@ -153,6 +153,36 @@ def build_ladders(params, solid, collection, seed):
     return out, facts
 
 
+# ------------------------------------------------- a beam over an open front
+
+def build_front(c, collection, seed):
+    """A room open to the yard: where its front wall would be, two hewn
+    beams lie side by side from wall to wall and carry the roof's edge."""
+    rng = random.Random(f"{seed}:front:{c['id']}")
+    a, b = np.array(c["a"], float), np.array(c["b"], float)
+    u = (b - a) / np.linalg.norm(b - a)
+    n = np.array([-u[1], u[0]])
+    a, b = a - u * c["into"], b + u * c["into"]
+    m, (z0, z1), w = _Mesh(), c["z"], (c["thickness"] - 0.09) / 2
+    m.mat = "timber"
+    for s in (-1, 1):
+        rgb, L, k = _shade(c["color"], 0.12, rng), np.linalg.norm(b - a), 14
+        ph = [rng.uniform(0, 6) for _ in range(4)]
+        rings = []
+        for t in np.linspace(0, 1, k):
+            mid = a + (b - a) * t + n * (s * (w / 2 + 0.003) + 0.008 * math.sin(5 * t + ph[0]))
+            low = z0 - c["sag"] * math.sin(math.pi * t) + 0.008 * math.sin(7 * t + ph[1])
+            hw, e = w / 2 - 0.004 * (1 + math.sin(9 * t + ph[2])), c["edge"]
+            sec = [(-hw + e, low), (hw - e, low), (hw, low + e), (hw, z1 - e), (hw - e, z1), (-hw + e, z1), (-hw, z1 - e), (-hw, low + e)]
+            rings.append([m.vert((*(mid + n * x), z + rng.uniform(-1, 1) * 0.003), _shade(rgb, 0.05, rng)) for x, z in sec])
+        for p, q in zip(rings, rings[1:]):
+            for i in range(8):
+                m.face((p[i], p[(i + 1) % 8], q[(i + 1) % 8], q[i]))
+        m.face(rings[0][::-1])
+        m.face(rings[-1])
+    return m.to_object(f"front_beam_{c['id']}", collection)
+
+
 # ------------------------------------------------------------- mud smear
 
 def build_smear(c, walls, collection, seed):

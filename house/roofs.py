@@ -960,7 +960,12 @@ def _stations(cfg):
             sg = 1.0 if th > 0 else -1.0
             mv = (na + nb) / (1 + na @ nb)
             arcs = []
-            for d, rc in ((0.0, rc_o), (T, rc_i)):
+            wide = "parapet_bend_round" in cfg and abs(th) < math.radians(45)       # a bend, not a corner
+            ro, ri = rc_o, rc_i
+            if wide:                                # as wide a curve as a stair's gap beside it leaves room for
+                free = min([(1 - g1) * A[2] for _, g1 in A[5]] + [g0 * B[2] for g0, _ in B[5]] + [1e9]) - re_ - 0.05
+                ro = ri = max(rc_o, min(cfg["parapet_bend_round"], free / math.tan(abs(th) / 2)))
+            for d, rc in ((0.0, ro), (T, ri)):
                 C = V[j] + mv * (d + sg * rc)
                 arcs.append([C - sg * rc * np.array([na[0] * math.cos(th * i / Kc) - na[1] * math.sin(th * i / Kc),
                                                      na[0] * math.sin(th * i / Kc) + na[1] * math.cos(th * i / Kc)])
@@ -1331,7 +1336,7 @@ def _wall_half(params, p):
     """Half the thickness of the wall whose centreline runs through p."""
     def off(w):
         return _seg_dist([(np.array(w["a"], float), np.array(w["b"], float))], p[None])[0]
-    w = min(params["walls"], key=off)
+    w = min([*params["walls"], *params.get("front_beams", [])], key=off)
     if off(w) > params["roofs"]["shared_tolerance"]:
         raise ValueError(f"no wall under the roof edge at {p.round(2)}")
     return w.get("thickness", params["walls_default"]["thickness"]) / 2
