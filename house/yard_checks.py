@@ -136,10 +136,11 @@ def _nearest(P):
     return f
 
 
-def report(params, segs, facts, doors, rooms, seed):
+def report(params, segs, facts, doors, rooms, seed, more=()):
+    """more: household things that stand in the yard and shed (stage 7)."""
     c, say, y = params["checks"]["yard"], _Say("yard"), facts["yard"]
     cols = bpy.data.collections
-    things = list(cols["yard"].objects)
+    things = [*cols["yard"].objects, *more]
     stones = list(cols["walls_stone"].objects)
     built = [*stones, *cols["roofs"].objects, *cols["stairs"].objects, *cols["shade"].objects]
     leaf, bar = doors["street_door"], doors["street_door_bar"]

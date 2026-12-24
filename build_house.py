@@ -24,7 +24,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from house import walkthrough as walk  # noqa: E402
-from house import checks, courtyard, crooked, export, hollows, layout, marks, materials, objects, openings, render, roof_checks, roofs, setting, shade, stairs, stone_checks, walls, yard, yard_checks  # noqa: E402
+from house import checks, courtyard, crooked, export, hollows, home, layout, marks, materials, objects, openings, render, roof_checks, roofs, setting, shade, stairs, stone_checks, walls, yard, yard_checks  # noqa: E402
 
 MAX_STAGE = 9   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
@@ -301,7 +301,7 @@ def build_preset_stage6(params, scene, seed):
     """A preset's materials, its mud-washed walls and its stains."""
     cfg = params["materials"]
     if "wash" in cfg:
-        materials.write_wash([o for o in bpy.data.collections["walls_stone"].objects if o.name.startswith("wall_stones_")],
+        materials.write_wash([o for o in bpy.data.objects if o.name.startswith(("wall_stones_", "loose_stone_player"))],
                              params["roofs"]["rooms"], cfg["wash"], seed)
     build_stage6(params, scene, seed)
 
@@ -333,8 +333,47 @@ def build_preset_stage5(params, scene, segs, seed, doors, cuts):
     hollows.build_fittings(params, cuts, rooms, seed)
     print(f"[stage5] {len(col.objects)} objects in the yard, {len(rooms.objects)} in the rooms, {facts['cobbles']} cobbles, "
           f"{sum(len(p.vertices) - 2 for o in [*col.objects, *rooms.objects] for p in o.data.polygons):,} triangles")
-    if yard_checks.report(params, segs, facts, doors, list(rooms.objects), seed):
+    return facts, list(rooms.objects)
+
+
+def check_preset_yard(params, segs, seed, doors, facts, fittings, household=()):
+    """Measured once the house holds all it will at this stage."""
+    if yard_checks.report(params, segs, facts, doors, fittings, seed, more=household):
         print("[yard] CHECKS FAILED")
+
+
+def build_preset_stage7(params, scene, segs, seed, doors, facts):
+    """A preset's floors and household things. Returns those in the yard and shed."""
+    col = new_collection(scene, "home")
+    h = home.build(params, segs, col, seed)
+    tri = lambda objs: sum(len(p.vertices) - 2 for o in objs for p in o.data.polygons)
+    print(f"[stage7] {len(h.models)} models; {len(h.things)} things; {len(col.objects)} objects, {tri(col.objects):,} triangles "
+          f"({tri([bpy.data.objects['room_floors']]):,} in the floors)")
+    for name in params["render"]["stage7"]["sheet"]["order"]:
+        h.get(name)
+        i = h.info[name]
+        print(f"[model] {name}: {i['half'][0] * 2:.2f} x {i['half'][1] * 2:.2f} x {i['height']:.2f} m, {sum(len(f) - 2 for f in i['F']):,} triangles")
+    if home.report(params, segs, h, doors, facts):
+        print("[home] CHECKS FAILED")
+    return h, [o for o in h.things.values() if o["room"] in ("yard", "shed")]
+
+
+def render_preset_sheet(params, scene, h, out):
+    """The models this stage adds, with their names and sizes."""
+    sheet = new_collection(scene, "sheet")
+    centre, size = objects.object_sheet(params, scene, h, sheet)
+    materials.apply_scene(scene, params, 0, only=sheet.all_objects)
+    for o in sheet.objects:
+        if o.type == "MESH" and "model" in o:
+            materials.prepare(o, params["materials"])
+    show_only(scene, {"sheet"})
+    s = params["render"]["stage7"]["sheet"]
+    scene.view_settings.exposure = s.get("exposure", 0.0)
+    render.ortho_view(scene, "cam_sheet", centre, size, s["camera_tilt_deg"], s["resolution"], os.path.join(out, "stage7_objects.png"))
+    scene.view_settings.exposure = 0.0
+    for o in list(sheet.objects):
+        bpy.data.objects.remove(o)
+    bpy.data.collections.remove(sheet)
 
 
 def build_neighbour(params, scene, seed):
@@ -737,7 +776,7 @@ def run_walkthrough(params, scene, frames, check_path=False):
     print(f"[walk] rendered {n} frames")
 
 
-PRESET_SHOW = {"site", "walls_stone", "roofs", "stairs", "shade", "openings", "yard", "rooms"}
+PRESET_SHOW = {"site", "walls_stone", "roofs", "stairs", "shade", "openings", "yard", "rooms", "home"}
 
 
 def build_preset(args, params):
@@ -760,7 +799,13 @@ def build_preset(args, params):
     if args.stage >= 4:
         doors = build_preset_stage4(params, scene, segs, args.seed)
     if args.stage >= 5:
-        build_preset_stage5(params, scene, segs, args.seed, doors, cuts)
+        facts, fittings = build_preset_stage5(params, scene, segs, args.seed, doors, cuts)
+    things = []
+    if args.stage >= 7:
+        h, things = build_preset_stage7(params, scene, segs, args.seed, doors, facts)
+        fittings = [*fittings, *(o for o in h.things.values() if o not in things)]
+    if args.stage >= 5:
+        check_preset_yard(params, segs, args.seed, doors, facts, fittings, things)
     if args.stage >= 6:
         build_preset_stage6(params, scene, args.seed)
     if args.stage == 1 and not args.no_render:
@@ -772,6 +817,8 @@ def build_preset(args, params):
             render_preset_stage3(params, scene, roof_objs, out, args.seed)
         elif not args.no_render and args.stage >= 4:
             render_preset_views(params, scene, args.stage, PRESET_SHOW, roof_objs, out, args.seed)
+            if args.stage == 7:
+                render_preset_sheet(params, scene, h, out)
         place_in_world(scene, params)
         if args.stage >= 6:          # the stains stay with the house
             params["materials"]["grime"]["origin"] = params["preset"]["origin"]

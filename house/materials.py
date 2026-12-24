@@ -407,6 +407,8 @@ def write_wash(objs, rooms, c, seed):
         o.data.vertices.foreach_get("co", V)
         o.data.vertices.foreach_get("normal", N)
         V, N, out = V.reshape(-1, 3), N.reshape(-1, 3), np.zeros(n, np.float32)
+        if o.location.length:                        # a loose stone, with its own origin
+            V = V + np.array(o.location, np.float32)
         for r in rooms:
             P = np.array(r["outline"], float)
             wave = _wave(random.Random(f"{seed}:wash:{r['id']}"), n=4, lo=0.5, hi=2.5)
@@ -587,6 +589,17 @@ def _by_name(name, cfg):
     return None
 
 
+def prepare(obj, cfg):
+    """Give a mesh its house's own versions of the materials, and the
+    attributes they read."""
+    for i, m in enumerate(obj.data.materials):
+        k = cfg.get("swap", {}).get(m.name[4:]) if m else None
+        if k:
+            obj.data.materials[i] = bpy.data.materials[f"mat_{k}"]
+    _write_var(obj.data)
+    _write_grain(obj.data, cfg)
+
+
 def apply_scene(scene, params, seed, only=None):
     """Build every scene material and put it on every mesh. Objects whose
     parts were tagged while building (roofs, openings, courtyard) already
@@ -614,12 +627,7 @@ def apply_scene(scene, params, seed, only=None):
                 missing.append(obj.name)
                 continue
             obj.data.materials.append(bpy.data.materials[f"mat_{m}"])
-        for i, m in enumerate(obj.data.materials):          # a house's own version of a material
-            k = cfg.get("swap", {}).get(m.name[4:]) if m else None
-            if k:
-                obj.data.materials[i] = bpy.data.materials[f"mat_{k}"]
-        _write_var(obj.data)
-        _write_grain(obj.data, cfg)
+        prepare(obj, cfg)
     if missing:
         print(f"[materials] no material for: {missing}")
     return missing

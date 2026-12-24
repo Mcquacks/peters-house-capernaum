@@ -792,3 +792,29 @@ Without the sacking the worst spots are 4 to 6% (11% inside the shed). Each jar 
 **D156. Marks of use.** Soot rises above the hearth, the tabun and the lamp niche. Salt lies in broken tide marks round the two basins and on the wall behind them. The ground is damp round the washing slab and the water jar, and darker and smoother along the trodden ways to the doors, steps and shed. Mud splash stains the foot of the walls. Each mark has a place, size and strength in `materials.grime.stains`. *Guesses*, following how each thing is used.
 
 **D157. Baking.** Only the five new recipes were baked; the maps stay out of git, like the others. The marks and the wash depend on place, so they are in the Blender scene but not in the tiling maps: in Unreal they need decals or vertex colours.
+
+### Hanan's house, stage 7: floors and household things
+
+The evidence below was read as web pages or summaries, or is carried over from Peter's house. *Grey* is the BYU page cited under D117. *Furnishing sets* and *Household props* are tabs of the design doc and hold general knowledge or story needs, so what rests on them alone is a guess.
+
+**D158. Floors.** Both rooms have beaten earth, made as in D104: trodden ways, low hollows, untrodden edges, a few pebbles and sherds. The trodden ways stay level to about 3 cm. The shed keeps the yard's packed earth from stage 5. The main room's west end is a packed-earth sleeping platform about 0.12 m high with a soft, worn edge. *Evidence:* earth floors, D104. The platform is a guess with one weak parallel, the unexplained low platform in Gamla Room 4012 (see the notes from D117 on).
+
+**D159. Eleazar's loose floor stone.** A flat stone over a small mud-lined hollow, under his mat and blanket. It is its own object and sits shut. *Evidence:* the project spec asks for it; coins hidden in a wall at a roadside station (D149) show that people hid valuables in buildings. The player's loose wall stone (D149) now carries the same mud wash as the stones round it, because it stood out without it.
+
+**D160. Main room.** Three rolled mats and folded blankets on the platform, a small clay doll by Tamar's, and an undyed curtain drawn aside on a pole let into the mud joints. A low table stands on a mat with Tamar's bowl on it. Along the walls: a pegged chest, a shelf with five bowls (one chipped and cracked) and four cups, two lidded storage jars, a half-empty sack, baskets of lentils and dried figs, a stool, a broom, firewood, a string of onions, a cloak and a water skin. Three hearth stones hold a cooking pot. *Evidence:* Grey for local pots, jugs, bowls, cups, stone cups and little furniture; Schwartz for a curtain screening a sleeping area (https://lisa.biu.ac.il/files/lisa/shared/Shofar_Jesus__Schwartz_corrected.pdf, cited in the design doc and not opened by us). *Guesses:* everything else, from the two tabs. The doll is a plain toy without a face.
+
+**D161. Brothers' room.** Two mats with a blanket each, two oars and a rolled spare sail on wall pegs, a net heap, a net half mended with its wooden needle, a bowl of eight sinkers, a string of wooden floats, a stone anchor and a fish basket. The two pegs by the door stay empty (D151). *Evidence:* the fishing gear follows Peter's. Keeping it in the bedroom, and the needle's shape, are guesses.
+
+**D162. Shed, yard and roof.** *Shed:* a gutting board across one basin with a knife on it, a wooden scoop in the salt and a second fish basket. *Yard:* a hollowed kneading trough, a bucket hollowed from a log with a rope, flour on the mill and a sitting stone by the street door. *Roof:* a mat of drying flax, 2.0 x 1.2 m and 0.34 m high, and two small wedges that keep the roller still. *Evidence for the flax:* Joshua 2:6, where Rahab hides two men under stalks of flax laid out on her roof. It is a much older story, but it shows the custom. The rest are guesses.
+
+**D163. Poor, not destitute.** The set sits between the doc's "poor" and "ordinary" sets, plus the fishing gear and one child's things. There is no glass, barrel, chair, raised bed, iron hinge or imported pottery. The only iron is the knife blade.
+
+**D164. New models.** `house/household.py` holds 32 new builders that any house can use, and `house/home.py` sets things down: each is lowered until it touches, or pushed back to its wall, so nothing is placed by eye. Peter's models are reused at other sizes for mats, table, bowls, cups, jugs, pots, jars, net heap, sinkers and baskets. Every thing is its own object with its origin at the middle of its base; what hangs has it at the hook. New materials are leather, produce, flour, iron, flax, and plainer wool and linen for this house.
+
+**D165. Checks.** Every stage 7 build measures these, and all pass:
+- Nothing runs into anything else, hangs in the air or is sunk in the floor.
+- Clear ways are at least 0.84 m wide from the main door to the hearth and the sleeping place, and 0.85 m from the brothers' door to both mats and the player's loose stone.
+- Five people fit round the table with 0.53 m clear each.
+- No household thing that burns is within 1 m of the hearth or the tabun. The stage 5 brushwood stack and the mill's mat are closer to the tabun than that, and were left as approved.
+- Both loose stones are free, the street door opens fully and the hiding space's sight lines are as in D148.
+- The same seed gives the same build. Peter's house and Hanan's stage 5 match their earlier builds exactly.
