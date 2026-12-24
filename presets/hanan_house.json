@@ -60,6 +60,8 @@
     "jamb_turn": 0.45,
     "mud_inset": 0.07,
     "mud_end_inset": 0.075,
+    "quoins": { "_comment": "Outside corner stones (D130): long and short side by turns, cap = both sides of the top one. knock: how far each corner of the block is knocked in; round: higher = sharper edges.", "height": [0.19, 0.34], "long": [0.44, 0.56], "short": [0.29, 0.37], "cap": [0.46, 0.56], "split": [0.42, 0.58], "keep_clear": 0.3, "fill_from": 0.1, "proud": [0.0, 0.035], "gap": [0.004, 0.014], "turn_deg": 3.0, "knock": [0.02, 0.34], "bumps": 7, "round": 5.0, "edge_detail": 0.9, "subdivisions": 3 },
+    "worn_mud": { "_comment": "Rounded edges of the mud core at corners, free ends and doors.", "radius": [0.08, 0.15], "rough": 0.02, "reach": 0.17, "step": 0.09 },
     "lintel": { "window_height": 0.16 },
     "cut_shape": { "kinds": { "rect": 2, "trapezoid": 3, "polygon": 4 }, "jitter": 0.11, "face_inset": 0.17, "back_scale": 0.78, "dome": 0.1, "smooth": 0.25 },
     "dressed_shape": { "kinds": { "rect": 2, "trapezoid": 1 }, "jitter": 0.06, "face_inset": 0.1, "back_scale": 0.92, "dome": 0.04, "smooth": 0.18 },
@@ -190,6 +192,7 @@
         "corner": { "location": [13.35, -2.15, 1.65], "target": [11.0, 0.15, 1.2], "lens": 32.0, "resolution": [1600, 1200] },
         "joint": { "location": [8.5, 13.9, 1.65], "target": [7.75, 11.1, 1.25], "lens": 32.0, "resolution": [1600, 1200], "sun_rotation_deg": [55.0, 0.0, 150.0] },
         "repairs": { "location": [0.98, 2.2, 1.45], "target": [0.92, 5.4, 0.95], "lens": 30.0, "resolution": [1600, 1200], "sun_rotation_deg": [50.0, 0.0, 40.0] },
+        "shed": { "location": [2.75, 4.75, 1.65], "target": [1.55, 1.3, 0.75], "lens": 22.0, "resolution": [1600, 1200], "sun_rotation_deg": [38.0, 0.0, 155.0] },
         "patch": { "location": [8.5, 1.3, 1.65], "target": [9.35, 4.9, 1.1], "lens": 32.0, "resolution": [1600, 1200], "sun_rotation_deg": [38.0, 0.0, -25.0] },
         "yard": { "location": [5.45, 0.9, 1.65], "target": [6.1, 7.0, 1.25], "lens": 22.0, "resolution": [1920, 1200], "sun_rotation_deg": [38.0, 0.0, -25.0] }
       }

@@ -8,6 +8,8 @@ core alike, so nothing comes apart:
   * near an end the stones slant to follow the wall they meet;
   * courses and wall tops waver a little between corners and openings;
   * a bulge pushes the whole thickness of the wall out of line.
+Outside corners get their own stack of blocky corner stones, and the mud behind
+them, at free wall ends and beside doors is worn round.
 All numbers come from the preset's stone_walls block.
 """
 
@@ -54,6 +56,14 @@ class Plan:
                     e["B"] = by_id[e["to"]]
             rng = random.Random(f"{seed}:warp:{w.id}")
             self.warps[w.id] = self._warp(w, rng)
+        self.quoins, self.corner = [], {}
+        for w in self.walls:
+            for i in (0, 1):
+                e = self.ends[w.id, i]
+                if e and e["kind"] == "corner" and (w.id, i) not in self.corner:
+                    self._stack_corner(w, i, random.Random(f"{seed}:corner:{w.id}:{i}"))
+                elif not e:
+                    self._stack_end(w, i, random.Random(f"{seed}:corner:{w.id}:{i}"))
         self.patch = None
         if "patch" in self.sw:
             p = dict(self.sw["patch"])
@@ -123,8 +133,8 @@ class Plan:
                 stops = [o.lo if i == 0 else L - o.hi for o in w.openings]
                 slants.append((i, e["skew"], e["near"], max(e["near"] + 0.02, min([e["near"] + wv["slant_reach"], *stops]))))
         quiet = [(o.lo - wv["quiet"], o.hi + wv["quiet"]) for o in w.openings]
-        quiet += [(-1.0, self.ends[w.id, 0]["near"] if self.ends[w.id, 0] else -1.0),
-                  (L - self.ends[w.id, 1]["near"] if self.ends[w.id, 1] else L + 1.0, L + 1.0)]
+        near = [self.ends[w.id, i]["near"] if self.ends[w.id, i] else st["quoins"]["long"][1] for i in (0, 1)]
+        quiet += [(-1.0, near[0]), (L - near[1], L + 1.0)]
         waves = [(rng.uniform(*wv["length"]), rng.uniform(0, 2 * math.pi), rng.uniform(0.5, 1.0)) for _ in range(3)]
         tops = [(rng.uniform(*wv["length"]), rng.uniform(0, 2 * math.pi)) for _ in range(2)]
         bulge = self.sw.get("bulge_out") if self.sw.get("bulge_out", {}).get("wall") == w.id else None
@@ -152,25 +162,141 @@ class Plan:
 
         return warp
 
+    # ------------------------------------------------------------ corners
+
+    def _stack_corner(self, A, i, rng):
+        """Corner stones for one outside corner, from the ground to the top.
+        Each is a block whose two faces follow the two walls; the long side
+        lies along one wall, then the other."""
+        B = self.ends[A.id, i]["B"]
+        E = np.array(A.ends[i])
+        j = 0 if math.dist(E, B.a) < math.dist(E, B.b) else 1
+        away = lambda w, k: np.array(w.u) * (1 if k == 0 else -1)
+        dA, dB = away(A, i), away(B, j)
+        # Each wall's outer side is the one its neighbour does not run to.
+        sA = -1 if dB @ np.array(A.n) > 0 else 1
+        sB = -1 if dA @ np.array(B.n) > 0 else 1
+        pA = np.array(A.point(0.0, sA * A.thickness / 2))
+        pB = np.array(B.point(0.0, sB * B.thickness / 2))
+        x = _cross(pB - pA, B.u) / _cross(A.u, B.u)
+        c = {"X": pA + np.array(A.u) * x, "dA": dA, "dB": dB, "A": A, "B": B, "stones": []}
+        q, H = self.styles[A.id]["quoins"], min(A.height, B.height)
+        room = lambda w, k: min([w.length] + [o.lo if k == 0 else w.length - o.hi for o in w.openings]) - q["keep_clear"]
+        hs = self._heights(H, q, rng)
+        n, z, turn = len(hs), 0.0, rng.randrange(2)
+        for k, h in enumerate(hs):
+            legs = [rng.uniform(*q["long"]), rng.uniform(*q["short"])]
+            if k == n - 1:
+                legs = [rng.uniform(*q["cap"]) for _ in legs]
+            if (k + turn) % 2:
+                legs.reverse()
+            c["stones"].append({"z0": z, "z1": z + h, "A": min(legs[0], room(A, i)), "B": min(legs[1], room(B, j))})
+            z += h
+        self.quoins.append(c)
+        self.corner[A.id, i] = {sA: [(s["z0"], s["z1"], s["A"]) for s in c["stones"]]}
+        self.corner[B.id, j] = {sB: [(s["z0"], s["z1"], s["B"]) for s in c["stones"]]}
+
+    def _heights(self, H, q, rng):
+        """Heights of a stack of corner stones, adding up to H."""
+        lo, hi = q["height"]
+        n = math.ceil(H / ((lo + hi) / 2))
+        while True:
+            hs = [rng.uniform(lo, hi) for _ in range(n)]
+            hs = [h * H / sum(hs) for h in hs]
+            if lo <= min(hs) and max(hs) <= hi:
+                return hs
+
+    def _stack_end(self, w, i, rng):
+        """The free end of a wall: a block right through it, then two side by
+        side, and so on; one block caps it."""
+        q, t = self.styles[w.id]["quoins"], w.thickness
+        c = {"X": np.array(w.point(0.0 if i == 0 else w.length, -t / 2)), "dA": np.array(w.u) * (1 if i == 0 else -1),
+             "dB": np.array(w.n), "A": w, "B": None, "stones": []}
+        z, hs, faces = 0.0, self._heights(w.height, q, rng), {-1: [], 1: []}
+        for k, h in enumerate(hs):
+            if (len(hs) - 1 - k) % 2 == 0:
+                a = rng.uniform(*q["short"])
+                c["stones"].append({"z0": z, "z1": z + h, "A": a, "from": 0.0, "B": t, "ends": (1, 1)})
+                a = (a, a)
+            else:
+                m, a = t * rng.uniform(*q["split"]), (rng.uniform(*q["long"]), rng.uniform(*q["short"]))
+                a = a if rng.random() < 0.5 else a[::-1]
+                c["stones"].append({"z0": z, "z1": z + h, "A": a[0], "from": 0.0, "B": m, "ends": (1, 0)})
+                c["stones"].append({"z0": z, "z1": z + h, "A": a[1], "from": m, "B": t, "ends": (0, 1)})
+            faces[-1].append((z, z + h, a[0]))
+            faces[1].append((z, z + h, a[1]))
+            z += h
+        self.quoins.append(c)
+        self.corner[w.id, i] = faces
+
+    def lay_quoins(self, rng):
+        """Yield every corner stone as (group, shape, matrix, centre, shade,
+        its box as the masonry's fill pass wants it)."""
+        self.quoin_meshes = []
+        for c in self.quoins:
+            A, st = c["A"], self.styles[c["A"].id]
+            q = st["quoins"]
+            shapes = quoin_shapes(len(c["stones"]), q, rng)
+            for s, shape in zip(c["stones"], shapes):
+                pa, pb = rng.uniform(*q["proud"]), rng.uniform(*q["proud"])
+                gap = rng.uniform(*q["gap"])
+                # Across the second wall's direction: from b0 to b1, proud of
+                # the faces and a joint short of a neighbour.
+                e0, e1 = s.get("ends", (1, None))
+                b0 = s.get("from", 0.0) - pb if e0 else s["from"] + gap / 2
+                b1 = s["B"] + (0.0 if e1 is None else pb if e1 else -gap / 2)
+                la, lb, h = s["A"] + pa, b1 - b0, s["z1"] - s["z0"] - gap
+                M = np.array([[*(c["dA"] * la), 0.0], [*(c["dB"] * lb), 0.0], [0.0, 0.0, h]]).T
+                if np.linalg.det(M) < 0:
+                    M = M[:, [1, 0, 2]]
+                a = np.radians([rng.uniform(-q["turn_deg"], q["turn_deg"]) for _ in range(3)])
+                R = np.array([[1, -a[2], a[1]], [a[2], 1, -a[0]], [-a[1], a[0], 1]])   # a small turn
+                ctr = c["X"] + c["dA"] * (la / 2 - pa) + c["dB"] * (b0 + b1) / 2
+                zc = s["z0"] + gap / 2 + h / 2
+                M = R @ M
+                ctr = np.array([*ctr, zc])
+                self.quoin_meshes.append((shape[0] @ M.T + ctr, shape[1]))
+                shade = 1 + st["colors"]["basalt_variation"] * rng.uniform(-1, 1)
+                yield A.group, shape, M, ctr, shade, (ctr[0], ctr[1], zc, *c["dA"], la / 2, lb / 2, h / 2, A.id)
+
+    def leg(self, w, i, side, z0, z1):
+        """How far the corner stones reach along one face of wall w between
+        two heights; None where that face has none."""
+        if (w.id, i) not in self.corner:
+            return None
+        stones = self.corner[w.id, i].get(side)
+        if stones is None:
+            return None
+        return max([l for a, b, l in stones if min(b, z1) - max(a, z0) > 0.03], default=0.0)
+
+    def corner_marks(self, w):
+        """(side, s, z, half length, half height) of corner stones on w."""
+        for i in (0, 1):
+            if (w.id, i) in self.corner:
+                for side, (a, b, l) in ((sd, x) for sd, stones in self.corner[w.id, i].items() for x in stones):
+                    yield side, l / 2 if i == 0 else w.length - l / 2, (a + b) / 2, l / 2, (b - a) / 2
+
     # ----------------------------------------------------- used by the masonry
 
     def limit(self, w, i, k, z1):
         """Like walls._end_limit, at true angles."""
         free = 0.0 if i == 0 else w.length
         e = self.ends[w.id, i]
-        if e is None or e["B"].height < z1 - 0.01:
+        if e is None:
+            return free, "plain"        # its own stack of end stones
+        if e["B"].height < z1 - 0.01:
             return free, "through"
         near = e["near"] if i == 0 else w.length - e["near"]
         if e["kind"] == "butt":
             return near, "plain"
-        return (free, "through") if (k + (w.id < e["to"])) % 2 == 0 else (near, "plain")
+        return near, "plain"            # the corner stones take the rest
 
     def fill_end(self, w, i, z1):
         """How far the gap-filling runs at an end that meets a wall, else None."""
         e = self.ends[w.id, i]
         if e is None or e["B"].height < z1 - 0.01:
             return None
-        d = e["near"] if e["kind"] == "butt" else self.styles[w.id]["mud_end_inset"]     # nothing past the mud
+        d = e["near"] if e["kind"] == "butt" else self.styles[w.id]["quoins"]["fill_from"]
         return d if i == 0 else w.length - d
 
     def beam_margin(self, w, i):
@@ -223,6 +349,130 @@ def grid_box(bm, w, warp, s0, s1, z0, z1, half, step):
     for j in range(nz):
         bm.faces.new((v(0, 1, j), v(0, -1, j), v(0, -1, j + 1), v(0, 1, j + 1)))
         bm.faces.new((v(ns, -1, j), v(ns, 1, j), v(ns, 1, j + 1), v(ns, -1, j + 1)))
+
+
+def quoin_shapes(count, cfg, rng):
+    """Blocky, weathered corner stones: a lopsided block with its corners
+    rounded off. Convex by construction (the surface points of a rounded
+    hull, hulled again). Fits [-0.5, 0.5]^3."""
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=cfg["subdivisions"], radius=1.0)
+    D = np.array([v.co[:] for v in bm.verts], float)
+    bm.free()
+    D = np.sign(D) * np.abs(D) ** cfg["edge_detail"]         # more points where it curves
+    D /= np.linalg.norm(D, axis=1)[:, None]
+    out = []
+    for _ in range(count):
+        P = [[sx * (1 - rng.uniform(*cfg["knock"])), sy * (1 - rng.uniform(*cfg["knock"])), sz * (1 - rng.uniform(*cfg["knock"]))]
+             for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+        for _ in range(cfg["bumps"]):
+            p = [rng.uniform(-0.7, 0.7) for _ in range(3)]
+            p[rng.randrange(3)] = rng.choice((-1, 1)) * rng.uniform(0.92, 1.04)
+            P.append(p)
+        P = np.array(P)
+        dots = np.maximum(D @ P.T, 0.0)
+        h = (dots ** cfg["round"]).sum(1) ** (1 / cfg["round"])
+        V = ((dots / h[:, None]) ** (cfg["round"] - 1)) @ P
+        bm = bmesh.new()
+        for v in V:
+            bm.verts.new(v)
+        bmesh.ops.convex_hull(bm, input=bm.verts[:], use_existing_faces=False)
+        for v in [v for v in bm.verts if not v.link_faces]:
+            bm.verts.remove(v)
+        bmesh.ops.triangulate(bm, faces=bm.faces[:])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        bm.verts.index_update()
+        V = np.array([v.co[:] for v in bm.verts], float)
+        F = np.array([[v.index for v in f.verts] for f in bm.faces], np.int64)
+        bm.free()
+        lo, hi = V.min(0), V.max(0)
+        out.append(((V - (lo + hi) / 2) / (hi - lo), F))
+    return out
+
+
+def _arc(x, y, r, dx, dy, rng, rough, n=5):
+    """Points rounding the corner (x, y) of a shape lying toward (dx, dy),
+    from the side along x to the side along y, worn in here and there."""
+    out = []
+    for a in np.linspace(math.pi / 2, 0.0, n + 1):
+        k = r - (rng.uniform(0, rough) if 0.01 < a < 1.56 else 0.0)
+        out.append((x + dx * (r - k * math.cos(a)), y + dy * (r - k * math.sin(a))))
+    return out
+
+
+def _prism(bm, rings):
+    """Skin a stack of rings (equal numbers of 3D points)."""
+    vs = [[bm.verts.new(p) for p in r] for r in rings]
+    n = len(vs[0])
+    for a, b in zip(vs, vs[1:]):
+        for i in range(n):
+            bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
+    bm.faces.new(vs[0][::-1])
+    bm.faces.new(vs[-1])
+
+
+def _levels(z0, z1, step):
+    return np.linspace(z0, z1, max(1, round((z1 - z0) / step)) + 1)
+
+
+def mud_piece(bm, plan, w, core, s0, s1, z0, z1, doors):
+    """One piece of the mud core. Where it meets an outside corner it stops
+    short (corner_mud rounds that off); at a free end or beside a door its
+    edges are worn round."""
+    st = plan.styles[w.id]
+    q, half = st["worn_mud"], core.thickness / 2
+    back, over = q["reach"], 0.02
+    warp = plan.warps[w.id]
+    for i in (0, 1):
+        pos = s0 if i == 0 else s1
+        d = 1 if i == 0 else -1
+        at_end = pos < 1e-6 if i == 0 else pos > w.length - 1e-6
+        e = plan.ends[w.id, i]
+        door = next((o for o in doors if abs((o.hi if i == 0 else o.lo) - pos) < 1e-6), None)
+        if at_end and e and e["kind"] == "corner":
+            B = e["B"]
+            pos += d * (plan.styles[B.id]["mud_inset"] / abs(_cross(w.u, B.u)) + back)
+        elif at_end and e:
+            pos += d * st["mud_end_inset"]
+        elif at_end or door:
+            pos += d * (st["mud_end_inset"] if at_end else 0.0)
+            rng = random.Random(f"{w.id}:{i}:{pos:.3f}:mud")
+            rings = []
+            for z in _levels(z0, z1, q["step"]):
+                sharp = door and z > door.height - 0.03      # over the door the wall runs on
+                r = [0.004 if sharp else rng.uniform(*q["radius"]) for _ in (0, 1)]
+                rough = 0.0 if sharp else q["rough"]
+                P = [(pos + d * (back + over), -half), *_arc(pos, -half, r[0], d, 1, rng, rough),
+                     *_arc(pos, half, r[1], d, -1, rng, rough)[::-1], (pos + d * (back + over), half)]
+                a = np.array(P)
+                S, O, Z = warp(a[:, 0], a[:, 1], np.full(len(a), z))
+                rings.append([(*w.point(float(x), float(y)), float(t)) for x, y, t in zip(S, O, Z)])
+            _prism(bm, rings)
+            pos += d * back
+        if i == 0:
+            s0 = pos
+        else:
+            s1 = pos
+    grid_box(bm, core, warp, s0, s1, z0, z1, half, st["waver"]["mesh_step"])
+
+
+def corner_mud(bm, plan, group):
+    """The rounded mud behind the corner stones."""
+    for c in plan.quoins:
+        A, B = c["A"], c["B"]
+        if A.group != group or not B:
+            continue
+        st = plan.styles[A.id]
+        q = st["worn_mud"]
+        sin = abs(_cross(A.u, B.u))
+        x, y = plan.styles[B.id]["mud_inset"] / sin, st["mud_inset"] / sin
+        rng = random.Random(f"{A.id}:{B.id}:mud")
+        far = q["reach"] + 0.02
+        rings = []
+        for z in _levels(0.0, min(A.height, B.height) - plan.sw["mud_top_inset"], q["step"]):
+            P = [(x + far, y), *_arc(x, y, rng.uniform(*q["radius"]), 1, 1, rng, q["rough"]), (x, y + far), (x + far, y + far)]
+            rings.append([(*(c["X"] + c["dA"] * a + c["dB"] * b), z) for a, b in P])
+        _prism(bm, rings)
 
 
 def patch_mud(bm, plan, w):

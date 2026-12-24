@@ -421,6 +421,12 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
     for w in walls:
         by_group.setdefault(w.group, []).append(w)
 
+    if plan:                 # the corner stones first: walls stop against them
+        for g, shape, mat, center, shade, box in plan.lay_quoins(rng):
+            groups.setdefault(g, _StoneMesh()).add(shape, mat, center, shade)
+            boxes.setdefault(g, []).append(box)
+            count += 1
+
     def build_wall(w):
         nonlocal count
         sw = plan.styles[w.id] if plan else house_sw
@@ -441,6 +447,9 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
         # What each face shows, for the gap-filling pass: stone outlines
         # (s, z, half-length, half-height) and the areas to fill.
         laid = {-1: [], 1: []}
+        if plan:
+            for sd, *mark in plan.corner_marks(w):
+                laid[sd].append(tuple(mark))
         # Solids other stones must sit on: door beams, and sill stones that
         # stand taller than their course. (s0, s1, z0, top)
         wall_beams = []
@@ -817,8 +826,23 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
                 fb = fill_end(1, (min(b, w.length - ins) if b_end else b) if eb != "jamb" else b,
                               eb, b_end)
                 areas.append((fa, fb, z0, min(z1, w.height - sw["mud_top_inset"])))
+                # Where each face starts and stops: the corner stones' ends.
+                stop = {sd: [a, b] for sd in (-1, 1)}
+                cap_a, cap_b = a, b
+                if plan:
+                    legs_a = {sd: plan.leg(w, 0, sd, z0, z1) for sd in stop} if a_end else {}
+                    legs_b = {sd: plan.leg(w, 1, sd, z0, z1) for sd in stop} if b_end else {}
+                    legs_a = {sd: l for sd, l in legs_a.items() if l is not None}
+                    legs_b = {sd: l for sd, l in legs_b.items() if l is not None}
+                    for sd, l in legs_a.items():
+                        stop[sd][0] = l
+                    for sd, l in legs_b.items():
+                        stop[sd][1] = w.length - l
+                    cap_a = max(legs_a.values(), default=a)
+                    cap_b = w.length - max(legs_b.values()) if legs_b else b
                 if ci == top_k and sw["top_course_through"]:
-                    run(a, b, z0, z1, 0, top=True)   # bond course caps the wall top
+                    # Bond course: caps the wall top.
+                    run(cap_a, cap_b, z0, z1, 0, top=True)
                     continue
                 tl = sw["through_length"]
                 big_a, big_b = ea in ("through", "jamb"), eb in ("through", "jamb")
@@ -834,16 +858,18 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
                     place(a, b, z0, z1, 0, dressed_block="jamb" in (ea, eb))
                     continue
                 if big_a:
-                    l = min(end_len(ea, ci), span / 2)
+                    l = min(end_len(ea, ci), span if plan and b_end else span / 2)
                     place(a, a + l, z0, z1, 0, dressed_block=ea == "jamb")
                     a += l
                 if big_b:
                     l = min(end_len(eb, ci + 1), b - a)
                     place(b - l, b, z0, z1, 0, pebble=False, dressed_block=eb == "jamb")
                     b -= l
-                if b - a > 1e-3:
-                    for side in (-1, 1):             # the two independent faces
-                        run(a, b, z0, z1, side)
+                for side in (-1, 1):                 # the two independent faces
+                    lo = a if big_a else stop[side][0]
+                    hi = b if big_b else stop[side][1]
+                    if hi - lo > (0.05 if plan else 1e-3):
+                        run(lo, hi, z0, z1, side)
 
         return fill
 
@@ -1034,7 +1060,7 @@ def _build_mud_core(walls, sw, collection, name, rgb, splays=None, scfg=None, pl
     fresh = []
     for w in walls:
         if plan:
-            inset, end = plan.styles[w.id]["mud_inset"], plan.styles[w.id]["mud_end_inset"]
+            inset = plan.styles[w.id]["mud_inset"]
             if plan.patch and plan.patch["wall"] == w.id:
                 from .crooked import patch_mud
                 fresh = patch_mud(bm, plan, w)
@@ -1044,12 +1070,13 @@ def _build_mud_core(walls, sw, collection, name, rgb, splays=None, scfg=None, pl
         core = dataclasses.replace(w, thickness=w.thickness - 2 * inset, openings=ops)
         top = w.height - sw["mud_top_inset"]
         for s0, s1, z0, z1 in wall_pieces(core):
-            e = end if plan else inset
-            s0, s1, z1 = max(s0, e), min(s1, w.length - e), min(z1, top)
-            if z1 > z0 and s1 > s0 and plan:
-                from .crooked import grid_box
-                grid_box(bm, core, plan.warps[w.id], s0, s1, z0, z1, core.thickness / 2, sw["waver"]["mesh_step"])
-            elif z1 > z0 and s1 > s0:
+            if plan:
+                from .crooked import mud_piece
+                if min(z1, top) > z0 and s1 > s0:
+                    mud_piece(bm, plan, w, core, s0, s1, z0, min(z1, top), [o for o in ops if o.sill < 0.05])
+                continue
+            s0, s1, z1 = max(s0, inset), min(s1, w.length - inset), min(z1, top)
+            if z1 > z0 and s1 > s0:
                 _add_box(bm, core, s0, s1, z0, z1)
         # Wedges that bring the core back out to the slanted window sides.
         tc = w.thickness / 2 - inset
@@ -1075,6 +1102,9 @@ def _build_mud_core(walls, sw, collection, name, rgb, splays=None, scfg=None, pl
                 for i in range(len(poly)):
                     j = (i + 1) % len(poly)
                     bm.faces.new((vs[0][i], vs[0][j], vs[1][j], vs[1][i]))
+    if plan:
+        from .crooked import corner_mud
+        corner_mud(bm, plan, walls[0].group)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     bm.verts.index_update()
     fresh = {v.index for v in fresh}

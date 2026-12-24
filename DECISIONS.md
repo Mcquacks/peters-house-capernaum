@@ -693,7 +693,10 @@ Asked for by the project assistant, as a fix to how these looked: mats and baske
 - *Shed and jar ledge:* the roughest work, with more tilted and uneven stones.
 - *Beams:* wooden lintels over the three doors, a rough basalt slab over the one window.
 
-**D130. Crooked corners.** Stones and mud near a corner slant to follow the wall they meet, so courses take turns at the corner as in Peter's walls, but at the true angle. The mud core is bent by the same rule as the stones, so none come loose from it.
+**D130. Crooked corners.** Stones and mud near a corner slant to follow the wall they meet. The mud core is bent by the same rule as the stones, so none come loose from it.
+- *Corner stones:* every outside corner has its own stack of rounded, blocky fieldstones, 0.18 to 0.32 m high, shaped to the corner's real angle. The long side (about 0.5 m) lies along one wall, then the other. The first version bent the walls' own stones round the corner, and they looked like bananas.
+- *Free ends:* the shed wall and the jar ledge end in the same kind of stones: one right through the wall, then two side by side.
+- *Mud:* worn round at corners, free ends and doors, with an uneven radius of 8 to 15 cm, so no straight mud edge shows. Small stones fill what is left.
 - *Door moved:* the brothers' door sits about 0.1 m further south than in the approved plan, so that its lintel rests on wall at both ends. Paths are still at least 0.86 m wide. The stage 1 pictures are redrawn.
 
 **D131. The later room (a guess).** On the outside of the north wall, where it bends, a straight joint runs from the ground to the top. The main room's old corner stones are on one side and the brothers' room's stones stop against them, with their own course heights and nothing interlocked. The old corner stands about 5 cm proud. Mud closes the joint, so there is no gap through the wall. No source found describes how additions were joined.
@@ -702,6 +705,6 @@ Asked for by the project assistant, as a fix to how these looked: mats and baske
 
 **D133. Bulge and post (a guess).** The west yard wall leans into the yard by up to 11.5 cm, fading to nothing about 1.2 m away on each side. The whole thickness moves, mud included. A rough pole planted 0.3 m deep leans against the stones where it is worst. The low-poly wall has the same bulge.
 
-**D134. Checks on the stonework.** Every build of this house runs `house/stone_checks.py` on holes, doors, windows, lintels, loose stones and overlaps, and says so if one of the first five fails (it does not stop the build).
-- *Result:* no holes at walls, corners or the bulge; doors at their planned 0.9 and 1.0 x 1.8 m, window 0.30 x 0.49 m; nothing in a lintel; no loose stones. In a sample of 1,500 stones, 0.5% are more than a third sunk into a neighbour (Peter's: 7%).
-- *Peter's house is unchanged:* object for object, stages 1, 3, 5 and 7 match the version before this work.
+**D134. Checks on the stonework.** Every build of this house runs `house/stone_checks.py` on holes, doors, windows, lintels, loose stones, bent corner stones and overlaps, and says so if any but the last fails (it does not stop the build).
+- *Result:* no holes at walls, corners or the bulge; doors at their planned 0.9 and 1.0 x 1.8 m, window 0.30 x 0.49 m; nothing in a lintel; no loose stones. All 107 corner stones are convex (deepest hollow 0.03 mm). In a sample of 1,500 stones, 1.3% are more than a third sunk into a neighbour (Peter's: 7%).
+- *Peter's house is unchanged:* object for object, stages 3, 5 and 7 match the version before this work.

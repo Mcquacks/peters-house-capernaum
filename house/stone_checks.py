@@ -5,6 +5,7 @@ sunk too far into each other."""
 import math
 import random
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Vector
@@ -175,6 +176,22 @@ def sunk(SV, SF, lab, share=0.35, sample=1500, seed=0):
     return len(bad) / len(pick), sorted(bad, reverse=True)
 
 
+def dents(meshes):
+    """Deepest hollow in any corner stone, in metres: how far its surface lies
+    inside its own convex hull (0 = convex, no bend or crease)."""
+    worst = 0.0
+    for V, F in meshes:
+        bm = bmesh.new()
+        for v in V:
+            bm.verts.new(v)
+        bmesh.ops.convex_hull(bm, input=bm.verts[:])
+        hull = BVHTree.FromBMesh(bm)
+        for p in (*V, *V[F].mean(1)):
+            worst = max(worst, hull.find_nearest(Vector(p))[3])
+        bm.free()
+    return worst
+
+
 def report(plan, collection, min_clear, edge):
     SV, SF, lab, tree, mud = gather(collection)
     bad = []
@@ -191,6 +208,10 @@ def report(plan, collection, min_clear, edge):
     dry, loose = floating(SV, SF, lab, mud)
     print(f"[stone] {lab.max() + 1} stones; {dry} rest only on other stones; floating: {len(loose)} {loose[:6]}")
     bad += ["floating"] if loose else []
+    d = dents(plan.quoin_meshes)
+    hs = [np.ptp(V[:, 2]) for V, _ in plan.quoin_meshes]
+    print(f"[stone] {len(hs)} corner stones, {min(hs):.2f} to {max(hs):.2f} m high; deepest hollow {d * 1000:.2f} mm")
+    bad += ["bent corner stones"] if d > 0.001 else []
     part, worst = sunk(SV, SF, lab)
     print(f"[stone] stones more than a third sunk into another: {part:.1%} of a sample; worst {worst[:6]}")
     print(f"[stone] failures: {bad or 'none'}")
