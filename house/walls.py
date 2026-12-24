@@ -283,6 +283,8 @@ def _wall_courses(wall, levels, sw):
     for f in forced:
         zs = [z for z in zs if abs(z - f) >= mc]
     zs = sorted(set(zs) | forced | {0.0, wall.height})
+    if "max_course" in sw:           # a course left too tall by those breaks is halved
+        zs = sorted(zs + [(a + b) / 2 for a, b in zip(zs, zs[1:]) if b - a > sw["max_course"]])
     out = []
     for z0, z1 in zip(zs, zs[1:]):
         k = bisect.bisect_right(levels, (z0 + z1) / 2) - 1   # shared course index
@@ -364,11 +366,15 @@ def set_point_colors(mesh, rgba):
     mesh.color_attributes.render_color_index = mesh.color_attributes.active_color_index
 
 
-def build_stone_walls(walls, params, collection, rng, splay=False):
+def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
     """High-detail walls: stones + pebbles per group, plus a mud core per group.
     With splay (Stage 4 on), window sides widen toward the room (see
-    _splay_windows). Returns {group: (stone_obj, mud_obj)} and the stone count."""
+    _splay_windows). plan (crooked.Plan): the walls as laid out for masonry
+    when they don't meet squarely, with their styles, slants and repairs.
+    Returns {group: (stone_obj, mud_obj)} and the stone count."""
     sw = params["stone_walls"]
+    if plan:
+        walls = plan.walls
     protos = _make_cut_prototypes(sw["prototypes"], sw["cut_shape"], rng)
     pebbles = _make_prototypes(sw["pebble_prototypes"], sw["pebble_shape"], rng)
     # Corner, end and jamb stones span the wall: bigger, blockier stones,
@@ -384,8 +390,14 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
     # Face stones on the -n side are turned 180 degrees about z, so their
     # flatter (+y) side faces out of the wall on that side too.
     flip = np.diag([-1.0, -1.0, 1.0])
-    junctions = find_junctions(walls, sw["junction_tolerance"])
-    levels = _global_levels(sw, max(w.height for w in walls), rng)
+    if plan:                 # each part of the house has its own course heights
+        junctions = plan.ends
+        group_levels = {g: _global_levels(sw, max(w.height for w in walls), rng)
+                        for g in dict.fromkeys(w.group for w in walls)}
+    else:
+        junctions = find_junctions(walls, sw["junction_tolerance"])
+        shared_levels = _global_levels(sw, max(w.height for w in walls), rng)
+    house_sw = sw
     var = sw["colors"]["basalt_variation"]
     rad = math.radians
 
@@ -411,7 +423,17 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
 
     def build_wall(w):
         nonlocal count
+        sw = plan.styles[w.id] if plan else house_sw
+        levels = group_levels[w.group] if plan else shared_levels
+        var = sw["colors"]["basalt_variation"]
         sm = groups.setdefault(w.group, _StoneMesh())
+
+        def lay(proto, mat, center, shade):
+            """Add a stone, bent along with its wall."""
+            sm.add(proto, mat, center, shade)
+            if plan:
+                sm.verts[-1] = plan.world(w, sm.verts[-1])
+
         ux, uy = w.u
         nx, ny = w.n
         frame = np.array([[ux, nx, 0.0], [uy, ny, 0.0], [0.0, 0.0, 1.0]])
@@ -429,6 +451,8 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
             top=True seats the stone flush with the wall top. dressed_block:
             a squared jamb or sill block, square to the opening and full height."""
             nonlocal count
+            if plan and side and plan.in_patch(w, side, (s0 + s1) / 2, (z0 + z1) / 2):
+                return                          # left for the repair's own stones
             # A stone over a door beam sits on the beam: its slot starts at
             # the beam top. Too little room left: leave it to the stones
             # around it (they stretch down to the beam).
@@ -459,7 +483,7 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
                 zc = z0 + gap / 2 + H / 2 + rng.uniform(0, slack)
                 zc += rng.uniform(-sw["z_jitter"], sw["z_jitter"])
                 zc = min(zc, w.height - H / 2)      # never poke above the wall top
-            jr = 0.15 if dressed_block else 1.0
+            jr = sw.get("jamb_turn", 0.15) if dressed_block else 1.0
             R = rot(rad(rng.uniform(-sw["roll_deg"], sw["roll_deg"]) * jr),
                     rad(rng.uniform(-sw["tilt_deg"], sw["tilt_deg"]) * jr),
                     rad(rng.uniform(-sw["tilt_deg"], sw["tilt_deg"]) * jr))
@@ -475,8 +499,10 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
                 zc = z0 + H / 2
             center = np.array([*w.point(sc, off), zc])
             pool = dressed if dressed_block else (bigs if side == 0 else protos)
-            sm.add(pool[rng.randrange(len(pool))], mat, center,
-                   1 + var * rng.uniform(-1, 1))
+            lay(pool[rng.randrange(len(pool))], mat, center,
+                1 + var * rng.uniform(-1, 1))
+            if plan:
+                center = plan.world(w, center[None, :])[0]
             count += 1
             for sd in ((-1, 1) if side == 0 else (side,)):
                 laid[sd].append((sc, zc, L / 2, H / 2))
@@ -504,17 +530,19 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
             pc = np.array([*w.point(sc, side * (t / 2 - ps / 2 - sw["pebble_recess"])), zc])
             pm = frame @ rot(rad(rng.uniform(-40, 40)), 0, 0) @ \
                 np.diag([ps, ps * sw["pebble_flatten"], ps * rng.uniform(0.6, 1.0)])
-            sm.add(pebbles[rng.randrange(len(pebbles))], pm, pc,
-                   1.25 + var * rng.uniform(-1, 1))
+            lay(pebbles[rng.randrange(len(pebbles))], pm, pc,
+                1.25 + var * rng.uniform(-1, 1))
             laid[side].append((sc, zc, ps / 2, ps * 0.4))
 
-        def fill(side):
+        def fill(side, repair=None):
             """Pack the mud still showing on one face with stones of many
             sizes, biggest gaps first: map the face on a grid, then for each
             size (large to small) find every spot where a stone that size
-            fits clear of its neighbours and set one there."""
+            fits clear of its neighbours and set one there. repair: fill only
+            a wall repair, with its own sizes and shade."""
             nonlocal count
-            f = sw["fill"]
+            f = repair["fill"] if repair else sw["fill"]
+            tone = repair["tone"] if repair else 1.0
             res, g = f["cell"], f["gap"]
             if not areas:
                 return
@@ -547,8 +575,9 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
             # (corner stones) are taken, and no filler may sit inside them.
             P0 = np.array(w.point(0.0, side * t / 2))
             U, N = np.array(w.u), np.array(w.n)
-            cells = P0[None, None, :] + S[:, None, None] * U[None, None, :]
-            for B in by_group[w.group]:
+            S_true = plan.face_s(w, S, side) if plan else S
+            cells = P0[None, None, :] + S_true[:, None, None] * U[None, None, :]
+            for B in walls if plan else by_group[w.group]:
                 if B is w:
                     continue
                 Ub, Nb = np.array(B.u), np.array(B.n)
@@ -559,7 +588,8 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
                          (along > m) & (along < B.length - m)
                 free &= ~(inside[:, :1] & (Z[None, :] < B.height))
             k_out = f["outline_scale"]
-            for x, y, zc, bux, buy, hl, hd, hh, wid in boxes.get(w.group, []):
+            near_boxes = [b for bs in boxes.values() for b in bs] if plan else boxes.get(w.group, [])
+            for x, y, zc, bux, buy, hl, hd, hh, wid in near_boxes:
                 if wid == w.id:
                     continue
                 hl, hd, hh = hl * k_out, hd * k_out, hh * k_out   # rounded, not a box
@@ -570,9 +600,12 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
                 nn = (corners - P0) @ N * side          # >0: in front of the face
                 if nn.max() < -0.12 or nn.min() > 0.05:
                     continue                             # doesn't reach this face
-                i0, i1 = np.searchsorted(S, ss.min() - g), np.searchsorted(S, ss.max() + g, "right")
+                i0, i1 = np.searchsorted(S_true, ss.min() - g), np.searchsorted(S_true, ss.max() + g, "right")
                 j0, j1 = np.searchsorted(Z, zc - hh - g), np.searchsorted(Z, zc + hh + g, "right")
                 free[i0:i1, j0:j1] = False
+            if repair:
+                from .layout import _inside_poly
+                free &= np.array([[_inside_poly(repair["outline"], (s, z)) for z in Z] for s in S])
             nrng = np.random.default_rng(rng.randrange(2 ** 31))
 
             def fits(rx, rz):
@@ -624,8 +657,9 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
                         rad(rng.uniform(-4, 4)), rad(rng.uniform(-4, 4)))
                 turn = flip if side < 0 else np.eye(3)
                 mat = frame @ R @ turn @ np.diag([2 * hl, D, 2 * hh])
-                sm.add(pool[rng.randrange(len(pool))], mat,
-                       np.array([*w.point(sc, off), zc]), shade)
+                lay(pool[rng.randrange(len(pool))], mat,
+                    np.array([*w.point(sc, off), zc]), shade * tone)
+                laid[side].append((sc, zc, hl, hh))
                 count += 1
                 free[max(0, i0 - gc):i1 + gc, max(0, j0 - gc):j1 + gc] = False
 
@@ -686,8 +720,11 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
         courses = _wall_courses(w, levels, sw)
         top_k = len(courses) - 1
         for ci, (z0, z1, k) in enumerate(courses):
-            s_lo, ka = _end_limit(w, 0, k, z1, junctions)
-            s_hi, kb = _end_limit(w, 1, k, z1, junctions)
+            if plan:
+                (s_lo, ka), (s_hi, kb) = plan.limit(w, 0, k, z1), plan.limit(w, 1, k, z1)
+            else:
+                s_lo, ka = _end_limit(w, 0, k, z1, junctions)
+                s_hi, kb = _end_limit(w, 1, k, z1, junctions)
             # Split the course at openings that cut through it.
             cuts = [(op.lo, op.hi, "jamb") for op in w.openings
                     if op.sill < z1 - 1e-6 and op.sill + op.height > z0 + 1e-6]
@@ -711,7 +748,8 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
             for op in w.openings:
                 if abs(op.sill + op.height - z0) < 1e-4:
                     bl, br = rng.uniform(*lint["bearing"]), rng.uniform(*lint["bearing"])
-                    lo, hi = max(op.lo - bl, s_lo), min(op.hi + br, s_hi)
+                    m0, m1 = (plan.beam_margin(w, 0), plan.beam_margin(w, 1)) if plan else (0.0, 0.0)
+                    lo, hi = max(op.lo - bl, s_lo + m0), min(op.hi + br, s_hi - m1)
                     if op.sill > 0.05:
                         # Seated a touch low so its eased edges still cover
                         # the head of the opening.
@@ -763,7 +801,11 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
                     # Against a lintel or sill stone: stop right at it.
                     if not at_wall_end and kind == "plain":
                         return pos
-                    if at_wall_end and kind != "jamb":
+                    if at_wall_end and kind != "jamb" and plan:
+                        e = plan.fill_end(w, i, z1)
+                        if e is not None:
+                            return e
+                    elif at_wall_end and kind != "jamb":
                         j = junctions[(w.id, i)]
                         if j and j[0].height >= z1 - 0.01:
                             return 0.0 if i == 0 else w.length
@@ -806,6 +848,8 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
         return fill
 
     fills = [build_wall(w) for w in walls]       # lay every wall first,
+    if plan and plan.patch:                      # (a repair gets its own stones)
+        fills[[w.id for w in walls].index(plan.patch["wall"])](plan.patch["side"], plan.patch)
     for fill in fills:                           # then fill all the gaps
         for side in (-1, 1):
             fill(side)
@@ -828,7 +872,7 @@ def build_stone_walls(walls, params, collection, rng, splay=False):
         stones = sm.to_object(f"wall_stones_{group}", basalt, collection)
         mud = _build_mud_core([w for w in walls if w.group == group], sw,
                               collection, f"wall_mud_{group}", mud_rgb,
-                              splays, params.get("fittings", {}).get("window_splay"))
+                              splays, params.get("fittings", {}).get("window_splay"), plan)
         parts = [stones, mud]
         beams = [b for b in timbers if b[0].group == group]
         if beams:
@@ -979,7 +1023,7 @@ def _splay_windows(sm, splays, cfg):
             sm.verts[i] = V
 
 
-def _build_mud_core(walls, sw, collection, name, rgb, splays=None, scfg=None):
+def _build_mud_core(walls, sw, collection, name, rgb, splays=None, scfg=None, plan=None):
     """The rubble-and-mud core: the box wall, pulled in from both faces, from
     both ends and the top, and with every opening widened, so that it shows
     only in the joints between stones and never pokes into a door or window.
@@ -987,15 +1031,25 @@ def _build_mud_core(walls, sw, collection, name, rgb, splays=None, scfg=None):
     bm = bmesh.new()
     inset = sw["mud_inset"]
     splays = splays or {}
+    fresh = []
     for w in walls:
+        if plan:
+            inset, end = plan.styles[w.id]["mud_inset"], plan.styles[w.id]["mud_end_inset"]
+            if plan.patch and plan.patch["wall"] == w.id:
+                from .crooked import patch_mud
+                fresh = patch_mud(bm, plan, w)
         sp = scfg["splay"] if scfg else 0.0
         ops = [dataclasses.replace(o, width=o.width + 2 * inset + (2 * sp if o.id in splays else 0.0))
                for o in w.openings]
         core = dataclasses.replace(w, thickness=w.thickness - 2 * inset, openings=ops)
         top = w.height - sw["mud_top_inset"]
         for s0, s1, z0, z1 in wall_pieces(core):
-            s0, s1, z1 = max(s0, inset), min(s1, w.length - inset), min(z1, top)
-            if z1 > z0 and s1 > s0:
+            e = end if plan else inset
+            s0, s1, z1 = max(s0, e), min(s1, w.length - e), min(z1, top)
+            if z1 > z0 and s1 > s0 and plan:
+                from .crooked import grid_box
+                grid_box(bm, core, plan.warps[w.id], s0, s1, z0, z1, core.thickness / 2, sw["waver"]["mesh_step"])
+            elif z1 > z0 and s1 > s0:
                 _add_box(bm, core, s0, s1, z0, z1)
         # Wedges that bring the core back out to the slanted window sides.
         tc = w.thickness / 2 - inset
@@ -1022,10 +1076,12 @@ def _build_mud_core(walls, sw, collection, name, rgb, splays=None, scfg=None):
                     j = (i + 1) % len(poly)
                     bm.faces.new((vs[0][i], vs[0][j], vs[1][j], vs[1][i]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bm.verts.index_update()
+    fresh = {v.index for v in fresh}
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()
-    set_point_colors(mesh, [(*rgb, 1.0)] * len(mesh.vertices))
+    set_point_colors(mesh, [(*(plan.patch["mud"] if i in fresh else rgb), 1.0) for i in range(len(mesh.vertices))])
     obj = bpy.data.objects.new(name, mesh)
     collection.objects.link(obj)
     return obj

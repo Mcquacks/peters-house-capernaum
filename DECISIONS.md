@@ -632,7 +632,7 @@ Asked for by the project assistant, as a fix to how these looked: mats and baske
 
 ## Hanan's house (the player's home), stage 1: layout
 
-**Not approved yet.** This is a layout to look at; no stone is built. Its numbers are in `presets/hanan_house.json`.
+**Approved by Matt on 2026-12-24** ("Build it as drawn"): crooked walls, two rooms, the shed inside the yard. Its numbers are in `presets/hanan_house.json`.
 
 **What the sources say.** The project assistant read these as web pages or summaries, not as full excavation reports, and passed them on. I did not open them myself.
 - *House type:* rooms opening only onto a yard, one lockable street door, mats in the inner doorways, one storey ([Grey](https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village)).
@@ -644,7 +644,7 @@ Asked for by the project assistant, as a fix to how these looked: mats and baske
 
 **D118. Small and simple, because the family is in debt.** Matt asked on 2026-12-24 whether the player's house should be simpler than Peter's, since the family is in debt and can't pay its taxes. It is about 11 × 11 m, 119 m², against 451 m² for Peter's block measured the same way (walls, rooms and yards). That falls between the Nazareth house and the design doc's small compound (15 × 17 m). The written specs' 14 × 13 m and the design doc's 18 × 24 m are both set aside.
 
-**D119. Where it stands.** West of Peter's house, across the west lane, as in the design doc's Map tab; the written specs put it to the east. The shed is inside the yard, as in the specs; the Map tab has a separate shed on the shore. Matt has not ruled on the side or the shed, so both are easy to change.
+**D119. Where it stands.** West of Peter's house, across the west lane, as in the design doc's Map tab; the written specs put it to the east. The shed is inside the yard, as in the specs; the Map tab has a separate shed on the shore. Matt settled both when he approved the plan on 2026-12-24: west of Peter's, shed inside the yard.
 - *Position:* the south-west corner is at world (-15.5, 0). The target was about -15.4; the extra 0.1 m keeps the east wall off the lane's edge, even where that edge wavers most. The lane is unchanged.
 - *South lane:* a new, slightly crooked lane 2 m wide runs past the south wall and joins the west lane.
 - *For stage 8:* Peter's terrain is only flat near his house, so the flat area must grow to take in this one.
@@ -681,4 +681,27 @@ Asked for by the project assistant, as a fix to how these looked: mats and baske
 - *Why it is crooked (invented):* the main room came first. The brothers' room was added when the sons grew, at its own angle, so the north wall bends where they meet and the shared wall bends beside the main room's door. The yard walls came last: the east one leans with the west lane's edge and the south one runs along the south lane. The shed's wall is the crookedest.
 - *Fittings:* the steps, basins, wall patch, platform, jar ledge and hiding space follow the real walls. The mats, basins and drying rack are each turned a little.
 - *Corners:* walls that meet share one slanted cut, so there are no gaps or overshooting ends. Peter's walls still use the older square ends.
-- *For later stages:* the stone walls (stage 2) and roofs (stage 3) must learn the slanted ends and the different wall thicknesses.
+- *For later stages:* the stone walls now follow the slanted ends and thicknesses (D129); the roofs (stage 3) still have to.
+
+## Hanan's house, stage 2: stone walls
+
+**Not approved yet.** Numbers are in `presets/hanan_house.json` under `stone_walls`; what isn't there comes from Peter's.
+
+**D129. Same way of building as Peter's, but poorer.** D26 to D35 still hold: uncut basalt fieldstones in mud.
+- *Evidence:* Matthew Grey (https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village) describes Capernaum's house walls as basalt fieldstones of various sizes, not chiselled to fit, held with pebbles and a mortar of marly soil, water and straw, with no plaster inside, and too weak for a second storey. The project's assistant read this as a web page, not as an excavation report.
+- *Poorer (a guess, from the project specs):* stones are smaller and rougher, courses less even, more mud shows, and wall tops waver by up to 5 cm on the rooms, 9 cm on the yard walls and 12 cm in the shed. Only corners and door edges get bigger stones, and they are less squared than Peter's.
+- *Shed and jar ledge:* the roughest work, with more tilted and uneven stones.
+- *Beams:* wooden lintels over the three doors, a rough basalt slab over the one window.
+
+**D130. Crooked corners.** Stones and mud near a corner slant to follow the wall they meet, so courses take turns at the corner as in Peter's walls, but at the true angle. The mud core is bent by the same rule as the stones, so none come loose from it.
+- *Door moved:* the brothers' door sits about 0.1 m further south than in the approved plan, so that its lintel rests on wall at both ends. Paths are still at least 0.86 m wide. The stage 1 pictures are redrawn.
+
+**D131. The later room (a guess).** On the outside of the north wall, where it bends, a straight joint runs from the ground to the top. The main room's old corner stones are on one side and the brothers' room's stones stop against them, with their own course heights and nothing interlocked. The old corner stands about 5 cm proud. Mud closes the joint, so there is no gap through the wall. No source found describes how additions were joined.
+
+**D132. Wall patch (a guess).** About 1.3 m wide and 1.5 m high in the brothers' room's south wall, facing the yard: smaller, lighter stones in paler, fresher mud, with an uneven edge. It is on the outer face only. No source found describes repairs.
+
+**D133. Bulge and post (a guess).** The west yard wall leans into the yard by up to 11.5 cm, fading to nothing about 1.2 m away on each side. The whole thickness moves, mud included. A rough pole planted 0.3 m deep leans against the stones where it is worst. The low-poly wall has the same bulge.
+
+**D134. Checks on the stonework.** Every build of this house runs `house/stone_checks.py` on holes, doors, windows, lintels, loose stones and overlaps, and says so if one of the first five fails (it does not stop the build).
+- *Result:* no holes at walls, corners or the bulge; doors at their planned 0.9 and 1.0 x 1.8 m, window 0.30 x 0.49 m; nothing in a lintel; no loose stones. In a sample of 1,500 stones, 0.5% are more than a third sunk into a neighbour (Peter's: 7%).
+- *Peter's house is unchanged:* object for object, stages 1, 3, 5 and 7 match the version before this work.

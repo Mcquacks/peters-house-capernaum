@@ -1,10 +1,10 @@
 {
-  "_comment": "Hanan's house, the player's family home (DECISIONS.md D117-D128). Only what differs from params.json is here: dicts are merged into it, lists and numbers replace. Sizes in metres in the house's own frame: origin at the outer south-west corner, x east, y north. 'preset' holds the build's own settings.",
+  "_comment": "Hanan's house, the player's family home (DECISIONS.md D117-D134). Only what differs from params.json is here: dicts are merged into it, lists and numbers replace. Sizes in metres in the house's own frame: origin at the outer south-west corner, x east, y north. 'preset' holds the build's own settings.",
   "preset": {
     "title": "Hanan's house",
     "blend": "house_hanan",
     "renders": "hanan",
-    "max_stage": 1,
+    "max_stage": 2,
     "_origin_comment": "World position of the local origin. The east wall's outer face then stands on the west edge of Peter's west lane.",
     "origin": [-15.5, 0.0],
     "neighbour": "peters_house",
@@ -15,16 +15,16 @@
   "doors": { "width": 0.9, "height": 1.8 },
   "windows": { "width": 0.3, "height": 0.5, "sill": 1.7 },
 
-  "_walls_comment": "Wall centrelines. Nothing is square (D128): the main room came first, the brothers' room was added at its own angle, and the yard walls came last and follow the lanes. 'joints': mitred closes every corner exactly, whatever its angle.",
+  "_walls_comment": "Wall centrelines. Nothing is square (D128): the main room came first, the brothers' room was added at its own angle, and the yard walls came last and follow the lanes. 'joints': mitred closes every corner exactly, whatever its angle. 'join_a' / 'join_b' (stage 2) say how the stones meet where three walls come together: corner = the two take turns, butt = built against the other's side, 'gap' off its face.",
   "joints": "mitred",
   "walls": [
-    { "id": "m_north", "group": "main_room", "kind": "room", "a": [0.4, 10.3],  "b": [7.5, 10.95], "thickness": 0.6 },
+    { "id": "m_north", "group": "main_room", "kind": "room", "a": [0.4, 10.3],  "b": [7.5, 10.95], "thickness": 0.6, "join_b": { "to": "m_east", "how": "corner" } },
     { "id": "m_west",  "group": "main_room", "kind": "room", "a": [0.4, 10.3],  "b": [0.2, 7.45],  "thickness": 0.58 },
-    { "id": "m_south", "group": "main_room", "kind": "room", "a": [0.2, 7.45],  "b": [7.65, 7.1],  "thickness": 0.55 },
-    { "id": "m_east",  "group": "main_room", "kind": "room", "a": [7.5, 10.95], "b": [7.65, 7.1],  "thickness": 0.55 },
+    { "id": "m_south", "group": "main_room", "kind": "room", "a": [0.2, 7.45],  "b": [7.65, 7.1],  "thickness": 0.55, "join_b": { "to": "m_east", "how": "corner" } },
+    { "id": "m_east",  "group": "main_room", "kind": "room", "a": [7.5, 10.95], "b": [7.65, 7.1],  "thickness": 0.55, "join_a": { "to": "m_north", "how": "corner" }, "join_b": { "to": "m_south", "how": "corner" } },
 
-    { "id": "b_west",  "group": "brothers_room", "kind": "room", "a": [7.65, 7.1],  "b": [7.95, 5.05], "thickness": 0.55 },
-    { "id": "b_north", "group": "brothers_room", "kind": "room", "a": [7.5, 10.95], "b": [10.4, 10.7], "thickness": 0.6 },
+    { "id": "b_west",  "group": "brothers_room", "kind": "room", "a": [7.65, 7.1],  "b": [7.95, 5.05], "thickness": 0.55, "join_a": { "to": "m_south", "how": "butt", "gap": 0.03 } },
+    { "id": "b_north", "group": "brothers_room", "kind": "room", "a": [7.5, 10.95], "b": [10.4, 10.7], "thickness": 0.6, "join_a": { "to": "m_east", "how": "butt", "gap": 0.04 } },
     { "id": "b_east",  "group": "brothers_room", "kind": "room", "a": [10.4, 10.7], "b": [10.8, 5.2],  "thickness": 0.6 },
     { "id": "b_south", "group": "brothers_room", "kind": "room", "a": [7.95, 5.05], "b": [10.8, 5.2],  "thickness": 0.6 },
 
@@ -36,10 +36,54 @@
     { "id": "jar_ledge",  "group": "shed", "kind": "half", "a": [0.466, 1.78], "b": [2.95, 1.6], "thickness": 0.45, "height": 0.85 }
   ],
 
+  "_stone_walls_comment": "Stage 2 (DECISIONS D129-D134). Only what differs from Peter's stonework in params.json: smaller, rougher stones, more mud. 'styles' adds to it for one wall group or wall. 'waver': courses and tops wander between corners and openings (lengths in m), 'slant_reach' is how far from an end the stones slant to follow the wall they meet. Bulge and patch positions are (along the wall from its start on the plan, height).",
+  "stone_walls": {
+    "course_height": [0.15, 0.36],
+    "min_course": 0.12,
+    "max_course": 0.42,
+    "stone_length": [0.12, 0.5],
+    "stack_min_course": 0.26,
+    "stack_length": [0.1, 0.3],
+    "min_stone": 0.12,
+    "stone_depth": [0.18, 0.28],
+    "through_length": [0.36, 0.58],
+    "joint_gap": [0.01, 0.026],
+    "height_shrink": [0.0, 0.13],
+    "z_jitter": 0.035,
+    "bulge": [0.0, 0.05],
+    "roll_deg": 8.0,
+    "tilt_deg": 5.0,
+    "skip_chance": 0.26,
+    "end_overhang": [0.02, 0.045],
+    "jamb_long": [0.4, 0.52],
+    "jamb_short": [0.24, 0.32],
+    "jamb_turn": 0.45,
+    "mud_inset": 0.07,
+    "mud_end_inset": 0.075,
+    "lintel": { "window_height": 0.16 },
+    "cut_shape": { "kinds": { "rect": 2, "trapezoid": 3, "polygon": 4 }, "jitter": 0.11, "face_inset": 0.17, "back_scale": 0.78, "dome": 0.1, "smooth": 0.25 },
+    "dressed_shape": { "kinds": { "rect": 2, "trapezoid": 1 }, "jitter": 0.06, "face_inset": 0.1, "back_scale": 0.92, "dome": 0.04, "smooth": 0.18 },
+    "fill": { "max_size": [0.3, 0.21], "min_depth": 0.13, "outline_scale": 0.86, "grow": 1.1, "proud": [-0.025, 0.012], "roll_deg": 9.0, "small_chance": 0.5, "small_proud": [-0.045, -0.02] },
+    "colors": { "basalt_variation": 0.5 },
+    "waver": { "course": 0.035, "top": 0.05, "length": [1.6, 3.4], "quiet": 0.32, "fade": 0.5, "slant_reach": 0.9, "mesh_step": 0.2 },
+    "styles": {
+      "yard_walls": { "waver": { "top": 0.09 } },
+      "shed": { "roll_deg": 12.0, "tilt_deg": 7.0, "z_jitter": 0.045, "skip_chance": 0.34, "height_shrink": [0.0, 0.22], "joint_gap": [0.014, 0.034], "stone_length": [0.1, 0.42], "waver": { "top": 0.12, "course": 0.05 } },
+      "jar_ledge": { "stone_depth": [0.16, 0.23], "through_length": [0.24, 0.4], "waver": { "top": 0.03, "course": 0.02 } }
+    },
+    "bulge_out": { "wall": "yard_west", "at": [4.62, 1.15], "reach": [1.25, 1.1], "depth": -0.115, "fullness": 1.6, "low_poly_step": 0.25 },
+    "prop": { "group": "yard_walls", "from": [1.36, 5.12, 0.0], "to": [0.68, 5.22, 1.38], "planted": 0.3, "bite": 0.015, "radius": [0.07, 0.055], "sides": 10, "rings": 9, "bend": 0.018 },
+    "patch": {
+      "wall": "b_south", "side": -1, "tone": 1.45, "mud": [0.4, 0.33, 0.24], "mud_inset": 0.045,
+      "outline": [[0.78, 0.62], [0.95, 0.4], [1.3, 0.34], [1.5, 0.22], [1.86, 0.36], [1.94, 0.72], [2.1, 0.95], [1.97, 1.3], [1.72, 1.42], [1.6, 1.7], [1.24, 1.66], [1.1, 1.42], [0.86, 1.3], [0.92, 0.95]],
+      "fill": { "max_size": [0.21, 0.15], "sizes": [[0.08, 0.055], [0.065, 0.05], [0.05, 0.04], [0.04, 0.034]], "small_chance": 0.6, "roll_deg": 14.0 }
+    }
+  },
+
   "openings": [
     { "id": "street_door",   "wall": "yard_south", "kind": "door", "at": [5.5, 0.315], "width": 1.0 },
     { "id": "door_main",     "wall": "m_south",    "kind": "door", "at": [6.5, 7.15] },
-    { "id": "door_brothers", "wall": "b_west",     "kind": "door", "at": [7.78, 6.2] },
+    { "id": "door_brothers", "wall": "b_west",     "kind": "door", "at": [7.796, 6.1] },
     { "id": "win_main_west", "wall": "m_west",     "kind": "window", "at": [0.31, 8.95] }
   ],
 
@@ -134,12 +178,22 @@
     "min_crooked_deg": 1.0,
     "reach": 0.08,
     "from": [5.5, 0.32],
-    "to": { "main room door": [6.5, 7.15], "brothers' room door": [7.78, 6.2], "roof steps": [6.03, 6.5], "salting shed": [2.3, 2.75] },
+    "to": { "main room door": [6.5, 7.15], "brothers' room door": [7.796, 6.1], "roof steps": [6.03, 6.5], "salting shed": [2.3, 2.75] },
     "hiding": { "body": [[0.85, 2.0], [0.87, 1.42], [0.0, 0.9]], "eyes": { "x": [0.7, 3.3], "y": 3.5, "z": [1.4, 1.75] }, "samples": 9 },
     "roof_mat": { "roof": "main", "size": [2.0, 1.2] }
   },
 
   "render": {
+    "stage2": {
+      "full": { "target": [5.6, 5.3, 0.8], "tilt_deg": 48.0, "heading_deg": 38.0, "distance": 70.0, "ortho_scale": 18.5, "resolution": [1920, 1500] },
+      "views": {
+        "corner": { "location": [13.35, -2.15, 1.65], "target": [11.0, 0.15, 1.2], "lens": 32.0, "resolution": [1600, 1200] },
+        "joint": { "location": [8.5, 13.9, 1.65], "target": [7.75, 11.1, 1.25], "lens": 32.0, "resolution": [1600, 1200], "sun_rotation_deg": [55.0, 0.0, 150.0] },
+        "repairs": { "location": [0.98, 2.2, 1.45], "target": [0.92, 5.4, 0.95], "lens": 30.0, "resolution": [1600, 1200], "sun_rotation_deg": [50.0, 0.0, 40.0] },
+        "patch": { "location": [8.5, 1.3, 1.65], "target": [9.35, 4.9, 1.1], "lens": 32.0, "resolution": [1600, 1200], "sun_rotation_deg": [38.0, 0.0, -25.0] },
+        "yard": { "location": [5.45, 0.9, 1.65], "target": [6.1, 7.0, 1.25], "lens": 22.0, "resolution": [1920, 1200], "sun_rotation_deg": [38.0, 0.0, -25.0] }
+      }
+    },
     "stage1": {
       "grid": { "x": [-1, 12], "y": [-2, 12] },
       "plan": { "center": [5.1, 4.45], "ortho_scale": 18.4, "resolution": [1300, 1600] },

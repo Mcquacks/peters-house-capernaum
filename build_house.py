@@ -24,7 +24,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from house import walkthrough as walk  # noqa: E402
-from house import checks, courtyard, export, layout, marks, materials, objects, openings, render, roofs, setting, stairs, walls  # noqa: E402
+from house import checks, courtyard, crooked, export, layout, marks, materials, objects, openings, render, roofs, setting, stairs, stone_checks, walls  # noqa: E402
 
 MAX_STAGE = 9   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
@@ -171,6 +171,45 @@ def render_preset_stage1(params, scene, segs, out):
     show_only(scene, {"site", "walls_plan_cut", "marks", "marks_plan", "neighbour", "side_by_side"})
     render.render_view(scene, render.plan_camera(scene, side["plan"]), side["plan"]["resolution"],
                        os.path.join(out, "stage1_side_by_side.png"), shadows=False, flat=True)
+
+
+def build_preset_stage2(params, scene, segs, rng, seed):
+    """A preset's stone walls: crooked, in its own style, with its repairs."""
+    sw = params["stone_walls"]
+    plan = crooked.Plan(segs, params, seed)
+    col = new_collection(scene, "walls_stone")
+    groups, count = walls.build_stone_walls(segs, params, col, rng, plan=plan)
+    if "prop" in sw:
+        crooked.build_post(params, col, seed)
+    low = bpy.data.collections["walls_lowpoly"]
+    if "bulge_out" in sw:
+        crooked.bulged_low_poly(plan, segs, low, sw["bulge_out"]["low_poly_step"])
+
+    def tris(objs):
+        return sum(len(p.vertices) - 2 for o in objs for p in o.data.polygons)
+    for g, objs in groups.items():
+        print(f"[stage2] {g}: {tris(objs):,} triangles")
+    print(f"[stage2] {count:,} stones; high-detail {tris(col.objects):,} triangles; low-poly {tris(low.objects):,}")
+    if stone_checks.report(plan, col, params["checks"]["min_width"],
+                           sw["mud_inset"] + 0.02):
+        print("[stone] CHECKS FAILED")
+    return plan
+
+
+def render_preset_stage2(params, scene, out):
+    """The full view, then one picture for each camera in render.stage2.views."""
+    cfg = params["render"]["stage2"]
+    render.setup_eevee_preview(scene, params["render"]["preview"])
+    show_only(scene, {"site", "walls_stone"})
+    f = cfg["full"]
+    render.render_view(scene, render.iso_camera(scene, f), f["resolution"], os.path.join(out, "stage2_full.png"), shadows=True)
+    sun = bpy.data.objects["preview_sun"]
+    usual = sun.rotation_euler.copy()
+    for name, c in cfg["views"].items():
+        sun.rotation_euler = [math.radians(a) for a in c["sun_rotation_deg"]] if "sun_rotation_deg" in c else usual
+        render.render_view(scene, render.look_camera(scene, f"cam_{name}", c), c["resolution"],
+                           os.path.join(out, f"stage2_{name}.png"), shadows=True)
+    sun.rotation_euler = usual
 
 
 # ----------------------------------------------------------------- stage 2
@@ -567,11 +606,16 @@ def build_preset(args, params):
     scene = reset_scene()
     segs = build_stage1(params, scene)
     build_preset_stage1(params, scene, segs)
-    if args.no_render:
-        place_in_world(scene, params)
+    out = os.path.join(OUT, ps["renders"])
+    if args.stage >= 2:
+        build_preset_stage2(params, scene, segs, random.Random(args.seed), args.seed)
+    if args.stage == 1 and not args.no_render:
+        render_preset_stage1(params, scene, segs, out)      # ends with the house in its place
     else:
-        render_preset_stage1(params, scene, segs, os.path.join(OUT, ps["renders"]))
-    show_only(scene, {"site", "walls_lowpoly", "marks", "marks_iso"})
+        if not args.no_render:
+            render_preset_stage2(params, scene, out)
+        place_in_world(scene, params)
+    show_only(scene, {"site", "walls_stone"} if args.stage >= 2 else {"site", "walls_lowpoly", "marks", "marks_iso"})
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, f"{ps['blend']}_stage{args.stage}.blend"))
 
 
