@@ -246,9 +246,11 @@ def render_preset_stage3(params, scene, objs, out, seed):
 
 
 def render_preset_views(params, scene, stage, house, objs, out, seed):
-    """The aerial view, if the stage has one, then every camera in its views."""
+    """The aerial view, if the stage has one, then every camera in its views.
+    From stage 6 on everything keeps its real materials. A view may hide
+    objects ('hide': name beginnings) and lift the exposure."""
     cfg = params["render"][f"stage{stage}"]
-    render.setup_eevee_preview(scene, params["render"]["preview"])
+    render.setup_eevee_preview(scene, params["render"]["preview"], keep_materials=stage >= 6)
     show_only(scene, house)
     if "aerial" in cfg:
         f = cfg["aerial"]
@@ -256,7 +258,7 @@ def render_preset_views(params, scene, stage, house, objs, out, seed):
     sun = bpy.data.objects["preview_sun"]
     usual = sun.rotation_euler.copy()
     for name, c in cfg["views"].items():
-        extra, hidden = [], []
+        extra, hidden = [], [o for o in scene.objects if o.name.startswith(tuple(c.get("hide", ()))) and not o.hide_render]
         if c.get("cutaway"):
             whole = objs[f"roof_{params['roofs']['cutaway']['roof']}"]
             extra.append(roofs.build_cutaway(params, bpy.data.collections["roofs"], seed))
@@ -276,11 +278,12 @@ def render_preset_views(params, scene, stage, house, objs, out, seed):
         if len(extra) > len([1 for k in ("lamp",) if k in c]):      # new meshes need the preview materials
             for o in [o for o in bpy.data.objects if o.name.startswith("preview_sun")]:
                 bpy.data.objects.remove(o)
-            render.setup_eevee_preview(scene, params["render"]["preview"])
+            render.setup_eevee_preview(scene, params["render"]["preview"], keep_materials=stage >= 6)
             sun = bpy.data.objects["preview_sun"]
         for o in hidden:
             o.hide_render = True
         show_only(scene, house | {"neighbour"})
+        scene.view_settings.exposure = c.get("exposure", 0.0)
         sun.rotation_euler = [math.radians(a) for a in c["sun_rotation_deg"]] if "sun_rotation_deg" in c else usual
         render.render_view(scene, render.look_camera(scene, f"cam_{name}", c), c["resolution"],
                            os.path.join(out, f"stage{stage}_{name}.png"), shadows=True)
@@ -290,7 +293,26 @@ def render_preset_views(params, scene, stage, house, objs, out, seed):
             o.location -= Vector(o["pull"]) * c["pull"]
         for o in hidden:
             o.hide_render = False
+    scene.view_settings.exposure = 0.0
     sun.rotation_euler = usual
+
+
+def build_preset_stage6(params, scene, seed):
+    """A preset's materials, its mud-washed walls and its stains."""
+    cfg = params["materials"]
+    if "wash" in cfg:
+        materials.write_wash([o for o in bpy.data.collections["walls_stone"].objects if o.name.startswith("wall_stones_")],
+                             params["roofs"]["rooms"], cfg["wash"], seed)
+    build_stage6(params, scene, seed)
+
+
+def bake_preset(params, seed, only):
+    """Bake a preset's own materials: those asked for, else any not yet baked."""
+    done = _maps_on_disk(params)
+    names = only or [n for n in params["materials"]["recipes"] if n not in done]
+    if names:
+        reset_scene()
+        materials.bake_all(params, TEX, seed, names)
 
 
 def build_preset_stage4(params, scene, segs, seed):
@@ -722,9 +744,11 @@ def build_preset(args, params):
     """Build a house from presets/. Its files get their own names, and it stops
     at the last stage its layout is ready for."""
     ps = params["preset"]
-    if args.stage > ps["max_stage"] or args.walkthrough or args.encode or args.bake:
+    if args.stage > ps["max_stage"] or args.walkthrough or args.encode:
         raise SystemExit(f"{args.preset} is only ready for stages 1..{ps['max_stage']} so far "
-                         "(later stages, baking and the walkthrough still use Peter's contents)")
+                         "(later stages and the walkthrough still use Peter's contents)")
+    if args.stage >= 6 and not args.no_bake:
+        bake_preset(params, args.seed, args.bake.split(",") if args.bake else None)
     scene = reset_scene()
     segs = build_stage1(params, scene)
     build_preset_stage1(params, scene, segs)
@@ -737,6 +761,8 @@ def build_preset(args, params):
         doors = build_preset_stage4(params, scene, segs, args.seed)
     if args.stage >= 5:
         build_preset_stage5(params, scene, segs, args.seed, doors, cuts)
+    if args.stage >= 6:
+        build_preset_stage6(params, scene, args.seed)
     if args.stage == 1 and not args.no_render:
         render_preset_stage1(params, scene, segs, out)      # ends with the house in its place
     else:
@@ -747,6 +773,10 @@ def build_preset(args, params):
         elif not args.no_render and args.stage >= 4:
             render_preset_views(params, scene, args.stage, PRESET_SHOW, roof_objs, out, args.seed)
         place_in_world(scene, params)
+        if args.stage >= 6:          # the stains stay with the house
+            params["materials"]["grime"]["origin"] = params["preset"]["origin"]
+            for name in params["materials"]["recipes"]:
+                materials.build_material(bpy.data.materials[f"mat_{name}"], name, params["materials"], "scene", args.seed)
     show_only(scene, PRESET_SHOW if args.stage >= 2 else {"site", "walls_lowpoly", "marks", "marks_iso"})
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, f"{ps['blend']}_stage{args.stage}.blend"))
 

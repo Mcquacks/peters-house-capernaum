@@ -780,3 +780,15 @@ Without the sacking the worst spots are 4 to 6% (11% inside the shed). Each jar 
 **D151. A place by the door.** Matt asked for it on 2026-12-24. Just inside the brothers' room is a mud-lined niche, 0.25 x 0.25 x 0.20 m and 1.2 m up, holding a clay lamp, with two wooden pegs in the mud joints beside it. The pegs are empty: bag and knife are game items. *Evidence:* a wall niche about 0.4 m wide at Gamla; the pegs come from the project spec.
 
 **D152. Objects and checks.** Everything that can be moved is its own object with its origin at the middle of its base. Every stage 5 build runs `house/yard_checks.py`, and all of it passes: the street door opens 90 degrees, paths past the real objects are 0.86 to 0.90 m wide, nothing hangs in the air or runs into anything else, and the hiding space is clear. The hollows trimmed 12 stones of the brothers' room and took out 3, one of which is the loose stone; no hole goes through. The other walls, and Peter's house at stages 3, 5 and 7, are unchanged. Plaster, salt and sacking need materials of their own in stage 6.
+
+### Hanan's house, stage 6: materials
+
+**D153. Same materials as Peter's.** Basalt, mud, reed, mat, clay and rope use the recipes of D63 to D73 unchanged, so the two houses look like neighbours. New recipes are plaster, salt and sacking, plus a greyer, more weathered wood and timber for this house. A preset can swap one material for another (`materials.swap`); Peter's house swaps nothing. *Evidence:* D63 to D73. The greyer wood is a guess for a poorer family.
+
+**D154. Repairs look fresher.** The replaced door plank keeps its paler, warmer wood, and the mud of the wall patch and of the newest roof patch is lighter than the old mud round it. *A guess* from the project spec.
+
+**D155. Mud wash inside.** The lower 1.2 m of the inside walls has a thin, uneven mud wash, brushed on and worn off the stones that stand out, so the basalt still shows. It is colour only: no stone was moved. *Evidence:* the project spec asks for it. Grey found no inside plaster at Capernaum, so this is a wash of the same mud as the joints, not plaster, and a guess.
+
+**D156. Marks of use.** Soot rises above the hearth, the tabun and the lamp niche. Salt lies in broken tide marks round the two basins and on the wall behind them. The ground is damp round the washing slab and the water jar, and darker and smoother along the trodden ways to the doors, steps and shed. Mud splash stains the foot of the walls. Each mark has a place, size and strength in `materials.grime.stains`. *Guesses*, following how each thing is used.
+
+**D157. Baking.** Only the five new recipes were baked; the maps stay out of git, like the others. The marks and the wash depend on place, so they are in the Blender scene but not in the tiling maps: in Unreal they need decals or vertex colours.

@@ -1,10 +1,10 @@
 {
-  "_comment": "Hanan's house, the player's family home (DECISIONS.md D117-D152). Only what differs from params.json is here: dicts are merged into it, lists and numbers replace. Sizes in metres in the house's own frame: origin at the outer south-west corner, x east, y north. 'preset' holds the build's own settings.",
+  "_comment": "Hanan's house, the player's family home (DECISIONS.md D117-D157). Only what differs from params.json is here: dicts are merged into it, lists and numbers replace. Sizes in metres in the house's own frame: origin at the outer south-west corner, x east, y north. 'preset' holds the build's own settings.",
   "preset": {
     "title": "Hanan's house",
     "blend": "house_hanan",
     "renders": "hanan",
-    "max_stage": 5,
+    "max_stage": 6,
     "_origin_comment": "World position of the local origin. The east wall's outer face then stands on the west edge of Peter's west lane.",
     "origin": [-15.5, 0.0],
     "neighbour": "peters_house",
@@ -206,6 +206,35 @@
                 { "id": "basket_of_fish", "at": [3.18, 2.33], "turn": 110, "size": { "radius": 0.2, "base": 0.15, "height": 0.18 }, "full": 0.7, "heap": 0.03, "mat": "fish", "color": [0.42, 0.4, 0.35], "fish": 7 } ] }
   },
 
+  "_materials_comment": "Stage 6 (DECISIONS D153-D157). recipes: this house's own, beside the shared ones; 'vertex' = how much a part keeps its own painted colour. swap: which shared material becomes which here. wash: mud wash on the inside walls (height it reaches, how much that wavers, distances in from the wall's middle between which it thins). grime.stains: marks in known places, see materials._stains; places in the house's own frame.",
+  "materials": {
+    "swap": { "wood": "wood_grey", "timber": "timber_grey" },
+    "by_name": [["wall_stones_thresholds", "basalt_worn"], ["wall_stones_stair", "basalt_worn"], ["wall_stones_", "basalt"], ["wall_mud_", "mud_wall"], ["stair_core_", "mud_wall"], ["walls_", "mud_wall"], ["wall_lintels_", "timber"], ["wall_prop_post", "timber"], ["lane", "lane"], ["ground", "earth"], ["mark_", "earth"], ["steps_", "earth"], ["yard", "earth"]],
+    "wash": { "on": ["basalt", "basalt_worn"], "height": 1.2, "waver": 0.13, "fade": 0.28, "depth": [0.27, 0.4], "scale": 11.0, "uneven": 2.6, "soft": 0.3, "amount": 0.72, "colors": [[0.15, 0.11, 0.075], [0.25, 0.19, 0.13]] },
+    "grime": { "oven_at": [9.95, 4.4], "soot_radius": 0.75, "soot_spread": 0.22, "soot_height": 2.0, "dirt_height": 0.45, "dirt_strength": 0.7, "clean": ["leaf"],
+      "stains": [
+        { "_": "hearth soot", "at": [6.85, 10.55], "radius": 0.8, "spread": 0.12, "z": [-0.1, 2.75], "fade": 0.8, "box": [5.4, 7.53, 9.7, 10.85], "color": [0.02, 0.018, 0.016], "rough": 1.0, "strength": 0.92, "core": 0.25, "patchy": 0.35 },
+        { "_": "tabun soot", "at": [9.97, 4.75], "radius": 0.75, "spread": 0.05, "z": [-0.1, 1.9], "fade": 1.1, "box": [8.9, 11.0, 3.9, 5.2], "color": [0.02, 0.018, 0.016], "rough": 1.0, "strength": 0.9, "core": 0.3, "patchy": 0.35 },
+        { "_": "tabun mouth", "at": [9.86, 4.02], "radius": 0.3, "z": [-0.1, 0.45], "fade": 0.15, "color": [0.025, 0.022, 0.02], "rough": 1.0, "strength": 0.8, "core": 0.2, "patchy": 0.4 },
+        { "_": "lamp soot", "at": [8.5, 5.42], "radius": 0.09, "spread": 0.24, "z": [1.36, 2.2], "fade": 0.6, "box": [7.9, 9.2, 5.1, 6.0], "color": [0.02, 0.018, 0.016], "rough": 1.0, "strength": 0.8, "core": 0.1, "patchy": 0.3 },
+        { "_": "salt tide marks", "at": [1.0, 2.8], "ring": 0.72, "radius": 0.12, "z": [-0.05, 0.12], "box": [0.5, 2.4, 1.95, 3.9], "color": [0.72, 0.71, 0.67], "rough": 0.9, "strength": 0.38, "scale": 6.0, "ragged": 3.5, "patchy": 1.0 },
+        { "_": "salt on the ground", "at": [0.95, 2.8], "radius": 0.85, "z": [-0.05, 0.12], "box": [0.5, 2.4, 1.95, 3.9], "color": [0.66, 0.64, 0.59], "rough": 0.9, "strength": 0.42, "scale": 10.0, "patchy": 1.0 },
+        { "_": "salt on the wall", "at": [0.55, 2.8], "radius": 0.75, "z": [-0.05, 0.75], "fade": 0.4, "box": [0.45, 0.9, 1.95, 3.7], "color": [0.62, 0.6, 0.56], "rough": 0.9, "strength": 0.4, "scale": 6.0, "patchy": 0.9 },
+        { "_": "damp by the washing slab", "at": [7.5, 4.5], "radius": 0.62, "z": [-0.05, 0.14], "tint": 0.45, "rough": 0.5, "strength": 0.9, "patchy": 0.3 },
+        { "_": "damp under the water jar", "at": [8.1, 4.5], "radius": 0.34, "z": [-0.05, 0.12], "tint": 0.5, "rough": 0.5, "strength": 0.8, "patchy": 0.3 },
+        { "_": "trodden", "line": [[5.5, 0.7], [5.45, 2.4], [5.9, 4.6], [6.45, 6.7]], "radius": 0.42, "z": [-0.05, 0.07], "tint": 0.72, "rough": 0.68, "strength": 0.8, "patchy": 0.35 },
+        { "_": "trodden", "line": [[5.9, 4.6], [6.9, 5.8], [7.4, 6.0]], "radius": 0.36, "z": [-0.05, 0.07], "tint": 0.74, "rough": 0.68, "strength": 0.8, "patchy": 0.35 },
+        { "_": "trodden", "line": [[5.45, 2.4], [4.4, 4.1], [2.6, 3.7], [2.15, 2.5]], "radius": 0.4, "z": [-0.05, 0.07], "tint": 0.72, "rough": 0.68, "strength": 0.8, "patchy": 0.35 }
+      ] },
+    "recipes": {
+      "wood_grey": { "vertex": 0.45, "grain": 10.0, "base": { "scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.105, 0.088, 0.07], [0.2, 0.175, 0.145]] }, "patches": [{ "scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.7, "color": [0.2, 0.19, 0.172] }], "fibre": [60.0, 0.6], "rough": 0.9, "bump": 0.004 },
+      "timber_grey": { "grain": 10.0, "base": { "scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.07, 0.055, 0.042], [0.145, 0.12, 0.095]] }, "patches": [{ "scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.65, "color": [0.14, 0.132, 0.118] }], "fibre": [60.0, 0.6], "rough": 0.9, "bump": 0.004 },
+      "plaster": { "vertex": 0.45, "warp": [2.0, 0.1], "base": { "scale": 4.0, "colors": [[0.36, 0.32, 0.25], [0.5, 0.455, 0.37]] }, "patches": [{ "scale": 2.5, "threshold": 0.58, "soft": 0.1, "amount": 0.5, "color": [0.36, 0.31, 0.24] }], "cracks": [{ "scale": 9.0, "width": 0.012, "amount": 0.6, "color": [0.2, 0.16, 0.11], "depth": 0.6 }], "specks": [{ "scale": 90.0, "share": 0.15, "radius": 0.25, "color": [0.3, 0.27, 0.22], "depth": 0.2 }], "fibre": [40.0, 0.25], "rough": 0.85, "bump": 0.003 },
+      "salt": { "base": { "scale": 14.0, "colors": [[0.62, 0.6, 0.56], [0.82, 0.81, 0.78]] }, "specks": [{ "scale": 220.0, "share": 0.4, "radius": 0.35, "color": [0.9, 0.9, 0.88], "depth": 0.6 }], "fibre": [150.0, 0.4], "rough": 0.6, "bump": 0.002 },
+      "sacking": { "tile": 1.0, "base": { "scale": 9.0, "colors": [[0.2, 0.15, 0.095], [0.31, 0.24, 0.155]] }, "patches": [{ "scale": 2.5, "threshold": 0.58, "soft": 0.1, "amount": 0.6, "color": [0.13, 0.1, 0.07] }], "fibre": [320.0, 0.8], "rough": 1.0, "bump": 0.002 }
+    }
+  },
+
   "_shade_comment": "The shed's reed shade (D138). walls: which walls stand left, right and behind. front_clear: height under the cross pole. poles: same places as on the plan. reeds: 'layers' from the back (0) to the front (1); the second one thickens the shade over the jars and the hiding space. Lengths in m.",
   "shade": {
     "walls": { "left": "yard_west", "right": "shed_east", "back": "yard_south" },
@@ -302,6 +331,14 @@
   },
 
   "render": {
+    "stage6": {
+      "views": {
+        "yard": { "location": [5.05, 1.0, 1.65], "target": [7.6, 5.6, 0.75], "lens": 20.0, "resolution": [1920, 1200], "sun_rotation_deg": [38.0, 0.0, -25.0] },
+        "street": { "location": [2.6, -2.6, 1.65], "target": [6.6, 0.9, 1.25], "lens": 22.0, "resolution": [1920, 1200], "sun_rotation_deg": [42.0, 0.0, 28.0] },
+        "shed": { "location": [2.55, 3.75, 1.65], "target": [1.45, 2.0, 0.55], "lens": 18.0, "resolution": [1600, 1200], "hide": ["shed_shade", "shade"], "sun_rotation_deg": [38.0, 0.0, -20.0] },
+        "inside": { "location": [6.5, 7.75, 1.65], "target": [5.6, 10.6, 0.9], "lens": 17.0, "resolution": [1600, 1200], "hide": ["roof_"], "exposure": 0.6 }
+      }
+    },
     "stage5": {
       "aerial": { "target": [5.6, 5.3, 0.8], "tilt_deg": 48.0, "heading_deg": 38.0, "distance": 70.0, "ortho_scale": 18.5, "resolution": [1920, 1500] },
       "views": {

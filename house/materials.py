@@ -306,7 +306,7 @@ def _var(nb):
 def _grime(nb, g, col, rough, vec, w):
     """Soot round the oven and splashed dirt at the foot of walls.
     Scene mode only: both depend on where the surface is in the house."""
-    pos = nb.xyz(nb.node("ShaderNodeNewGeometry").outputs["Position"])
+    pos = nb.xyz(_local(nb, g))
     nz = nb.xyz(nb.node("ShaderNodeNewGeometry").outputs["Normal"])[2]
     ox, oy = g["oven_at"]
     dx = nb.math("SUBTRACT", pos[0], ox)
@@ -328,6 +328,100 @@ def _grime(nb, g, col, rough, vec, w):
     m = nb.math("MULTIPLY", m, g["dirt_strength"])
     col = nb.mix(m, col, g["dirt_color"])
     return col, rough
+
+
+def _local(nb, g):
+    """Where a surface is, in the house's own frame (a preset's house stands
+    away from the origin once it is in its place)."""
+    pos = nb.node("ShaderNodeNewGeometry").outputs["Position"]
+    if any(g.get("origin", (0, 0))):
+        pos = nb.vadd(pos, (-g["origin"][0], -g["origin"][1], 0.0))
+    return pos
+
+
+def _stains(nb, g, col, rough, vec, w):
+    """Marks left in known places (scene mode only). Each stain spreads from
+    'at', from a 'line' of points, or lies as a ring ('ring' = its radius),
+    'radius' wide and growing by 'spread' for every metre above 'z'[0]. It
+    fades out over the top 'fade' metres below 'z'[1], keeps inside the
+    'box' [x0, x1, y0, y1], and is broken up by noise. It mixes in 'color',
+    or with 'tint' darkens what is there, and moves the roughness."""
+    M = nb.math
+    p = nb.xyz(_local(nb, g))
+    for s in g["stains"]:
+        if "line" in s:
+            d = None
+            for a, b in zip(s["line"], s["line"][1:]):
+                ex, ey = b[0] - a[0], b[1] - a[1]
+                rx, ry = M("SUBTRACT", p[0], a[0]), M("SUBTRACT", p[1], a[1])
+                t = M("DIVIDE", M("ADD", M("MULTIPLY", rx, ex), M("MULTIPLY", ry, ey)), ex * ex + ey * ey, clamp=True)
+                qx, qy = M("SUBTRACT", rx, M("MULTIPLY", t, ex)), M("SUBTRACT", ry, M("MULTIPLY", t, ey))
+                k = M("SQRT", M("ADD", M("MULTIPLY", qx, qx), M("MULTIPLY", qy, qy)))
+                d = k if d is None else M("MINIMUM", d, k)
+        else:
+            dx, dy = M("SUBTRACT", p[0], s["at"][0]), M("SUBTRACT", p[1], s["at"][1])
+            d = M("SQRT", M("ADD", M("MULTIPLY", dx, dx), M("MULTIPLY", dy, dy)))
+        n = nb.noise(vec, w, s.get("scale", 4.0), 3.0)
+        # A ragged edge: the distance itself is shaken by the noise.
+        d = M("ADD", d, M("MULTIPLY", M("SUBTRACT", n, 0.5), s.get("ragged", 0.5) * s["radius"]))
+        if "ring" in s:
+            d = M("ABSOLUTE", M("SUBTRACT", d, s["ring"]))
+        z0, z1 = s["z"]
+        reach = M("ADD", s["radius"], M("MULTIPLY", M("SUBTRACT", p[2], z0, clamp=True), s.get("spread", 0.0)))
+        m = nb.smooth(M("DIVIDE", d, reach), 1.0, s.get("core", 0.3))
+        m = M("MULTIPLY", m, nb.smooth(p[2], z0 - 0.02, z0 + 0.01))
+        m = M("MULTIPLY", m, nb.smooth(p[2], z1, z1 - s.get("fade", 0.1)))
+        if "box" in s:
+            for i, (lo, hi) in ((0, s["box"][:2]), (1, s["box"][2:])):
+                m = M("MULTIPLY", m, M("MULTIPLY", M("GREATER_THAN", p[i], lo), M("LESS_THAN", p[i], hi)))
+        m = M("MULTIPLY", m, M("ADD", 1.0 - s.get("patchy", 0.4), M("MULTIPLY", nb.smooth(n, 0.35, 0.65), s.get("patchy", 0.4))))
+        m = M("MULTIPLY", m, s["strength"])
+        if "tint" in s:
+            col = nb.scale_col(col, M("SUBTRACT", 1.0, M("MULTIPLY", m, 1.0 - s["tint"])))
+        else:
+            col = nb.mix(m, col, s["color"])
+        rough = nb.mixf(m, rough, s["rough"])
+    return col, rough
+
+
+def _mud_wash(nb, c, col, rough, height, vec, w):
+    """A thin mud wash brushed over stones: thick where the point attribute
+    'wash' (write_wash) is high, worn through elsewhere."""
+    a = nb.node("ShaderNodeAttribute", attribute_name="wash").outputs["Fac"]
+    n = nb.noise(vec, w, c["scale"], 4.0, 0.6)
+    m = nb.math("MULTIPLY", nb.smooth(nb.math("ADD", a, nb.math("MULTIPLY", nb.math("SUBTRACT", n, 0.5), c["uneven"])),
+                                      0.5 - c["soft"], 0.5 + c["soft"]), c["amount"])
+    m = nb.math("MULTIPLY", m, nb.math("GREATER_THAN", a, 0.001))
+    t = nb.smooth(nb.noise(vec, w, 5.0, 3.0), 0.35, 0.65)
+    col = nb.mix(m, col, nb.mix(t, c["colors"][0], c["colors"][1]))
+    return col, nb.mixf(m, rough, 0.95), nb.math("MULTIPLY", height, nb.math("SUBTRACT", 1.0, nb.math("MULTIPLY", m, 0.7)))
+
+
+def write_wash(objs, rooms, c, seed):
+    """Point attribute 'wash' on wall stones: 1 on faces toward a room, up to
+    a wavering height, less on stones that stand out (they wear clean)."""
+    from .roofs import _dist, _inside, _wave
+    for o in objs:
+        n = len(o.data.vertices)
+        V, N = np.empty(n * 3, np.float32), np.empty(n * 3, np.float32)
+        o.data.vertices.foreach_get("co", V)
+        o.data.vertices.foreach_get("normal", N)
+        V, N, out = V.reshape(-1, 3), N.reshape(-1, 3), np.zeros(n, np.float32)
+        for r in rooms:
+            P = np.array(r["outline"], float)
+            wave = _wave(random.Random(f"{seed}:wash:{r['id']}"), n=4, lo=0.5, hi=2.5)
+            mid = P.mean(0)
+            near = np.where(_inside(P, V[:, :2]) & (V[:, 2] < c["height"] + c["waver"] * 2) & (_dist(P, V[:, :2]) < c["depth"][1]))[0]
+            if not len(near):
+                continue
+            q = V[near]
+            top = c["height"] + c["waver"] * np.array([wave(p[:2]) for p in q])
+            face = np.clip(((mid - q[:, :2]) * N[near, :2]).sum(1) / np.linalg.norm(mid - q[:, :2], axis=1) * 1.6 + 0.25, 0, 1)
+            rim = np.clip((top - q[:, 2]) / c["fade"], 0, 1)
+            deep = np.clip((c["depth"][1] - _dist(P, q[:, :2])) / (c["depth"][1] - c["depth"][0]), 0, 1)
+            out[near] = np.maximum(out[near], face * rim * (0.35 + 0.65 * deep))
+        a = o.data.attributes.get("wash") or o.data.attributes.new("wash", "FLOAT", "POINT")
+        a.data.foreach_set("value", out)
 
 
 def _wear(nb, wr, mode, col, rough, height):
@@ -370,12 +464,19 @@ def build_material(mat, name, cfg, mode, seed):
     if "top_soot" in r:
         col, rough = _top_soot(nb, r["top_soot"], mode, col, rough, vec, w)
     if mode == "scene":
-        col = nb.scale_col(col, nb.math("MINIMUM", nb.math("MAXIMUM", _var(nb), 0.55), 1.6))
+        if "vertex" in r:              # parts painted one by one keep their own colour
+            col = nb.mix(r["vertex"], col, nb.scale_col(nb.node("ShaderNodeAttribute", attribute_name="Col").outputs["Color"],
+                                                        nb.math("ADD", 0.8, nb.math("MULTIPLY", nb.noise(vec, w, 9.0, 3.0), 0.4))))
+        if name in cfg.get("wash", {}).get("on", []):
+            col, rough, height = _mud_wash(nb, cfg["wash"], col, rough, height, vec, w)
+        col = nb.scale_col(col, 1.0 if r.get("vertex", 0) > 0.5 else nb.math("MINIMUM", nb.math("MAXIMUM", _var(nb), 0.55), 1.6))
         # Instances share one mesh: vary each one's brightness a little.
         iv = cfg.get("instance_variation", 0.0)
         rnd = nb.node("ShaderNodeObjectInfo").outputs["Random"]
         col = nb.scale_col(col, nb.math("ADD", 1.0 - iv / 2, nb.math("MULTIPLY", rnd, iv)))
         col, rough = _grime(nb, cfg["grime"], col, rough, vec, w)
+        if cfg["grime"].get("stains") and name not in cfg["grime"].get("clean", []):
+            col, rough = _stains(nb, cfg["grime"], col, rough, vec, w)
 
     bump = nb.node("ShaderNodeBump")
     bump.inputs["Strength"].default_value = 1.0
@@ -491,7 +592,7 @@ def apply_scene(scene, params, seed, only=None):
     parts were tagged while building (roofs, openings, courtyard) already
     have empty slots named mat_<recipe>; the rest are matched by name."""
     cfg = params["materials"]
-    cfg["grime"]["oven_at"] = params["court"]["oven"]["at"]   # soot centres on the oven
+    cfg["grime"].setdefault("oven_at", params["court"]["oven"]["at"])   # soot centres on the oven
     if only is not None:           # just these objects; the materials exist already
         for obj in only:
             if obj.type == "MESH" and not obj.data.materials:
@@ -513,6 +614,10 @@ def apply_scene(scene, params, seed, only=None):
                 missing.append(obj.name)
                 continue
             obj.data.materials.append(bpy.data.materials[f"mat_{m}"])
+        for i, m in enumerate(obj.data.materials):          # a house's own version of a material
+            k = cfg.get("swap", {}).get(m.name[4:]) if m else None
+            if k:
+                obj.data.materials[i] = bpy.data.materials[f"mat_{k}"]
         _write_var(obj.data)
         _write_grain(obj.data, cfg)
     if missing:
