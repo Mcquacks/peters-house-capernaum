@@ -6,6 +6,24 @@ Procedural Blender (bpy) build of the house block traditionally identified as Pe
 - Assumptions where the evidence is silent: [DECISIONS.md](DECISIONS.md)
 - All dimensions: [params.json](params.json)
 
+## Links and downloads
+
+Full addresses, so that a person or an AI tool that is only given this page can fetch everything. The repository is public; no login is needed.
+
+| What | Link |
+|---|---|
+| Repository | https://github.com/Mcquacks/peters-house-capernaum |
+| Copy it with git | `git clone https://github.com/Mcquacks/peters-house-capernaum.git` |
+| Unreal files, both houses | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-24 |
+| Peter's house, FBX and textures (488 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-24/peters-house-export.zip |
+| Hanan's house, FBX and textures (239 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-24/hanan-house-export.zip |
+| Peter's house: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/README.md |
+| Peter's house: list of parts | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/manifest.json |
+| Hanan's house: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/hanan/README.md |
+| Hanan's house: list of parts | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/hanan/manifest.json |
+| Spec | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/PETERSHOUSE.md |
+| Decisions and guesses | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/DECISIONS.md |
+
 Build (headless):
 
 ```
@@ -31,7 +49,7 @@ blender --background --python build_house.py -- --preset hanan_house --stage 9
 
 Stages: 1 plan, 2 stone walls, 3 roofs and steps, 4 doors and windows, 5 yard, 6 materials, 7 floors and objects, 8 setting and light, 9 Unreal export. Stage 8 of Hanan's house also builds Peter's walls and roofs across the lane. Useful switches: `--no-render`, `--no-bake`, `--views name,name`.
 
-**For Unreal:** the FBX files and textures are too large for git. Run stage 9 of both houses; the files appear in `export/` and `export/hanan/`. Both manifests use the same coordinates, so the houses fit together without any offset. Hanan's export leaves out what Peter's already has and names it instead.
+**For Unreal:** the FBX files and textures are too large for git; download them as zips from [Links and downloads](#links-and-downloads), or run stage 9 of both houses, and the files appear in `export/` and `export/hanan/`. Both manifests use the same coordinates, so the houses fit together without any offset. Hanan's export leaves out what Peter's already has and names it instead.
 
 ## Village houses
 
