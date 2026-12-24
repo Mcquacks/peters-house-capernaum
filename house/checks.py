@@ -102,14 +102,17 @@ def _grid(params, step, margin=1.0):
     return np.arange(i0[0], i1[0] + 1) * step, np.arange(i0[1], i1[1] + 1) * step
 
 
-def path_widths(params, walls):
+def path_widths(params, walls, extra=None):
     """The widest route from checks.from to each goal: its narrowest clear
     width in metres (twice the distance to the nearest obstacle). A goal is
-    reached at the roomiest grid point within "reach" of it."""
+    reached at the roomiest grid point within "reach" of it. extra(X, Y):
+    distance to further obstacles."""
     cfg = params["checks"]
     gx, gy = _grid(params, cfg["grid"])
     X, Y = np.meshgrid(gx, gy, indexing="ij")
     D = obstacle_distance(params, walls, X, Y)
+    if extra:
+        D = np.minimum(D, extra(X, Y))
 
     def node(p):
         return int(np.argmin(np.abs(gx - p[0]))), int(np.argmin(np.abs(gy - p[1])))

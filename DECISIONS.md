@@ -745,3 +745,38 @@ Asked for by the project assistant, as a fix to how these looked: mats and baske
 **D142. Door mats and thresholds.** Worn rush mats on rods, with wavy sides, dirt low down and ragged hems (a guess): the main room's is rolled partly up on two cords, the brothers' hangs down. Threshold tops are 4.7 to 4.9 cm above the ground, so nobody trips.
 
 **D143. The one window.** Splayed like Peter's (D51), with one plain board shutter, open against the slant. The shutter comes from Hanan's own spec; Matt wanted none on Peter's for now (D50). The splay only trims the stones beside the window; none was removed, and every other stone is as approved.
+
+## Hanan's house, stage 5: yard and shed
+
+**D144. The yard, and what the sources say.** Read as web pages, not full excavation reports. Grey (above) describes courtyards with ovens, grinding stones and animals. The Magdala project page (https://www.anahuac.mx/mexico/EscuelasyFacultades/educacion/sites/default/files/inline-files/The-Magdala-Archaeological-Project.pdf) reports pottery tabuns ringed with stones, and compacted-earth floors. No direct 1st-century evidence was found for a family fish-drying rack, a lamb pen or salting basins in a Galilee home, so those three are guesses. The models are Peter's (D52 to D62), smaller and plainer.
+
+**D145. Floor.** Packed earth, with worn basalt cobbles only on the busy paths (street door to rooms, steps and shed) and round the water jar. It falls about 3 cm to the street door; more would bury the thresholds. How the cobbles are spread is a guess.
+
+**D146. Yard things.** Places follow the approved plan.
+- *Tabun:* 0.76 m across, ringed with small stones where there is room, with soot and an ash patch.
+- *Hand mill:* one rotary mill on a mat on the ground. *Water jar:* one, set in the earth and leaning on the wall. *Brushwood:* a small stack.
+- *Fig tree:* 2.7 m high. Its crown stays inside the plan's circle and spreads only above 1.9 m.
+- *Animals:* a goat stake with rope and feed, and a pen of low wattle hurdles with straw. The animals are game characters and are not modelled.
+- *Drying rack:* 1.5 m long, with one patched net and a few split fish.
+
+**D147. The shed.** Two chipped, plastered basins with a salt crust and salt left in one; six storage jars on the ledge, each a different shape, two with chipped rims; a basket of salt and one of fish. All of it is a guess apart from the basins' size (D117 on). Old sacking is pushed between the jars' bases and hangs over the ledge, because it closes the slits a searcher would look through.
+
+**D148. The hiding space.** It stays clear at 2.0 x 0.6 m. For a crouched man up to 0.9 m high, the share of sight lines that get through (all lines, then the worst single spot):
+
+| Seen from | All | Worst spot |
+|---|---|---|
+| Shed's front | 0.1% | 1% |
+| Yard | 0.0% | 1% |
+| Roof steps | 0.2% | 1% |
+| Roof | 0.3% | 2% |
+| Inside the shed | 1.0% | 8% |
+
+Without the sacking the worst spots are 4 to 6% (11% inside the shed). Each jar is its own object, so moving one opens the view. Anyone who walks round the ledge's open end sees him.
+
+**D149. The player's secret spot.** Matt asked for it on 2026-12-24. One of the wall's own stones, in the brothers' room's north wall beside the player's mat and about 0.5 m up, is loose. Behind it is a mud-lined hollow of 0.25 x 0.18 x 0.20 m, with 0.29 m of wall left behind that. Shut, its only clue is a wider, crumbly joint. Eleazar keeps the loose floor stone under his own mat. *Evidence:* coins in a leather pouch were found hidden in or behind a kitchen wall at a roadside station on the ancient Nahal Tirzah road (University of Haifa and Zinman Institute, December 2024; read in a news report, https://www.yahoo.com/news/2-000-old-miracle-coins-124515366.html). This spot is invented.
+
+**D150. Washing place.** Matt asked for it on 2026-12-24. A slightly dished basalt slab beside the water jar slopes to a small pebble soak-away, with a clay basin and a stone cup on it. *Evidence:* Grey says Capernaum's houses had stone vessels, mostly cups, for purity washing, and that no ritual baths were found there. The slab, basin and drain are guesses. It is marked on the plan.
+
+**D151. A place by the door.** Matt asked for it on 2026-12-24. Just inside the brothers' room is a mud-lined niche, 0.25 x 0.25 x 0.20 m and 1.2 m up, holding a clay lamp, with two wooden pegs in the mud joints beside it. The pegs are empty: bag and knife are game items. *Evidence:* a wall niche about 0.4 m wide at Gamla; the pegs come from the project spec.
+
+**D152. Objects and checks.** Everything that can be moved is its own object with its origin at the middle of its base. Every stage 5 build runs `house/yard_checks.py`, and all of it passes: the street door opens 90 degrees, paths past the real objects are 0.86 to 0.90 m wide, nothing hangs in the air or runs into anything else, and the hiding space is clear. The hollows trimmed 12 stones of the brothers' room and took out 3, one of which is the loose stone; no hole goes through. The other walls, and Peter's house at stages 3, 5 and 7, are unchanged. Plaster, salt and sacking need materials of their own in stage 6.

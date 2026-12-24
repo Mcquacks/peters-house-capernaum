@@ -1,10 +1,10 @@
 {
-  "_comment": "Hanan's house, the player's family home (DECISIONS.md D117-D143). Only what differs from params.json is here: dicts are merged into it, lists and numbers replace. Sizes in metres in the house's own frame: origin at the outer south-west corner, x east, y north. 'preset' holds the build's own settings.",
+  "_comment": "Hanan's house, the player's family home (DECISIONS.md D117-D152). Only what differs from params.json is here: dicts are merged into it, lists and numbers replace. Sizes in metres in the house's own frame: origin at the outer south-west corner, x east, y north. 'preset' holds the build's own settings.",
   "preset": {
     "title": "Hanan's house",
     "blend": "house_hanan",
     "renders": "hanan",
-    "max_stage": 4,
+    "max_stage": 5,
     "_origin_comment": "World position of the local origin. The east wall's outer face then stands on the west edge of Peter's west lane.",
     "origin": [-15.5, 0.0],
     "neighbour": "peters_house",
@@ -156,6 +156,60 @@
     "curtain": { "side_gap": 0.02, "hem_clear": 0.03 }
   },
 
+  "_hollows_comment": "Stage 5 (DECISIONS D149, D151): hollows let into finished walls; only the stones they touch are cut. 'at' = the place along the wall, on its room side; 'size' = clear width, height, depth. 'stone': one of the wall's own stones of about that size is taken out, cut down to 'depth' and put back loose with 'gap' round it. 'pegs.near': wished places (along the wall from 'at', height); each goes into the nearest mud joint.",
+  "hollows": {
+    "lining": 0.018, "lip": 0.006, "rough": 0.005, "points": 12, "color": [0.42, 0.35, 0.25], "crumb": [0.004, 0.009],
+    "items": [
+      { "id": "player", "wall": "b_north", "at": [8.4, 10.5], "z": [0.28, 0.52], "size": [0.25, 0.18, 0.2], "crumbs": 26,
+        "stone": { "width": [0.22, 0.38], "height": [0.15, 0.28], "search": 0.45, "depth": 0.13, "gap": 0.012 } },
+      { "id": "niche", "wall": "b_south", "at": [8.5, 5.5], "z": 1.2, "size": [0.25, 0.25, 0.2],
+        "lamp": { "turn": 20, "back": 0.1, "color": [0.5, 0.33, 0.22] },
+        "pegs": { "near": [[0.34, 1.36], [0.56, 1.34]], "search": 0.12, "radius": 0.011, "deep": 0.09, "out": 0.12, "rise": 14, "color": [0.33, 0.24, 0.15] } }
+    ]
+  },
+
+  "_yard_comment": "Stage 5 (DECISIONS D144-D152). Places come from 'marks' where the approved plan has them. ground: earth height at the street door ('low'), rise per metre away from it, unevenness and how far busy paths are worn down. cobbles: only on 'paths' and round the water jar; 'cover' (-1..1) = how much of those is paved. Angles in degrees; chips are [direction, width in degrees, depth].",
+  "yard": {
+    "ground": { "low_at": [5.5, 0.4], "low": 0.014, "fall": 0.0034, "noise": 0.003, "wear": 0.004, "step": 0.16, "color": [0.38, 0.32, 0.235], "variation": 0.05,
+      "outline": [[0.42, 3.5], [0.3, 7.44], [7.65, 7.1], [7.95, 5.05], [10.62, 5.19], [11.05, 0.0], [4.0, 0.4], [0.5, 0.6]] },
+    "paths": { "half_width": 0.3, "edge": 0.35,
+      "lines": [[[5.5, 0.7], [5.45, 2.4], [5.9, 4.6], [6.45, 6.7]], [[5.9, 4.6], [6.9, 5.8], [7.4, 6.0]], [[5.9, 4.6], [5.95, 6.3]], [[5.45, 2.4], [4.4, 4.1], [2.6, 3.9]], [[5.9, 4.6], [7.0, 4.0]]] },
+    "cobbles": { "radius": [0.06, 0.13], "small_radius": [0.025, 0.05], "gap": 0.012, "attempts_per_m2": 260, "small_attempts_per_m2": 260, "height": [0.06, 0.09],
+      "top": [0.008, 0.02], "wall_clear": 0.03, "prototypes": 18, "variation": 0.35, "cover": 0.12, "jar_reach": 0.5 },
+    "oven": { "radius": 0.38, "height": 0.5, "wall": 0.045, "top_hole": 0.12, "shape": 2.2, "mouth_deg": 232, "opening": [0.28, 0.22], "lump": 0.016, "color": [0.5, 0.35, 0.25],
+      "ash_offset": 0.48, "ash_radius": 0.28, "ash_height": 0.014, "ash_color": [0.27, 0.26, 0.25], "ring_stone": [0.045, 0.075], "ring_open": 0.55 },
+    "mill": { "mat": { "length": 0.68, "width": 0.6, "thickness": 0.01, "binding": 0.0015 }, "mat_turn": 9, "peg_deg": 205, "mat_color": [0.44, 0.36, 0.22], "stone": [0.085, 0.085, 0.09], "wood": [0.33, 0.24, 0.15] },
+    "water_jar": { "wall": "b_south", "height": 0.58, "radius": 0.175, "sink": 0.045, "lean": 6, "reach": 0.25, "turn": 35, "chocks": 3, "chock_from": 200, "color": [0.52, 0.34, 0.24] },
+    "wash": { "at": [7.55, 4.4], "size": [0.62, 0.48], "turn": 8, "top": 0.055, "fall": 0.04, "dish": 0.014, "stone": [0.13, 0.13, 0.135], "drain": [7.42, 4.8], "drain_radius": 0.17, "drain_pebbles": 90, "pebble": [0.01, 0.022],
+      "basin": { "height": 0.12, "radius": 0.165, "wall": 0.009, "segments": 28, "off": [-0.08, 0.0], "color": [0.55, 0.38, 0.27] }, "cup": { "off": [0.18, 0.05], "turn": 215, "color": [0.72, 0.69, 0.62] } },
+    "brushwood": { "at": [10.24, 3.7], "dir_deg": 95, "across": 7, "fewer": 2, "pitch": 0.034, "radius": [0.008, 0.017], "length": [0.42, 0.56], "color": [0.3, 0.23, 0.16] },
+    "goat": { "stake_off": [0.3, 0.1], "stake_height": 0.42, "wood": [0.3, 0.22, 0.14], "rope_radius": 0.007, "rope_color": [0.46, 0.38, 0.25], "coil_at": [-0.42, 0.12], "coil": 0.13, "turns": 2.6,
+      "feed_off": [-0.08, -0.32], "feed_radius": 0.23, "feed_height": 0.09, "feed_stalks": 260, "feed_color": [0.46, 0.42, 0.2] },
+    "pen": { "height": 0.72, "cord": [0.42, 0.34, 0.22],
+      "gate": { "foot": 0.08, "withy_step": 0.075, "wood": [0.33, 0.24, 0.15], "withy": [0.4, 0.31, 0.19] },
+      "hurdles": [ { "a": [8.88, 0.5], "b": [8.97, 1.88], "stakes": 7 }, { "a": [9.02, 1.93], "b": [9.72, 1.98], "stakes": 4 }, { "a": [9.79, 1.99], "b": [10.5, 2.04], "stakes": 4 } ],
+      "ties": [[8.99, 1.905], [9.755, 1.985]],
+      "straw": { "count": 700, "length": [0.08, 0.26], "width": [0.004, 0.007], "lift": 0.022, "color": [0.55, 0.45, 0.24], "variation": 0.25 } },
+    "tree": { "fork_height": 1.15, "trunk_radius": 0.07, "limbs": 4, "limb_length": 0.5, "depth": 2, "forks": [2, 3], "leaves_per_tip": 26, "cluster": 0.13, "crown_bottom": 1.95, "reach": 0.94, "reach_low": 0.42, "head": 1.9, "bend": 0.05, "flare": 0.45, "leaf_size": [0.08, 0.13],
+      "bark": [0.34, 0.32, 0.28], "leaf": [0.2, 0.32, 0.12], "leaf_variation": 0.18 },
+    "rack": { "length": 1.5, "height": 1.35, "spread": 0.3, "pole_radius": 0.028, "wood": [0.34, 0.26, 0.17], "net": { "length": 0.75, "bottom": 0.3, "splay": 0.16 },
+      "patch": { "side": 1, "along": [-0.42, -0.14], "up": [0.62, 0.9], "mesh": 0.035, "twine": 0.003, "color": [0.5, 0.42, 0.28] } },
+    "basins": { "points": 72, "wall": 0.085, "floor": 0.09, "square": 0.38, "lump": 0.007, "into_wall": 0.05, "plaster": [0.66, 0.62, 0.53], "core": [0.33, 0.28, 0.21], "salt": [0.88, 0.87, 0.84], "lumps": 90, "lump_size": [0.006, 0.016],
+      "each": [ { "chips": [[20, 40, 0.05], [265, 26, 0.03]], "salt_bed": 0.05 }, { "chips": [[340, 30, 0.035], [75, 34, 0.045], [200, 18, 0.025]] } ] },
+    "jars": { "segments": 30, "oval": 0.015, "bite": 0.004, "color": [0.54, 0.35, 0.25], "variation": 0.16,
+      "each": [ { "height": 0.56, "radius": 0.17, "turn": 20, "lean": [2.0, 0.5] }, { "height": 0.54, "radius": 0.175, "neck": 0.06, "turn": 75, "lean": [1.5, 3.6], "chips": [[30, 70, 0.034], [250, 30, 0.014]] },
+                { "height": 0.585, "radius": 0.165, "neck": 0.05, "turn": 140, "lean": [2.5, 2.0] }, { "height": 0.55, "radius": 0.172, "turn": 250, "lean": [1.0, 5.0] },
+                { "height": 0.57, "radius": 0.168, "neck": 0.058, "turn": 310, "lean": [2.2, 1.2], "chips": [[130, 55, 0.03]] }, { "height": 0.535, "radius": 0.17, "neck": 0.052, "turn": 190, "lean": [1.8, 4.2] } ],
+      "sacking": { "along": [0.29, 2.44], "back": -0.17, "step": 0.012, "thick": 0.008, "clear": -0.004, "stuffed": [0.2, 0.27], "hang": 0.2, "hang_rows": 14, "fold": 0.012, "color": [0.42, 0.35, 0.25] } },
+    "baskets": { "color": [0.5, 0.41, 0.24],
+      "each": [ { "id": "basket_of_salt", "at": [3.12, 2.88], "turn": 30, "full": 0.72, "heap": 0.045, "mat": "salt", "color": [0.86, 0.85, 0.82] },
+                { "id": "basket_of_fish", "at": [3.18, 2.33], "turn": 110, "size": { "radius": 0.2, "base": 0.15, "height": 0.18 }, "full": 0.7, "heap": 0.03, "mat": "fish", "color": [0.42, 0.4, 0.35], "fish": 7 } ] },
+    "figure": { "at": [1.4, 1.13], "turn": 0, "color": [0.55, 0.55, 0.56],
+      "limbs": [ [[[-0.16, 0, 0.22], [-0.1, 0, 0.42], [0.04, 0, 0.6]], [0.14, 0.15, 0.12]], [[[0.06, 0, 0.64], [0.13, 0, 0.72]], [0.05, 0.05]], [[[0.13, 0, 0.75], [0.17, 0, 0.79]], [0.088, 0.088]],
+                 [[[-0.14, 0.1, 0.2], [0.26, 0.13, 0.42]], [0.08, 0.058]], [[[0.26, 0.13, 0.42], [0.1, 0.12, 0.07]], [0.052, 0.038]], [[[0.06, 0.12, 0.045], [0.24, 0.13, 0.04]], [0.036, 0.03]],
+                 [[[0.04, 0.16, 0.57], [0.14, 0.19, 0.36], [0.33, 0.05, 0.36]], [0.045, 0.036, 0.03]] ] }
+  },
+
   "_shade_comment": "The shed's reed shade (D138). walls: which walls stand left, right and behind. front_clear: height under the cross pole. poles: same places as on the plan. reeds: 'layers' from the back (0) to the front (1); the second one thickens the shade over the jars and the hiding space. Lengths in m.",
   "shade": {
     "walls": { "left": "yard_west", "right": "shed_east", "back": "yard_south" },
@@ -221,6 +275,7 @@
     { "id": "pen", "label": "lamb pen", "label_at": [9.75, 1.2], "shape": "poly", "points": [[8.78, 0.3], [10.8, 0.2], [10.66, 2.05], [8.95, 1.92]], "h": 0.05, "color": "straw", "block": true },
     { "id": "goat", "label": "goat", "label_at": [9.85, 2.85], "shape": "circle", "at": [9.85, 2.85], "r": 0.6, "h": 0.02, "color": "straw", "block": true },
 
+    { "id": "wash", "label": "washing\nplace", "label_at": [6.62, 4.5], "shape": "rect", "at": [7.55, 4.4], "size": [0.62, 0.48], "rot": 8, "h": 0.06, "color": "stone", "block": true },
     { "id": "patch_plan", "view": "plan", "label": "wall patch", "label_at": [9.35, 5.13], "shape": "rect", "wall": "b_south", "at": [9.35, 4.8], "size": [1.3, 0.1], "gap": -0.05, "h": 1.3, "color": "repair" },
     { "id": "patch_iso", "view": "iso", "shape": "rect", "wall": "b_south", "at": [9.35, 4.8], "size": [1.3, 0.04], "z": 0.4, "h": 1.2, "color": "repair" },
     { "id": "bulge", "label": "bulge and\nprop post", "label_at": [1.75, 4.65], "shape": "rect", "wall": "yard_west", "at": [0.7, 5.2], "size": [1.4, 0.08], "z": 0.4, "h": 1.2, "color": "repair" },
@@ -244,10 +299,26 @@
     "hiding": { "body": [[0.85, 2.0], [0.87, 1.42], [0.0, 0.9]], "eyes": { "x": [0.7, 3.3], "y": 3.5, "z": [1.4, 1.75] }, "samples": 9 },
     "roof_mat": { "roof": "main", "size": [2.0, 1.2] },
     "roof": { "rays": 60, "bearing": 0.2, "parapet_min": 0.45, "max_step": 0.25, "min_climb": 0.8, "min_gap": 0.8, "spout_clear": 0.6, "headroom": 1.8, "eye": 1.65, "sight_samples": 150, "seen_max": 0.05 },
-    "yard": { "swing_step": 3.0, "min_swing": 85.0, "threshold_max": 0.06 }
+    "yard": { "swing_step": 3.0, "min_swing": 85.0, "threshold_max": 0.06,
+      "shin": 0.13, "head": 1.78, "tree_low": 1.9, "path_min": 0.8, "max_gap": 0.015, "tree_low_reach": 0.45, "sight_samples": 160, "seen_max": 0.05,
+      "touching": [["yard_earth", ""], ["wall_stones_yard", ""], ["basin_", "walls"], ["basin_1", "basin_2"], ["jar_", "jar_sacking"], ["jar_", "walls"], ["mill_", "mill_"],
+                   ["wash_", "wash_"], ["goat_", "goat_"], ["pen_", "pen_"], ["pen_", "walls"], ["drying_rack", "rack_"], ["rack_fish", "rack_fish"], ["basket_", "basket_"], ["tabun", "tabun_ash"]] }
   },
 
   "render": {
+    "stage5": {
+      "aerial": { "target": [5.6, 5.3, 0.8], "tilt_deg": 48.0, "heading_deg": 38.0, "distance": 70.0, "ortho_scale": 18.5, "resolution": [1920, 1500] },
+      "views": {
+        "yard_north": { "location": [5.3, 0.95, 1.65], "target": [6.4, 7.0, 0.95], "lens": 20.0, "resolution": [1920, 1200], "sun_rotation_deg": [38.0, 0.0, -25.0] },
+        "yard_east": { "location": [4.6, 3.9, 1.65], "target": [10.2, 2.6, 0.55], "lens": 21.0, "resolution": [1920, 1200], "sun_rotation_deg": [42.0, 0.0, -60.0] },
+        "shed": { "location": [2.45, 3.5, 1.65], "target": [1.8, 1.6, 0.78], "lens": 18.0, "resolution": [1600, 1200], "sun_rotation_deg": [38.0, 0.0, 165.0] },
+        "hiding": { "location": [1.5, 1.05, 0.75], "target": [1.85, 2.6, 1.15], "lens": 18.0, "resolution": [1600, 1200], "sun_rotation_deg": [38.0, 0.0, 165.0] },
+        "hiding_check": { "location": [3.35, 0.95, 2.05], "target": [1.45, 1.35, 0.6], "lens": 22.0, "resolution": [1600, 1200], "sun_rotation_deg": [25.0, 0.0, 120.0], "figure": true, "lamp": { "at": [2.4, 1.1, 1.95], "size": 0.8, "power": 18.0, "down": true } },
+        "wash": { "location": [6.35, 3.35, 1.5], "target": [7.75, 4.6, 0.15], "lens": 32.0, "resolution": [1600, 1200], "sun_rotation_deg": [42.0, 0.0, -30.0] },
+        "brothers": { "location": [9.6, 7.6, 1.6], "target": [8.35, 5.4, 1.1], "lens": 24.0, "resolution": [1600, 1200], "lamp": { "at": [9.2, 7.6, 2.2], "size": 1.5, "power": 45.0, "down": true } },
+        "loose_stone": { "location": [9.05, 9.75, 0.95], "target": [8.3, 10.5, 0.42], "lens": 30.0, "resolution": [1600, 1200], "pull": 0.16, "lamp": { "at": [9.2, 9.0, 2.0], "size": 1.0, "power": 30.0, "down": true } }
+      }
+    },
     "stage4": {
       "views": {
         "street": { "location": [3.75, -2.75, 1.65], "target": [5.45, 0.3, 1.15], "lens": 30.0, "resolution": [1600, 1200], "sun_rotation_deg": [50.0, 0.0, -35.0] },

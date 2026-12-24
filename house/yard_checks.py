@@ -3,7 +3,6 @@ the street door's swing, thresholds, clear paths past the real things,
 things floating or run into each other, the tree's reach, and who can see
 the man in the hiding space."""
 
-import heapq  # noqa: F401  (path search lives in checks.path_widths)
 import math
 import random
 
@@ -104,4 +103,134 @@ def openings_report(params, segs, objs, stones, extra=()):
     say("mats", n == 0, f"{n} places where a mat runs into stone")
     n = len(tree_of([objs["shutters"]]).overlap(tree_of([o for o in stones if o.name.startswith("wall_stones")])))
     say("shutter", n == 0, f"{n} places where it runs into stone")
+    return say.done()
+
+
+def _points(objs, z0, z1, step=0.04, turn=0.0):
+    """Points all over objects' edges between two heights, on the plan."""
+    P = []
+    for o in objs:
+        V, F = mesh_of(o, turn)
+        E = np.array(list({(min(a, b), max(a, b)) for f in F for a, b in zip(f, f[1:] + f[:1])}))
+        a, b = V[E[:, 0]], V[E[:, 1]]
+        n = np.ceil(np.linalg.norm(b - a, axis=1) / step).astype(int)
+        P.append(V)
+        for k in np.unique(n[n > 1]):
+            m = n == k
+            for t in np.arange(1, k) / k:
+                P.append(a[m] + (b[m] - a[m]) * t)
+    P = np.concatenate(P)
+    P = P[(P[:, 2] > z0) & (P[:, 2] < z1)]
+    return np.unique((P[:, :2] / 0.01).round().astype(int), axis=0) * 0.01
+
+
+def _nearest(P):
+    from mathutils.kdtree import KDTree
+    t = KDTree(len(P))
+    for i, p in enumerate(P):
+        t.insert((p[0], p[1], 0.0), i)
+    t.balance()
+
+    def f(X, Y):
+        return np.array([t.find((x, y, 0.0))[2] for x, y in zip(X.ravel(), Y.ravel())]).reshape(X.shape)
+    return f
+
+
+def report(params, segs, facts, doors, rooms, seed):
+    c, say, y = params["checks"]["yard"], _Say("yard"), facts["yard"]
+    cols = bpy.data.collections
+    things = list(cols["yard"].objects)
+    stones = list(cols["walls_stone"].objects)
+    built = [*stones, *cols["roofs"].objects, *cols["stairs"].objects, *cols["shade"].objects]
+    leaf, bar = doors["street_door"], doors["street_door_bar"]
+    trees = {o.name: tree_of([o]) for o in things}
+
+    deg, what, at = swing(leaf, bar, things, c["swing_step"])
+    say("street door", deg >= c["min_swing"], f"opens {deg:.0f} degrees past everything in the yard" + (f", then meets {what} at {at}" if what else ""))
+
+    # Real clear widths, from shin height up to over a head: past the stones,
+    # the furnishings, the tree and the open street door.
+    solid = [o for o in things if o.name not in ("yard_earth", "pen_straw")]
+    P = np.concatenate([_points([*solid, *stones, *cols["stairs"].objects, *cols["shade"].objects], c["shin"], c["head"]),
+                        _points([leaf], c["shin"], c["head"], turn=leaf["opens_deg"])])
+    w = checks.path_widths(params, segs, extra=_nearest(P))
+    say("paths", min(w.values()) >= c["path_min"], ", ".join(f"{k} {v:.2f} m" for k, v in w.items()) + " (past the real things, street door open)")
+
+    # Nothing hangs in the air.
+    air = []
+    for o in things:
+        rest = tree_of([x for x in [*things, *built] if x is not o])
+        V, _ = mesh_of(o)
+        V = V[np.argsort(V[:, 2])[: max(40, len(V) // 12)]] if o.name not in ("pen_lashings",) else V
+        gap = min((h[3] - 0.03 for v in V[:: max(1, len(V) // 1500)] if (h := rest.ray_cast(Vector(v) + Vector((0, 0, 0.03)), DOWN))[0] is not None), default=9)
+        if gap > c["max_gap"] and not trees[o.name].overlap(rest):
+            air.append((o.name, round(gap, 3)))
+    say("standing", not air, f"{len(things)} things; hanging in the air: {air}")
+
+    # What runs into what, apart from things that are meant to touch.
+    meant = [tuple(p) for p in c["touching"]]
+    ok = lambda a, b: any((a.startswith(p) and b.startswith(q)) or (b.startswith(p) and a.startswith(q)) for p, q in meant)
+    hit = []
+    big = {"walls": tree_of(stones), "roof and steps": tree_of([*cols["roofs"].objects, *cols["stairs"].objects]), "shade": tree_of(cols["shade"].objects)}
+    names = list(trees)
+    for i, a in enumerate(names):
+        for b, t in [*((n, trees[n]) for n in names[i + 1:]), *big.items()]:
+            if not ok(a, b):
+                n = len(trees[a].overlap(t))
+                if n:
+                    hit.append((a, b, n))
+    say("run into each other", not hit, f"{hit or 'nothing'}")
+
+    # The tree stays in the plan's circle and lifts its branches over heads.
+    V, _ = mesh_of(cols["yard"].objects["fig_tree"])
+    r = np.linalg.norm(V[:, :2] - y.marks["fig_trunk"]["at"], axis=1)
+    low = r[V[:, 2] < c["tree_low"]].max()
+    say("fig tree", r.max() <= y.marks["fig_crown_plan"]["r"] + 0.02 and low <= c["tree_low_reach"],
+        f"{V[:, 2].max():.2f} m high, reaches {r.max():.2f} m from the trunk, {low:.2f} m below {c['tree_low']} m")
+
+    # Room for the man, and who can see him.
+    H = np.array(y.marks["hiding_space"]["points"], float)
+    into = [o.name for o in things if o.name != "yard_earth"
+            and (lambda q: (roofs._inside(H, q[:, :2]) & (q[:, 2] > 0.05)).any())(mesh_of(o)[0])]
+    say("hiding space", not into, f"kept clear; in it: {into}")
+    see = tree_of([*things, *built, *doors.values(), *rooms])
+    bare = tree_of([o for o in [*things, *built] if o.name != "jar_sacking"])
+    h, rng = params["checks"]["hiding"], random.Random(0)
+    st = params["stairs"][0]
+    foot, d, o_, n, rise, tread = stairs.plan(st, roofs.heights(params)["mud_top"])
+    X, Y = np.meshgrid(np.arange(0.5, 11, 0.3), np.arange(0.3, 7.3, 0.3))
+    G = np.column_stack([X.ravel(), Y.ravel()])
+    yard, shed = np.array(params["courtyards"][0]["outline"], float), np.array(params["sheds"][0], float)
+    D = np.minimum(checks.obstacle_distance(params, segs, G[:, 0], G[:, 1]), 9)
+    eye, mt = params["checks"]["roof"]["eye"], roofs.heights(params)["mud_top"]
+    room = np.array(next(r["outline"] for r in params["roofs"]["rooms"] if r["id"] == st["roof"]), float)
+    A = np.arange(0.5, 7.5, 0.4)
+    top = np.array([(a, b) for a in A for b in np.arange(7.2, 10.8, 0.4)])
+    top = top[roofs._inside(room, top) & (roofs._dist(room, top) > 0.45)]
+    # Spots the player may stand in the shed itself, past its open front.
+    ins = np.array([(a, b) for a in np.arange(1.6, 3.3, 0.25) for b in np.arange(2.2, 3.4, 0.25)])
+    ex = h["eyes"]["x"]
+    spots = {"the shed's front": [(x, h["eyes"]["y"], z) for x in np.linspace(*ex, 14) for z in np.linspace(*h["eyes"]["z"], 3)],
+             "the yard": [(*p, eye) for p, k in zip(G, D) if k > 0.25 and roofs._inside(yard, p[None])[0]],
+             "the roof steps": [(*(foot + d * (j + 0.55) * tread + o_ * st["width"] * 0.5), rise * (j + 1) + eye) for j in range(n)],
+             "the roof": [(*p, mt + eye) for p in top],
+             "inside the shed": [(*p, eye) for p in ins if checks.obstacle_distance(params, segs, p[:1], p[1:])[0] > 0.2]}
+    (x0, x1), (y0, y1), (z0, z1) = h["body"]
+    worst = {}
+    for name, E in spots.items():
+        seen, seen_bare = [], []
+        for e in E:
+            k = kb = 0
+            for _ in range(c["sight_samples"]):
+                b = Vector((rng.uniform(x0, x1), rng.uniform(y0, y1), rng.uniform(z0 + 0.03, z1)))
+                v = b - Vector(e)
+                k += see.ray_cast(Vector(e), v.normalized(), v.length)[0] is None
+                kb += bare.ray_cast(Vector(e), v.normalized(), v.length)[0] is None
+            seen.append(k / c["sight_samples"])
+            seen_bare.append(kb / c["sight_samples"])
+        i = int(np.argmax(seen))
+        worst[name] = seen[i]
+        print(f"[yard] seen from {name}: {np.mean(seen):.1%} of sight lines get through, {seen[i]:.0%} from the worst spot "
+              f"{np.round(E[i], 1).tolist()} (without the sacking {np.mean(seen_bare):.1%}, {max(seen_bare):.0%})")
+    say("hidden", max(v for k, v in worst.items() if k != "inside the shed") <= c["seen_max"], f"worst {max(v for k, v in worst.items() if k != 'inside the shed'):.0%}")
     return say.done()

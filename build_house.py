@@ -24,7 +24,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from house import walkthrough as walk  # noqa: E402
-from house import checks, courtyard, crooked, export, layout, marks, materials, objects, openings, render, roof_checks, roofs, setting, shade, stairs, stone_checks, walls, yard_checks  # noqa: E402
+from house import checks, courtyard, crooked, export, hollows, layout, marks, materials, objects, openings, render, roof_checks, roofs, setting, shade, stairs, stone_checks, walls, yard, yard_checks  # noqa: E402
 
 MAX_STAGE = 9   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
@@ -173,13 +173,15 @@ def render_preset_stage1(params, scene, segs, out):
                        os.path.join(out, "stage1_side_by_side.png"), shadows=False, flat=True)
 
 
-def build_preset_stage2(params, scene, segs, rng, seed, splay=False):
+def build_preset_stage2(params, scene, segs, rng, seed, splay=False, hollow=False):
     """A preset's stone walls: crooked, in its own style, with its repairs.
-    From stage 4 on, the window's sides are splayed."""
+    From stage 4 on, the window's sides are splayed; from stage 5 on, the
+    niche and the hiding place are let into the walls."""
     sw = params["stone_walls"]
     plan = crooked.Plan(segs, params, seed)
     col = new_collection(scene, "walls_stone")
     groups, count = walls.build_stone_walls(segs, params, col, rng, splay=splay, plan=plan)
+    cuts = hollows.cut(params, plan, col, seed) if hollow else {}
     if "prop" in sw:
         crooked.build_post(params, col, seed)
     low = bpy.data.collections["walls_lowpoly"]
@@ -194,7 +196,7 @@ def build_preset_stage2(params, scene, segs, rng, seed, splay=False):
     if stone_checks.report(plan, col, params["checks"]["min_width"],
                            sw["mud_inset"] + 0.02):
         print("[stone] CHECKS FAILED")
-    return plan
+    return cuts
 
 
 def render_preset_stage2(params, scene, out):
@@ -268,6 +270,11 @@ def render_preset_views(params, scene, stage, house, objs, out, seed):
             extra.append(lamp)
         if c.get("neighbour"):
             extra += build_neighbour(params, scene, seed)
+        if c.get("figure"):                             # the hidden man, for this picture only
+            extra.append(yard.crouched_figure(params, scene.collection))
+        pulled = [o for o in scene.objects if "pull" in o and c.get("pull")]
+        for o in pulled:                                # the loose stone, drawn out a little
+            o.location += Vector(o["pull"]) * c["pull"]
         if len(extra) > len([1 for k in ("lamp",) if k in c]):      # new meshes need the preview materials
             for o in [o for o in bpy.data.objects if o.name.startswith("preview_sun")]:
                 bpy.data.objects.remove(o)
@@ -281,6 +288,8 @@ def render_preset_views(params, scene, stage, house, objs, out, seed):
                            os.path.join(out, f"stage{stage}_{name}.png"), shadows=True)
         for o in extra:
             bpy.data.objects.remove(o)
+        for o in pulled:
+            o.location -= Vector(o["pull"]) * c["pull"]
         for o in hidden:
             o.hide_render = False
     sun.rotation_euler = usual
@@ -294,6 +303,18 @@ def build_preset_stage4(params, scene, segs, seed):
     if yard_checks.openings_report(params, segs, objs, list(bpy.data.collections["walls_stone"].objects)):
         print("[doors] CHECKS FAILED")
     return objs
+
+
+def build_preset_stage5(params, scene, segs, seed, doors, cuts):
+    """A preset's yard and shed, and what goes in its walls' hollows."""
+    col = new_collection(scene, "yard")
+    facts = yard.build(params, segs, col, seed)
+    rooms = new_collection(scene, "rooms")
+    hollows.build_fittings(params, cuts, rooms, seed)
+    print(f"[stage5] {len(col.objects)} objects in the yard, {len(rooms.objects)} in the rooms, {facts['cobbles']} cobbles, "
+          f"{sum(len(p.vertices) - 2 for o in [*col.objects, *rooms.objects] for p in o.data.polygons):,} triangles")
+    if yard_checks.report(params, segs, facts, doors, list(rooms.objects), seed):
+        print("[yard] CHECKS FAILED")
 
 
 def build_neighbour(params, scene, seed):
@@ -696,7 +717,7 @@ def run_walkthrough(params, scene, frames, check_path=False):
     print(f"[walk] rendered {n} frames")
 
 
-PRESET_SHOW = {"site", "walls_stone", "roofs", "stairs", "shade", "openings", "yard"}
+PRESET_SHOW = {"site", "walls_stone", "roofs", "stairs", "shade", "openings", "yard", "rooms"}
 
 
 def build_preset(args, params):
@@ -711,11 +732,13 @@ def build_preset(args, params):
     build_preset_stage1(params, scene, segs)
     out = os.path.join(OUT, ps["renders"])
     if args.stage >= 2:
-        build_preset_stage2(params, scene, segs, random.Random(args.seed), args.seed, splay=args.stage >= 4)
+        cuts = build_preset_stage2(params, scene, segs, random.Random(args.seed), args.seed, splay=args.stage >= 4, hollow=args.stage >= 5)
     if args.stage >= 3:
         roof_objs = build_preset_stage3(params, scene, segs, args.seed)
     if args.stage >= 4:
         doors = build_preset_stage4(params, scene, segs, args.seed)
+    if args.stage >= 5:
+        build_preset_stage5(params, scene, segs, args.seed, doors, cuts)
     if args.stage == 1 and not args.no_render:
         render_preset_stage1(params, scene, segs, out)      # ends with the house in its place
     else:
