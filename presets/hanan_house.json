@@ -63,6 +63,7 @@
     "quoins": { "_comment": "Outside corner stones (D130): long and short side by turns, cap = both sides of the top one. knock: how far each corner of the block is knocked in; round: higher = sharper edges.", "height": [0.19, 0.34], "long": [0.44, 0.56], "short": [0.29, 0.37], "cap": [0.46, 0.56], "split": [0.42, 0.58], "keep_clear": 0.3, "fill_from": 0.1, "proud": [0.0, 0.035], "gap": [0.004, 0.014], "turn_deg": 3.0, "knock": [0.02, 0.34], "bumps": 7, "round": 5.0, "edge_detail": 0.9, "subdivisions": 3 },
     "worn_mud": { "_comment": "Rounded edges of the mud core at corners, free ends and doors.", "radius": [0.08, 0.15], "rough": 0.02, "reach": 0.17, "step": 0.09 },
     "lintel": { "window_height": 0.16 },
+    "late_window": { "_comment": "Windows marked late (D166): let into the finished wall, so the rest of it stays as it was. bearing: how far sill and lintel run past the opening; long, short: jamb stones; keep, min: a stone dressed back to less than this comes out; fill_reach: how far round the opening gaps are filled again.", "bearing": [0.1, 0.17], "sill": [0.11, 0.16], "lintel": [0.13, 0.17], "long": [0.24, 0.33], "short": [0.14, 0.2], "gap": 0.008, "keep": 0.45, "min": 0.06, "seat": 0.018, "fill_reach": 0.42 },
     "cut_shape": { "kinds": { "rect": 2, "trapezoid": 3, "polygon": 4 }, "jitter": 0.11, "face_inset": 0.17, "back_scale": 0.78, "dome": 0.1, "smooth": 0.25 },
     "dressed_shape": { "kinds": { "rect": 2, "trapezoid": 1 }, "jitter": 0.06, "face_inset": 0.1, "back_scale": 0.92, "dome": 0.04, "smooth": 0.18 },
     "fill": { "max_size": [0.3, 0.21], "min_depth": 0.13, "outline_scale": 0.86, "grow": 1.1, "proud": [-0.025, 0.012], "roll_deg": 9.0, "small_chance": 0.5, "small_proud": [-0.045, -0.02] },
@@ -89,7 +90,9 @@
       "fit": { "closure": "mat", "rolled": 0.45 } },
     { "id": "door_brothers", "wall": "b_west",     "kind": "door", "at": [7.796, 6.1],
       "fit": { "closure": "mat" } },
-    { "id": "win_main_west", "wall": "m_west",     "kind": "window", "at": [0.31, 8.95], "fit": { "shutter": "open" } }
+    { "id": "win_main_west", "wall": "m_west",     "kind": "window", "at": [0.31, 8.95], "fit": { "had_shutter": true } },
+    { "id": "win_main_north", "wall": "m_north",   "kind": "window", "at": [4.5, 10.67], "late": true },
+    { "id": "win_brothers_east", "wall": "b_east", "kind": "window", "at": [10.52, 9.08], "late": true }
   ],
 
   "labels": [
@@ -219,7 +222,10 @@
       {"id": "skin", "room": "main", "wall": "m_south", "at": [4.7, 7.7], "z": 1.5, "radius": 0.012, "deep": 0.1, "out": 0.24, "rise": 12, "search": 0.12, "hang": 0.85},
       {"id": "onions", "room": "main", "wall": "m_east", "at": [7.2, 8.45], "z": 1.75, "radius": 0.012, "deep": 0.1, "out": 0.17, "rise": 12, "search": 0.12},
       {"id": "oars", "room": "brothers", "wall": "b_east", "at": [10.2, 7.4], "along": [-0.75, 0.75], "z": 1.74, "radius": 0.014, "deep": 0.1, "out": 0.28, "rise": 3, "search": 0.13},
-      {"id": "sail", "room": "brothers", "wall": "b_east", "at": [10.2, 7.4], "along": [-0.5, 0.5], "z": 1.12, "radius": 0.014, "deep": 0.1, "out": 0.32, "rise": 3, "search": 0.13}
+      {"id": "sail", "room": "brothers", "wall": "b_east", "at": [10.2, 7.4], "along": [-0.5, 0.5], "z": 1.12, "radius": 0.014, "deep": 0.1, "out": 0.32, "rise": 3, "search": 0.13},
+      {"id": "cover_main_west", "room": "main", "wall": "m_west", "at": [0.6, 8.95], "along": [-0.43, 0.43], "z": 2.28, "radius": 0.012, "deep": 0.09, "out": 0.2, "rise": 6, "search": 0.09, "search_z": 0.11, "hang": 0.7},
+      {"id": "cover_main_north", "room": "main", "wall": "m_north", "at": [4.55, 10.2], "along": [-0.43, 0.43], "z": 2.28, "radius": 0.012, "deep": 0.09, "out": 0.2, "rise": 6, "search": 0.09, "search_z": 0.11, "hang": 0.7},
+      {"id": "cover_brothers_east", "room": "brothers", "wall": "b_east", "at": [10.2, 9.08], "along": [-0.43, 0.43], "z": 2.28, "radius": 0.012, "deep": 0.09, "out": 0.2, "rise": 6, "search": 0.09, "search_z": 0.11, "hang": 0.7}
     ],
     "poles": [
       {"id": "curtain_pole", "room": "main", "walls": ["m_south", "m_north"], "ends": [[2.86, 7.7], [2.95, 10.2]], "z": 2.02, "radius": 0.018, "deep": 0.08, "bow": 0.025, "search": 0.3, "hang": 0.75}
@@ -233,6 +239,13 @@
       "blanket_child": {"as": "folded_blanket", "size": [0.4, 0.32, 0.07], "folds": 3, "color": [0.36, 0.3, 0.21]},
       "blanket_spread": {"as": "spread_blanket", "length": 1.15, "width": 0.74, "thickness": 0.009, "rumple": 0.035, "color": [0.19, 0.125, 0.08]},
       "drawn_curtain": {"gathered": 0.62, "drop": 1.86, "pleats": 7, "depth": 0.075, "flare": 0.1, "pole": 0.02, "thickness": 0.005, "color": [0.47, 0.4, 0.29]},
+      "cloth_west_open": {"as": "window_cloth", "state": "open", "width": 0.68, "drop": 0.6, "rod": 0.0095, "folds": 8, "depth": 0.017, "deep": 0.042, "gathered": 0.18, "tie": 0.52, "side": -1, "hem": 0.016, "loops": 7, "thickness": 0.004, "dirt": 0.4, "frays": 90, "fray": [0.008, 0.03], "color": [0.3, 0.225, 0.145], "patches": [{"at": [0.2, 0.42], "size": [0.17, 0.22], "color": [0.2, 0.14, 0.09]}, {"at": [0.63, 0.66], "size": [0.12, 0.15], "color": [0.38, 0.31, 0.21]}]},
+      "cloth_west_closed": {"as": "window_cloth", "state": "closed", "width": 0.68, "drop": 0.6, "rod": 0.0095, "folds": 8, "depth": 0.017, "deep": 0.042, "gathered": 0.18, "tie": 0.52, "side": -1, "hem": 0.016, "loops": 7, "thickness": 0.004, "dirt": 0.4, "frays": 90, "fray": [0.008, 0.03], "color": [0.3, 0.225, 0.145], "patches": [{"at": [0.2, 0.42], "size": [0.17, 0.22], "color": [0.2, 0.14, 0.09]}, {"at": [0.63, 0.66], "size": [0.12, 0.15], "color": [0.38, 0.31, 0.21]}]},
+      "cloth_north_open": {"as": "window_cloth", "state": "open", "width": 0.68, "drop": 0.6, "rod": 0.0095, "folds": 7, "depth": 0.017, "deep": 0.042, "gathered": 0.18, "tie": 0.52, "side": 1, "hem": 0.016, "loops": 7, "thickness": 0.004, "dirt": 0.4, "frays": 90, "fray": [0.008, 0.03], "color": [0.42, 0.355, 0.25], "patches": [{"at": [0.55, 0.3], "size": [0.2, 0.18], "color": [0.27, 0.2, 0.13]}]},
+      "cloth_north_closed": {"as": "window_cloth", "state": "closed", "width": 0.68, "drop": 0.6, "rod": 0.0095, "folds": 7, "depth": 0.017, "deep": 0.042, "gathered": 0.18, "tie": 0.52, "side": 1, "hem": 0.016, "loops": 7, "thickness": 0.004, "dirt": 0.4, "frays": 90, "fray": [0.008, 0.03], "color": [0.42, 0.355, 0.25], "patches": [{"at": [0.55, 0.3], "size": [0.2, 0.18], "color": [0.27, 0.2, 0.13]}]},
+      "cloth_east_open": {"as": "window_cloth", "state": "open", "width": 0.68, "drop": 0.6, "rod": 0.0095, "folds": 9, "depth": 0.017, "deep": 0.042, "gathered": 0.18, "tie": 0.52, "side": 1, "hem": 0.016, "loops": 7, "thickness": 0.004, "dirt": 0.4, "frays": 90, "fray": [0.008, 0.03], "color": [0.2, 0.15, 0.105], "patches": [{"at": [0.12, 0.6], "size": [0.15, 0.2], "color": [0.33, 0.26, 0.17]}, {"at": [0.42, 0.18], "size": [0.13, 0.13], "color": [0.27, 0.19, 0.11]}, {"at": [0.7, 0.52], "size": [0.16, 0.24], "color": [0.24, 0.2, 0.16]}]},
+      "cloth_east_closed": {"as": "window_cloth", "state": "closed", "width": 0.68, "drop": 0.6, "rod": 0.0095, "folds": 9, "depth": 0.017, "deep": 0.042, "gathered": 0.18, "tie": 0.52, "side": 1, "hem": 0.016, "loops": 7, "thickness": 0.004, "dirt": 0.4, "frays": 90, "fray": [0.008, 0.03], "color": [0.2, 0.15, 0.105], "patches": [{"at": [0.12, 0.6], "size": [0.15, 0.2], "color": [0.33, 0.26, 0.17]}, {"at": [0.42, 0.18], "size": [0.13, 0.13], "color": [0.27, 0.19, 0.11]}, {"at": [0.7, 0.52], "size": [0.16, 0.24], "color": [0.24, 0.2, 0.16]}]},
+      "cloth_rod": {"as": "rod", "length": 1.06, "radius": 0.0095, "bend": 0.003, "color": [0.38, 0.29, 0.19]},
       "eating_mat": {"as": "floor_mat"},
       "bed_mat_a": {"as": "floor_mat", "length": 1.8, "width": 0.7, "thickness": 0.018},
       "bed_mat_b": {"as": "floor_mat", "length": 1.76, "width": 0.68, "thickness": 0.016},
@@ -366,7 +379,16 @@
       {"id": "sitting_stone", "model": "sitting_stone", "room": "yard", "at": [6.35, 0.85], "wall": "yard_south", "turn": 6},
       {"id": "flax_mat", "model": "flax_mat", "room": "roof", "at": [4.1, 8.95], "turn": 5, "jitter": 0, "drape": true, "from": 3.3},
       {"id": "roller_wedge_1", "model": "roller_wedge", "room": "roof", "at": [0, 0], "roller": 1, "from": 3.2},
-      {"id": "roller_wedge_2", "model": "roller_wedge", "room": "roof", "at": [0, 0], "roller": -1, "from": 3.2}
+      {"id": "roller_wedge_2", "model": "roller_wedge", "room": "roof", "at": [0, 0], "roller": -1, "from": 3.2},
+      {"id": "cover_main_west_rod", "model": "cloth_rod", "room": "main", "at": [0, 0], "rack": "cover_main_west", "d": 0.15, "above": 0.04, "jitter": 0, "carries": true},
+      {"id": "cover_main_west", "model": "cloth_west_open", "room": "main", "at": [0.6, 8.95], "wall": "m_west", "hook": "cover_main_west_rod", "jitter": 0},
+      {"id": "cover_main_west_closed", "state_of": "cover_main_west", "model": "cloth_west_closed", "room": "main", "at": [0.6, 8.95], "wall": "m_west", "hook": "cover_main_west_rod", "jitter": 0},
+      {"id": "cover_main_north_rod", "model": "cloth_rod", "room": "main", "at": [0, 0], "rack": "cover_main_north", "d": 0.15, "above": 0.04, "jitter": 0, "carries": true},
+      {"id": "cover_main_north", "model": "cloth_north_open", "room": "main", "at": [4.98, 10.2], "wall": "m_north", "hook": "cover_main_north_rod", "jitter": 0},
+      {"id": "cover_main_north_closed", "state_of": "cover_main_north", "model": "cloth_north_closed", "room": "main", "at": [4.98, 10.2], "wall": "m_north", "hook": "cover_main_north_rod", "jitter": 0},
+      {"id": "cover_brothers_east_rod", "model": "cloth_rod", "room": "brothers", "at": [0, 0], "rack": "cover_brothers_east", "d": 0.15, "above": 0.04, "jitter": 0, "carries": true},
+      {"id": "cover_brothers_east", "model": "cloth_east_open", "room": "brothers", "at": [10.2, 9.08], "wall": "b_east", "hook": "cover_brothers_east_rod", "jitter": 0},
+      {"id": "cover_brothers_east_closed", "state_of": "cover_brothers_east", "model": "cloth_east_closed", "room": "brothers", "at": [10.2, 9.08], "wall": "b_east", "hook": "cover_brothers_east_rod", "jitter": 0}
     ]
   },
 
@@ -486,7 +508,7 @@
 
   "_checks_comment": "Measured on every stage 1 build. Paths run from the street door to each goal; 'min_width' is the clear width wanted. 'body' is the crouched man (x, y, z ranges) and 'eyes' where people may stand along the shed's open front. 'roof_mat' must fit inside the parapets, clear of the landing.",
   "checks": {
-    "home": {"max_gap": 0.015, "sunk_max": 0.06, "touching": [["peg_", "walls"], ["curtain_pole", "walls"], ["curtain", "curtain_pole"], ["jar_", "walls"], ["flax_mat", "roof"], ["cloak", "peg_cloak"], ["water_skin", "peg_skin"], ["onions", "peg_onions"], ["sinker_", "sinker_"], ["netting_needle", "mending_net"], ["mill_flour", "mill_"], ["salt_scoop", "basket_of_salt"]], "ways": [{"from": [6.5, 7.2], "to": {"main door to hearth": [6.35, 9.75], "to the sleeping place": [3.05, 8.6]}, "reach": 0.12}, {"from": [7.85, 6.1], "to": {"brothers' door to the player's mat": [8.75, 8.2], "to Eleazar's mat": [9.4, 8.2], "to the player's loose stone": [8.55, 9.9]}, "reach": 0.12}], "sitters": {"people": 5, "at": [4.25, 8.8], "radius": [0.86, 0.72], "above": 0.05, "room": 0.25, "table": ["table", "tamar_bowl", "eating_mat"]}, "fires": [{"id": "hearth", "at": [6.8, 10.13], "r": 0.2, "rooms": ["main"], "below": 2.2, "clear": 1.0, "but": ["hearth", "pot_on_hearth"]}, {"id": "tabun", "at": [9.95, 4.4], "r": 0.4, "rooms": ["yard"], "below": 1.9, "clear": 1.0, "but": []}], "keep_light": [{"id": "player's wall stone", "at": [8.4, 10.45, 0.49], "r": 0.3, "but": ["bed_mat"]}, {"id": "Eleazar's floor stone", "at": [9.54, 8.98, 0.03], "r": 0.24, "but": ["bed_mat_b", "blanket_b"]}]},
+    "home": {"max_gap": 0.015, "sunk_max": 0.06, "touching": [["peg_", "walls"], ["cover_", "cover_"], ["cover_", "peg_cover"], ["curtain_pole", "walls"], ["curtain", "curtain_pole"], ["jar_", "walls"], ["flax_mat", "roof"], ["cloak", "peg_cloak"], ["water_skin", "peg_skin"], ["onions", "peg_onions"], ["sinker_", "sinker_"], ["netting_needle", "mending_net"], ["mill_flour", "mill_"], ["salt_scoop", "basket_of_salt"]], "ways": [{"from": [6.5, 7.2], "to": {"main door to hearth": [6.35, 9.75], "to the sleeping place": [3.05, 8.6]}, "reach": 0.12}, {"from": [7.85, 6.1], "to": {"brothers' door to the player's mat": [8.75, 8.2], "to Eleazar's mat": [9.4, 8.2], "to the player's loose stone": [8.55, 9.9]}, "reach": 0.12}], "sitters": {"people": 5, "at": [4.25, 8.8], "radius": [0.86, 0.72], "above": 0.05, "room": 0.25, "table": ["table", "tamar_bowl", "eating_mat"]}, "fires": [{"id": "hearth", "at": [6.8, 10.13], "r": 0.2, "rooms": ["main"], "below": 2.2, "clear": 1.0, "but": ["hearth", "pot_on_hearth"]}, {"id": "tabun", "at": [9.95, 4.4], "r": 0.4, "rooms": ["yard"], "below": 1.9, "clear": 1.0, "but": []}], "keep_light": [{"id": "player's wall stone", "at": [8.4, 10.45, 0.49], "r": 0.3, "but": ["bed_mat"]}, {"id": "Eleazar's floor stone", "at": [9.54, 8.98, 0.03], "r": 0.24, "but": ["bed_mat_b", "blanket_b"]}]},
     "grid": 0.04,
     "min_width": 0.8,
     "min_crooked_deg": 1.0,

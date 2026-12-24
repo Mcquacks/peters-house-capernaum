@@ -113,6 +113,94 @@ def spread_blanket(c, rng):
     return [_part(_sheet(P, c["thickness"]), "wool", tuple(c["color"]))]
 
 
+def _folds(rng, n, uneven=0.45):
+    """Uneven folds: a curve in [-1, 1] over t = 0..1 with n folds of
+    different widths and depths that shift a little on the way down (s)."""
+    w = np.array([1 + rng.uniform(-uneven, uneven) for _ in range(2 * n)])
+    at = np.concatenate([[0], np.cumsum(w)]) / w.sum()
+    deep = [rng.uniform(1 - uneven, 1) for _ in range(2 * n + 1)]
+    slip = [(rng.uniform(2, 5), rng.uniform(0, 6)) for _ in range(3)]
+
+    def f(t, s):
+        k = float(np.interp(t + 0.022 * s * sum(math.sin(q * 3 * t + p) for q, p in slip) / 3, at, np.arange(2 * n + 1)))
+        i = min(int(k), 2 * n - 1)
+        d = deep[i] + (deep[i + 1] - deep[i]) * (k - i)
+        return d * math.sin(math.pi * (k + 0.5))
+    return f
+
+
+def window_cloth(c, rng):
+    """A worn cloth over a small window, on a rod at the origin along x
+    (hook at the origin, room side +y): hanging shut, or drawn to one end of
+    the rod and tied. Mended with patches; the hem is frayed."""
+    W, H, r = c["width"], c["drop"], c["rod"]
+    shut = c["state"] == "closed"
+    f = _folds(rng, c["folds"])
+    hem = [(rng.uniform(3, 14), rng.uniform(0, 6)) for _ in range(4)]
+    nu, nv = c["folds"] * 14, 20
+    tie, side, g = c["tie"], c["side"], c["gathered"]
+
+    def at(t, s):
+        low = H * s + c["hem"] * s ** 3 * sum(math.sin(a * t + b) for a, b in hem) / 2
+        if shut:
+            x, y = (t - 0.5) * W, c["depth"] * f(t, s) * (0.35 + 0.65 * min(1, 1.6 * s))
+        else:                                 # bunched at one end, narrowest at the tie
+            k = 1 - 0.55 * math.exp(-((s - tie) / 0.16) ** 2) + 0.18 * max(0.0, s - tie)
+            x = side * (W / 2 - g / 2) + (t - 0.5) * g * k
+            y = c["deep"] * f(t, s) * (0.45 + 0.55 * min(1, 3 * s)) * (0.45 + 0.55 * k)
+        swag = 0.012 * (0.5 - 0.5 * math.cos(2 * math.pi * c["loops"] * t)) * max(0.0, 1 - 6 * s)
+        return np.array([x, y, -r - 0.004 - swag - low])
+
+    def sheet(u, v, nu, nv, lift=0.0):
+        P = np.array([[at(u[0] + (u[1] - u[0]) * i / nu, v[0] + (v[1] - v[0]) * j / nv) for j in range(nv + 1)] for i in range(nu + 1)])
+        N = np.cross(np.gradient(P, axis=0), np.gradient(P, axis=1))
+        N /= np.maximum(np.linalg.norm(N, axis=2), 1e-9)[..., None]
+        return P, P + N * lift
+    P, _ = sheet((0, 1), (0, 1), nu, nv)
+    V, F = _sheet(P, c["thickness"])
+    rgb = np.array([np.array(c["color"]) * (1 - c["dirt"] * min(1, max(0, (-v[2] - r) / H)) ** 3) for v in V])
+    parts = [_part((V, F), "wool", rgb)]
+    for q in c["patches"]:                    # sewn on over a hole, with coarse stitches
+        (u0, v0), (du, dv) = q["at"], q["size"]
+        for face in (1, -1):
+            _, B = sheet((u0, u0 + du), (v0, v0 + dv), max(6, int(nu * du * 1.5)), 10, face * (c["thickness"] / 2 + 0.0015))
+            parts.append(_part(_sheet(B, 0.002), "wool", tuple(q["color"])))
+            edge = [*B[0, ::2], *B[1::2, -1], *B[-1, ::2], *B[1::2, 0]]
+            mid = B.mean((0, 1))
+            for e in edge:
+                d = (mid - e) / np.linalg.norm(mid - e)
+                parts.append(_part(tube([e - d * 0.004, e + d * 0.007], 0.0011, 3), "twine"))
+    lines = []
+    for i in range(c["frays"]):               # loose warp ends along the hem
+        k = rng.randrange(nu)
+        p = P[k, -1] + (P[k + 1, -1] - P[k, -1]) * rng.random()
+        L = rng.uniform(*c["fray"])
+        lines.append(tube([p + [0, 0, 0.006], p + [rng.uniform(-0.002, 0.002), rng.uniform(-0.002, 0.002), -L * 0.5],
+                           p + [rng.uniform(-0.006, 0.006), rng.uniform(-0.004, 0.004), -L]], 0.0008, 3))
+    parts.append(_part(merge(*lines), "wool", tuple(np.array(c["color"]) * 0.8)))
+    for k in range(c["loops"] + 1):           # cord loops over the rod
+        top = at(min(max(k / c["loops"], 0.012), 0.988), 0.0)
+        q = r + 0.004
+        ring = [(top[0] + 0.002 * math.sin(a), q * math.sin(a), q * math.cos(a)) for a in np.linspace(-2.5, 2.5, 11)]
+        parts.append(_part(tube([[top[0], top[1] * 0.5, top[2] - 0.01], *ring, [top[0], top[1] * 0.5, top[2] - 0.012]], 0.0026, 5), "twine"))
+    if not shut:                              # the cord that holds it back
+        ring = np.array([at(t, tie) for t in np.linspace(0, 1, 60)])
+        lo, hi, z = ring.min(0), ring.max(0), ring[:, 2].mean()
+        m, a, b = (lo + hi) / 2, (hi[0] - lo[0]) / 2 + 0.006, (hi[1] - lo[1]) / 2 + 0.006
+        for dz in (0.0, 0.009):
+            parts.append(_part(tube([(m[0] + a * math.cos(t), m[1] + b * math.sin(t), z + dz + 0.002 * math.sin(3 * t)) for t in np.linspace(0, 2 * math.pi, 25)], 0.003, 5), "twine"))
+        for dx in (-0.008, 0.01):
+            parts.append(_part(tube([(m[0], m[1] + b, z), (m[0] + dx, m[1] + b + 0.008, z - 0.03), (m[0] + dx * 2, m[1] + b + 0.004, z - 0.075)], 0.0026, 5), "twine"))
+    return parts
+
+
+def rod(c, rng):
+    """A thin peeled stick along x, not quite straight or even."""
+    L, r, n = c["length"], c["radius"], 9
+    C = [(-L / 2 + L * i / n, rng.uniform(-1, 1) * c["bend"], 0) for i in range(n + 1)]
+    return [_part(tube(C, r, 9), "wood", tuple(c["color"]))]
+
+
 def drawn_curtain(c, rng):
     """An undyed curtain drawn aside on its pole: hangs from z = 0 at the
     pole's middle (hook at the origin), gathered in deep pleats along x."""
@@ -689,6 +777,6 @@ def flax(c, rng):
     return parts
 
 
-MODELS = {f.__name__: f for f in (folded_blanket, spread_blanket, drawn_curtain, cloak, rolled_sail, sack, board, chest, stool, jar_lid, ladle, scoop,
+MODELS = {f.__name__: f for f in (folded_blanket, spread_blanket, window_cloth, rod, drawn_curtain, cloak, rolled_sail, sack, board, chest, stool, jar_lid, ladle, scoop,
                                   oar, bucket, trough, firewood, broom, wedge, filled_basket, onions, salt_bowl, mended_bowl, clay_doll, field_block,
                                   hearth_stones, dust, float_string, netting_needle, mending_net, gutting_knife, water_skin, flax)}

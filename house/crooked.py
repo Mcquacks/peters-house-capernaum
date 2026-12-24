@@ -44,7 +44,7 @@ class Plan:
 
     def __init__(self, walls, params, seed):
         self.sw = params["stone_walls"]
-        self.styles, self.ends, self.warps = {}, {}, {}
+        self.styles, self.ends, self.warps, self.late, self.seed = {}, {}, {}, {}, seed
         specs = {w["id"]: w for w in params["walls"]}
         raw = {w.id: w for w in walls}
         self.walls = [self._stone_wall(w, specs, raw) for w in walls]
@@ -54,8 +54,7 @@ class Plan:
                 e = self.ends[w.id, i]
                 if e:
                     e["B"] = by_id[e["to"]]
-            rng = random.Random(f"{seed}:warp:{w.id}")
-            self.warps[w.id] = self._warp(w, rng)
+            self.settle(w)
         self.quoins, self.corner = [], {}
         for w in self.walls:
             for i in (0, 1):
@@ -114,13 +113,20 @@ class Plan:
             self.ends[w.id, i] = {"to": m[0], "kind": m[1], "near": out + reach + m[2],
                                   "skew": -_cross(w.n, B.u) / _cross(w.u, B.u)}
         s = dataclasses.replace(w, a=new["a"], b=new["b"], ext=0.0, ext_b=0.0, skew_a=0.0, skew_b=0.0, openings=[])
-        s.openings = [dataclasses.replace(o, s=s.project(w.point(o.s))[0]) for o in w.openings]
+        ops = [dataclasses.replace(o, s=s.project(w.point(o.s))[0]) for o in w.openings]
+        # A window let in later: the wall is laid as if it weren't there yet.
+        s.openings, self.late[w.id] = [o for o in ops if not o.late], [o for o in ops if o.late]
         self.shift[w.id] = s.project(pts["a"])[0]
         st = self.sw
         for name in (w.group, w.id):
             st = merge(st, self.sw.get("styles", {}).get(name, {}))
         self.styles[w.id] = st
         return s
+
+    def settle(self, w):
+        """The wall's warp; it is calm round its openings, so it is worked
+        out again (from the same waves) when a window is let in later."""
+        self.warps[w.id] = self._warp(w, random.Random(f"{self.seed}:warp:{w.id}"))
 
     def _warp(self, w, rng):
         """The wall's warp, on arrays (s, off, z) in its frame."""

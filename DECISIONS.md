@@ -193,7 +193,7 @@ D1–D12 described the first Stage 1 layout, built from the spec's default table
 - *As built:* the street door is shown shut. The other two stand open, at 70° and 35°.
 - *Chinking:* rough jamb stones leave gaps round a flat leaf, and light showed through them. Each plank doorway is packed with mud and small stones on the outer side of the leaf, at the sides, under the lintel and as a low stop on the threshold, as the user asked. The packing is 8 cm deep, runs 8 cm into the jamb stones, and the leaf overlaps it by 3.5 cm, so a shut door closes against it and seals. From outside it shows as a mud border round the door.
 
-**D50. Curtains and mats, and no shutters for now.**
+**D50. Curtains and mats, and no shutters for now.** *(The shutters part is superseded by D168: Peter's six windows now have board shutters.)*
 - *Curtains:* undyed linen or brown wool cloth in soft folds, darker toward the hem.
 - *Curtains and mats:* each hangs from a wooden rod just under the lintel, on the room side, with the rod's ends set into the jamb stones. They are woven rush (D114), rolled up from the foot and held by two cords.
 - *Shutters:* the spec says "some have wooden shutters," but the user asked for none for now, so every window is an open hole. The shutter code is kept, and a window gets one with `"fit": {"shutter": "open"}` or `"closed"`.
@@ -744,7 +744,7 @@ Asked for by the project assistant, as a fix to how these looked: mats and baske
 
 **D142. Door mats and thresholds.** Worn rush mats on rods, with wavy sides, dirt low down and ragged hems (a guess): the main room's is rolled partly up on two cords, the brothers' hangs down. Threshold tops are 4.7 to 4.9 cm above the ground, so nobody trips.
 
-**D143. The one window.** Splayed like Peter's (D51), with one plain board shutter, open against the slant. The shutter comes from Hanan's own spec; Matt wanted none on Peter's for now (D50). The splay only trims the stones beside the window; none was removed, and every other stone is as approved.
+**D143. The one window.** *(The shutter is superseded by D167, a cloth cover; two more windows came with D166.)* Splayed like Peter's (D51), with one plain board shutter, open against the slant. The shutter comes from Hanan's own spec; Matt wanted none on Peter's for now (D50). The splay only trims the stones beside the window; none was removed, and every other stone is as approved.
 
 ## Hanan's house, stage 5: yard and shed
 
@@ -818,3 +818,20 @@ The evidence below was read as web pages or summaries, or is carried over from P
 - No household thing that burns is within 1 m of the hearth or the tabun. The stage 5 brushwood stack and the mill's mat are closer to the tabun than that, and were left as approved.
 - Both loose stones are free, the street door opens fully and the hiding space's sight lines are as in D148.
 - The same seed gives the same build. Peter's house and Hanan's stage 5 match their earlier builds exactly.
+
+## Window covers, and two more windows for Hanan
+
+**D166. Two more windows for Hanan.** Matt asked whether more could be put in. Both are the size and splay of the first (0.3 x 0.5 m, sill at 1.7 m).
+- *Main room, north wall* (`win_main_north`, x 4.5): Hanan's own spec asks for a high window there. It is 0.6 m clear of the nearest roof spout's drip, above the shelf, and its cloth keeps 0.2 m to the side of the shelf lamp.
+- *Brothers' room, east wall* (`win_brothers_east`, y 9.08): looks onto Peter's west lane, between the oars and the corner. With the sill at 1.7 m a passer-by sees roof beams, not the room.
+- *Let in, not rebuilt:* each is cut into the finished wall, as one would do it in a standing house: the stones in the way come out, their neighbours are dressed back, and a sill, squared jambs and a lintel go in. 96% of the main room's stones and 94% of the brothers' are exactly as approved; the other walls, the shed and the hiding space are untouched. Pegs for the shelf, oars, sail and onions moved by a joint at most.
+- *No window elsewhere:* the shared wall, the yard side and the shed have none.
+
+**D167. Cloth covers for Hanan's windows.** Matt's choice: wood for Peter's, cloth for Hanan's. *Evidence:* a window plug tied on and hanging is discussed in Mishnah Shabbat 17:7 (R. Eliezer, late 1st century), which does not say what it was made of; Nazareth Village thinks both wooden shutters and fabric or skin covers probable for winter, and is still looking into it. So a cover is likely, and wood or cloth is a choice, not a finding.
+- Each is worn wool or undyed cloth, patched and frayed, looped to a peeled stick lying on two pegs on the room side. The three differ in tone and patches (a guess).
+- Each has two states with the same hook: drawn to one side and tied (day), and hanging shut (night). The shut one is kept in the collection `home_other`.
+
+**D168. Board shutters for Peter's windows.** Two or three planks and two battens, turning on wooden pins let into the sill and lintel, no iron. Four stand open; `win_w3b` and `win_n_east` are shut (which ones is a guess).
+- Each is its own object with its origin on the hinge line, and opens 90 degrees into the room side of the opening. Square to the wall, it also clears the straight window sides of the low-poly walls.
+- Turned through the full swing in 5-degree steps, none touches the stones, the low-poly walls or anything in the rooms. The pins alone go into the stone.
+- Everything else in Peter's house is exactly as before: each shutter draws its own random numbers.

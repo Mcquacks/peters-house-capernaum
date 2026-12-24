@@ -22,6 +22,7 @@ class Opening:
     sill: float        # bottom of the gap above ground (0 for doors)
     height: float      # height of the gap
     label: str = ""
+    late: bool = False # let into the wall after its stones were laid
 
     @property
     def lo(self):
@@ -264,7 +265,7 @@ def build_layout(params):
         else:
             op = Opening(o["id"], "window", s, o.get("width", win["width"]),
                          o.get("sill", win["sill"]), o.get("height", win["height"]),
-                         o.get("label", ""))
+                         o.get("label", ""), o.get("late", False))
         # The gap must lie inside the wall and below its top.
         if op.lo < 0 or op.hi > wall.length:
             raise ValueError(f"opening {op.id} runs past the end of {wall.id}")

@@ -35,7 +35,8 @@ class Home:
     def __init__(self, params, segs, collection, seed):
         self.params, self.c, self.col, self.seed = params, params["home"], collection, seed
         self.walls = {w.id: w for w in segs}
-        self.models, self.info, self.things, self.trees = {}, {}, {}, []
+        self.models, self.info, self.things, self.trees, self.states = {}, {}, {}, [], []
+        self.other = None                            # a collection for things in their other state
         built = [o for n in ("walls_stone", "roofs", "stairs", "shade", "openings", "yard", "rooms") for o in bpy.data.collections[n].objects]
         self.static = tree_of([o for o in built if o.type == "MESH"])
         self.static_v = np.concatenate([mesh_of(o)[0] for o in built if o.type == "MESH"])
@@ -179,7 +180,7 @@ class Home:
             u = (b - a)[:2] / np.linalg.norm((b - a)[:2])
             at = (a + b)[:2] / 2 + fr.n * (it["d"] - g["out"] * g.get("hang", 0.75)) + u * at[1]
             turn += math.degrees(math.atan2(u[1], u[0]))
-            high = max(a[2], b[2]) + 0.15
+            high = max(a[2], b[2]) + it.get("above", 0.15)
         if "roller" in it:                           # tucked against the roof roller
             rc = self.params["roofs"]["roller"]
             q = math.radians(rc["angle_deg"] + 90 * it["roller"])
@@ -227,8 +228,14 @@ class Home:
                         t[2] += 0.001
                 t[2] -= it.get("sink", 0.0)
             V = W + t
-        o = self.place(name, R, t, self.col, it["id"])
+        o = self.place(name, R, t, self.col if "state_of" not in it else self.other, it["id"])
         o["room"] = it["room"]
+        if "state_of" in it:                         # the same thing in its other state, kept aside
+            o["state_of"] = it["state_of"]
+            self.states.append(o)
+            return o
+        if it.get("carries"):                        # a rod things hang from
+            self.hooks[it["id"]] = np.array([t[0], t[1], t[2] + info["height"] * k / 2])
         self.things[it["id"]] = o
         self.trees.append((BVHTree.FromPolygons(V.tolist(), info["F"]), V.min(0), V.max(0), V))
         return o
@@ -263,7 +270,7 @@ class Home:
             along = g.get("along", [0.0])
             if len(along) > 1:
                 best = None
-                for ez in np.arange(-g["search"], g["search"] + 1e-6, 0.01):
+                for ez in np.arange(-g.get("search_z", g["search"]), g.get("search_z", g["search"]) + 1e-6, 0.01):
                     J = [self._joint(fr, fr.s0 + a, g["z"] + ez, r, g["search"], True) for a in along]
                     if all(J) and (best is None or min(j[0] for j in J) - abs(ez) * 0.1 > best[0]):
                         best = (min(j[0] for j in J) - abs(ez) * 0.1, J)
@@ -409,8 +416,9 @@ def _open_ground(hole):
     g.data = me
 
 
-def build(params, segs, collection, seed):
+def build(params, segs, collection, seed, other=None):
     home = Home(params, segs, collection, seed)
+    home.other = other or collection
     c = home.c
     # The floors first: flat under what is wide, banked round the set-in jars.
     st = c["floor_stone"]

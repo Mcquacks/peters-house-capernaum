@@ -20,6 +20,7 @@ params.json -> fittings. Distances along a wall are 's', across it 'd'
 """
 
 import math
+import random
 
 import bmesh
 import bpy
@@ -442,6 +443,33 @@ def _shutter(m, F, op, wall, cfg, scfg, wood, rng):
     _leaf(m, o, X, Y, Z, min(w, reveal - 2 * cfg["gap"]), z1 - z0, cfg, rng, wood)
 
 
+def _hung_shutter(op, F, wall, cfg, scfg, wood, rng, name, collection):
+    """A board shutter that really turns: its own object, hung on wooden pins
+    let into the sill and the lintel at the hinge side, just past the throat.
+    Built shut, with its origin on the turning axis; opens_deg brings it round
+    into the room side of the opening, where it stands square to the wall."""
+    h = cfg["hung"]
+    sg = 1 if op.closure.get("hinge", "lo") == "lo" else -1
+    d0, _ = _splay_box(wall, op, 1, scfg)
+    U, V, Z = F.U * sg, F.V, np.array([0, 0, 1.0])
+    axis = F.p((op.lo if sg > 0 else op.hi) + sg * h["axis"], d0 + h["face"] + cfg["thickness"] / 2, 0.0)
+    z0, z1 = op.sill + h["foot"], op.sill + op.height - h["head"]
+    m = _Mesh()
+    m.mat = "wood"
+    heel = h["axis"] - h["side"]
+    c = dict(cfg, plank_width=[w * op.width / 0.3 for w in cfg["plank_width"]])
+    rgb = _shade(wood, h["tone"], rng)
+    _leaf(m, axis + Z * z0, U, V, Z, op.width - 2 * h["side"], z1 - z0, c, rng, rgb, x_start=-heel)
+    for a, b in ((op.sill - cfg["pin"], z0 + 0.03), (z1 - 0.03, op.sill + op.height + cfg["pin"])):
+        _prism(m, axis + Z * a, axis + Z * b, h["pin_radius"], 8, rgb, rng)
+    turn = math.copysign(h["opens_deg"], U[0] * V[1] - U[1] * V[0])
+    shut = op.closure["shutter"] == "closed"
+    o = _hung_object(m, name, axis + Z * z0, collection, opens_deg=turn, state="closed" if shut else "open",
+                     window=op.id)
+    o.rotation_euler.z = 0.0 if shut else math.radians(turn)
+    return o
+
+
 def _hurdle(m, op, wall, cfg, rng):
     """A wattle hurdle across a doorway between two courts (built as the
     pen's gate): it stands on the threshold just inside the wall face on the
@@ -458,7 +486,7 @@ def _hurdle(m, op, wall, cfg, rng):
     _gate(m, dict(cfg, a=a[:2], b=b[:2]), rng)
 
 
-def build_openings(params, walls, collection, rng):
+def build_openings(params, walls, collection, rng, seed=0):
     """Thresholds, doors, curtains, mats and shutters for every opening."""
     fc = params["fittings"]
     by_id = {o["id"]: o for o in params["openings"]}
@@ -504,6 +532,15 @@ def build_openings(params, walls, collection, rng):
                 else:
                     kind = "open"
                 counts[kind] += 1
+            elif op.closure.get("shutter") and sign and "hung" in fc["shutter"]:
+                hung[f"shutter_{op.id}"] = _hung_shutter(op, _Frame(w, sign), w, fc["shutter"], fc["window_splay"], wood,
+                                                         random.Random(f"{seed}:shutter:{op.id}"), f"shutter_{op.id}", collection)
+                counts["shutter"] += 1
+            elif op.closure.get("had_shutter") and sign:
+                # A cloth hangs here now (home.py). The board shutter it took
+                # the place of is still drawn up, unused, so that the random
+                # numbers, and with them the doors after it, stay the same.
+                _shutter(_Mesh(), _Frame(w, sign), op, w, fc["shutter"], fc["window_splay"], wood, rng)
             elif op.closure.get("shutter") and sign:
                 _shutter(m_shut, _Frame(w, sign), op, w, fc["shutter"], fc["window_splay"], wood, rng)
                 counts["shutter"] += 1

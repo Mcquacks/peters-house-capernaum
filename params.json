@@ -71,12 +71,12 @@
     { "id": "door_se_entry",   "wall": "se_west",      "kind": "door", "at": [15.3, 7.25],  "width": 1.0, "fit": {"closure": "plank", "hinge": "lo", "open_deg": 35} },
     { "id": "door_se_inner",   "wall": "se_low_north", "kind": "door", "at": [16.2, 6.25],  "width": 1.0 },
 
-    { "id": "win_n_mid",       "wall": "n_south",      "kind": "window", "at": [10.0, 23.07] },
-    { "id": "win_n_east",      "wall": "n_south",      "kind": "window", "at": [13.2, 23.44] },
-    { "id": "win_central",     "wall": "m_west",       "kind": "window", "at": [8.3, 9.6] },
-    { "id": "win_w3a",         "wall": "w_mid_east",   "kind": "window", "at": [5.05, 13.6] },
-    { "id": "win_w3b",         "wall": "s_long",       "kind": "window", "at": [3.45, 7.65] },
-    { "id": "win_se_low",      "wall": "se_west",      "kind": "window", "at": [15.3, 3.2] }
+    { "id": "win_n_mid",       "wall": "n_south",      "kind": "window", "at": [10.0, 23.07], "fit": { "shutter": "open" } },
+    { "id": "win_n_east",      "wall": "n_south",      "kind": "window", "at": [13.2, 23.44], "fit": { "shutter": "closed" } },
+    { "id": "win_central",     "wall": "m_west",       "kind": "window", "at": [8.3, 9.6], "fit": { "shutter": "open" } },
+    { "id": "win_w3a",         "wall": "w_mid_east",   "kind": "window", "at": [5.05, 13.6], "fit": { "shutter": "open" } },
+    { "id": "win_w3b",         "wall": "s_long",       "kind": "window", "at": [3.45, 7.65], "fit": { "shutter": "closed" } },
+    { "id": "win_se_low",      "wall": "se_west",      "kind": "window", "at": [15.3, 3.2], "fit": { "shutter": "open" } }
   ],
 
   "labels": [
@@ -220,7 +220,8 @@
     "curtain": {"inset": 0.07, "rod_radius": 0.022, "rod_drop": 0.06, "rod_sink": 0.05, "rod_color": [0.28, 0.19, 0.11], "side_gap": 0.01, "hem_clear": 0.015, "hem_jitter": 0.012, "col_step": 0.025, "row_step": 0.12, "fold_wave": [0.14, 0.2], "fold_depth": 0.018, "gather": 0.75, "tie_z": 1.05, "dirt": 0.35, "colors": [[0.62, 0.56, 0.45], [0.42, 0.33, 0.25], [0.55, 0.47, 0.36]]},
     "hurdle": {"inset": 0.1, "side_gap": 0.03, "z": 0.05, "foot": 0.0, "height": 1.15, "stakes": 7, "withy_step": 0.09, "wood": [0.33, 0.24, 0.15], "withy": [0.4, 0.31, 0.19]},
     "mat": {"color": [0.5, 0.42, 0.25], "row_step": 0.25, "thickness": 0.008, "core_radius": 0.02, "cord_width": 0.008, "cord_color": [0.36, 0.3, 0.2]},
-    "shutter": {"thickness": 0.025, "plank_width": [0.13, 0.17], "plank_gap": 0.004, "plank_jitter": 0.004, "variation": 0.12, "batten": [0.06, 0.02], "batten_at": [0.2, 0.8], "batten_inset": 0.02, "brace": false, "gap": 0.006, "pin": 0.03},
+    "shutter": {"thickness": 0.025, "plank_width": [0.13, 0.17], "plank_gap": 0.004, "plank_jitter": 0.004, "variation": 0.12, "batten": [0.06, 0.02], "batten_at": [0.2, 0.8], "batten_inset": 0.02, "brace": false, "gap": 0.006, "pin": 0.03,
+      "hung": {"_comment": "Peter's board shutters (D168): each its own object. axis: the turning axis in from the window's hinge side; side, foot, head: clear all round; face: how far past the throat; opens_deg: square to the wall, so that it also clears the straight window sides of the low-poly walls.", "axis": 0.039, "side": 0.009, "face": 0.012, "foot": 0.012, "head": 0.014, "pin_radius": 0.011, "opens_deg": 90, "tone": 0.14}},
     "window_splay": {"throat": 0.25, "splay": 0.12, "gap": 0.003, "remove_share": 0.85, "min_keep": 0.05, "face_reach": 0.15}
   },
   "_court_comment": "Stage 5 courtyard paving and contents (DECISIONS D53-D61). Positions are plan x, y in metres.",

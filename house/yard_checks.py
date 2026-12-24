@@ -101,8 +101,9 @@ def openings_report(params, segs, objs, stones, extra=()):
     F = [f for f, p in zip(F, cloth.data.polygons) if names[p.material_index] != "mat_wood"]
     n = len(BVHTree.FromPolygons(V.tolist(), F).overlap(solid))
     say("mats", n == 0, f"{n} places where a mat runs into stone")
-    n = len(tree_of([objs["shutters"]]).overlap(tree_of([o for o in stones if o.name.startswith("wall_stones")])))
-    say("shutter", n == 0, f"{n} places where it runs into stone")
+    if "shutters" in objs:
+        n = len(tree_of([objs["shutters"]]).overlap(tree_of([o for o in stones if o.name.startswith("wall_stones")])))
+        say("shutter", n == 0, f"{n} places where it runs into stone")
     return say.done()
 
 

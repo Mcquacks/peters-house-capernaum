@@ -11,6 +11,7 @@ Stage 2 (high-detail): stone-by-stone walls with a mud core; see below.
 import bisect
 import dataclasses
 import math
+import random
 
 import bmesh
 import bpy
@@ -871,6 +872,64 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
                     if hi - lo > (0.05 if plan else 1e-3):
                         run(lo, hi, z0, z1, side)
 
+        def let_in(op):
+            """Let a window into the finished wall: the stones in its way
+            come out, those at the edge are dressed back, a sill, squared
+            jambs and a lintel go in, and the gaps round them are filled.
+            Every other stone stays where it was."""
+            q = sw["late_window"]
+            w.openings.append(op)
+            w.openings.sort(key=lambda o: o.lo)
+            plan.settle(w)
+            s0, s1, z0, z1 = op.lo, op.hi, op.sill, op.sill + op.height
+            e = [rng.uniform(*q["bearing"]) for _ in range(4)]
+            blocks = [(s0 - e[0], s1 + e[1], z0 - rng.uniform(*q["sill"]), z0),
+                      (s0 - e[2], s1 + e[3], z1 - q["seat"], min(z1 + rng.uniform(*q["lintel"]), w.height - 0.02))]
+            for k, d in enumerate((-1, 1)):
+                m = z0 + op.height * rng.uniform(0.4, 0.6)
+                for i, (a, b) in enumerate(((z0, m), (m, z1))):
+                    l = rng.uniform(*(q["long"] if (i + k) % 2 else q["short"]))
+                    edge = (s0 if d < 0 else s1) - d * rng.uniform(*sw["end_overhang"]) * sw["jamb_overhang_scale"]
+                    blocks.append((*sorted((edge, edge + d * l)), a, b))
+            gone = [*blocks, (s0, s1, z0, z1)]
+            g, a0, u, n = q["gap"], np.array(w.a), np.array(w.u), np.array(w.n)
+            for i, V in enumerate(sm.verts):
+                if V is None:
+                    continue
+                r = V[:, :2] - a0
+                S, D, Z = r @ u, r @ n, V[:, 2]
+                if np.abs(D).min() > t / 2 or np.abs(D).max() > t / 2 + 0.15 or S.max() < s0 - 1 or S.min() > s1 + 1:
+                    continue
+                size = np.array([np.ptp(S), np.ptp(Z)])
+                for b0, b1, c0, c1 in gone:
+                    into = (S > b0 - g) & (S < b1 + g) & (Z > c0 - g) & (Z < c1 + g)
+                    if not into.any():
+                        continue
+                    way = [S.max() - b0 + g, b1 + g - S.min(), Z.max() - c0 + g, c1 + g - Z.min()]
+                    k = int(np.argmin(way))              # the side it sticks in from: made that much smaller
+                    X = S if k < 2 else Z
+                    lo, hi = X.min(), X.max()
+                    f = max(0.0, 1 - way[k] / max(hi - lo, 1e-6))
+                    X = lo + (X - lo) * f if k % 2 == 0 else hi - (hi - X) * f
+                    S, Z = (X, Z) if k < 2 else (S, X)
+                if min(np.ptp(S) / size[0], np.ptp(Z) / size[1]) < q["keep"] or min(np.ptp(S), np.ptp(Z)) < q["min"]:
+                    sm.verts[i] = None
+                    continue
+                V = V.copy()
+                V[:, :2] += np.outer(S - r @ u, u)
+                V[:, 2] = Z
+                sm.verts[i] = V
+            for sd in laid:
+                laid[sd] = [x for x in laid[sd] if not any(b0 < x[0] < b1 and c0 < x[1] < c1 for b0, b1, c0, c1 in gone)]
+            for b in blocks:
+                place(*b, 0, pebble=False, dressed_block=True)
+            r = q["fill_reach"]
+            areas[:] = [(s0 - r, s0, z0 - r, z1 + r), (s1, s1 + r, z0 - r, z1 + r), (s0, s1, z0 - r, z0), (s0, s1, z1, z1 + r)]
+            areas[:] = [(a, b, c, min(d, w.height - sw["mud_top_inset"])) for a, b, c, d in areas]
+            for sd in (-1, 1):
+                fill(sd)
+
+        fill.let_in = let_in
         return fill
 
     fills = [build_wall(w) for w in walls]       # lay every wall first,
@@ -879,6 +938,13 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
     for fill in fills:                           # then fill all the gaps
         for side in (-1, 1):
             fill(side)
+    if plan:                                     # windows added later, each with its own rng
+        first = rng
+        for w, fill in zip(walls, fills):
+            for op in plan.late[w.id]:
+                rng = random.Random(f"{plan.seed}:late:{op.id}")
+                fill.let_in(op)
+        rng = first
 
     for group, sm in groups.items():
         beams = [b for b in timbers if b[0].group == group]

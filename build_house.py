@@ -318,7 +318,7 @@ def bake_preset(params, seed, only):
 def build_preset_stage4(params, scene, segs, seed):
     """A preset's thresholds, street door, door mats and shutter."""
     col = new_collection(scene, "openings")
-    objs, counts = openings.build_openings(params, segs, col, random.Random(f"{seed}:openings"))
+    objs, counts = openings.build_openings(params, segs, col, random.Random(f"{seed}:openings"), seed)
     print(f"[stage4] {counts}; {sum(len(p.vertices) - 2 for o in objs.values() for p in o.data.polygons):,} triangles")
     if yard_checks.openings_report(params, segs, objs, list(bpy.data.collections["walls_stone"].objects)):
         print("[doors] CHECKS FAILED")
@@ -345,7 +345,7 @@ def check_preset_yard(params, segs, seed, doors, facts, fittings, household=()):
 def build_preset_stage7(params, scene, segs, seed, doors, facts):
     """A preset's floors and household things. Returns those in the yard and shed."""
     col = new_collection(scene, "home")
-    h = home.build(params, segs, col, seed)
+    h = home.build(params, segs, col, seed, new_collection(scene, "home_other"))
     tri = lambda objs: sum(len(p.vertices) - 2 for o in objs for p in o.data.polygons)
     print(f"[stage7] {len(h.models)} models; {len(h.things)} things; {len(col.objects)} objects, {tri(col.objects):,} triangles "
           f"({tri([bpy.data.objects['room_floors']]):,} in the floors)")
@@ -473,7 +473,7 @@ def build_stage4(params, scene, segs, seed):
     """Thresholds, plank doors with bar locks, curtains and mats, shutters
     (the splayed window sides are cut in build_stage2)."""
     col = new_collection(scene, "openings")
-    objs, counts = openings.build_openings(params, segs, col, random.Random(f"{seed}:openings"))
+    objs, counts = openings.build_openings(params, segs, col, random.Random(f"{seed}:openings"), seed)
     faces = sum(len(o.data.polygons) for o in objs.values())
     print(f"[stage4] {counts}; {faces} faces")
     return objs
