@@ -554,6 +554,8 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
             f = repair["fill"] if repair else sw["fill"]
             tone = repair["tone"] if repair else 1.0
             res, g = f["cell"], f["gap"]
+            if repair and "over" in repair:
+                areas.append(repair["over"])
             if not areas:
                 return
             s_min = min(a for a, _, _, _ in areas)
@@ -935,6 +937,15 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
     fills = [build_wall(w) for w in walls]       # lay every wall first,
     if plan and plan.patch:                      # (a repair gets its own stones)
         fills[[w.id for w in walls].index(plan.patch["wall"])](plan.patch["side"], plan.patch)
+    if plan:                                     # old doorways are walled up with small stones
+        for w, fill in zip(walls, fills):
+            for op in [o for o in w.openings if o.blocked]:
+                w.openings.remove(op)
+                b = plan.styles[w.id]["blocked"]
+                g = b["joint"]
+                outline = [(op.lo + g, 0.0), (op.hi - g, 0.0), (op.hi - g, op.height - g), (op.lo + g, op.height - g)]
+                for side in (-1, 1):
+                    fill(side, dict(b, outline=outline, over=(op.lo, op.hi, 0.0, op.height)))
     for fill in fills:                           # then fill all the gaps
         for side in (-1, 1):
             fill(side)

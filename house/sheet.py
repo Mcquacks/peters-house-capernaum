@@ -5,8 +5,10 @@ that exist already. Settings in presets/sheets/<type>.json."""
 import json
 import math
 import os
+import tempfile
 
 import bpy
+import numpy as np
 from mathutils import Euler, Vector, geometry
 
 from . import checks, layout, marks, render, roofs, walls
@@ -199,3 +201,104 @@ def build(root, out, name, scene, show_only):
     print(f"[sheet] failures: {bad or 'none'}")
     if bad:
         raise SystemExit("[sheet] a house does not pass its checks")
+
+
+# ------------------------------------------------------- the built houses
+
+def _overlay(scene, cam, body, spot, size, res, dark):
+    """Text that stands just in front of the camera. spot = its place in the
+    picture (0..1 from the bottom left), size = share of the picture's height."""
+    f = [cam.data.view_frame(scene=scene)[i] for i in (2, 0)]        # bottom left, top right
+    d = 1.0 if cam.data.type == "ORTHO" else -f[0].z
+    x0, y0, x1, y1 = f[0].x, f[0].y, f[1].x, f[1].y
+    o = render.add_text(body, 0, 0, 0, size * (y1 - y0), scene.collection)
+    o.data.align_x, o.data.align_y = "LEFT", "TOP"
+    m = bpy.data.materials.new("overlay")
+    m.use_nodes = True
+    m.node_tree.nodes.clear()
+    e, out = m.node_tree.nodes.new("ShaderNodeEmission"), m.node_tree.nodes.new("ShaderNodeOutputMaterial")
+    e.inputs[0].default_value = (0.0, 0.0, 0.0, 1.0) if dark else (1.0, 1.0, 1.0, 1.0)
+    e.inputs[1].default_value = 1.0 if dark else 6.0
+    m.node_tree.links.new(e.outputs[0], out.inputs[0])
+    o.data.materials.append(m)
+    o.visible_shadow = False
+    o.parent = cam
+    o.location = (x0 + (x1 - x0) * spot[0], y0 + (y1 - y0) * spot[1], -d)
+    return o
+
+
+def join(paths, columns, gap, out):
+    """Set pictures of one size side by side in one PNG."""
+    tiles = []
+    for p in paths:
+        im = bpy.data.images.load(p)
+        im.colorspace_settings.name = "Non-Color"
+        w, h = im.size
+        a = np.empty(w * h * 4, np.float32)
+        im.pixels.foreach_get(a)
+        tiles.append(a.reshape(h, w, 4))
+    rows = math.ceil(len(tiles) / columns)
+    H, W = rows * (h + gap) - gap, columns * (w + gap) - gap
+    big = np.ones((H, W, 4), np.float32)
+    for i, a in enumerate(tiles):
+        r, c = divmod(i, columns)
+        y = H - (r + 1) * h - r * gap
+        big[y:y + h, c * (w + gap):c * (w + gap) + w] = a
+    im = bpy.data.images.new("sheet", W, H)
+    im.colorspace_settings.name = "Non-Color"
+    im.pixels.foreach_set(big.ravel())
+    im.filepath_raw, im.file_format = out, "PNG"
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    im.save()
+    print(f"[sheet] wrote {out}")
+
+
+def build_tiles(root, out, name, stage, views, show_only):
+    """Pictures of the houses as built so far (their saved .blend files):
+    every house alone from the same camera, then all set side by side."""
+    with open(os.path.join(root, "presets", "sheets", f"{name}.json"), encoding="utf-8") as f:
+        sheet = json.load(f)
+    t = sheet["tiles"]
+    folder = tempfile.mkdtemp(prefix="sheet_")
+    todo = {k: v for k, v in sheet[f"stage{stage}"].items() if not views or k in views}
+    paths = {k: [] for k in todo}
+    for n, h in enumerate(sheet["houses"], 1):
+        p, segs = _load(root, h)
+        bpy.ops.wm.open_mainfile(filepath=os.path.join(root, f"{p['preset']['blend']}_stage{stage}.blend"))
+        scene = bpy.context.scene
+        render.setup_eevee_preview(scene, p["render"]["preview"], keep_materials=stage >= 6)
+        W, D = checks.extent(segs)
+        for k, v in todo.items():
+            v = dict(v, **v.get("each", {}).get(h, {}))
+            c = dict(v, target=[v["target"][0] + W / 2, v["target"][1] + D / 2, v["target"][2]]) if v["kind"] == "iso" else v
+            cam = render.iso_camera(scene, c) if v["kind"] == "iso" else render.look_camera(scene, f"cam_{k}", c)
+            scene.render.resolution_x, scene.render.resolution_y = v["resolution"]
+            gone = [o for o in scene.objects if o.name.startswith(tuple(v.get("hide", ()))) and not o.hide_render]
+            for o in gone:
+                o.hide_render = True
+            text = [_overlay(scene, cam, f"{n}. {p['preset']['title']}", (0.02, 0.975), t["label_size"] * v.get("text", 1.0), v["resolution"], v.get("dark", True))]
+            if n == 1 and v.get("heading") and len(sheet["houses"]) % t["columns"] == 0:
+                print(f"[sheet] {k}: no free place for the heading")
+            scene.view_settings.exposure = v.get("exposure", 0.0)
+            path = os.path.join(folder, f"{k}_{n}.png")
+            render.render_view(scene, cam, v["resolution"], path, shadows=True)
+            paths[k].append(path)
+            for o in text:
+                bpy.data.objects.remove(o)
+            for o in gone:
+                o.hide_render = False
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    scene.render.use_stamp_filename = False
+    for k, v in todo.items():
+        if len(paths[k]) % t["columns"]:                 # the last place holds the heading
+            for o in list(scene.objects):
+                bpy.data.objects.remove(o)
+            render.setup_workbench(scene)
+            w, h = v["resolution"]
+            cam = render.iso_camera(scene, {"tilt_deg": 0.0, "heading_deg": 0.0, "target": [0, 0, 0], "distance": 10.0, "ortho_scale": w / h})
+            render.add_text(v["heading"], 0, 0, 0, t["heading_size"] * 1.4, scene.collection)
+            path = os.path.join(folder, f"{k}_heading.png")
+            render.render_view(scene, cam, v["resolution"], path, shadows=False, flat=True)
+            paths[k].append(path)
+        join(paths[k], t["columns"], t["gap"], os.path.join(out, sheet["renders"], f"{k}.png"))

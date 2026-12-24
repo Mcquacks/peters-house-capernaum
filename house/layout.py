@@ -23,6 +23,7 @@ class Opening:
     height: float      # height of the gap
     label: str = ""
     late: bool = False # let into the wall after its stones were laid
+    blocked: bool = False  # an old doorway, walled up again: jambs and lintel show
 
     @property
     def lo(self):
@@ -47,6 +48,7 @@ class Wall:
     skew_a: float = 0.0     # slanted ends: metres further along the wall per metre
     skew_b: float = 0.0     # across it (0 = cut square)
     openings: list = field(default_factory=list)
+    blocked: list = field(default_factory=list)     # openings walled up again
 
     @property
     def ends(self):
@@ -117,6 +119,9 @@ def load_params(root, preset=DEFAULT_PRESET):
     if "base" in over:              # settings shared by several houses
         with open(os.path.join(root, "presets", "shared", f"{over['base']}.json"), encoding="utf-8") as f:
             over = _merge(json.load(f), over)
+    sw = over.get("stone_walls", {})
+    if "palette" in sw:             # the local stone: basalt by the lake, limestone in the hills
+        over = _merge(over, sw["palettes"][sw["palette"]])
     missing = [k for k in HOUSE_KEYS if k not in over] + \
         ([] if "rooms" in over.get("roofs", {}) else ["roofs.rooms"])
     if missing:
@@ -278,11 +283,13 @@ def build_layout(params):
             raise ValueError(f"opening {op.id} runs past the end of {wall.id}")
         if op.sill + op.height > wall.height:
             raise ValueError(f"opening {op.id} is taller than {wall.id}")
-        wall.openings.append(op)
+        op.blocked = o.get("blocked", False)
+        (wall.blocked if op.blocked else wall.openings).append(op)
 
     for wall in walls:
         wall.openings.sort(key=lambda o: o.lo)
-        for p, q in zip(wall.openings, wall.openings[1:]):
+        every = sorted(wall.openings + wall.blocked, key=lambda o: o.lo)
+        for p, q in zip(every, every[1:]):
             if p.hi > q.lo:
                 raise ValueError(f"openings {p.id} and {q.id} overlap in {wall.id}")
     return walls

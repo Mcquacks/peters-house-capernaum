@@ -113,7 +113,8 @@ class Plan:
             self.ends[w.id, i] = {"to": m[0], "kind": m[1], "near": out + reach + m[2],
                                   "skew": -_cross(w.n, B.u) / _cross(w.u, B.u)}
         s = dataclasses.replace(w, a=new["a"], b=new["b"], ext=0.0, ext_b=0.0, skew_a=0.0, skew_b=0.0, openings=[])
-        ops = [dataclasses.replace(o, s=s.project(w.point(o.s))[0]) for o in w.openings]
+        ops = [dataclasses.replace(o, s=s.project(w.point(o.s))[0]) for o in w.openings + w.blocked]
+        s.blocked = []
         # A window let in later: the wall is laid as if it weren't there yet.
         s.openings, self.late[w.id] = [o for o in ops if not o.late], [o for o in ops if o.late]
         self.shift[w.id] = s.project(pts["a"])[0]
@@ -145,6 +146,7 @@ class Plan:
         tops = [(rng.uniform(*wv["length"]), rng.uniform(0, 2 * math.pi)) for _ in range(2)]
         bulge = self.sw.get("bulge_out") if self.sw.get("bulge_out", {}).get("wall") == w.id else None
         shift = self.shift[w.id]
+        worn = [x for x in self.sw.get("slumps", []) if x["wall"] == w.id]     # where a wall top has fallen
 
         def warp(s, off, z):
             ds = np.zeros_like(s)
@@ -164,7 +166,11 @@ class Plan:
                 qz = np.abs(z - bulge["at"][1]) / bulge["reach"][1]
                 r = np.clip(1 - np.hypot(qs, qz), 0.0, 1.0)
                 do = bulge["depth"] * _smooth(r * bulge["fullness"])     # flat-topped, fading to nothing
-            return s + ds, off + do, z + calm * (lift + top)
+            fell = np.zeros_like(s)
+            for x in worn:
+                r = np.clip(1 - np.abs(s - shift - x["at"]) / x["reach"], 0.0, 1.0)
+                fell = np.maximum(fell, x["depth"] * _smooth(r) * np.clip((z - x["from"]) / (H - x["from"]), 0.0, 1.0))
+            return s + ds, off + do, z + calm * (lift + top) - fell
 
         return warp
 
@@ -421,11 +427,19 @@ def _levels(z0, z1, step):
     return np.linspace(z0, z1, max(1, round((z1 - z0) / step)) + 1)
 
 
-def mud_piece(bm, plan, w, core, s0, s1, z0, z1, doors):
+def mud_piece(bm, plan, w, core, s0, s1, z0, z1, doors, free=()):
     """One piece of the mud core. Where it meets an outside corner it stops
     short (corner_mud rounds that off); at a free end or beside a door its
     edges are worn round."""
     st = plan.styles[w.id]
+    for i in (0, 1):                 # above a lower wall it meets, the end is a free end
+        e = plan.ends[w.id, i]
+        at_end = s0 < 1e-6 if i == 0 else s1 > w.length - 1e-6
+        if at_end and e and e["kind"] == "corner" and i not in free and z1 > e["B"].height + 0.05:
+            h = e["B"].height
+            if z0 < h:
+                mud_piece(bm, plan, w, core, s0, s1, z0, h, doors, (*free,))
+            return mud_piece(bm, plan, w, core, s0, s1, max(z0, h), z1, doors, (*free, i))
     q, half = st["worn_mud"], core.thickness / 2
     back, over = q["reach"], 0.02
     warp = plan.warps[w.id]
@@ -433,7 +447,7 @@ def mud_piece(bm, plan, w, core, s0, s1, z0, z1, doors):
         pos = s0 if i == 0 else s1
         d = 1 if i == 0 else -1
         at_end = pos < 1e-6 if i == 0 else pos > w.length - 1e-6
-        e = plan.ends[w.id, i]
+        e = plan.ends[w.id, i] if i not in free else None
         door = next((o for o in doors if abs((o.hi if i == 0 else o.lo) - pos) < 1e-6), None)
         if at_end and e and e["kind"] == "corner":
             B = e["B"]

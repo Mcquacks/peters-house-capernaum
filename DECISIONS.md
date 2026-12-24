@@ -930,3 +930,23 @@ Pictures from the last round are in `renders/hanan/inspect_*.png`. The same outs
 - *Doors:* a mirrored door gets its hinge on the other side, with its own pivot on that hinge line, and still opens into the yard. The opening angle in the manifest changes sign.
 - *Collision* is made anew from the mirrored walls, so it always fits them.
 - The mirrored build is a rule for the later stages. It has not been built yet.
+
+### Type D-small: walls and roofs (stages 2 and 3)
+
+**D182. One stonework, five hands.** All five use Hanan's rules for stone, mud and corners (D129-D134). Each house has a seed of its own and its own stone sizes, share of mud, mud colour, waver of the wall tops, bulges and mended places, in its own preset. `stone_walls.palette` picks the local stone: `basalt` (used here, as at Capernaum) or `limestone` for hill towns later. The limestone colours are a guess and have not been rendered yet. The seeds and all differences between the houses are our own choice.
+
+**D183. Traces of age and repair** (all our own design, no find behind any one of them):
+- *New couple:* the new room's two walls butt against the old wall with an open straight joint of 3.5 cm instead of bonding with it.
+- *Old house:* a walled-up doorway in the south wall. The old jambs and lintel still show; the filling is of smaller stones in paler mud. An opening gets this with `"blocked": true`.
+- *Old house:* the outhouse walls have slumped (`stone_walls.slumps`). Its south wall is 2.1 m high, not 1.9 m as first noted in the plan's file: the lintel of the pen's door needs it. No wall line has moved.
+
+**D184. Roofs.** Hanan's roof (D135-D141) with thinner beams (11-16 cm) and a lower parapet (about 48 cm; 42 cm and worn at the old house). A low earthen edge of this height is kept for the reason in Deuteronomy 22:8; its height is a guess. Each house has its own mud colour, patches, sag, spout and a roof roller held by a stone. In the laborer's house the beams stop inside the west wall, where the neighbour stands. The parapet's mud there bulges about 5 cm over the plot's edge, so leave a small gap to the neighbour.
+
+**D185. Ladders** (houses 1 and 3): two peeled poles with 11 rungs lashed on with cord, no nails, standing in the earth and leant until they touch the roof's edge (77 degrees). The parapet is open in front of them. That these houses had ladders is a guess (D177).
+
+**D186. Roof post, fallen roof, lean-to.**
+- *Post:* a forked trunk with a short cross-piece under the beams of the old house.
+- *Fallen roof:* two broken beams leaning on the walls, with reeds and clods of roof mud below them. The way in and the middle of the pen stay free.
+- *Widow's lean-to:* reeds on light poles over the oven corner, as in the approved plan. Reeds over an oven are a fire risk, so this is a guess that can be argued with. The oven is small, stands in the open side and the reeds are more than 2 m up.
+
+**D187. Checks.** As for Hanan's: no view through a wall, planned size of every door and window, no stone in a beam, nothing loose, beams bearing on both walls, steps of at most 27 cm, a way onto each roof at least 70 cm wide, ladders touching ground and roof. Peter's and Hanan's houses were built again before and after: every object is the same, point for point. Only the threshold slabs' points come out numbered in another order from one build to the next, as they always have (Blender's bevel does that); their shape is identical.

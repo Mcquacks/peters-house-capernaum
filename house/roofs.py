@@ -607,6 +607,8 @@ def _fan_beams(m, R, cfg, z, clip=None):
             p = a + u * t
             if R.edge_on_shared(p):
                 t -= sgn * cfg["beam_end_shared_inset"]
+            elif any(_dist(np.array([R.P[k], R.P[(k + 1) % len(R.P)]]), p[None])[0] < max(R.half) + 0.06 for k in R.spec.get("blind", ())):
+                t -= sgn * lr.uniform(*cfg["beam_blind"])            # a neighbour's wall stands against this one
             elif any(-0.2 < (p - f) @ d < L + 0.2 and abs((p - f) @ o) < 0.3 for f, d, o, L in cfg["_flights"]):
                 t -= sgn * lr.uniform(*cfg["beam_flush"])
             else:
@@ -1366,6 +1368,13 @@ def plan_roofs(params):
         cfg["_doors"].append((foot + d * n * tread / 2, n * tread))
         cfg["_flights"].append((foot, d, o, stairs.run(st)))
         cfg["_doors"].append(((g0 + g1) / 2, float(np.linalg.norm(g1 - g0))))
+    for ld in params.get("ladders", []):         # a way through the parapet beside each ladder's head
+        if "gap" in cfg.get("ladder", {}):
+            top, u = np.array(ld["top"], float), np.array([-ld["out"][1], ld["out"][0]])
+            w = cfg["ladder"]["gap"]
+            cfg["_parapet_gaps"].append((top - u * w / 2, top + u * w / 2))
+            cfg["_flights"].append((top - u * w / 2, u, np.array(ld["out"], float), w))
+            cfg["_doors"].append((top, w))
     # Every room's spouts, as plan points on the wall centreline.
     cfg["_spouts"] = {}
     for spec in cfg["rooms"]:

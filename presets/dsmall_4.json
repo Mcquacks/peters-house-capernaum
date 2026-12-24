@@ -1,7 +1,7 @@
 {
   "_comment": "Type D-small, version 4: the corner house. A room along the back and a store of 4 by 6 cubits bent off its east end, following the lane. The yard's corner is cut off where two lanes meet, and the street door stands in that short side. The steps fill the angle between room and store.",
   "base": "village_base",
-  "preset": {"title": "The corner house", "blend": "house_dsmall_4", "renders": "dsmall", "plot": [7.5, 8.5]},
+  "preset": {"title": "The corner house", "blend": "house_dsmall_4", "renders": "dsmall", "plot": [7.5, 8.5], "seed": 41},
   "walls": [
     {"id": "r_north", "group": "room", "kind": "room", "a": [0.35, 7.65], "b": [4.8, 8.15]},
     {"id": "r_west", "group": "room", "kind": "room", "a": [0.35, 7.65], "b": [0.4, 4.6]},
@@ -15,6 +15,44 @@
     {"id": "yard_south", "group": "yard_walls", "kind": "court", "a": [3.3, 0.3], "b": [0.3, 0.65], "thickness": 0.45},
     {"id": "yard_west", "group": "yard_walls", "kind": "court", "a": [0.3, 0.65], "b": [0.46, 4.603], "thickness": 0.45}
   ],
+  "stone_walls": {
+    "_comment": "Flat slabs in fairly even courses, reddish mud; the store's lane side has pushed out.",
+    "stone_length": [0.18, 0.62],
+    "course_height": [0.12, 0.22],
+    "min_course": 0.1,
+    "stack_min_course": 0.3,
+    "height_shrink": [0.0, 0.08],
+    "roll_deg": 4.0,
+    "z_jitter": 0.02,
+    "skip_chance": 0.2,
+    "cut_shape": {"kinds": {"rect": 4, "trapezoid": 3, "polygon": 1}},
+    "colors": {"mud": [0.34, 0.235, 0.165]},
+    "waver": {"top": 0.04, "course": 0.05},
+    "bulge_out": {"wall": "s_east", "at": [1.7, 1.1], "reach": [1.05, 0.85], "depth": 0.09, "fullness": 1.5, "low_poly_step": 0.25},
+    "patch": {
+      "wall": "yard_south",
+      "side": 1,
+      "tone": 1.45,
+      "mud": [0.43, 0.33, 0.25],
+      "mud_inset": 0.045,
+      "outline": [
+        [1.97, 1.05],
+        [1.88, 1.22],
+        [1.76, 1.39],
+        [1.51, 1.42],
+        [1.28, 1.39],
+        [1.04, 1.32],
+        [0.81, 1.17],
+        [0.84, 0.94],
+        [0.98, 0.74],
+        [1.27, 0.69],
+        [1.52, 0.62],
+        [1.75, 0.73],
+        [1.9, 0.87]
+      ],
+      "fill": {"max_size": [0.21, 0.15], "sizes": [[0.08, 0.055], [0.065, 0.05], [0.05, 0.04], [0.04, 0.034]], "small_chance": 0.6, "roll_deg": 14.0}
+    }
+  },
   "openings": [
     {"id": "street_door", "wall": "yard_corner", "kind": "door", "at": [3.95, 1.2], "width": 0.95},
     {"id": "door_room", "wall": "r_south", "kind": "door", "at": [1.13, 4.63], "width": 0.8},
@@ -27,26 +65,81 @@
     {"text": "STORE\n{store}", "at": [5.86, 3.75], "size": 0.36},
     {"text": "street door", "at": [5.45, 0.45]}
   ],
-  "courtyards": [
-    {"id": "yard", "label": "YARD", "label_at": [2.45, 2.55], "outline": [[0.4, 4.6], [0.3, 0.65], [3.3, 0.3], [4.57, 2.05], [4.85, 4.8]]}
-  ],
+  "courtyards": [{"id": "yard", "label": "YARD", "label_at": [2.45, 2.55], "outline": [[0.4, 4.6], [0.3, 0.65], [3.3, 0.3], [4.57, 2.05], [4.85, 4.8]]}],
   "stairs": [
-    {"id": "steps", "label": "12 steps", "label_at": [3.1, 4.05], "roof": "store", "wall": "r_south", "at": [1.58, 4.2], "toward": 1, "width": 0.8, "risers": 12, "tread": 0.25}
+    {
+      "id": "steps",
+      "label": "12 steps",
+      "label_at": [3.1, 4.05],
+      "roof": "store",
+      "wall": "r_south",
+      "at": [1.58, 4.2],
+      "toward": 1,
+      "width": 0.8,
+      "risers": 12,
+      "tread": 0.25,
+      "parapet_gap": [0.06, 0.06]
+    }
   ],
-  "roofs": {"rooms": [
-    {"id": "main", "label": "Room", "outline": [[0.35, 7.65], [0.4, 4.6], [4.85, 4.8], [4.8, 8.15]]},
-    {"id": "store", "label": "Store", "outline": [[4.838, 5.6], [4.85, 4.8], [4.57, 2.05], [6.77, 1.95], [7.1, 5.25]]}
-  ]},
+  "roofs": {
+    "colors": {"mud": [0.424, 0.304, 0.194], "parapet": [0.382, 0.275, 0.176]},
+    "parapet_height": 0.46,
+    "slumps": {"spacing": [2.5, 5.0], "depth": [0.03, 0.06], "width": [0.4, 0.8]},
+    "roller": {"roof": "main", "at": [1.2, 6.9], "angle_deg": 80, "length": 0.46, "diameter": 0.25, "sides": 26, "round": true},
+    "remud": {"patches": [{"roof": "main", "at": [3.3, 6.3], "size": [0.9, 0.6], "angle_deg": -20, "raise": 0.01, "tone": 1.22}]},
+    "rooms": [
+      {
+        "id": "main",
+        "label": "Room",
+        "outline": [[0.35, 7.65], [0.4, 4.6], [4.85, 4.8], [4.838, 5.6], [4.8, 8.15]],
+        "bearing": [[1, 2], [0, 4]],
+        "spouts": [[4, 0.72]]
+      },
+      {
+        "id": "store",
+        "label": "Store",
+        "outline": [[4.838, 5.6], [4.85, 4.8], [4.57, 2.05], [6.77, 1.95], [7.1, 5.25]],
+        "bearing": [[0, 1, 2], [4, 3]],
+        "spouts": [[3, 0.45]]
+      }
+    ]
+  },
   "marks": [
-    {"id": "mat_1", "label": "mats", "label_at": [3.5, 5.6], "shape": "rect", "at": [3.5, 5.42], "size": [1.75, 0.65], "rot": 4, "h": 0.05, "color": "mat"},
+    {
+      "id": "mat_1",
+      "label": "mats",
+      "label_at": [3.5, 5.6],
+      "shape": "rect",
+      "at": [3.5, 5.42],
+      "size": [1.75, 0.65],
+      "rot": 4,
+      "h": 0.05,
+      "color": "mat"
+    },
     {"id": "mat_2", "shape": "rect", "at": [3.55, 6.15], "size": [1.75, 0.65], "rot": -3, "h": 0.05, "color": "mat"},
     {"id": "jar_1", "shape": "circle", "at": [6.55, 4.75], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
     {"id": "jar_2", "shape": "circle", "at": [6.13, 4.95], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
-    {"id": "tabun", "label": "oven", "label_at": [1.0, 1.95], "shape": "circle", "at": [0.98, 1.35], "r": 0.36, "h": 0.5, "color": "fire", "block": true},
+    {
+      "id": "tabun",
+      "label": "oven",
+      "label_at": [1.0, 1.95],
+      "shape": "circle",
+      "at": [0.98, 1.35],
+      "r": 0.36,
+      "h": 0.5,
+      "color": "fire",
+      "block": true
+    },
     {"id": "mill", "shape": "circle", "at": [2.1, 0.95], "r": 0.22, "h": 0.22, "color": "stone", "block": true}
   ],
   "checks": {
     "from": [3.95, 1.2],
-    "to": {"room door": [1.13, 4.63], "middle of the room": [2.3, 6.5], "store door": [4.67, 2.98], "middle of the store": [5.7, 3.3], "roof steps": [1.12, 3.95]}
+    "to": {
+      "room door": [1.13, 4.63],
+      "middle of the room": [2.3, 6.5],
+      "store door": [4.67, 2.98],
+      "middle of the store": [5.7, 3.3],
+      "roof steps": [1.12, 3.95]
+    }
   }
 }

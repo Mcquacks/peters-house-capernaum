@@ -149,6 +149,54 @@ def floating(SV, SF, lab, mud):
     return len(loose), left
 
 
+def seat_loose(collection, step, most):
+    """A small stone cut off on every side is made a little bigger until it
+    touches its neighbours, as a mason picks one that fits."""
+    SV, SF, lab, _, mud = gather(collection)
+    loose = floating(SV, SF, lab, mud)[1]
+    if not loose:
+        return 0
+    stones = BVHTree.FromPolygons(SV.tolist(), SF.tolist())
+    first = lab[SF[:, 0]]
+    objs = [o for o in collection.objects if o.name.startswith("wall_stones_")]
+    cut = np.cumsum([0] + [len(o.data.vertices) for o in objs])
+    for k, _ in loose:
+        me, idx = lab == k, np.where(lab == k)[0]
+        F = SF[first == k]
+        c, V, f = SV[me].mean(0), SV.copy(), 1.0
+        while f < most:
+            f *= step
+            V[me] = c + (SV[me] - c) * f
+            t = BVHTree.FromPolygons(V.tolist(), F.tolist())
+            if any(lab[SF[j][0]] != k for _, j in t.overlap(stones)) or t.overlap(mud):
+                break
+        i = int(np.searchsorted(cut, idx[0], side="right")) - 1
+        for v in idx:
+            objs[i].data.vertices[int(v - cut[i])].co = V[v]
+    return len(loose)
+
+
+def clear_beams(collection, margin):
+    """The last hair of a stone that still pokes into a door beam is dressed
+    off: its points move out to the beam's nearest side."""
+    n = 0
+    beams = []
+    for o in collection.objects:
+        if o.name.startswith("wall_lintels_"):
+            V, F = _arrays(o)
+            beams.append((BVHTree.FromPolygons(V.tolist(), F), V.min(0), V.max(0)))
+    for o in collection.objects:
+        if o.name.startswith("wall_stones_"):
+            V, _ = _arrays(o)
+            for t, lo, hi in beams:
+                for i in np.where(((V > lo) & (V < hi)).all(1))[0]:
+                    q, nrm, _, d = t.find_nearest(Vector(V[i]))
+                    if (Vector(V[i]) - q).dot(nrm) < 0:
+                        o.data.vertices[int(i)].co = q + nrm * margin
+                        n += 1
+    return n
+
+
 def sunk(SV, SF, lab, share=0.35, sample=1500, seed=0):
     """Share of (sampled) stones with more than 'share' of their surface
     inside one other stone, and where the worst are."""

@@ -1,7 +1,7 @@
 {
   "_comment": "Type D-small, version 3: the laborer's house. One long room built against the neighbour's wall on the west: that wall stands on the plot's edge (x = 0) and has no openings. A narrow yard runs down the other side to a pen for a goat behind the room.",
   "base": "village_base",
-  "preset": {"title": "The laborer's house", "blend": "house_dsmall_3", "renders": "dsmall", "plot": [7.5, 8.5]},
+  "preset": {"title": "The laborer's house", "blend": "house_dsmall_3", "renders": "dsmall", "plot": [7.5, 8.5], "seed": 30},
   "walls": [
     {"id": "r_west", "group": "room", "kind": "room", "a": [0.225, 6.55], "b": [0.225, 0.55], "thickness": 0.45},
     {"id": "r_south", "group": "room", "kind": "room", "a": [0.225, 0.55], "b": [3.1, 0.35]},
@@ -12,6 +12,43 @@
     {"id": "yard_north", "group": "yard_walls", "kind": "court", "a": [6.15, 7.95], "b": [3.05, 8.2], "thickness": 0.45},
     {"id": "yard_west", "group": "yard_walls", "kind": "court", "a": [3.05, 8.2], "b": [3.24, 6.746], "thickness": 0.45}
   ],
+  "stone_walls": {
+    "_comment": "Big rough field stones, laid quickly with little mud; a corner of the street end built up again.",
+    "stone_length": [0.2, 0.68],
+    "course_height": [0.2, 0.44],
+    "max_course": 0.5,
+    "stack_min_course": 0.32,
+    "joint_gap": [0.008, 0.022],
+    "skip_chance": 0.2,
+    "bulge": [0.0, 0.07],
+    "colors": {"mud": [0.25, 0.2, 0.15], "basalt_variation": 0.6},
+    "waver": {"top": 0.07},
+    "styles": {"yard_walls": {"waver": {"top": 0.16}, "skip_chance": 0.3, "height_shrink": [0.0, 0.22]}},
+    "bulge_out": {"wall": "yard_east", "at": [4.4, 1.0], "reach": [1.4, 1.0], "depth": -0.11, "fullness": 1.5, "low_poly_step": 0.25},
+    "patch": {
+      "wall": "r_south",
+      "side": -1,
+      "tone": 1.4,
+      "mud": [0.33, 0.27, 0.2],
+      "mud_inset": 0.045,
+      "outline": [
+        [2.68, 0.8],
+        [2.68, 1.07],
+        [2.51, 1.25],
+        [2.31, 1.39],
+        [2.07, 1.36],
+        [1.95, 1.12],
+        [1.87, 0.91],
+        [1.73, 0.65],
+        [1.93, 0.45],
+        [2.1, 0.32],
+        [2.32, 0.13],
+        [2.52, 0.34],
+        [2.72, 0.5]
+      ],
+      "fill": {"max_size": [0.21, 0.15], "sizes": [[0.08, 0.055], [0.065, 0.05], [0.05, 0.04], [0.04, 0.034]], "small_chance": 0.6, "roll_deg": 14.0}
+    }
+  },
   "openings": [
     {"id": "street_door", "wall": "yard_south", "kind": "door", "at": [4.7, 0.57], "width": 0.95},
     {"id": "door_room", "wall": "r_east", "kind": "door", "at": [3.16, 2.3]},
@@ -23,27 +60,80 @@
     {"text": "street door", "at": [4.9, -0.2]},
     {"text": "neighbour's wall", "at": [-0.65, 3.5], "rot": 90}
   ],
-  "courtyards": [
-    {"id": "yard", "label": "YARD", "label_at": [4.75, 1.75], "outline": [[3.1, 0.35], [5.95, 0.75], [6.15, 7.95], [3.05, 8.2], [3.3, 6.75]]}
-  ],
+  "courtyards": [{"id": "yard", "label": "YARD", "label_at": [4.75, 1.75], "outline": [[3.1, 0.35], [5.95, 0.75], [6.15, 7.95], [3.05, 8.2], [3.3, 6.75]]}],
   "stairs": [],
   "ladders": [
-    {"id": "ladder", "label": "ladder", "label_at": [4.85, 4.4], "roof": "main", "wall": "r_east", "at": [3.6, 4.35], "lean": 0.7, "width": 0.45, "past": 0.6}
+    {
+      "id": "ladder",
+      "label": "ladder",
+      "label_at": [4.85, 4.4],
+      "roof": "main",
+      "wall": "r_east",
+      "at": [3.6, 4.35],
+      "lean": 0.7,
+      "width": 0.45,
+      "past": 0.6
+    }
   ],
-  "roofs": {"rooms": [{"id": "main", "label": "Long room", "outline": [[0.225, 6.55], [0.225, 0.55], [3.1, 0.35], [3.3, 6.75]]}]},
+  "roofs": {
+    "colors": {"mud": [0.344, 0.275, 0.199], "parapet": [0.31, 0.249, 0.181]},
+    "parapet_height": 0.52,
+    "roller": {"roof": "main", "at": [1.2, 1.6], "angle_deg": 12, "length": 0.5, "diameter": 0.27, "sides": 26, "round": true},
+    "remud": {
+      "patches": [
+        {"roof": "main", "at": [1.7, 3.4], "size": [0.8, 0.7], "angle_deg": 60, "raise": 0.014, "tone": 0.8},
+        {"roof": "main", "at": [2.2, 5.6], "size": [0.5, 0.35], "angle_deg": 0, "raise": 0.01, "tone": 1.35}
+      ]
+    },
+    "rooms": [
+      {
+        "id": "main",
+        "label": "Long room",
+        "outline": [[0.225, 6.55], [0.225, 0.55], [3.1, 0.35], [3.3, 6.75]],
+        "bearing": [[0, 1], [3, 2]],
+        "blind": [0],
+        "spouts": [[3, 0.6], [1, 0.84]]
+      }
+    ]
+  },
   "marks": [
     {"id": "neighbour", "shape": "poly", "points": [[-0.35, -0.6], [0.0, -0.6], [0.0, 9.0], [-0.35, 9.0]], "h": 2.4, "color": "neighbour"},
-    {"id": "mat_1", "label": "mats", "label_at": [1.6, 5.35], "shape": "rect", "at": [1.0, 5.3], "size": [0.65, 1.75], "rot": 2, "h": 0.05, "color": "mat"},
+    {
+      "id": "mat_1",
+      "label": "mats",
+      "label_at": [1.6, 5.35],
+      "shape": "rect",
+      "at": [1.0, 5.3],
+      "size": [0.65, 1.75],
+      "rot": 2,
+      "h": 0.05,
+      "color": "mat"
+    },
     {"id": "mat_2", "shape": "rect", "at": [2.0, 5.35], "size": [0.65, 1.7], "rot": -5, "h": 0.05, "color": "mat"},
-    {"id": "tabun", "label": "oven", "label_at": [5.45, 3.05], "shape": "circle", "at": [5.4, 3.5], "r": 0.36, "h": 0.5, "color": "fire", "block": true},
-    {"id": "pen_straw", "label": "goat pen", "label_at": [4.65, 7.2], "shape": "poly", "points": [[3.55, 6.4], [5.85, 6.35], [5.9, 7.72], [3.4, 7.92]], "h": 0.03, "color": "straw"},
+    {
+      "id": "tabun",
+      "label": "oven",
+      "label_at": [5.45, 3.05],
+      "shape": "circle",
+      "at": [5.4, 3.5],
+      "r": 0.36,
+      "h": 0.5,
+      "color": "fire",
+      "block": true
+    },
+    {
+      "id": "pen_straw",
+      "label": "goat pen",
+      "label_at": [4.65, 7.2],
+      "shape": "poly",
+      "points": [[3.55, 6.4], [5.85, 6.35], [5.9, 7.72], [3.4, 7.92]],
+      "h": 0.03,
+      "color": "straw"
+    },
     {"id": "pen_rail", "shape": "strut", "from": [4.55, 6.38, 0.8], "to": [5.88, 6.34, 0.8], "r": 0.05, "color": "wood", "block": true},
     {"id": "pen_rail_low", "shape": "strut", "from": [4.55, 6.38, 0.4], "to": [5.88, 6.34, 0.4], "r": 0.05, "color": "wood"},
     {"id": "pen_post", "shape": "circle", "at": [4.55, 6.38], "r": 0.06, "h": 1.0, "color": "wood", "block": true},
     {"id": "water_jar", "shape": "circle", "at": [3.65, 1.25], "r": 0.18, "h": 0.6, "color": "water", "block": true}
   ],
-  "checks": {
-    "from": [4.7, 0.57],
-    "to": {"room door": [3.16, 2.3], "far end of the room": [1.6, 5.8], "ladder": [4.65, 4.35], "goat pen": [4.6, 7.1]}
-  }
+  "checks": {"from": [4.7, 0.57], "to": {"room door": [3.16, 2.3], "far end of the room": [1.6, 5.8], "ladder": [4.65, 4.35], "goat pen": [4.6, 7.1]}}
 }

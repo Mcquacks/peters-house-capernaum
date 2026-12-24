@@ -399,7 +399,7 @@ def build_stairs(params, collection, rng):
             for k in range(4):
                 k2 = (k + 1) % 4
                 core.face((b[k], b[k2], t[k2], t[k]))
-        if "landing" in st:
+        if "landing" in st or cfg.get("drop_loose"):
             _drop_loose(sm, core)
         name = f"wall_stones_stair_{st['id']}"
         out[name] = sm.to_object(name, sw["colors"]["basalt"], collection)
