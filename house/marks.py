@@ -113,6 +113,24 @@ def build_steps(params, collection, mud_top):
             _mesh(f"steps_{st['id']}_{i:02d}", V, F, [c * (1.0 if i % 2 else 0.88) for c in base], collection)
 
 
+def build_ladders(params, collection, mud_top):
+    """Each ladder: two rails and rungs, standing "past" above the roof."""
+    for ld in params.get("ladders", []):
+        foot, o = np.array([*ld["foot"], 0.0]), np.array([*ld["out"], 0.0])
+        lean = np.array([*ld["top"], mud_top]) - foot
+        end = foot + lean * (1 + ld["past"] / mud_top)
+        side = np.array([-o[1], o[0], 0.0]) * ld["width"] / 2
+        color = params["mark_colors"]["wood"]
+        for k in (-1, 1):
+            V, F = _strut(foot + side * k, end + side * k, 0.035)
+            _mesh(f"ladder_{ld['id']}_rail_{k}", V, F, color, collection)
+        n = round(np.linalg.norm(end - foot) / 0.3)
+        for i in range(1, n):
+            c = foot + (end - foot) * i / n
+            V, F = _strut(c - side, c + side, 0.02)
+            _mesh(f"ladder_{ld['id']}_rung_{i:02d}", V, F, color, collection)
+
+
 def build_lanes(paths, collection, color, offset=(0.0, 0.0)):
     """Lanes as flat strips along their centre lines, corners mitred."""
     for p in paths:

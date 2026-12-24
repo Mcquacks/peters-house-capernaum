@@ -33,4 +33,15 @@ Stages: 1 plan, 2 stone walls, 3 roofs and steps, 4 doors and windows, 5 yard, 6
 
 **For Unreal:** the FBX files and textures are too large for git. Run stage 9 of both houses; the files appear in `export/` and `export/hanan/`. Both manifests use the same coordinates, so the houses fit together without any offset. Hanan's export leaves out what Peter's already has and names it instead.
 
+## Village houses
+
+Ordinary houses for the rest of the village, built from the same parts. So far: floor plans of the five smallest (type D-small), in [renders/dsmall/](renders/dsmall/). Their evidence and guesses are in DECISIONS.md from D177 on.
+
+```
+blender --background --python build_house.py -- --sheet dsmall
+blender --background --python build_house.py -- --preset dsmall_1
+```
+
+The first line makes the pictures of all five together, the second builds one of them (`dsmall_1` to `dsmall_5`, stage 1 only). What they share is in `presets/shared/village_base.json`.
+
 Check renders are written to `renders/`. Reference images in `reference/` are copyrighted and are not included in this repository.

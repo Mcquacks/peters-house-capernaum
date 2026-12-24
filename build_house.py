@@ -24,7 +24,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from house import walkthrough as walk  # noqa: E402
-from house import checks, courtyard, crooked, export, export_checks, export_preset, hollows, home, layout, marks, materials, objects, openings, render, roof_checks, roofs, setting, shade, stairs, stone_checks, walls, yard, yard_checks  # noqa: E402
+from house import checks, courtyard, crooked, export, export_checks, export_preset, hollows, home, layout, marks, materials, objects, openings, render, roof_checks, roofs, setting, shade, sheet, stairs, stone_checks, walls, yard, yard_checks  # noqa: E402
 
 MAX_STAGE = 9   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
@@ -38,6 +38,7 @@ def parse_args():
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--preset", default=layout.DEFAULT_PRESET, choices=layout.preset_names(ROOT),
                    help="which house: peters_house is params.json; others are presets/<name>.json")
+    p.add_argument("--sheet", default=None, help="the pictures of all versions of one house type (presets/sheets/NAME.json)")
     p.add_argument("--no-render", action="store_true")
     p.add_argument("--walkthrough", action="store_true",
                    help="build to stage 8 and render the eye-level walkthrough frames")
@@ -118,6 +119,7 @@ def build_preset_stage1(params, scene, segs):
     both = new_collection(scene, "marks")
     marks.build_marks(params, new_collection(scene, "marks_plan"), new_collection(scene, "marks_iso"), both)
     marks.build_steps(params, both, roofs.heights(params)["mud_top"])
+    marks.build_ladders(params, both, roofs.heights(params)["mud_top"])
     if checks.report(params, segs):
         raise SystemExit("[check] the layout does not pass its own checks")
 
@@ -960,7 +962,9 @@ def build_preset(args, params):
         check_preset_yard(params, segs, args.seed, doors, facts, fittings, things)
     if args.stage >= 6:
         build_preset_stage6(params, scene, args.seed)
-    if args.stage == 1 and not args.no_render:
+    if args.stage == 1 and "neighbour" not in ps:
+        print(f"[render] the pictures of this type are made together: --sheet {ps['renders']}")
+    elif args.stage == 1 and not args.no_render:
         render_preset_stage1(params, scene, segs, out)      # ends with the house in its place
     else:
         if not args.no_render and args.stage == 2:
@@ -995,6 +999,8 @@ def main():
         raise SystemExit(f"stage {args.stage} not implemented yet (have 1..{MAX_STAGE})")
     rng = random.Random(args.seed)   # every random choice in the build comes from here
 
+    if args.sheet:                   # all versions of one house type, together
+        return sheet.build(ROOT, OUT, args.sheet, reset_scene(), show_only)
     params = layout.load_params(ROOT, args.preset)
     if "preset" in params:           # any house but Peter's
         return build_preset(args, params)

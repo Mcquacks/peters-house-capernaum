@@ -883,3 +883,50 @@ Pictures from the last round are in `renders/hanan/inspect_*.png`. The same outs
 - With that done, a player up to 62 cm wide gets through to the back of the hiding space. Seen from outside it is as well hidden as before: 0.1% of sight lines from the shed's front get through, none from the yard, 0.2% from the steps, 0.3% from the roof and 1% from inside the shed (8% from the worst spot there).
 - The doorways are 1.8 m high, as tall as the player, so the collision over them starts 14 cm higher.
 - Crouched, a player sticks out of the flax, which is 34 cm high. He has to lie down.
+
+## Village houses
+
+### Type D-small: five small houses, floor plans (stage 1)
+
+**D177. What these plans are.** The five plans are our own designs, built from the evidence below. None is a copy of an excavated house. The type itself (one family, about 7 x 8 m with its yard, one or two rooms at the back of a small yard, one storey) comes from the project's house list, and its size is an estimate.
+
+*Found or written down (what the plans rest on):*
+- *Room sizes.* Mishnah Bava Batra 6:4, written about AD 200, gives a small house as 6 x 8 cubits and a large one as 8 x 10. R. Akiva allows 4 x 6 for a newlywed son or a widowed daughter; R. Ishmael calls that size a cattle shed. The height is half of length plus width. [Text](https://www.jewishvirtuallibrary.org/tractate-bava-batra-chapter-6). It is a rule about contracts, about 170 years later than our date, not a measured house.
+- *Floor area.* A typical Galilean house held five to seven people in 15-20 m2, perhaps with an upper or side room; fieldstone, mud, wood for doors and roofs, earth floors; people slept on mats. [Fiensy and Strange, Galilee 1-2, conclusions](https://jamestabor.com/wp-content/uploads/2018/07/Fiensy-and-Strange-Galilee-Vols-1-2-Conclusions.pdf).
+- *A small house with its yard.* One in Nazareth had about 35 m2 of rooms (377 sq ft) and 51 m2 with the yard (546 sq ft). At the Sisters of Nazareth site a stairway led from the yard to a flat roof. Yard walls stood at least 2 m high. [Article](https://thewaterfieldsjournal.substack.com/p/nazareths-houses-village-layout-and), a secondary source.
+- *Capernaum.* Basalt fieldstone, one storey, no inner plaster in the walls sampled, a lockable wooden door from the street into the yard, mats or curtains in most inner doorways, windows high in the wall, crude stone steps to the roofs, ovens and hand mills in the yards, some animal pens. [Grey](https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village).
+
+*Guessed:*
+- A cubit of 0.46 m, so 6 x 8 is about 2.8 x 3.7 m, 8 x 10 about 3.7 x 4.6 m and 4 x 6 about 1.8 x 2.8 m.
+- Every outline, angle and position, who lives in which house, and the oven, mill, jars and mats (stand-ins for now).
+- *Room height 2.4 m.* The Mishnah's rule would give 3.2 m for a 6 x 8 room. We stay near Hanan's 2.5 m, because the Capernaum walls were weak and high walls would make the steps too long for these yards. Yard walls are 2.1 m.
+- *Windows.* One to three small high ones in each house. The Nazareth article notes that no window has been found in a first-century wall there, so even these are a guess for the poorest houses.
+- *Ladders.* The pages above speak of stone steps only. Ladders in houses 1 and 3 are our guess for people who had no room or money for steps.
+- *The reed lean-to, the straight joint, the fallen outhouse and the walled-up doorway* are our own ways to show use and age.
+
+**D178. The five houses.** Sizes are the widest outside measures; areas include walls and yard. Room sizes are the usual distance between facing walls, since no room is square.
+
+| | House | Over all | Rooms inside | Way to the roof |
+|---|---|---|---|---|
+| 1 | The widow's | 7.2 x 7.8 m, 47 m2 | 2.8 x 3.8 m | ladder |
+| 2 | The new couple's | 6.9 x 8.4 m, 50 m2 | old 2.8 x 3.8 m, new 1.9 x 2.8 m | 12 steps along the yard wall |
+| 3 | The laborer's | 6.4 x 8.4 m, 46 m2 | 2.5 x 5.7 m | ladder |
+| 4 | The corner house | 7.3 x 8.4 m, 45 m2 | 2.7 x 4.0 m, store 1.8 x 3.0 m | 12 steps in the angle |
+| 5 | The old house | 7.3 x 8.4 m, 52 m2 | 3.6 x 4.5 m | 12 steps along the room |
+
+- The new couple's second room only touches the old wall, so a straight joint shows. Its size is the one R. Akiva allows for a newlywed son.
+- The laborer's house has a wall of its own on the plot's edge, without openings, so it also stands without the neighbour. A neighbour must be placed against it.
+- The Nazareth article gives 2.5 m as the width beyond which a room needed a post. We use it as a reason for the old house's post, not as a rule: our beams already span more in Hanan's and Peter's houses.
+- Steps rise 24 cm each with 25 cm treads. In houses 2 and 4 the second roof is reached over the first.
+- All five differ from square by at least 1 degree at every corner.
+
+**D179. Checks.** Each plan is refused unless a player 0.6 m wide can walk from the street door to every spot of floor he fits on (narrowest way 0.73 m), every roof has a way up, and the house stays inside a plot of 7.5 x 8.5 m, so two fit side by side on a 15 x 17 m plot. Doorways are 1.8 m high, as tall as the player, so the collision above them must start higher, as at Hanan's (D176).
+
+**D180. Shared settings.** `presets/shared/village_base.json` holds what village houses have in common; a preset names it with `"base"` and holds only its own layout. `presets/sheets/dsmall.json` describes the three pictures. Peter's and Hanan's houses do not use these files, and their stage 1 is unchanged, object by object.
+
+**D181. Placing, turning and mirroring.** A house's origin is the south-west corner of its plot, at ground level, and the house lies entirely to the north and east of it.
+- *Turning* to any angle is safe in Unreal: doors, collision and all else turn with it.
+- *Mirroring* is to be done by the build script, not by a negative scale in Unreal. The script will mirror the plan (x becomes plot width minus x) before anything is built and export it as its own set of files. Stones and collision are then built the normal way round. A negative scale would also flip the collision shapes and turn a door's opening direction round.
+- *Doors:* a mirrored door gets its hinge on the other side, with its own pivot on that hinge line, and still opens into the yard. The opening angle in the manifest changes sign.
+- *Collision* is made anew from the mirrored walls, so it always fits them.
+- The mirrored build is a rule for the later stages. It has not been built yet.

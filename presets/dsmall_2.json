@@ -1,0 +1,53 @@
+{
+  "_comment": "Type D-small, version 2: the new couple's house. An older room of the 'small house' size and, built against it later, a room of the size R. Akiva allows for a newlywed son (4 by 6 cubits). The new walls only touch the old one: a straight joint shows.",
+  "base": "village_base",
+  "preset": {"title": "The new couple's house", "blend": "house_dsmall_2", "renders": "dsmall", "plot": [7.5, 8.5]},
+  "walls": [
+    {"id": "o_north", "group": "old_room", "kind": "room", "a": [0.4, 8.0], "b": [3.7, 8.2]},
+    {"id": "o_west", "group": "old_room", "kind": "room", "a": [0.4, 8.0], "b": [0.3, 3.85]},
+    {"id": "o_south", "group": "old_room", "kind": "room", "a": [0.3, 3.85], "b": [3.6, 3.7]},
+    {"id": "o_east", "group": "old_room", "kind": "room", "a": [3.7, 8.2], "b": [3.6, 3.7]},
+    {"id": "n_north", "group": "new_room", "kind": "room", "a": [3.694, 7.95], "b": [6.0, 7.8], "thickness": 0.45},
+    {"id": "n_east", "group": "new_room", "kind": "room", "a": [6.0, 7.8], "b": [6.13, 4.6], "thickness": 0.45},
+    {"id": "n_south", "group": "new_room", "kind": "room", "a": [3.623, 4.75], "b": [6.13, 4.6], "thickness": 0.45},
+    {"id": "yard_west", "group": "yard_walls", "kind": "court", "a": [0.36, 3.847], "b": [0.55, 0.55], "thickness": 0.45},
+    {"id": "yard_south", "group": "yard_walls", "kind": "court", "a": [0.55, 0.55], "b": [6.65, 0.3], "thickness": 0.45},
+    {"id": "yard_east", "group": "yard_walls", "kind": "court", "a": [6.65, 0.3], "b": [6.07, 4.604], "thickness": 0.45}
+  ],
+  "openings": [
+    {"id": "street_door", "wall": "yard_south", "kind": "door", "at": [2.9, 0.45], "width": 0.95},
+    {"id": "door_old", "wall": "o_south", "kind": "door", "at": [1.6, 3.79]},
+    {"id": "door_new", "wall": "n_south", "kind": "door", "at": [4.5, 4.7], "width": 0.8},
+    {"id": "win_old", "wall": "o_west", "kind": "window", "at": [0.36, 6.4]},
+    {"id": "win_new", "wall": "n_east", "kind": "window", "at": [6.06, 6.3]}
+  ],
+  "labels": [
+    {"text": "OLD ROOM\n{old}", "at": [2.0, 6.9]},
+    {"text": "NEW\nROOM\n{new}", "at": [4.87, 6.4], "size": 0.36},
+    {"text": "street door", "at": [2.9, -0.35]}
+  ],
+  "courtyards": [
+    {"id": "yard", "label": "YARD", "label_at": [2.9, 2.1], "outline": [[0.3, 3.85], [0.55, 0.55], [6.65, 0.3], [6.13, 4.6], [3.623, 4.75], [3.6, 3.7]]}
+  ],
+  "stairs": [
+    {"id": "steps", "label": "12 steps", "label_at": [5.0, 2.7], "roof": "new", "wall": "yard_east", "at": [6.2, 1.42], "toward": 1, "width": 0.8, "risers": 12, "tread": 0.25}
+  ],
+  "roofs": {"rooms": [
+    {"id": "old", "label": "Old room", "outline": [[0.4, 8.0], [0.3, 3.85], [3.6, 3.7], [3.7, 8.2]]},
+    {"id": "new", "label": "New room", "outline": [[3.694, 7.95], [3.623, 4.75], [6.13, 4.6], [6.0, 7.8]]}
+  ]},
+  "marks": [
+    {"id": "mat_1", "label": "mats", "label_at": [1.35, 5.4], "shape": "rect", "wall": "o_west", "at": [0.9, 5.3], "size": [1.8, 0.65], "gap": 0.08, "turn": -2, "h": 0.05, "color": "mat"},
+    {"id": "mat_2", "shape": "rect", "at": [1.8, 5.25], "size": [0.65, 1.75], "rot": 5, "h": 0.05, "color": "mat"},
+    {"id": "joint_south", "shape": "poly", "points": [[3.865, 4.49], [3.955, 4.49], [3.965, 4.98], [3.875, 4.98]], "h": 2.42, "color": "repair"},
+    {"id": "joint_north", "shape": "poly", "points": [[3.935, 7.69], [4.025, 7.69], [4.035, 8.18], [3.945, 8.18]], "h": 2.42, "color": "repair"},
+    {"id": "joint_label", "label": "joint", "label_at": [4.35, 4.15], "shape": "none"},
+    {"id": "tabun", "label": "oven", "label_at": [1.15, 1.75], "shape": "circle", "at": [1.15, 1.15], "r": 0.36, "h": 0.5, "color": "fire", "block": true},
+    {"id": "mill", "shape": "circle", "at": [4.35, 0.95], "r": 0.22, "h": 0.22, "color": "stone", "block": true},
+    {"id": "water_jar", "shape": "circle", "at": [3.0, 3.22], "r": 0.18, "h": 0.6, "color": "water", "block": true}
+  ],
+  "checks": {
+    "from": [2.9, 0.45],
+    "to": {"old room door": [1.6, 3.79], "new room door": [4.5, 4.7], "middle of the old room": [2.4, 6.6], "middle of the new room": [4.9, 6.1], "roof steps": [6.0, 0.95]}
+  }
+}

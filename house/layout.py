@@ -106,13 +106,17 @@ def _merge(base, over):
 
 def load_params(root, preset=DEFAULT_PRESET):
     """params.json holds the shared settings and Peter's layout; any other
-    preset is presets/<name>.json laid over it."""
+    preset is presets/<name>.json laid over it. A preset with a "base" is laid
+    over presets/shared/<base>.json first."""
     with open(os.path.join(root, "params.json"), encoding="utf-8") as f:
         params = json.load(f)
     if preset == DEFAULT_PRESET:
         return params
     with open(os.path.join(root, "presets", f"{preset}.json"), encoding="utf-8") as f:
         over = json.load(f)
+    if "base" in over:              # settings shared by several houses
+        with open(os.path.join(root, "presets", "shared", f"{over['base']}.json"), encoding="utf-8") as f:
+            over = _merge(json.load(f), over)
     missing = [k for k in HOUSE_KEYS if k not in over] + \
         ([] if "rooms" in over.get("roofs", {}) else ["roofs.rooms"])
     if missing:
@@ -224,7 +228,7 @@ def attach(params, walls):
     side their point is on, at the wall's own angle. "gap" is the space left
     to the face and "turn" an extra turn in degrees."""
     by_id = {w.id: w for w in walls}
-    for it in [*params.get("marks", []), *params["stairs"]]:
+    for it in [*params.get("marks", []), *params["stairs"], *params.get("ladders", [])]:
         if "wall" not in it:
             continue
         w = by_id[it["wall"]]
@@ -238,6 +242,9 @@ def attach(params, walls):
             k = it["toward"]
             it["foot"], it["out"] = [c[0] + n[0] * off, c[1] + n[1] * off], list(n)
             it["dir"] = [w.u[0] * k, w.u[1] * k]
+        elif "lean" in it:              # a ladder: its foot stands "lean" away from the wall
+            it["top"], it["out"] = [c[0] + n[0] * off, c[1] + n[1] * off], list(n)
+            it["foot"] = [it["top"][0] + n[0] * it["lean"], it["top"][1] + n[1] * it["lean"]]
         else:
             off += it["size"][1] / 2
             it["at"] = [c[0] + n[0] * off, c[1] + n[1] * off]

@@ -1,0 +1,23 @@
+{
+  "_comment": "Shared settings of the ordinary village houses. A preset uses this file with \"base\": \"village_base\" and then only states what makes it different. Not a house by itself, so it is not a choice for --preset. Metres; every house's own frame starts at the south-west corner of its plot (0, 0), with x to the east and y to the north.",
+  "preset": {"max_stage": 1, "origin": [0.0, 0.0], "neighbour_lanes": []},
+  "joints": "mitred",
+  "walls_default": {"thickness": 0.5, "room_height": 2.4, "court_height": 2.1},
+  "doors": {"width": 0.85, "height": 1.8},
+  "windows": {"width": 0.3, "height": 0.4, "sill": 1.7},
+  "_stairs_comment": "roofs.heights puts the roof's top at 2.88 m, so 12 steps rise 24 cm each. A flight that meets the room head-on needs no landing; one that runs along the wall ends in a deeper top step to turn on.",
+  "ladders": [],
+  "lanes": [],
+  "ground": {"x": [-4.0, 12.0], "y": [-4.0, 13.0]},
+  "mark_colors": {
+    "earth": [0.8, 0.68, 0.5], "fire": [0.88, 0.55, 0.35], "mat": [0.86, 0.8, 0.5], "clay": [0.78, 0.5, 0.36],
+    "wood": [0.45, 0.31, 0.2], "reed": [0.76, 0.68, 0.42], "stone": [0.45, 0.45, 0.48], "water": [0.5, 0.7, 0.85],
+    "straw": [0.88, 0.8, 0.5], "repair": [0.86, 0.42, 0.52], "steps": [0.6, 0.58, 0.54], "lane": [0.68, 0.62, 0.52],
+    "neighbour": [0.36, 0.35, 0.34]
+  },
+  "checks": {
+    "grid": 0.04, "min_width": 0.7, "min_crooked_deg": 1.0, "reach": 0.08,
+    "player": {"width": 0.6, "pocket_max": 0.05},
+    "roof_reach": 0.12, "roof_joined": 0.7
+  }
+}
