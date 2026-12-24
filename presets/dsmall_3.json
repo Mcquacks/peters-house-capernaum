@@ -13,6 +13,7 @@
     {"id": "yard_west", "group": "yard_walls", "kind": "court", "a": [3.05, 8.2], "b": [3.24, 6.746], "thickness": 0.45}
   ],
   "stone_walls": {
+    "quoins": {"_comment": "Whatever came to hand: thick and thin stones by turns.", "height": [0.13, 0.43], "long": [0.42, 0.62], "knock": [0.04, 0.42], "round": 6.0, "turn_deg": 5.0, "gap": [0.006, 0.022]},
     "_comment": "Big rough field stones, laid quickly with little mud; one jamb of the street door built up again.",
     "stone_length": [0.2, 0.68],
     "course_height": [0.2, 0.44],
@@ -21,7 +22,7 @@
     "joint_gap": [0.008, 0.022],
     "skip_chance": 0.2,
     "bulge": [0.0, 0.07],
-    "colors": {"mud": [0.25, 0.2, 0.15], "basalt_variation": 0.6},
+    "colors": {"mud": [0.215, 0.172, 0.129], "basalt_variation": 0.6},
     "waver": {"top": 0.07},
     "styles": {"yard_walls": {"waver": {"top": 0.16}, "skip_chance": 0.3, "height_shrink": [0.0, 0.22]}},
     "bulge_out": {"wall": "yard_east", "at": [4.4, 1.0], "reach": [1.4, 1.0], "depth": -0.11, "fullness": 1.5, "low_poly_step": 0.25},
@@ -36,7 +37,7 @@
       "width": 0.95,
       "fit": {"closure": "plank", "hinge": "hi", "open_deg": 0, "own_object": true, "threshold": 0.045}
     },
-    {"id": "door_room", "wall": "r_east", "kind": "door", "at": [3.16, 2.3], "fit": {"closure": "mat"}},
+    {"id": "door_room", "wall": "r_east", "kind": "door", "at": [3.16, 2.3], "fit": {"closure": "curtain", "color": 1, "drawn": 0.35}},
     {"id": "win_street", "wall": "r_south", "kind": "window", "at": [1.6, 0.45]},
     {"id": "win_yard", "wall": "r_east", "kind": "window", "at": [3.26, 5.7], "late": true}
   ],
@@ -61,7 +62,7 @@
     }
   ],
   "roofs": {
-    "colors": {"mud": [0.344, 0.275, 0.199], "parapet": [0.31, 0.249, 0.181]},
+    "colors": {"mud": [0.296, 0.237, 0.171], "parapet": [0.267, 0.214, 0.156]},
     "parapet_height": 0.52,
     "roller": null,
     "remud": {
@@ -100,7 +101,7 @@
       "label": "oven",
       "label_at": [5.45, 3.05],
       "shape": "circle",
-      "at": [5.4, 3.5],
+      "at": [5.36, 3.55],
       "r": 0.36,
       "h": 0.5,
       "color": "fire",
@@ -128,7 +129,7 @@
       "fires": [
         {
           "id": "hearth",
-          "at": [2.63, 1.42],
+          "at": [2.57, 1.44],
           "r": 0.2,
           "rooms": ["main"],
           "below": 2.1,
@@ -175,7 +176,7 @@
       "rails": [[0.42, 0.38, 0.034], [0.82, 0.86, 0.036]],
       "past": 0.14,
       "deep": 0.03,
-      "color": [0.3, 0.23, 0.16],
+      "color": [0.19, 0.13, 0.08],
       "cord": 0.0045,
       "cord_color": [0.45, 0.36, 0.22]
     },
@@ -271,7 +272,7 @@
       }
     ],
     "items": [
-      {"id": "hearth", "model": "hearth", "room": "main", "at": [2.63, 1.42], "turn": 20, "on_floor": true, "jitter": 0},
+      {"id": "hearth", "model": "hearth", "room": "main", "at": [2.57, 1.44], "turn": 20, "on_floor": true, "jitter": 0},
       {"id": "pot_on_hearth", "model": "cooking_pot", "room": "main", "at": [0, 0], "turn": 25, "over": "hearth"},
       {"id": "casserole", "model": "casserole", "room": "main", "at": [2.72, 3.75], "wall": "r_east", "turn": 20, "on_floor": true},
       {"id": "ladle", "model": "ladle", "room": "main", "at": [0, 0], "turn": -75, "over": "casserole", "tip": -32},
@@ -314,7 +315,7 @@
         "room": "main",
         "at": [0, 0],
         "rack": "cover_street",
-        "d": 0.13,
+        "d": 0.15,
         "above": 0.04,
         "jitter": 0,
         "carries": true
@@ -335,14 +336,15 @@
       {"id": "bucket", "model": "bucket", "room": "yard", "at": [3.72, 1.64], "wall": "r_east", "turn": 90},
       {"id": "water_cup", "model": "cup_b", "room": "yard", "at": [3.98, 1.35]},
       {"id": "sitting_stone", "model": "sitting_stone", "room": "yard", "at": [5.6, 1.65], "wall": "yard_east", "turn": 4},
-      {"id": "rubbing_stone", "model": "rubbing_stone", "room": "yard", "at": [3.72, 5.6], "turn": 88}
+      {"id": "rubbing_stone", "model": "rubbing_stone", "room": "yard", "at": [3.78, 5.6], "turn": 88}
     ]
   },
   "materials": {
     "recipes": {
-      "mud_joint": {"base": {"scale": 3.0, "colors": [[0.21, 0.168, 0.126], [0.325, 0.26, 0.195]]}},
-      "mud_roof": {"base": {"scale": 3.0, "colors": [[0.234, 0.187, 0.135], [0.351, 0.281, 0.203]]}},
-      "wood_grey": {"base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.096, 0.082, 0.067], [0.18, 0.161, 0.136]]}}
+      "mud_joint": {"base": {"scale": 3.0, "colors": [[0.181, 0.144, 0.108], [0.28, 0.224, 0.168]]}},
+      "mud_roof": {"base": {"scale": 3.0, "colors": [[0.201, 0.161, 0.116], [0.302, 0.242, 0.175]]}},
+      "wood_grey": {"base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.081, 0.058, 0.039], [0.151, 0.114, 0.079]]}, "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.7, "color": [0.138, 0.104, 0.071]}]},
+      "timber_grey": {"base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.07, 0.049, 0.03], [0.145, 0.106, 0.069]]}, "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.65, "color": [0.106, 0.084, 0.062]}]}
     }
   }
 }

@@ -31,8 +31,9 @@
     {"id": "yard_east", "group": "yard_walls", "kind": "court", "a": [6.65, 0.3], "b": [6.07, 4.604], "thickness": 0.45}
   ],
   "stone_walls": {
+    "quoins": {"_comment": "Squarer blocks, picked out and knocked into shape.", "height": [0.21, 0.33], "knock": [0.0, 0.15], "round": 9.0, "bumps": 10, "turn_deg": 1.5, "gap": [0.003, 0.01]},
     "_comment": "The old room in dark, worn stone; the new room and its fresher mud in longer, better sorted stones, laid against it with a straight joint. The top of the street wall was laid again with larger, newer stones.",
-    "colors": {"mud": [0.27, 0.225, 0.17]},
+    "colors": {"mud": [0.238, 0.18, 0.119]},
     "styles": {
       "new_room": {
         "stone_length": [0.2, 0.6],
@@ -57,7 +58,7 @@
       "width": 0.95,
       "fit": {"closure": "plank", "hinge": "hi", "open_deg": 0, "own_object": true, "threshold": 0.045}
     },
-    {"id": "door_old", "wall": "o_south", "kind": "door", "at": [1.6, 3.79], "fit": {"closure": "mat"}},
+    {"id": "door_old", "wall": "o_south", "kind": "door", "at": [1.6, 3.79], "fit": {"closure": "mat", "rolled": 0.62}},
     {"id": "door_new", "wall": "n_south", "kind": "door", "at": [4.5, 4.7], "width": 0.8, "fit": {"closure": "curtain"}},
     {"id": "win_old", "wall": "o_west", "kind": "window", "at": [0.36, 6.4]},
     {"id": "win_new", "wall": "n_east", "kind": "window", "at": [6.06, 6.3]}
@@ -91,7 +92,7 @@
     }
   ],
   "roofs": {
-    "colors": {"mud": [0.38, 0.298, 0.199], "parapet": [0.342, 0.27, 0.18]},
+    "colors": {"mud": [0.334, 0.238, 0.139], "parapet": [0.301, 0.216, 0.126]},
     "roller": null,
     "remud": {
       "patches": [
@@ -179,7 +180,7 @@
   "fittings": {
     "wood_color": [0.33, 0.25, 0.165],
     "plank_door": {"plank_width": [0.2, 0.3], "variation": 0.12},
-    "mat": {"color": [0.4, 0.33, 0.21]},
+    "mat": {"color": [0.47, 0.42, 0.23], "wear": {"dirt": 0.25, "ragged": 0.02, "fringe": 24}},
     "curtain": {"colors": [[0.5, 0.42, 0.3], [0.4, 0.3, 0.2], [0.5, 0.42, 0.3]], "dirt": 0.5}
   },
   "hollows": {
@@ -277,7 +278,7 @@
         "deep": 0.1,
         "out": 0.21,
         "rise": 12,
-        "search": 0.12,
+        "search": 0.24,
         "hang": 0.62
       },
       {
@@ -286,13 +287,13 @@
         "wall": "n_east",
         "at": [5.7, 6.3],
         "along": [-0.33, 0.33],
-        "z": 2.2,
+        "z": 2.12,
         "radius": 0.011,
         "deep": 0.09,
         "out": 0.18,
         "rise": 6,
         "search": 0.2,
-        "search_z": 0.2,
+        "search_z": 0.1,
         "hang": 0.84
       }
     ],
@@ -355,9 +356,11 @@
   },
   "materials": {
     "recipes": {
-      "mud_joint": {"base": {"scale": 3.0, "colors": [[0.227, 0.189, 0.143], [0.351, 0.293, 0.221]]}},
-      "mud_roof": {"base": {"scale": 3.0, "colors": [[0.258, 0.203, 0.135], [0.388, 0.304, 0.203]]}},
-      "wood_grey": {"base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.158, 0.132, 0.096], [0.297, 0.26, 0.195]]}}
+      "mud_joint": {"base": {"scale": 3.0, "colors": [[0.2, 0.151, 0.1], [0.309, 0.234, 0.155]]}},
+      "mud_roof": {"base": {"scale": 3.0, "colors": [[0.227, 0.162, 0.095], [0.341, 0.243, 0.142]]}},
+      "wood_grey": {"base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.104, 0.073, 0.042], [0.196, 0.143, 0.086]]}, "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.7, "color": [0.135, 0.101, 0.067]}]},
+      "timber_grey": {"base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.058, 0.038, 0.023], [0.12, 0.082, 0.052]]}, "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.65, "color": [0.083, 0.065, 0.047]}]},
+      "rush_mat": {"base": {"scale": 5.0, "colors": [[0.35, 0.29, 0.125], [0.49, 0.415, 0.2]], "height": 0.05}}
     }
   }
 }

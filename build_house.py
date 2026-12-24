@@ -191,7 +191,7 @@ def build_preset_stage2(params, scene, segs, rng, seed, splay=False, hollow=Fals
     groups, count = walls.build_stone_walls(segs, params, col, rng, splay=splay, plan=plan)
     if "seat_loose" in sw:
         print(f"[stage2] {stone_checks.seat_loose(col, **sw['seat_loose'])} loose stones made to fit; "
-              f"{stone_checks.clear_beams(col, sw['lintel']['clear_gap'])} points dressed off door beams")
+              f"{stone_checks.clear_beams(col, sw['lintel']['clear_gap'], sw['lintel'].get('dress_reach'))} points dressed off door beams")
     if "smear" in sw:
         village.build_smear(sw["smear"], segs, col, seed)
     cuts = hollows.cut(params, plan, col, seed) if hollow and "hollows" in params else {}

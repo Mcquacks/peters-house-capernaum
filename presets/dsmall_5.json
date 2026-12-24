@@ -16,6 +16,7 @@
     {"id": "p_north", "group": "outhouse", "kind": "court", "a": [4.739, 7.6], "b": [7.05, 7.6], "thickness": 0.45, "height": 1.5}
   ],
   "stone_walls": {
+    "quoins": {"_comment": "Old, rounded corners, stones shifted and mud washed out.", "height": [0.16, 0.38], "knock": [0.12, 0.48], "round": 4.0, "bumps": 5, "turn_deg": 6.0, "gap": [0.01, 0.032]},
     "_comment": "Mixed old stones, courses that have sunk and wandered, wall tops worn down; mud smeared by hand over a weathered stretch beside the door; the outhouse is half ruined.",
     "stone_length": [0.12, 0.55],
     "height_shrink": [0.0, 0.24],
@@ -24,7 +25,7 @@
     "tilt_deg": 4.0,
     "joint_gap": [0.012, 0.032],
     "skip_chance": 0.32,
-    "colors": {"mud": [0.29, 0.25, 0.2], "basalt_variation": 0.65},
+    "colors": {"mud": [0.247, 0.214, 0.176], "basalt_variation": 0.65},
     "waver": {"course": 0.07, "top": 0.07},
     "styles": {
       "yard_walls": {"waver": {"top": 0.2}},
@@ -58,7 +59,7 @@
       "thick": 0.024,
       "ragged": 0.05,
       "feather": 0.09,
-      "color": [0.36, 0.31, 0.24]
+      "color": [0.31, 0.26, 0.192]
     }
   },
   "openings": [
@@ -70,7 +71,7 @@
       "width": 0.95,
       "fit": {"closure": "plank", "hinge": "lo", "open_deg": 0, "own_object": true, "threshold": 0.045}
     },
-    {"id": "door_room", "wall": "r_east", "kind": "door", "at": [4.63, 4.15], "fit": {"closure": "mat", "rolled": 0.4}},
+    {"id": "door_room", "wall": "r_east", "kind": "door", "at": [4.63, 4.15], "fit": {"closure": "mat", "rolled": 0.48}},
     {
       "id": "door_pen",
       "wall": "p_south",
@@ -110,7 +111,7 @@
     }
   ],
   "roofs": {
-    "colors": {"mud": [0.357, 0.294, 0.219], "parapet": [0.321, 0.267, 0.199]},
+    "colors": {"mud": [0.304, 0.252, 0.193], "parapet": [0.273, 0.228, 0.175]},
     "parapet_height": 0.42,
     "parapet_limits": [0.26, 0.52],
     "beam_sag": 0.06,
@@ -186,7 +187,7 @@
       "label": "oven",
       "label_at": [2.0, 1.05],
       "shape": "circle",
-      "at": [1.15, 1.08],
+      "at": [1.21, 1.14],
       "r": 0.34,
       "h": 0.5,
       "color": "fire",
@@ -252,7 +253,7 @@
       "plank_jitter": 0.034,
       "replaced_plank": {"plank": 0, "color": [0.42, 0.33, 0.22]}
     },
-    "mat": {"color": [0.35, 0.285, 0.18]}
+    "mat": {"color": [0.28, 0.24, 0.17], "wear": {"dirt": 0.8, "ragged": 0.09, "side": 0.02, "fringe": 90, "askew": 0.06}}
   },
   "hollows": {
     "items": [
@@ -436,9 +437,11 @@
   },
   "materials": {
     "recipes": {
-      "mud_joint": {"base": {"scale": 3.0, "colors": [[0.244, 0.21, 0.168], [0.377, 0.325, 0.26]]}},
-      "mud_roof": {"base": {"scale": 3.0, "colors": [[0.243, 0.2, 0.149], [0.364, 0.3, 0.223]]}},
-      "wood_grey": {"base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.086, 0.079, 0.07], [0.162, 0.156, 0.142]]}}
+      "mud_joint": {"base": {"scale": 3.0, "colors": [[0.208, 0.18, 0.148], [0.321, 0.279, 0.229]]}},
+      "mud_roof": {"base": {"scale": 3.0, "colors": [[0.207, 0.171, 0.131], [0.31, 0.257, 0.196]]}},
+      "wood_grey": {"base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.071, 0.057, 0.043], [0.133, 0.112, 0.088]]}, "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.7, "color": [0.134, 0.105, 0.075]}]},
+      "timber_grey": {"base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.07, 0.049, 0.033], [0.145, 0.108, 0.074]]}, "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.65, "color": [0.103, 0.086, 0.066]}]},
+      "rush_mat": {"base": {"scale": 5.0, "colors": [[0.215, 0.17, 0.11], [0.32, 0.26, 0.175]], "height": 0.05}}
     },
     "grime": {
       "marks": [

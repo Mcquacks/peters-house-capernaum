@@ -176,9 +176,11 @@ def seat_loose(collection, step, most):
     return len(loose)
 
 
-def clear_beams(collection, margin):
+def clear_beams(collection, margin, reach=None):
     """The last hair of a stone that still pokes into a door beam is dressed
-    off: its points move out to the beam's nearest side."""
+    off: its points move out to the beam's nearest side. reach: no point moves
+    farther than this; one off a beam's corner can look as if it were inside,
+    and would draw its stone out into a needle."""
     n = 0
     beams = []
     for o in collection.objects:
@@ -191,7 +193,7 @@ def clear_beams(collection, margin):
             for t, lo, hi in beams:
                 for i in np.where(((V > lo) & (V < hi)).all(1))[0]:
                     q, nrm, _, d = t.find_nearest(Vector(V[i]))
-                    if (Vector(V[i]) - q).dot(nrm) < 0:
+                    if (Vector(V[i]) - q).dot(nrm) < 0 and (reach is None or d < reach):
                         o.data.vertices[int(i)].co = q + nrm * margin
                         n += 1
     return n

@@ -991,3 +991,11 @@ The families, the amounts and every position are guesses. Fourteen small models 
 - Laborer's house: bare mud under the late yard window; it is now filled with small stones like the other late openings.
 - Corner house: the cord of the loom weights ended in the air between the holes; it now runs through all of them.
 - Nothing was found wrong with walls, corners, roofs, beams, steps or repairs. Places where the camera would have stood inside a wall or a thing are skipped and named in the log.
+- Old house (found later, on a second look at the pictures): one point of a corner stone was drawn out 42 cm into a needle beside the room door's beam. The step that dresses stones off door beams took a point diagonally off the beam's corner for one inside it. In the village houses no point is moved farther than 6 cm now (`stone_walls.lintel.dress_reach`).
+
+**D196. More difference between the five small houses.** All guesses of taste within what the evidence allows, set per house.
+- Corner stones (`stone_walls.quoins`): widow, small stones with much mud; new couple, squarer picked blocks; laborer, thick and thin by turns; corner house, low flat slabs; old house, rounded and shifted with the mud washed out.
+- Mud: pale straw, brown, grey-brown, reddish, pale grey. Kept close together: all are earths of one village.
+- Wood: weathered wood was almost the color of the ground. It is now darker and browner, a little different in every house. No material of the houses is see-through.
+- Door mats: each its own tone, wear and rolled height. The laborer's room door has an old wool cloth instead of a mat.
+- Changing the corner stones lays the walls again, so a hearth, two ovens, a blanket, a rubbing stone, a curtain rod and some pegs were moved by up to 12 cm. No wall moved.

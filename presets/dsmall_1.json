@@ -13,6 +13,7 @@
     {"id": "yard_north", "group": "yard_walls", "kind": "court", "a": [7.0, 5.95], "b": [4.573, 6.0], "thickness": 0.45}
   ],
   "stone_walls": {
+    "quoins": {"_comment": "Small stones and more mud: nobody had big blocks to spare.", "height": [0.12, 0.25], "long": [0.36, 0.48], "short": [0.26, 0.33], "gap": [0.01, 0.03], "knock": [0.04, 0.4], "turn_deg": 4.5},
     "_comment": "Small round stones and much mud, washed out in places; the foot of the street wall patched low and wide, a yard wall that leans out.",
     "stone_length": [0.1, 0.38],
     "course_height": [0.13, 0.28],
@@ -22,7 +23,7 @@
     "roll_deg": 11.0,
     "cut_shape": {"kinds": {"rect": 1, "trapezoid": 2, "polygon": 6}},
     "fill": {"small_chance": 0.3},
-    "colors": {"mud": [0.33, 0.265, 0.19]},
+    "colors": {"mud": [0.347, 0.27, 0.179]},
     "waver": {"top": 0.1, "course": 0.045},
     "bulge_out": {"wall": "yard_east", "at": [3.6, 1.0], "reach": [1.3, 1.0], "depth": -0.1, "fullness": 1.5, "low_poly_step": 0.25},
     "patch": {
@@ -83,7 +84,7 @@
     }
   ],
   "roofs": {
-    "colors": {"mud": [0.42, 0.336, 0.24], "parapet": [0.378, 0.304, 0.218]},
+    "colors": {"mud": [0.441, 0.343, 0.226], "parapet": [0.397, 0.31, 0.205]},
     "mud_sag": 0.03,
     "beam_sag": 0.045,
     "roller": null,
@@ -200,7 +201,7 @@
   "fittings": {
     "wood_color": [0.23, 0.17, 0.12],
     "plank_door": {"plank_width": [0.13, 0.2], "variation": 0.3, "replaced_plank": {"plank": 4, "color": [0.44, 0.34, 0.22]}},
-    "mat": {"color": [0.42, 0.34, 0.2]}
+    "mat": {"color": [0.36, 0.29, 0.18], "wear": {"dirt": 0.65, "ragged": 0.08, "fringe": 80}}
   },
   "hollows": {
     "items": [
@@ -249,7 +250,7 @@
       {"id": "firewood", "model": "firewood", "room": "main", "at": [4.15, 6.45], "wall": "r_east", "turn": 3, "on_floor": true},
       {"id": "bed_mat", "model": "bed_mat", "room": "main", "at": [1.05, 5.62], "turn": 91, "on_floor": true},
       {"id": "blanket_1", "model": "blanket_a", "room": "main", "at": [1.02, 5.0], "turn": 8, "from": 0.4},
-      {"id": "blanket_2", "model": "blanket_b", "room": "main", "at": [1.0, 6.72], "turn": -5, "on_floor": true, "from": 0.4},
+      {"id": "blanket_2", "model": "blanket_b", "room": "main", "at": [1.01, 6.65], "turn": -5, "on_floor": true, "from": 0.4},
       {"id": "jar_1", "model": "jar_a", "room": "main", "at": [1.62, 4.5], "wall": "r_south", "turn": 12, "on_floor": true, "sink": 0.035},
       {"id": "jar_lid", "model": "jar_lid", "room": "main", "at": [0, 0], "turn": 10, "over": "jar_1"},
       {"id": "basket_lentils", "model": "basket_lentils", "room": "main", "at": [2.05, 4.5], "wall": "r_south", "turn": 20, "on_floor": true},
@@ -275,9 +276,11 @@
   },
   "materials": {
     "recipes": {
-      "mud_joint": {"base": {"scale": 3.0, "colors": [[0.277, 0.223, 0.16], [0.429, 0.345, 0.247]]}},
-      "mud_roof": {"base": {"scale": 3.0, "colors": [[0.286, 0.228, 0.163], [0.428, 0.343, 0.245]]}},
-      "wood_grey": {"base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.11, 0.09, 0.07], [0.207, 0.177, 0.142]]}}
+      "mud_joint": {"base": {"scale": 3.0, "colors": [[0.291, 0.227, 0.15], [0.45, 0.352, 0.232]]}},
+      "mud_roof": {"base": {"scale": 3.0, "colors": [[0.3, 0.233, 0.153], [0.449, 0.35, 0.23]]}},
+      "wood_grey": {"base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.088, 0.063, 0.042], [0.166, 0.124, 0.085]]}, "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.7, "color": [0.131, 0.102, 0.073]}]},
+      "timber_grey": {"base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.07, 0.048, 0.032], [0.145, 0.105, 0.071]]}, "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.65, "color": [0.101, 0.083, 0.064]}]},
+      "rush_mat": {"base": {"scale": 5.0, "colors": [[0.29, 0.215, 0.115], [0.42, 0.32, 0.185]], "height": 0.05}}
     }
   }
 }
