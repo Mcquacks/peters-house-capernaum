@@ -114,6 +114,17 @@ def openings(walls, SV):
     return out
 
 
+def _in_solid(tree, p):
+    """Truly inside a closed shape: looking out in any direction, the first
+    face met is seen from behind. (The nearest face alone can mislead beside
+    an edge or a corner.)"""
+    for d in (Vector((0, 0, 1)), Vector((1, 0, 0)), Vector((0, -1, 0))):
+        nrm = tree.ray_cast(p, d)[1]
+        if nrm is None or nrm.dot(d) <= 0:
+            return False
+    return True
+
+
 def in_beams(collection, SV, margin=0.004):
     """Stone vertices inside a door beam (by closest face and its normal)."""
     n = 0
@@ -124,7 +135,7 @@ def in_beams(collection, SV, margin=0.004):
             lo, hi = V.min(0), V.max(0)
             for p in SV[((SV > lo) & (SV < hi)).all(1)]:
                 q, nrm, _, d = t.find_nearest(Vector(p))
-                n += (Vector(p) - q).dot(nrm) < -margin
+                n += (Vector(p) - q).dot(nrm) < -margin and _in_solid(t, Vector(p))
     return n
 
 
@@ -178,8 +189,8 @@ def seat_loose(collection, step, most):
 
 def clear_beams(collection, margin, reach=None):
     """The last hair of a stone that still pokes into a door beam is dressed
-    off: its points move out to the beam's nearest side. reach: no point moves
-    farther than this; one off a beam's corner can look as if it were inside,
+    off: its points move out to the beam's nearest side. reach: only points
+    truly inside move, and none farther than this; one off a beam's corner can look as if it were inside,
     and would draw its stone out into a needle."""
     n = 0
     beams = []
@@ -193,7 +204,7 @@ def clear_beams(collection, margin, reach=None):
             for t, lo, hi in beams:
                 for i in np.where(((V > lo) & (V < hi)).all(1))[0]:
                     q, nrm, _, d = t.find_nearest(Vector(V[i]))
-                    if (Vector(V[i]) - q).dot(nrm) < 0 and (reach is None or d < reach):
+                    if (Vector(V[i]) - q).dot(nrm) < 0 and (reach is None or (d < reach and _in_solid(t, Vector(V[i])))):
                         o.data.vertices[int(i)].co = q + nrm * margin
                         n += 1
     return n

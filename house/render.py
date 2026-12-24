@@ -387,7 +387,7 @@ def swatch_sheet(scene, cfg, entries, path):
     tilt = math.radians(cfg["camera_tilt_deg"])
     cam.rotation_euler = (tilt, 0, 0)
     cy = -H / 2 - 0.15
-    cam.location = (W / 2, cy - 30 * math.sin(tilt), z + 30 * math.cos(tilt))
+    cam.location = (W / 2, cy - 30 * math.sin(tilt), 30 * math.cos(tilt))
     rx, ry = cfg["resolution"]
     cam.data.ortho_scale = max(W + 0.3, (H * math.cos(tilt) + 0.6) * rx / ry)
     cam.data.clip_end = 100
@@ -408,7 +408,7 @@ def ortho_view(scene, name, centre, size, tilt_deg, resolution, path, z=0.0):
     tilt = math.radians(tilt_deg)
     cam.rotation_euler = (tilt, 0, 0)
     W, H = size
-    cam.location = (centre[0], centre[1] - 30 * math.sin(tilt), 30 * math.cos(tilt))
+    cam.location = (centre[0], centre[1] - 30 * math.sin(tilt), z + 30 * math.cos(tilt))
     rx, ry = resolution
     cam.data.ortho_scale = max(W + 0.3, (H * math.cos(tilt) + 0.6) * rx / ry)
     cam.data.clip_end = 100
