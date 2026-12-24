@@ -1273,7 +1273,7 @@ def _roller(m, cfg, top_at, rng):
     # Lay it on its side along ax.
     rot = np.array([[ax[0], -ax[1], 0], [ax[1], ax[0], 0], [0, 0, 1]]) @ \
         np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]])
-    rgb = _shade(cfg["colors"]["basalt"], 0.15, rng)
+    rgb = _shade([q * rc.get("tone", 1.0) for q in cfg["colors"]["basalt"]], 0.15, rng)
     idx = {}
     for v in bm.verts:
         idx[v.index] = m.vert(rot @ np.array(v.co) + c, rgb)
@@ -1472,7 +1472,7 @@ def build_roofs(params, collection, seed, access):
     out = {}
     for spec in cfg["rooms"]:
         R = roofs[spec["id"]]
-        m = build_roof(R, cfg, z, seed, spec, roller=cfg["roller"]["roof"] == spec["id"])
+        m = build_roof(R, cfg, z, seed, spec, roller=bool(cfg["roller"]) and cfg["roller"]["roof"] == spec["id"])
         out[f"roof_{R.id}"] = m.to_object(f"roof_{R.id}", collection)
         if R.hatch:
             hatch.build(R.hatch, cfg, access, seed)

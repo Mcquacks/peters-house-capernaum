@@ -950,3 +950,44 @@ Pictures from the last round are in `renders/hanan/inspect_*.png`. The same outs
 - *Widow's lean-to:* reeds on light poles over the oven corner, as in the approved plan. Reeds over an oven are a fire risk, so this is a guess that can be argued with. The oven is small, stands in the open side and the reeds are more than 2 m up.
 
 **D187. Checks.** As for Hanan's: no view through a wall, planned size of every door and window, no stone in a beam, nothing loose, beams bearing on both walls, steps of at most 27 cm, a way onto each roof at least 70 cm wide, ladders touching ground and roof. Peter's and Hanan's houses were built again before and after: every object is the same, point for point. Only the threshold slabs' points come out numbered in another order from one build to the next, as they always have (Blender's bevel does that); their shape is identical.
+
+### Type D-small: yards, colors and homes (stages 4 to 7)
+
+**D188. Repairs differ from house to house** (replaces the one round pale patch that D182 gave all five):
+
+| House | Repair |
+|---|---|
+| 1, widow | a low, wide patch at the foot of the street wall |
+| 2, new couple | larger, newer stones along the top of the street wall |
+| 3, laborer | one rebuilt side of the street door |
+| 4, corner house | a patch high up near the west corner |
+| 5, old house | mud smeared over the joints of the east wall |
+
+Settings: `stone_walls.relaid` and `stone_walls.smear`. All of this is our own design.
+
+**D189. Doors, mats and cloths.** One plank door on the street, with its own width of boards, wood color and battens in each house; the widow's has one newer board. Reed mats hang in the inner doorways, a cloth in the couple's new room. Four houses have one window cloth, the widow has none. The laborer's yard window was let into the wall later, like two of Hanan's (D166).
+
+**D190. An oven in every yard, a mill in three.** Poor homes often shared a neighbour's oven, so five ovens for five houses may be more than there were. They are kept because the approved plans show them. Houses 3 and 5 have no mill and use only the old rubbing stone. The goat pen has rails, bedding, a trough and a tether but no animal, because nothing alive is modelled.
+
+**D191. Poor homes.** Each home has the poor set of the project's list (one mat and blanket for each adult, one pot, one casserole, a bowl each, a cup for two people, one lamp) plus what tells its story:
+- *Widow:* one mat, one bowl, one cup, staff, stool, spindle, wool basket. The other side of the room is bare.
+- *New couple:* an old mat and a new one, one dyed cloth, a cradle in a nearly empty new room.
+- *Laborer, wife and two children:* mattock, carrying basket, gleaned barley (Leviticus 19:9-10; Ruth 2), three toys, goat pen.
+- *Corner house, spinners:* spindles, hanks of yarn, wool, clay loom weights, two jars in the store.
+- *Old couple in hard times:* two jars standing open and empty, half the food, a patched mat, a pale patch on the floor where something was sold.
+
+The families, the amounts and every position are guesses. Fourteen small models are new, with their sizes in [new_props.png](renders/dsmall/new_props.png); their shapes follow common ancient types, not one particular find. The cradle and the buzzing disc are the least certain. Kitchens, pegs, jars and beds stand in different places in each house.
+
+**D192. Roof rollers: about one house in three** (Matt's choice). Only the corner house and the old house have one, each with its own size, stone and resting place. Neighbours would share. Peter's and Hanan's keep theirs. The same goes for the types that follow.
+
+**D193. Things are set down on what is really there.** A thing against a wall is moved out until it reaches the floor. The old check missed things caught on a wall stone 36 to 52 cm up; a new one, "on the ground", catches that. A peg looks for a mud joint near its place.
+
+**D194. Every house is looked at from all sides before it counts as finished** (Matt's rule). `--look-round` takes about 200 pictures of any finished house: from eight directions at eye height and from above, along the foot of every wall, in the yard at two heights, in every corner of every room with the roof on, up at the beams, on roof and steps, and close to every joint, opening, repair and thing. Only contact sheets are kept, in `renders/<type>/look_*.jpg`. What it found is listed in D195.
+
+**D195. What the look-round found in the five small houses.** Fixed, then photographed again from the same places.
+- All five: a thin strip of yard earth or floor showed through the middle of the doorsteps (clearest in the new couple's house and the corner house). The ground is now pressed down 3 cm under each slab (`yard.steps`).
+- All five: the doorstep edge ended in a sharp cut step; it is now worn round.
+- All five: the firewood looked like straight pipes; it is now bent, broken branches.
+- Laborer's house: bare mud under the late yard window; it is now filled with small stones like the other late openings.
+- Corner house: the cord of the loom weights ended in the air between the holes; it now runs through all of them.
+- Nothing was found wrong with walls, corners, roofs, beams, steps or repairs. Places where the camera would have stood inside a wall or a thing are skipped and named in the log.

@@ -35,7 +35,7 @@ Stages: 1 plan, 2 stone walls, 3 roofs and steps, 4 doors and windows, 5 yard, 6
 
 ## Village houses
 
-Ordinary houses for the rest of the village, built from the same parts. So far: floor plans, walls and roofs of the five smallest (type D-small), in [renders/dsmall/](renders/dsmall/). Their evidence and guesses are in DECISIONS.md from D177 on.
+Ordinary houses for the rest of the village, built from the same parts. So far: the five smallest (type D-small), built and furnished (stages 1 to 7), in [renders/dsmall/](renders/dsmall/). Their evidence and guesses are in DECISIONS.md from D177 on.
 
 ```
 blender --background --python build_house.py -- --sheet dsmall
@@ -43,5 +43,13 @@ blender --background --python build_house.py -- --preset dsmall_1
 ```
 
 The first line makes the plan pictures of all five together, the second builds one of them (`dsmall_1` to `dsmall_5`). For later stages build each house with `--stage N` first, then `--sheet dsmall --stage N` sets their pictures side by side. What they share is in `presets/shared/village_base.json`.
+
+Before a house counts as finished it is photographed from every side, about 200 places, and the pictures are looked at:
+
+```
+blender --background --python build_house.py -- --preset dsmall_1 --stage 7 --look-round
+```
+
+This works for any preset. `--views out,room` takes only some groups. The contact sheets go to the preset's `renders` folder as `look_*.jpg`, the single pictures to the computer's temporary folder.
 
 Check renders are written to `renders/`. Reference images in `reference/` are copyrighted and are not included in this repository.

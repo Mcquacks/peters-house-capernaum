@@ -82,5 +82,100 @@
       "resolution": [1200, 1040],
       "heading": "Roofs, steps and ladders\nof the five small houses"
     }
+  },
+  "stage7": {
+    "yards": {
+      "kind": "look",
+      "lens": 16,
+      "resolution": [1200, 900],
+      "heading": "Yards of the five small houses",
+      "target": [0, 0, 0],
+      "exposure": 0.5,
+      "each": {
+        "dsmall_1": {"location": [1.15, 3.0, 1.8], "target": [5.0, 1.9, 0.5]},
+        "dsmall_2": {"location": [5.15, 3.7, 1.8], "target": [2.0, 1.3, 0.5]},
+        "dsmall_3": {"location": [4.1, 1.15, 1.8], "target": [5.0, 6.0, 0.5]},
+        "dsmall_4": {"location": [3.75, 2.3, 1.8], "target": [1.0, 1.7, 0.5]},
+        "dsmall_5": {"location": [5.55, 3.6, 1.8], "target": [2.6, 0.7, 0.5]}
+      }
+    },
+    "finished": {
+      "kind": "iso",
+      "tilt_deg": 50.0,
+      "heading_deg": 34.0,
+      "distance": 40.0,
+      "ortho_scale": 12.6,
+      "target": [0.0, 0.0, 1.0],
+      "resolution": [1200, 1040],
+      "heading": "The five small houses, finished",
+      "exposure": 0.2
+    },
+    "rooms": {
+      "kind": "iso",
+      "tilt_deg": 34.0,
+      "heading_deg": 20.0,
+      "distance": 40.0,
+      "ortho_scale": 10.6,
+      "target": [0.0, 0.0, 1.0],
+      "resolution": [1200, 1040],
+      "heading": "Inside the five small houses\n(roofs taken off)",
+      "hide": ["roof", "ladder", "parapet"],
+      "exposure": 0.6
+    },
+    "street": {
+      "kind": "street",
+      "_comment": "at: x, y, turn of each house's plot corner. The lane runs along y < 0.",
+      "at": {"dsmall_2": [0.0, 0.0, 0], "dsmall_3": [8.6, 0.1, 0], "dsmall_1": [16.6, 0.3, 0], "dsmall_4": [25.2, -0.1, 0], "dsmall_5": [33.6, 7.6, -90]},
+      "ground": [-40, -40, 90, 60],
+      "ground_color": [0.5, 0.5, 0.5],
+      "exposure": 0.7,
+      "gap": 12,
+      "rows": [
+        [
+          {
+            "label": "All five from across the lane, at eye height. West to east: new couple, laborer, widow, corner house, old house",
+            "location": [21.0, -22.5, 1.65],
+            "target": [21.0, 0, 1.95],
+            "lens": 19.5,
+            "resolution": [2412, 430],
+            "text": 0.075
+          }
+        ],
+        [
+          {"label": "Along the lane from the west", "location": [-3.5, -2.3, 1.65], "target": [12.0, 1.0, 1.7], "lens": 20, "resolution": [1200, 700]},
+          {"label": "Along the lane from the east", "location": [45.5, -2.3, 1.65], "target": [30.0, 1.0, 1.7], "lens": 20, "resolution": [1200, 700]}
+        ]
+      ],
+      "light": {"world_color": [0.5, 0.6, 0.74]}
+    },
+    "new_props": {
+      "kind": "new_props",
+      "columns": 4,
+      "cell": 1.0,
+      "row": 1.22,
+      "fit": 0.74,
+      "max_scale": 7.0,
+      "yaw_deg": 25.0,
+      "label_size": 0.088,
+      "ground_color": [0.55, 0.53, 0.5],
+      "camera_tilt_deg": 35.0,
+      "resolution": [1700, 1720],
+      "exposure": 0.3,
+      "marks_away": [500, 500, -50],
+      "models": {
+        "dsmall_1": ["staff", "spindle"],
+        "dsmall_4": ["hank_red", "wool_basket", "loom_weights", "sandals", "rubbing_stone"],
+        "dsmall_3": ["mattock", "barley_heap", "rag_ball", "buzz_disc", "tether"],
+        "dsmall_2": ["cradle"],
+        "dsmall_5": ["patched_mat"]
+      },
+      "names": {
+        "hank_red": "hank of dyed yarn",
+        "buzz_disc": "buzzing disc (toy)",
+        "rag_ball": "rag ball (toy)",
+        "barley_heap": "gleaned barley",
+        "tether": "goat's tether"
+      }
+    }
   }
 }

@@ -5,6 +5,7 @@ that exist already. Settings in presets/sheets/<type>.json."""
 import json
 import math
 import os
+import subprocess
 import tempfile
 
 import bpy
@@ -228,7 +229,7 @@ def _overlay(scene, cam, body, spot, size, res, dark):
 
 
 def join(paths, columns, gap, out):
-    """Set pictures of one size side by side in one PNG."""
+    """Set pictures of one size side by side in one PNG (or JPEG)."""
     tiles = []
     for p in paths:
         im = bpy.data.images.load(p)
@@ -247,10 +248,89 @@ def join(paths, columns, gap, out):
     im = bpy.data.images.new("sheet", W, H)
     im.colorspace_settings.name = "Non-Color"
     im.pixels.foreach_set(big.ravel())
+    im.filepath_raw, im.file_format = out, "JPEG" if out.endswith(".jpg") else "PNG"
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    im.save(**({"quality": 82} if out.endswith(".jpg") else {}))
+    print(f"[sheet] wrote {out}")
+
+
+def stack(paths, gap, out):
+    """Set pictures of one width under one another."""
+    ims = [bpy.data.images.load(p) for p in paths]
+    W, H = max(im.size[0] for im in ims), sum(im.size[1] + gap for im in ims) - gap
+    big, y = np.ones((H, W, 4), np.float32), H
+    for im in ims:
+        im.colorspace_settings.name = "Non-Color"
+        w, h = im.size
+        a = np.empty(w * h * 4, np.float32)
+        im.pixels.foreach_get(a)
+        big[y - h:y, :w] = a.reshape(h, w, 4)
+        y -= h + gap
+    im = bpy.data.images.new("stack", W, H)
+    im.colorspace_settings.name = "Non-Color"
+    im.pixels.foreach_set(big.ravel())
     im.filepath_raw, im.file_format = out, "PNG"
     os.makedirs(os.path.dirname(out), exist_ok=True)
     im.save()
     print(f"[sheet] wrote {out}")
+
+
+def _apart(name, stage, view, house, folder):
+    """One picture job in a Blender of its own: opening several finished
+    houses one after another in one Blender can hang it."""
+    cmd = [bpy.app.binary_path, "--background", "--python", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "build_house.py"),
+           "--", "--sheet", name, "--stage", str(stage), "--views", view, "--sheet-house", str(house), "--sheet-folder", folder]
+    for _ in range(2):
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+        except subprocess.TimeoutExpired:
+            print(f"[sheet] {view}, house {house}: no answer in 300 s, trying again", flush=True)
+            continue
+        if r.returncode == 0 and "Traceback" not in r.stdout + r.stderr:
+            return
+        print(r.stdout[-1500:] + r.stderr[-1500:], flush=True)
+    raise SystemExit(f"[sheet] {view}, house {house}: no picture")
+
+
+def _todo(sheet, stage, views):
+    return {k: v for k, v in sheet[f"stage{stage}"].items() if not views or k in views}
+
+
+def tile_house(root, out, name, stage, views, n, folder):
+    """The pictures of house number n, for the sheets that show every house
+    alone; n = 0: the sheets that show all houses in one scene."""
+    with open(os.path.join(root, "presets", "sheets", f"{name}.json"), encoding="utf-8") as f:
+        sheet = json.load(f)
+    todo, t = _todo(sheet, stage, views), sheet["tiles"]
+    if n == 0:
+        from . import row
+        for k, v in todo.items():
+            row.KINDS[v["kind"]](root, out, sheet, v, stage)
+        return
+    h = sheet["houses"][n - 1]
+    p, segs = _load(root, h)
+    bpy.ops.wm.open_mainfile(filepath=os.path.join(root, f"{p['preset']['blend']}_stage{stage}.blend"))
+    scene = bpy.context.scene
+    render.setup_eevee_preview(scene, p["render"]["preview"], keep_materials=stage >= 6)
+    W, D = checks.extent(segs)
+    for k, v in todo.items():
+        v = dict(v, **v.get("each", {}).get(h, {}))
+        c = dict(v, target=[v["target"][0] + W / 2, v["target"][1] + D / 2, v["target"][2]]) if v["kind"] == "iso" else v
+        cam = render.iso_camera(scene, c) if v["kind"] == "iso" else render.look_camera(scene, f"cam_{k}", c)
+        scene.render.resolution_x, scene.render.resolution_y = v["resolution"]
+        gone = [o for o in scene.objects if o.name.startswith(tuple(v.get("hide", ()))) and not o.hide_render]
+        for o in gone:
+            o.hide_render = True
+        text = [_overlay(scene, cam, f"{n}. {p['preset']['title']}", (0.02, 0.975), t["label_size"] * v.get("text", 1.0), v["resolution"], v.get("dark", True))]
+        if n == 1 and v.get("heading") and len(sheet["houses"]) % t["columns"] == 0:
+            print(f"[sheet] {k}: no free place for the heading")
+        scene.view_settings.exposure = v.get("exposure", 0.0)
+        path = os.path.join(folder, f"{k}_{n}.png")
+        render.render_view(scene, cam, v["resolution"], path, shadows=True)
+        for o in text:
+            bpy.data.objects.remove(o)
+        for o in gone:
+            o.hide_render = False
 
 
 def build_tiles(root, out, name, stage, views, show_only):
@@ -258,35 +338,18 @@ def build_tiles(root, out, name, stage, views, show_only):
     every house alone from the same camera, then all set side by side."""
     with open(os.path.join(root, "presets", "sheets", f"{name}.json"), encoding="utf-8") as f:
         sheet = json.load(f)
-    t = sheet["tiles"]
-    folder = tempfile.mkdtemp(prefix="sheet_")
-    todo = {k: v for k, v in sheet[f"stage{stage}"].items() if not views or k in views}
-    paths = {k: [] for k in todo}
-    for n, h in enumerate(sheet["houses"], 1):
-        p, segs = _load(root, h)
-        bpy.ops.wm.open_mainfile(filepath=os.path.join(root, f"{p['preset']['blend']}_stage{stage}.blend"))
-        scene = bpy.context.scene
-        render.setup_eevee_preview(scene, p["render"]["preview"], keep_materials=stage >= 6)
-        W, D = checks.extent(segs)
-        for k, v in todo.items():
-            v = dict(v, **v.get("each", {}).get(h, {}))
-            c = dict(v, target=[v["target"][0] + W / 2, v["target"][1] + D / 2, v["target"][2]]) if v["kind"] == "iso" else v
-            cam = render.iso_camera(scene, c) if v["kind"] == "iso" else render.look_camera(scene, f"cam_{k}", c)
-            scene.render.resolution_x, scene.render.resolution_y = v["resolution"]
-            gone = [o for o in scene.objects if o.name.startswith(tuple(v.get("hide", ()))) and not o.hide_render]
-            for o in gone:
-                o.hide_render = True
-            text = [_overlay(scene, cam, f"{n}. {p['preset']['title']}", (0.02, 0.975), t["label_size"] * v.get("text", 1.0), v["resolution"], v.get("dark", True))]
-            if n == 1 and v.get("heading") and len(sheet["houses"]) % t["columns"] == 0:
-                print(f"[sheet] {k}: no free place for the heading")
-            scene.view_settings.exposure = v.get("exposure", 0.0)
-            path = os.path.join(folder, f"{k}_{n}.png")
-            render.render_view(scene, cam, v["resolution"], path, shadows=True)
-            paths[k].append(path)
-            for o in text:
-                bpy.data.objects.remove(o)
-            for o in gone:
-                o.hide_render = False
+    from . import row
+    t, todo, folder = sheet["tiles"], _todo(sheet, stage, views), tempfile.mkdtemp(prefix="sheet_")
+    for k in [k for k, v in todo.items() if v["kind"] in row.KINDS]:      # all houses in one scene
+        todo.pop(k)
+        _apart(name, stage, k, 0, folder)
+        print(f"[sheet] {k} done", flush=True)
+    if not todo:
+        return
+    for n in range(1, len(sheet["houses"]) + 1):
+        _apart(name, stage, ",".join(todo), n, folder)
+        print(f"[sheet] house {n} done", flush=True)
+    paths = {k: [os.path.join(folder, f"{k}_{n}.png") for n in range(1, len(sheet["houses"]) + 1)] for k in todo}
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.use_stamp_filename = False

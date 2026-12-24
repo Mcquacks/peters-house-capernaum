@@ -122,6 +122,51 @@ def build_ladders(params, solid, collection, seed):
     return out, facts
 
 
+# ------------------------------------------------------------- mud smear
+
+def build_smear(c, walls, collection, seed):
+    """Mud smeared by hand over a weathered stretch of wall: thick over the
+    joints, thin over the stones, whose noses still show through."""
+    w = next(q for q in walls if q.id == c["wall"])
+    solid, rng = tree(collection.objects), random.Random(f"{seed}:smear")
+    P, step, side = np.array(c["outline"], float), c["step"], c["side"]
+    lo, hi = P.min(0) - 0.1, P.max(0) + 0.1
+    S, Z = np.arange(lo[0], hi[0], step), np.arange(max(0.0, lo[1]), hi[1], step)
+    n = np.array([*w.n, 0.0]) * side
+    D = np.full((len(S), len(Z)), np.nan)
+    for i, s in enumerate(S):
+        for j, z in enumerate(Z):
+            o = Vector((*w.point(s, side * (w.thickness / 2 + 0.5)), z))
+            h = solid.ray_cast(o, Vector(-n), 1.0)
+            D[i, j] = 0.5 - h[3] if h[0] is not None else 0.0
+    # The hand evens out what lies under it: a smoothed copy of the face.
+    A = D.copy()
+    for _ in range(c["smooth"]):
+        Q = np.pad(A, 1, mode="edge")
+        A = (Q[:-2, 1:-1] + Q[2:, 1:-1] + Q[1:-1, :-2] + Q[1:-1, 2:] + 2 * A) / 6
+    wave, ragged = roofs._wave(rng, n=4, lo=0.12, hi=0.6), roofs._wave(rng, n=4, lo=0.15, hi=0.7)
+    m = _Mesh()
+    m.mat, m.wound = "mud", True
+    idx = {}
+    G = np.array([(s, z) for s in S for z in Z])
+    inside = np.where(roofs._inside(P, G), 1, -1) * roofs._dist(P, G) + c["ragged"] * np.array([ragged(p) for p in G])
+    K = inside.reshape(len(S), len(Z))
+    for i, s in enumerate(S):
+        for j, z in enumerate(Z):
+            if K[i, j] > -step * 1.5:
+                k = min(1.0, max(0.0, K[i, j] / c["feather"]))
+                d = A[i, j] + c["thick"] * (k * (1 + 0.5 * wave((s, z))) - 1.2 * (1 - k)) - (c["thick"] if K[i, j] < 0 else 0.0)
+                p = np.array([*w.point(s, side * w.thickness / 2), z]) + n * d
+                idx[i, j] = m.vert(tuple(p), _shade(c["color"], 0.05, rng))
+    for (i, j) in idx:
+        q = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
+        if all(k in idx for k in q):
+            f = [idx[k] for k in q]
+            a, b, d = (np.array(m.v[k]) for k in f[:3])
+            m.face(f if np.cross(b - a, d - a) @ n > 0 else f[::-1], smooth=True)
+    return m.to_object("wall_mud_smear", collection)
+
+
 # -------------------------------------------------------------- roof post
 
 def build_post(params, solid, collection, seed):

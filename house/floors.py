@@ -111,7 +111,7 @@ class RoomFloor:
         doors = []
         for o in params["openings"]:
             at = np.array(o["at"], float)
-            if o["kind"] == "door" and _dist(self.P, at[None])[0] < 0.25:
+            if o["kind"] == "door" and not o.get("blocked") and _dist(self.P, at[None])[0] < 0.25:
                 doors.append(at)
         ways = [(d, heart) for d in doors]
         return ways + [(a, b) for i, a in enumerate(doors) for b in doors[i + 1:]]

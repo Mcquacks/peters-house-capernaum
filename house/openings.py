@@ -120,8 +120,11 @@ def _threshold(bm, F, op, wall, cfg, rng):
             c = F.p(cs + x * (s1 - s0 - 0.006), y * 2 * t, cz + z * (h + cfg["sink"]))
             v.co = c
         geom = list({e for v in vs for e in v.link_edges})
+        if cfg.get("true_size"):                 # in a mirrored frame the block is inside out and the bevel would swell it
+            bmesh.ops.recalc_face_normals(bm, faces=list({f for v in vs for f in v.link_faces}))
+        round_ = {"profile": 0.5} if cfg.get("true_size") else {}           # (left out, the edge is cut as a step)
         bmesh.ops.bevel(bm, geom=geom, offset=cfg["bevel"], segments=2, affect="EDGES",
-                        clamp_overlap=True)
+                        clamp_overlap=True, **round_)
         if "worn" in cfg:
             _wear_slab(bm, F, cfg["worn"], random.Random(f"{op.id}:{s0:.3f}:worn"))
             tmp = bpy.data.meshes.new("slab")

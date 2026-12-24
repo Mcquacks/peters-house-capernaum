@@ -46,6 +46,41 @@
       "seen_max": 0.05,
       "roller_clear": 1.0,
       "spout_marks": ["tabun", "mill", "water_jar"]
+    },
+    "yard": {
+      "swing_step": 3.0,
+      "min_swing": 85.0,
+      "threshold_max": 0.06,
+      "shin": 0.13,
+      "head": 1.78,
+      "path_min": 0.62,
+      "max_gap": 0.015,
+      "touching": [
+        ["yard_earth", ""],
+        ["wall_stones_yard", ""],
+        ["mill_", "mill_"],
+        ["pen_", "pen_"],
+        ["pen_", "walls"],
+        ["tabun", "tabun_ash"],
+        ["water_jar", "walls"],
+        ["pen_straw", "roof and steps"]
+      ]
+    },
+    "home": {
+      "max_gap": 0.015,
+      "sunk_max": 0.06,
+      "touching": [
+        ["peg_", "walls"],
+        ["cover_", "cover_"],
+        ["cover_", "peg_cover"],
+        ["jar_", "walls"],
+        ["cloak", "peg_"],
+        ["water_skin", "peg_"],
+        ["onions", "peg_"],
+        ["hank_", "peg_"],
+        ["small_basket", "peg_"],
+        ["wedge_", "roof"]
+      ]
     }
   },
   "_stone_walls_comment": "Stage 2: Hanan's stonework (D129-D134) as the starting point. 'palette' picks the local stone: basalt by the lake, limestone for hill towns. 'blocked' is how an old doorway is filled again (openings with \"blocked\"). Every house changes some of this in its own file.",
@@ -150,9 +185,8 @@
         "shape": {"points": [12, 16], "lump": 0.14, "squareness": [0.28, 0.4, 0.32], "flat_face": [0.7, 0.95], "smooth_cuts": 1, "smooth": 0.35}
       }
     },
-    "seat_loose": {"step": 1.06, "most": 1.5}
+    "seat_loose": {"step": 1.06, "most": 1.8}
   },
-  "render": {},
   "_roofs_comment": "Stage 3: Hanan's roofs (D135-D141) with thinner beams and a lower parapet. Each house sets its own mud colour, mended patches, sag, spouts and roller.",
   "roofs": {
     "beam_diameter": [0.11, 0.16],
@@ -219,5 +253,445 @@
     "top_clear": 0.14,
     "from": 0.45,
     "cord": {"radius": 0.004, "turns": 3, "color": [0.45, 0.36, 0.22]}
-  }
+  },
+  "_fittings_comment": "Stage 4: Hanan's door, threshold and mats (D142-D147). Each house has its own boards. Window cloths come with the household things.",
+  "fittings": {
+    "wood_color": [0.25, 0.18, 0.12],
+    "threshold": {"height": 0.054, "height_jitter": 0.004, "bevel": 0.022, "worn": {"step": 0.06, "dip": 0.009, "rough": 0.006, "edge": 0.03}, "true_size": true},
+    "plank_door": {"inset": 0.085, "heel": 0.008, "plank_width": [0.15, 0.27], "plank_gap": 0.007, "plank_jitter": 0.016, "variation": 0.22, "batten_inset": 0.1},
+    "door_chinking": {"leaf_gap": 0.006, "pebble_step": 0.8, "pebble_radius": [0.012, 0.02]},
+    "mat": {
+      "color": [0.44, 0.36, 0.22],
+      "wear": {"step": 0.05, "side": 0.012, "ragged": 0.05, "belly": 0.02, "dirt": 0.5, "askew": 0.035, "fringe": 60, "fringe_length": [0.015, 0.05]}
+    },
+    "curtain": {"side_gap": 0.02, "hem_clear": 0.03},
+    "hurdle": {"foot": 0.04, "height": 0.95, "stakes": 5, "bend": 6, "tail": 0.3}
+  },
+  "_hollows_comment": "A small niche for the lamp near the door, hollowed out of the wall as at Hanan's.",
+  "hollows": {"lining": 0.018, "lip": 0.006, "rough": 0.005, "points": 12, "color": [0.42, 0.35, 0.25], "crumb": [0.004, 0.009]},
+  "_yard_comment": "Stage 5: trodden earth, a few flat stones on the way, and Hanan's oven, hand mill, water jar and brushwood (D148-D156). Where they stand: each house's marks. 'cobbles.cover' is how much of the busy ground shows stones.",
+  "yard": {
+    "ground": {"low": 0.014, "fall": 0.0034, "noise": 0.003, "wear": 0.004, "step": 0.16, "color": [0.38, 0.32, 0.235], "variation": 0.05},
+    "paths": {"half_width": 0.26, "edge": 0.3},
+    "cobbles": {
+      "radius": [0.06, 0.13],
+      "small_radius": [0.025, 0.05],
+      "gap": 0.012,
+      "attempts_per_m2": 260,
+      "small_attempts_per_m2": 260,
+      "height": [0.06, 0.09],
+      "top": [0.008, 0.02],
+      "wall_clear": 0.03,
+      "prototypes": 18,
+      "variation": 0.35,
+      "cover": -0.22,
+      "jar_reach": 0.42
+    },
+    "oven": {
+      "radius": 0.38,
+      "height": 0.5,
+      "wall": 0.045,
+      "top_hole": 0.12,
+      "shape": 2.2,
+      "rows": 30,
+      "columns": 84,
+      "smooth_mouth": true,
+      "lick": 1.75,
+      "opening": [0.28, 0.22],
+      "lump": 0.016,
+      "color": [0.5, 0.35, 0.25],
+      "ash_offset": 0.48,
+      "ash_radius": 0.28,
+      "ash_height": 0.014,
+      "ash_color": [0.27, 0.26, 0.25],
+      "ring_stone": [0.045, 0.075],
+      "ring_open": 0.55
+    },
+    "mill": {
+      "mat": {"length": 0.6, "width": 0.54, "thickness": 0.01, "binding": 0.0015},
+      "mat_turn": 9,
+      "peg_deg": 205,
+      "mat_color": [0.44, 0.36, 0.22],
+      "stone": [0.085, 0.085, 0.09],
+      "wood": [0.33, 0.24, 0.15]
+    },
+    "water_jar": {"height": 0.58, "radius": 0.175, "sink": 0.045, "lean": 6, "reach": 0.25, "turn": 35, "chocks": 3, "color": [0.52, 0.34, 0.24]},
+    "brushwood": {"across": 5, "fewer": 2, "pitch": 0.034, "radius": [0.008, 0.017], "length": [0.42, 0.56], "color": [0.3, 0.23, 0.16], "mat": "stick"},
+    "jars": {"segments": 30, "oval": 0.015, "bite": 0.004},
+    "steps": {
+      "_comment": "Earth and floor under the doorsteps (metres): edge = lap left at the slab's rim, below = how far under its top. fine = longest edge left there.",
+      "edge": 0.03,
+      "below": 0.03,
+      "fine": 0.06
+    }
+  },
+  "_materials_comment": "Stage 6: Hanan's materials (D157-D165). Each house brings its own mud and wood colors. The soot, damp and trodden ways are made from where the oven, hearth, lamp, jar and paths are ('make'); 'marks' adds a house's own.",
+  "materials": {
+    "swap": {
+      "wood": "wood_grey",
+      "timber": "timber_grey",
+      "mud_wall": "mud_joint",
+      "mud": "mud_roof",
+      "clay_oven": "clay_tabun",
+      "wool": "wool_home",
+      "linen": "linen_undyed"
+    },
+    "by_name": [
+      ["wall_stones_thresholds", "basalt_worn"],
+      ["wall_stones_stair", "basalt_worn"],
+      ["wall_stones_", "basalt"],
+      ["wall_mud_", "mud_joint"],
+      ["stair_core_", "mud_joint"],
+      ["walls_", "mud_joint"],
+      ["wall_lintels_", "timber"],
+      ["wall_prop_post", "timber"],
+      ["ground", "earth"],
+      ["mark_", "earth"],
+      ["steps_", "earth"],
+      ["yard", "earth"],
+      ["lane", "earth"],
+      ["ladder_", "wood_grey"],
+      ["outhouse", "mud_joint"]
+    ],
+    "wash": {
+      "on": ["basalt", "basalt_worn"],
+      "height": 0.95,
+      "waver": 0.13,
+      "fade": 0.28,
+      "depth": [0.27, 0.4],
+      "scale": 11.0,
+      "uneven": 2.6,
+      "soft": 0.3,
+      "amount": 0.55,
+      "colors": [[0.15, 0.11, 0.075], [0.25, 0.19, 0.13]]
+    },
+    "grime": {
+      "soot_radius": 0.75,
+      "soot_spread": 0.22,
+      "soot_height": 2.0,
+      "dirt_height": 0.45,
+      "dirt_strength": 0.7,
+      "clean": ["leaf"],
+      "off_the_ground": ["boat_wood"],
+      "make": {
+        "hearth": {
+          "_": "hearth soot",
+          "mask": "soot",
+          "radius": 0.62,
+          "spread": 0.12,
+          "z": [-0.1, 2.65],
+          "fade": 0.8,
+          "color": [0.02, 0.018, 0.016],
+          "rough": 1.0,
+          "strength": 0.92,
+          "core": 0.25,
+          "patchy": 0.35
+        },
+        "oven_wall": {
+          "_": "tabun soot",
+          "mask": "soot",
+          "radius": 0.62,
+          "spread": 0.05,
+          "z": [-0.1, 1.9],
+          "fade": 1.1,
+          "color": [0.02, 0.018, 0.016],
+          "rough": 1.0,
+          "strength": 0.9,
+          "core": 0.3,
+          "patchy": 0.35
+        },
+        "oven_mouth": {
+          "_": "tabun mouth",
+          "mask": "soot",
+          "radius": 0.3,
+          "z": [-0.1, 0.45],
+          "fade": 0.15,
+          "color": [0.025, 0.022, 0.02],
+          "rough": 1.0,
+          "strength": 0.8,
+          "core": 0.2,
+          "patchy": 0.4
+        },
+        "lamp": {
+          "_": "lamp soot",
+          "mask": "soot",
+          "radius": 0.09,
+          "spread": 0.24,
+          "z": [1.36, 2.2],
+          "fade": 0.6,
+          "color": [0.02, 0.018, 0.016],
+          "rough": 1.0,
+          "strength": 0.8,
+          "core": 0.1,
+          "patchy": 0.3
+        },
+        "jar": {
+          "_": "damp under the water jar",
+          "mask": "damp",
+          "radius": 0.34,
+          "z": [-0.05, 0.12],
+          "tint": 0.5,
+          "rough": 0.5,
+          "strength": 0.8,
+          "patchy": 0.3
+        },
+        "trodden": {"_": "trodden", "mask": "trodden", "radius": 0.36, "z": [-0.05, 0.07], "tint": 0.72, "rough": 0.68, "strength": 0.8, "patchy": 0.35}
+      }
+    },
+    "recipes": {
+      "mud_joint": {
+        "warp": [5.0, 0.09],
+        "base": {"scale": 3.0, "colors": [[0.27, 0.2, 0.13], [0.42, 0.33, 0.22]]},
+        "patches": [{"scale": 7.0, "threshold": 0.56, "soft": 0.16, "amount": 0.5, "color": [0.25, 0.185, 0.12], "height": -0.12}],
+        "cracks": [{"scale": 15.0, "width": 0.011, "amount": 0.22, "color": [0.15, 0.11, 0.07], "depth": 0.35}],
+        "specks": [
+          {"scale": 55.0, "share": 0.24, "radius": 0.27, "color": [0.52, 0.43, 0.26], "amount": 0.6, "depth": 0.3},
+          {"scale": 26.0, "share": 0.1, "radius": 0.22, "color": [0.17, 0.15, 0.13], "amount": 0.7, "depth": 0.4}
+        ],
+        "fibre": [38.0, 0.5],
+        "rough": 0.96,
+        "bump": 0.007
+      },
+      "mud_roof": {
+        "warp": [4.0, 0.1],
+        "base": {"scale": 3.0, "colors": [[0.25, 0.18, 0.11], [0.4, 0.31, 0.2]]},
+        "cracks": [
+          {"scale": 11.0, "width": 0.011, "amount": 0.4, "color": [0.12, 0.09, 0.06], "depth": 0.6},
+          {"scale": 24.0, "width": 0.011, "amount": 0.2, "color": [0.13, 0.1, 0.07], "depth": 0.3}
+        ],
+        "specks": [{"scale": 70.0, "share": 0.16, "radius": 0.25, "color": [0.5, 0.42, 0.25], "amount": 0.6, "depth": 0.2}],
+        "fibre": [48.0, 0.35],
+        "rough": 0.95,
+        "bump": 0.006
+      },
+      "clay_tabun": {
+        "warp": [6.0, 0.07],
+        "base": {"scale": 6.0, "colors": [[0.3, 0.2, 0.13], [0.45, 0.32, 0.22]]},
+        "cracks": [{"scale": 12.0, "width": 0.012, "amount": 0.35, "color": [0.14, 0.09, 0.06], "depth": 0.5}],
+        "fibre": [30.0, 0.5],
+        "rough": 0.92,
+        "bump": 0.006,
+        "top_soot": {"z": [0.2, 0.55], "amount": 0.9, "color": [0.03, 0.025, 0.02]}
+      },
+      "wood_grey": {
+        "vertex": 0.45,
+        "grain": 10.0,
+        "base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.12, 0.095, 0.07], [0.225, 0.187, 0.142]]},
+        "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.7, "color": [0.205, 0.183, 0.152]}],
+        "fibre": [60.0, 0.6],
+        "rough": 0.9,
+        "bump": 0.004
+      },
+      "timber_grey": {
+        "grain": 10.0,
+        "base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.07, 0.055, 0.042], [0.145, 0.12, 0.095]]},
+        "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.65, "color": [0.14, 0.132, 0.118]}],
+        "fibre": [60.0, 0.6],
+        "rough": 0.9,
+        "bump": 0.004
+      },
+      "plaster": {
+        "vertex": 0.45,
+        "warp": [2.0, 0.1],
+        "base": {"scale": 4.0, "colors": [[0.36, 0.32, 0.25], [0.5, 0.455, 0.37]]},
+        "patches": [{"scale": 2.5, "threshold": 0.58, "soft": 0.1, "amount": 0.5, "color": [0.36, 0.31, 0.24]}],
+        "cracks": [{"scale": 9.0, "width": 0.012, "amount": 0.6, "color": [0.2, 0.16, 0.11], "depth": 0.6}],
+        "specks": [{"scale": 90.0, "share": 0.15, "radius": 0.25, "color": [0.3, 0.27, 0.22], "depth": 0.2}],
+        "fibre": [40.0, 0.25],
+        "rough": 0.85,
+        "bump": 0.003
+      },
+      "salt": {
+        "base": {"scale": 14.0, "colors": [[0.62, 0.6, 0.56], [0.82, 0.81, 0.78]]},
+        "specks": [{"scale": 220.0, "share": 0.4, "radius": 0.35, "color": [0.9, 0.9, 0.88], "depth": 0.6}],
+        "fibre": [150.0, 0.4],
+        "rough": 0.6,
+        "bump": 0.002
+      },
+      "sacking": {
+        "tile": 1.0,
+        "base": {"scale": 9.0, "colors": [[0.2, 0.15, 0.095], [0.31, 0.24, 0.155]]},
+        "patches": [{"scale": 2.5, "threshold": 0.58, "soft": 0.1, "amount": 0.6, "color": [0.13, 0.1, 0.07]}],
+        "fibre": [320.0, 0.8],
+        "rough": 1.0,
+        "bump": 0.002
+      },
+      "sackcloth": {
+        "tile": 0.504,
+        "base": {"scale": 7.0, "colors": [[0.17, 0.125, 0.08], [0.27, 0.205, 0.135]], "height": 0.1},
+        "weave": {"kind": "plain", "threads": 84, "tone": 0.32, "gap": 0.3},
+        "fibre": [320.0, 0.3],
+        "rough": 1.0,
+        "bump": 0.003
+      },
+      "wool_home": {"vertex": 0.8, "base": {"scale": 12.0, "colors": [[0.2, 0.15, 0.1], [0.3, 0.23, 0.16]]}, "fibre": [260.0, 0.8], "rough": 1.0, "bump": 0.002},
+      "linen_undyed": {"vertex": 0.8, "base": {"scale": 6.0, "colors": [[0.4, 0.34, 0.25], [0.52, 0.45, 0.34]]}, "fibre": [300.0, 0.7], "rough": 0.95, "bump": 0.0015},
+      "leather": {
+        "vertex": 0.75,
+        "base": {"scale": 7.0, "colors": [[0.16, 0.1, 0.06], [0.27, 0.18, 0.11]]},
+        "patches": [{"scale": 3.0, "threshold": 0.55, "soft": 0.12, "amount": 0.6, "color": [0.1, 0.065, 0.04]}],
+        "fibre": [70.0, 0.4],
+        "rough": 0.65,
+        "bump": 0.003
+      },
+      "produce": {"vertex": 0.92, "base": {"scale": 20.0, "colors": [[0.35, 0.28, 0.2], [0.5, 0.42, 0.3]]}, "fibre": [90.0, 0.3], "rough": 0.75, "bump": 0.001},
+      "flour": {"base": {"scale": 20.0, "colors": [[0.62, 0.56, 0.45], [0.76, 0.71, 0.6]]}, "fibre": [150.0, 0.3], "rough": 1.0, "bump": 0.001},
+      "iron": {
+        "base": {"scale": 30.0, "colors": [[0.09, 0.085, 0.08], [0.16, 0.15, 0.14]]},
+        "patches": [{"scale": 18.0, "threshold": 0.58, "soft": 0.08, "amount": 0.7, "color": [0.17, 0.09, 0.05]}],
+        "fibre": [80.0, 0.2],
+        "rough": 0.55,
+        "bump": 0.0008,
+        "bsdf": {"Metallic": 0.75}
+      },
+      "flax": {"vertex": 0.7, "base": {"scale": 9.0, "colors": [[0.36, 0.31, 0.16], [0.52, 0.46, 0.26]]}, "fibre": [90.0, 0.5], "rough": 0.9, "bump": 0.002},
+      "ash": {"base": {"scale": 6.0, "colors": [[0.2, 0.18, 0.155], [0.4, 0.365, 0.32]]}},
+      "stick": {
+        "vertex": 0.55,
+        "grain": 14.0,
+        "base": {"scale": 14.0, "detail": 7.0, "distortion": 1.2, "colors": [[0.15, 0.1, 0.065], [0.32, 0.235, 0.155]]},
+        "fibre": [50.0, 0.7],
+        "rough": 0.95,
+        "bump": 0.004
+      }
+    }
+  },
+  "_home_comment": "Stage 7: what the poorest homes own. Models here are shared; each house adds its own and says where everything stands.",
+  "home": {
+    "scale_jitter": 0.035,
+    "back_off": true,
+    "caught": 0.14,
+    "from": 0.55,
+    "peg_color": [0.33, 0.24, 0.15],
+    "models": {
+      "roll_a": {"as": "rolled_mat"},
+      "roll_b": {"as": "rolled_mat", "length": 0.72, "radius": 0.1, "pitch": 0.015},
+      "roll_child": {"as": "rolled_mat", "length": 0.55, "radius": 0.07},
+      "blanket_a": {"as": "folded_blanket", "size": [0.56, 0.4, 0.11], "folds": 4, "color": [0.3, 0.23, 0.15]},
+      "blanket_b": {"as": "folded_blanket", "size": [0.52, 0.44, 0.09], "folds": 3, "color": [0.13, 0.085, 0.055]},
+      "blanket_child": {"as": "folded_blanket", "size": [0.4, 0.32, 0.07], "folds": 3, "color": [0.36, 0.3, 0.21]},
+      "cloth_rod": {"as": "rod", "length": 1.06, "radius": 0.0095, "bend": 0.003, "color": [0.38, 0.29, 0.19]},
+      "bowl_a": {"as": "bowl"},
+      "bowl_b": {"as": "bowl", "radius": 0.092, "height": 0.075},
+      "bowl_small": {"as": "bowl", "radius": 0.075, "height": 0.055},
+      "bowl_child": {"as": "bowl", "radius": 0.065, "height": 0.05},
+      "mended_bowl": {"radius": 0.098, "height": 0.068, "wall": 0.005, "segments": 28, "chip": {"deg": -70, "width_deg": 17, "deep": 0.02}, "crack_deg": 38},
+      "cup_a": {"as": "cup"},
+      "cup_b": {"as": "cup", "radius": 0.041, "height": 0.078},
+      "salt_bowl": {"radius": 0.06, "height": 0.045, "wall": 0.005, "segments": 16},
+      "juglet": {"as": "wine_jug", "height": 0.13, "radius": 0.045, "neck": 0.012, "wall": 0.004},
+      "jar_a": {"as": "storage_jar"},
+      "jar_b": {"as": "storage_jar", "height": 0.52, "radius": 0.16},
+      "jar_lid": {"radius": 0.075, "thickness": 0.016, "knob": 0.016, "color": [0.33, 0.25, 0.17]},
+      "pot_b": {"as": "cooking_pot", "height": 0.19, "radius": 0.105, "mouth": 0.068},
+      "stool": {"radius": 0.145, "height": 0.27, "top": 0.04, "leg": 0.017, "color": [0.4, 0.31, 0.21]},
+      "ladle": {"bowl": 0.038, "length": 0.27, "handle": 0.0065, "rise": 0.05, "color": [0.4, 0.31, 0.21]},
+      "broom": {"height": 1.05, "brush": 0.36, "spread": 0.085, "stick": 0.012, "twigs": 70, "color": [0.4, 0.31, 0.21]},
+      "basket_lentils": {
+        "as": "filled_basket",
+        "basket": {"height": 0.13, "radius": 0.15, "base": 0.12, "wall": 0.01, "segments": 28, "course": 0.03125},
+        "full": 0.72,
+        "heap": 0.03,
+        "pieces": 60,
+        "piece": [0.011, 0.011, 0.007],
+        "color": [0.17, 0.075, 0.03]
+      },
+      "basket_figs": {
+        "as": "filled_basket",
+        "basket": {"height": 0.12, "radius": 0.14, "base": 0.115, "wall": 0.01, "segments": 28, "course": 0.03125},
+        "full": 0.66,
+        "heap": 0.035,
+        "pieces": 46,
+        "piece": [0.034, 0.032, 0.018],
+        "color": [0.095, 0.045, 0.026]
+      },
+      "cloak": {"folds": 7, "hem": 0.03, "askew": 0.05, "width": 0.56, "length": 1.05, "depth": 0.07, "thickness": 0.007, "color": [0.15, 0.1, 0.062]},
+      "water_skin": {"size": [0.42, 0.24, 0.13], "cord": 0.1, "color": [0.12, 0.065, 0.035]},
+      "clay_doll": {"height": 0.13, "width": 0.07, "color": [0.5, 0.36, 0.26]},
+      "hearth": {"as": "hearth_stones", "ring": 0.155, "stone": [0.17, 0.13, 0.15], "ash": [0.3, 0.28, 0.05], "sticks": 3},
+      "bucket": {"radius": 0.125, "height": 0.22, "wall": 0.016, "handle": 0.13, "rope": 0.0075, "coil": 0.12, "turns": 3.6, "color": [0.17, 0.115, 0.07]},
+      "sitting_stone": {"as": "field_block", "size": [0.42, 0.32, 0.36]},
+      "roller_wedge": {"as": "wedge", "size": [0.1, 0.07, 0.05], "color": [0.33, 0.25, 0.17]},
+      "onions": {"length": 0.42, "count": 13, "bulb": [0.05, 0.066], "color": [0.36, 0.155, 0.055]},
+      "sack": {"radius": 0.155, "height": 0.52, "color": [0.27, 0.2, 0.13]},
+      "bed_mat": {"as": "floor_mat", "length": 1.74, "width": 0.66, "thickness": 0.017},
+      "bed_mat_b": {"as": "floor_mat", "length": 1.7, "width": 0.62, "thickness": 0.014},
+      "floor_mat_small": {"as": "floor_mat", "length": 1.2, "width": 0.8, "thickness": 0.011},
+      "firewood": {"rows": [3, 1], "length": [0.32, 0.42], "radius": [0.013, 0.02], "color": [0.33, 0.24, 0.16], "mat": "stick", "crook": 0.007},
+      "kitchen_stone": {"as": "field_block", "size": [0.5, 0.32, 0.2]},
+      "kitchen_stone_low": {"as": "field_block", "size": [0.42, 0.34, 0.14]},
+      "kitchen_slab": {"as": "field_block", "size": [0.68, 0.28, 0.1]},
+      "staff": {"height": 1.32, "radius": 0.0135, "bend": 0.018, "color": [0.4, 0.31, 0.21]},
+      "spindle": {
+        "length": 0.27,
+        "stick": 0.0045,
+        "whorl": [0.021, 0.012],
+        "whorl_mat": "basalt",
+        "whorl_color": [0.12, 0.12, 0.125],
+        "cop": 0.017,
+        "color": [0.4, 0.31, 0.21],
+        "yarn": [0.55, 0.48, 0.37]
+      },
+      "hank_white": {"as": "yarn_hank", "length": 0.36, "width": 0.1, "deep": 0.045, "strands": 15, "thread": 0.0042, "color": [0.6, 0.53, 0.42]},
+      "wool_basket": {
+        "basket": {"height": 0.17, "radius": 0.17, "base": 0.13, "wall": 0.011, "segments": 28, "course": 0.03125},
+        "full": 0.86,
+        "rolls": 13,
+        "roll": [0.12, 0.05],
+        "colors": [[0.55, 0.48, 0.38], [0.6, 0.54, 0.44]]
+      },
+      "loom_weights": {"count": 9, "radius": 0.045, "hole": 0.012, "thickness": 0.03, "lean": 38, "color": [0.46, 0.33, 0.24]},
+      "mattock": {"length": 0.86, "handle": 0.017, "blade": [0.19, 0.085], "pick": 0.13, "color": [0.4, 0.31, 0.21]},
+      "barley_heap": {"radius": 0.27, "height": 0.13, "ears": 330, "ear": [0.06, 0.09], "straw": 0.12, "color": [0.52, 0.42, 0.21]},
+      "rag_ball": {"radius": 0.04, "color": [0.42, 0.3, 0.2]},
+      "buzz_disc": {"radius": 0.024, "thickness": 0.006, "cord": 0.13, "color": [0.5, 0.33, 0.23]},
+      "cradle": {"size": [0.72, 0.34, 0.2], "wall": 0.018, "rocker": [0.035, 0.055], "color": [0.33, 0.25, 0.17], "cloth": [0.52, 0.45, 0.34]},
+      "patched_mat": {
+        "length": 1.7,
+        "width": 0.64,
+        "thickness": 0.012,
+        "binding": 0.0015,
+        "patches": [
+          {"at": [-0.38, 0.1], "size": [0.34, 0.26], "turn": 7, "mat": "palm_plait"},
+          {"at": [0.42, -0.12], "size": [0.26, 0.3], "turn": -5, "mat": "sacking"},
+          {"at": [0.12, 0.2], "size": [0.2, 0.15], "turn": 12, "mat": "sackcloth"}
+        ]
+      },
+      "sandals": {"length": 0.25, "width": 0.088, "sole": 0.011, "splay": 7, "color": [0.24, 0.15, 0.09]},
+      "sandals_small": {"as": "sandals", "length": 0.17, "width": 0.064, "sole": 0.009, "splay": -6, "color": [0.27, 0.17, 0.1]},
+      "rubbing_stone": {"size": [0.46, 0.27, 0.12], "dish": 0.3, "rubber": [0.25, 0.1, 0.065]},
+      "tether": {"rope": 0.007, "coil": 0.13, "turns": 3.3, "loop": 0.09},
+      "goat_trough": {"as": "trough", "size": [0.7, 0.32, 0.18], "wall": 0.028, "color": [0.24, 0.18, 0.12]},
+      "carry_basket": {"as": "basket", "height": 0.3, "radius": 0.23, "base": 0.17},
+      "small_basket": {"as": "basket", "height": 0.14, "radius": 0.15, "base": 0.12},
+      "bowl_wide": {"as": "bowl", "radius": 0.13, "height": 0.07},
+      "window_cloth": {
+        "as": "window_cloth",
+        "state": "open",
+        "width": 0.5,
+        "drop": 0.62,
+        "rod": 0.0095,
+        "folds": 6,
+        "depth": 0.017,
+        "deep": 0.042,
+        "gathered": 0.18,
+        "tie": 0.52,
+        "side": -1,
+        "hem": 0.016,
+        "loops": 5,
+        "thickness": 0.004,
+        "dirt": 0.4,
+        "frays": 90,
+        "fray": [0.008, 0.03],
+        "color": [0.3, 0.225, 0.145],
+        "patches": [
+          {"at": [0.2, 0.42], "size": [0.17, 0.22], "color": [0.2, 0.14, 0.09]},
+          {"at": [0.63, 0.66], "size": [0.12, 0.15], "color": [0.38, 0.31, 0.21]}
+        ]
+      }
+    },
+    "pegs": [],
+    "items": []
+  },
+  "render": {"preview": {"world_color": [0.63, 0.625, 0.615]}}
 }

@@ -153,6 +153,7 @@ def report(params, segs, facts, doors, rooms, seed, more=()):
     # Real clear widths, from shin height up to over a head: past the stones,
     # the furnishings, the tree and the open street door.
     solid = [o for o in things if o.name not in ("yard_earth", "pen_straw")]
+    solid += [doors[k] for k in ("doors",) if k in doors]        # a hurdle in an inner doorway
     P = np.concatenate([_points([*solid, *stones, *cols["stairs"].objects, *cols["shade"].objects], c["shin"], c["head"]),
                         _points([leaf], c["shin"], c["head"], turn=leaf["opens_deg"])])
     w = checks.path_widths(params, segs, extra=_nearest(P))
@@ -173,7 +174,7 @@ def report(params, segs, facts, doors, rooms, seed, more=()):
     meant = [tuple(p) for p in c["touching"]]
     ok = lambda a, b: any((a.startswith(p) and b.startswith(q)) or (b.startswith(p) and a.startswith(q)) for p, q in meant)
     hit = []
-    big = {"walls": tree_of(stones), "roof and steps": tree_of([*cols["roofs"].objects, *cols["stairs"].objects]), "shade": tree_of(cols["shade"].objects)}
+    big = {"walls": tree_of(stones), "roof and steps": tree_of([*cols["roofs"].objects, *cols["stairs"].objects]), **({"shade": tree_of(cols["shade"].objects)} if cols["shade"].objects else {})}
     names = list(trees)
     for i, a in enumerate(names):
         for b, t in [*((n, trees[n]) for n in names[i + 1:]), *big.items()]:
@@ -182,6 +183,8 @@ def report(params, segs, facts, doors, rooms, seed, more=()):
                 if n:
                     hit.append((a, b, n))
     say("run into each other", not hit, f"{hit or 'nothing'}")
+    if "fig_tree" not in cols["yard"].objects:   # the village houses have no tree and no one to hide
+        return say.done()
 
     # The tree stays in the plan's circle and lifts its branches over heads.
     V, _ = mesh_of(cols["yard"].objects["fig_tree"])

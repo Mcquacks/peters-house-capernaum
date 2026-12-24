@@ -136,11 +136,12 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
                     near[k] = min(near.get(k, 9), np.linalg.norm(tip - marks[k]["at"]) - marks[k]["r"])
     say("spouts", min(near.values()) >= c["spout_clear"], f"drip at {wet}; nearest: " + ", ".join(f"{k} {v:.1f} m" for k, v in near.items()))
     if "roof_mat" in params["checks"]:           # room on the roof, clear of the roller
-        area, fits = checks.roof_room(params, avoid=(rc["at"], math.hypot(rc["length"], rc["diameter"]) / 2 + 0.05))
+        area, fits = checks.roof_room(params, avoid=(rc["at"], math.hypot(rc["length"], rc["diameter"]) / 2 + 0.05) if rc else None)
         say("flax mats", fits, f"{area:.1f} m2 free on the main roof; mat {params['checks']['roof_mat']['size']} fits: {fits}")
     way = [np.mean(g, axis=0) for g in cfg["_parapet_gaps"]] if not st or "landing" not in st else [_landing(st, mt)]
-    far = min(np.linalg.norm(e - np.array(rc["at"])) for e in way)
-    say("roller", far > c.get("roller_clear", 1.5), f"{far:.1f} m from the {'landing' if st else 'ladder'}")
+    far = min(np.linalg.norm(e - np.array(rc["at"])) for e in way) if rc else 0
+    if rc:
+        say("roller", far > c.get("roller_clear", 1.5), f"{far:.1f} m from the {'landing' if st else 'ladder'}")
     if shade is not None:
         _shade_checks(params, c, segs, R, shade, facts, col_walls, walls_t, st, mt, rng, say, climb)
     print(f"[roof] failures: {bad or 'none'}")

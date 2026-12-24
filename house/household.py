@@ -544,7 +544,12 @@ def firewood(c, rng):
             y = (i - (n - 1) / 2) * r1 * 2.05 + rng.uniform(-0.003, 0.003)
             sk = rng.uniform(-0.008, 0.008)
             path = [(-L / 2, y - sk, r), (-L * 0.1, y + 0.004, r + 0.003), (L / 2, y + sk, r)]
-            parts.append(_part(tuple(q if i_ else q + [rng.uniform(-0.03, 0.03), 0, z] for i_, q in enumerate(tube(path, r, 6))), "bark", _shade(c["color"], 0.2, rng)))
+            fat = r
+            if "crook" in c:                         # a branch: bent, thicker at one end, broken off short
+                w = [rng.uniform(-1, 1) * c["crook"] for _ in range(7)]
+                path = [(L * (k / 6 - 0.5), y + w[k], r + abs(w[-k - 1]) * 0.4) for k in range(7)]
+                fat = [r * (1.12 - 0.07 * k) * rng.uniform(0.9, 1.08) for k in range(7)]
+            parts.append(_part(tuple(q if i_ else q + [rng.uniform(-0.03, 0.03), 0, z] for i_, q in enumerate(tube(path, fat, 8 if "crook" in c else 6))), c.get("mat", "bark"), _shade(c["color"], 0.2, rng)))
         z += r1 * 1.75
     return parts
 
@@ -895,6 +900,321 @@ def flax(c, rng):
     return parts
 
 
+# ------------------------------------------------ the small village houses
+
+def staff(c, rng):
+    """A walking staff: a peeled branch with a knob where the hand rests."""
+    H, r = c["height"], c["radius"]
+    z = np.linspace(0, H, 12)
+    ph = rng.uniform(0, 6)
+    P = [(c["bend"] * math.sin(3.1 * t / H + ph), c["bend"] * 0.7 * math.sin(4.3 * t / H), t) for t in z]
+    R = [r * rng.uniform(0.92, 1.06) * (0.85 + 0.2 * k / 11) for k in range(12)]
+    parts = [_part(tube(P, R, 8), "wood", tuple(c["color"]))]
+    B, G = _blob((r * 3.6, r * 3.2, r * 3.6), rng, 9, 6, 0.08)
+    parts.append(_part((B + [P[-1][0], P[-1][1], H - r * 1.8], G), "wood", tuple(c["color"])))
+    return parts
+
+
+def spindle(c, rng):
+    """A drop spindle lying along x: stick, round whorl, the spun yarn wound
+    on above it, and a tail of thread."""
+    L, w, r = c["length"], c["whorl"], c["stick"]
+    q = w[0]                                            # the whorl's rim lies on the ground
+    tilt = math.degrees(math.asin(min(0.9, (q - r) / (L * 0.8))))
+    stick = lathe([(0, 0), (r * 0.8, 0), (r, L * 0.3), (r * 0.6, L), (0, L)], 7)
+    disc = lathe([(r, -w[1] / 2), (q * 0.9, -w[1] / 2), (q, 0), (q * 0.9, w[1] / 2), (r, w[1] / 2)], 14, closed=True)
+    cop = lathe([(r, 0), (c["cop"] * 0.8, 0.012), (c["cop"], 0.035), (c["cop"] * 0.55, 0.085), (r, 0.115)], 12)
+    out = []
+    for vf, mat, rgb, z in ((stick, "wood", c["color"], 0), (disc, c["whorl_mat"], c["whorl_color"], L * 0.2), (cop, "wool", c["yarn"], L * 0.2 + w[1] / 2 + 0.001)):
+        V = _rot(vf[0] + [0, 0, z - L * 0.2], "y", 90 + tilt) + [0, 0, q * math.cos(math.radians(tilt))]
+        out.append(_part((V, vf[1]), mat, tuple(rgb)))
+    low = min(p[0][:, 2].min() for p in out)
+    out = [(V - [0, 0, low], *rest) for V, *rest in out]
+    a = np.linspace(0, 1, 16)
+    tail = [(0.02 + 0.13 * t, 0.03 + 0.09 * t + 0.02 * math.sin(9 * t), 0.0018) for t in a]
+    out.append(_part(tube(tail, 0.0014, 4), "wool", tuple(c["yarn"])))
+    return out
+
+
+def yarn_hank(c, rng):
+    """A hank of spun yarn hung over a peg (hook at the origin), its strands
+    gathered in a twist near the foot."""
+    L, W, parts = c["length"], c["width"], []
+    for i in range(c["strands"]):
+        k = (i + 0.5) / c["strands"] - 0.5
+        ph, dx = rng.uniform(0, 6), rng.uniform(-0.006, 0.006)
+        P = []
+        for a in np.linspace(0, 2 * math.pi, 26):
+            z = -L / 2 * (1 - math.cos(a)) * (1 + 0.02 * math.sin(ph))
+            wide = W / 2 * (0.35 + 0.65 * math.sin(math.pi * min(1, -z / L + 0.12)) ** 0.7) * (1 - 0.6 * math.exp(-((z + 0.72 * L) / (0.05)) ** 2))
+            P.append((wide * math.copysign(abs(math.sin(a)) ** 0.6, math.sin(a)) + dx, k * c["deep"] * (1 - 0.5 * math.exp(-((z + 0.72 * L) / 0.05) ** 2)) + 0.002 * math.sin(3 * a + ph), z))
+        parts.append(tube(P, c["thread"] * rng.uniform(0.85, 1.15), 5))
+    z = -0.72 * L
+    tie = [((W * 0.27) * math.cos(a), (c["deep"] * 0.5) * math.sin(a), z + 0.004 * a / 6) for a in np.linspace(0, 4 * math.pi, 25)]
+    return [_part(merge(*parts), "wool", tuple(c["color"])), _part(tube(tie, 0.0028, 4), "twine")]
+
+
+def wool_basket(c, rng):
+    """A small basket heaped with carded wool: soft rolls lying anyhow."""
+    q = c["basket"]
+    (V, F, uv), (V2, F2, uv2) = props.basket(q, rng)
+    parts = [(V, F, uv, "palm_plait", GREY), (V2, F2, uv2, "palm_rope", GREY)]
+    r = q["base"] - q["wall"] + (q["radius"] - q["base"]) * c["full"] - 0.012
+    z = q["height"] * c["full"]
+    B, G = _blob((2 * r, 2 * r, q["height"] * 0.5), rng, 16, 8, 0.1)
+    parts.append(_part((B + [0, 0, z - q["height"] * 0.3], G), "wool", tuple(c["colors"][0])))
+    for i in range(c["rolls"]):
+        a, k = 2.399963 * i, math.sqrt((i + 0.5) / c["rolls"]) * 0.62
+        s = rng.uniform(0.8, 1.15)
+        B, G = _blob((c["roll"][0] * s, c["roll"][1] * s, c["roll"][1] * 0.85 * s), rng, 10, 6, 0.12)
+        B = _rot(_rot(B, "y", rng.uniform(-14, 14)), "z", rng.uniform(0, 360))
+        parts.append(_part((B + [r * k * math.cos(a), r * k * math.sin(a), z + q["height"] * 0.14 * (1 - k * k) - 0.01], G), "wool", _shade(c["colors"][i % len(c["colors"])], 0.06, rng)))
+    return parts
+
+
+def loom_weights(c, rng):
+    """Clay loom weights, ring-shaped, taken off the warp: strung on a cord
+    and laid down, each leaning on the one before."""
+    n, R, t = c["count"], c["radius"], c["thickness"]
+    lean, parts = math.radians(c["lean"]), []
+    pitch = t / math.sin(lean) * 1.06
+    for i in range(n):
+        V, F = props.loom_weight({"radius": R * rng.uniform(0.94, 1.0), "hole": c["hole"], "thickness": t})
+        V = _rot(V[:, [1, 0, 2]] * [1, -1, 1], "y", 90 - c["lean"])       # its axis along x, then leant over
+        V[:, 2] -= V[:, 2].min()
+        parts.append(_part((V + [i * pitch, 0.006 * math.sin(2.1 * i), 0], F), "terracotta", _shade(c["color"], 0.14, rng)))
+    V, F = props.loom_weight({"radius": R, "hole": c["hole"], "thickness": t})
+    end = (n - 1) * pitch
+    mid = [np.mean(p[0], axis=0) for p in parts]                          # through every hole, both ends loose on the floor
+    cord = [(-R - 0.05 - 0.09 * k, 0.05 * math.sin(5 * k), 0.003) for k in np.linspace(1, 0, 7)] + [tuple(q) for q in mid] + [
+        (end + R + 0.05 + 0.1 * k, -0.04 * math.sin(4 * k), 0.003) for k in np.linspace(0, 1, 7)]
+    return parts + [_part(tube(cord, 0.0028, 4), "twine")]
+
+
+def mattock(c, rng):
+    """A mattock standing head down: an iron head with a broad blade and a
+    short pick, wedged on an ash handle."""
+    H, r, (bl, bw), pick = c["length"], c["handle"], c["blade"], c["pick"]
+    P = [(0.006 * math.sin(3 * t), 0, bw * 0.5 + t * H) for t in np.linspace(-0.09, 1, 8)]
+    parts = [_part(tube(P, [r * (1.12 - 0.2 * k / 7) for k in range(8)], 9), "wood", tuple(c["color"]))]
+    z = bw * 0.5
+    ring = lathe([(r * 1.1, -0.026), (r * 1.9, -0.024), (r * 1.9, 0.024), (r * 1.1, 0.026)], 12, closed=True)
+    parts.append(_part((ring[0] + [0, 0, z], ring[1]), "iron"))
+    for sg, L, w0, w1, h0, h1 in ((1, bl, 0.034, bw, 0.022, 0.005), (-1, pick, 0.034, 0.012, 0.024, 0.006)):
+        V, n = [], 7
+        for i in range(n):
+            k = i / (n - 1)
+            x, w, h = sg * (r * 1.5 + L * k), w0 + (w1 - w0) * k ** 1.3, h0 + (h1 - h0) * k
+            dr = -0.05 * k * k                                   # drooping toward the edge
+            # blade across the handle's swing: broad along y, thin in z
+            V += [(x, -w / 2, z + dr - h / 2), (x, w / 2, z + dr - h / 2), (x, w / 2, z + dr + h / 2), (x, -w / 2, z + dr + h / 2)]
+        F = [(3, 2, 1, 0), tuple(4 * (n - 1) + j for j in range(4))]
+        for i in range(n - 1):
+            for j in range(4):
+                F.append((4 * i + j, 4 * i + (j + 1) % 4, 4 * i + 4 + (j + 1) % 4, 4 * i + 4 + j))
+        F = [f if sg > 0 else f[::-1] for f in F]
+        T = [t for f in F for t in ((f[0], f[1], f[2]), (f[0], f[2], f[3]))]
+        parts.append(_part((np.array(V, float), np.array(T, np.int64)), "iron"))
+    low = min(p[0][:, 2].min() for p in parts)
+    return [(V - [0, 0, low], *rest) for V, *rest in parts]
+
+
+def barley_heap(c, rng):
+    """Ears of barley gleaned from the field's edge, heaped on the floor."""
+    R, H = c["radius"], c["height"]
+    n, seg = 6, 24
+    ph = [rng.uniform(0, 6) for _ in range(3)]
+    rim = lambda a: 1 + 0.09 * math.sin(2 * a + ph[0]) + 0.06 * math.sin(5 * a + ph[1])
+    V = [(0, 0, H * 0.9)] + [(R * 0.93 * i / n * rim(a) * math.cos(a), R * 0.93 * i / n * rim(a) * math.sin(a), H * 0.9 * (1 - (i / n) ** 1.8))
+                             for i in range(1, n + 1) for a in np.arange(seg) * 2 * math.pi / seg]
+    F = [(0, 1 + j, 1 + (j + 1) % seg) for j in range(seg)]
+    for i in range(n - 1):
+        for j in range(seg):
+            a, b = 1 + i * seg + j, 1 + i * seg + (j + 1) % seg
+            F += [(a, a + seg, b + seg), (a, b + seg, b)]
+    parts = [_part((np.array(V, float), np.array(F, np.int64)), "flax", tuple(np.array(c["color"]) * 0.6))]
+    ears, awns = [], []
+    for i in range(c["ears"]):
+        a, q = 2.399963 * i + rng.uniform(-0.2, 0.2), math.sqrt((i + 0.5) / c["ears"])
+        rr = R * q * rim(a)
+        z = H * 0.9 * max(0.0, 1 - q ** 1.8)
+        L = rng.uniform(*c["ear"])
+        B, G = _blob((L, 0.013, 0.012), rng, 6, 4, 0.12)
+        yaw, slope = rng.uniform(0, 360), rng.uniform(-10, 14)
+        at = np.array([rr * math.cos(a), rr * math.sin(a), z + 0.001])
+        ears.append((_rot(_rot(B, "y", -slope * min(1, z / 0.03)), "z", yaw) + at, G))
+        if i % 2 == 0:
+            for d in (-7, 7):
+                p = [(-L * 0.55 - c["straw"] * (d < 0) * rng.uniform(0.5, 1), 0, 0.006), (L * 0.4, 0, 0.007), (L * 0.5 + 0.07, 0.07 * math.sin(math.radians(d)), 0.011)]
+                awns.append((_rot(tube(p, [0.0014, 0.0012, 0.0005], 3)[0], "z", yaw) + at, tube(p, 0.001, 3)[1]))
+    parts.append(_part(merge(*ears), "flax", tuple(c["color"])))
+    parts.append(_part(merge(*awns), "flax", tuple(np.array(c["color"]) * 1.15)))
+    for V_, *_ in parts:
+        V_[:, 2] = np.maximum(V_[:, 2], 0.0)
+    return parts
+
+
+def rag_ball(c, rng):
+    """A child's ball of rags wound with cord."""
+    r = c["radius"]
+    B, G = _blob((2 * r, 2 * r, 1.9 * r), rng, 14, 9, 0.05)
+    parts = [_part((B, G), "wool", tuple(c["color"]))]
+    for ax, dg in (("x", 90), ("y", 90), ("x", 35)):
+        ring = np.array([(1.0 * r * math.cos(a), 1.0 * r * math.sin(a), 0) for a in np.linspace(0, 2 * math.pi, 21)])
+        parts.append(_part(tube(np.maximum(_rot(ring, ax, dg) * [1, 1, 0.95] + [0, 0, 0.95 * r], [-9, -9, 0.0024]), 0.0024, 4), "twine"))
+    return parts
+
+
+def buzz_disc(c, rng):
+    """A toy: a disc rounded from a potsherd, on a doubled cord that makes it
+    hum when it is pulled."""
+    R, t = c["radius"], c["thickness"]
+    V, F = lathe([(0, 0), (R * 0.94, 0), (R, t * 0.5), (R * 0.95, t), (0, t)], 15)
+    parts = [_part((V * [1, 0.96, 1], F), "terracotta", tuple(c["color"]))]
+    for s in (1, -1):
+        P = [(s * (0.004 + c["cord"] * k) , 0.016 * math.sin(3.1 * k * 2) * s, t + 0.0015 if k * c["cord"] < R else 0.0015 + max(0.0, t * (1 - (k * c["cord"] - R) / 0.02))) for k in np.linspace(0, 1, 24)]
+        Q = [(x, y + 0.008 + 0.01 * math.sin(4 * i / 23), z) for i, (x, y, z) in enumerate(P)]
+        parts.append(_part(merge(tube(P, 0.0014, 4), tube(Q, 0.0014, 4)), "twine"))
+    return parts
+
+
+def cradle(c, rng):
+    """A cradle: a hollowed half log on two bent rockers, lined with a small
+    folded cloth."""
+    L, W, H = c["size"]
+    body = trough({"size": [L, W, H], "wall": c["wall"], "color": c["color"]}, rng)
+    up = c["rocker"][1]
+    parts = [(V + [0, 0, up - 0.004], *r) for V, *r in body]
+    w, t = W * 1.12, c["rocker"][0]
+    for x in (-L * 0.32, L * 0.32):
+        n, V, F = 12, [], []
+        for i in range(n + 1):
+            y = -w / 2 + w * i / n
+            bow = 0.035 * (2 * y / w) ** 2
+            top = max(bow + 0.022, up + H - H * math.sqrt(max(0.0, 1 - min(1, abs(2 * y / W)) ** 2.4)) - 0.001 if abs(2 * y / W) < 0.8 else bow + 0.022)
+            top = min(top, up + 0.03 + bow)
+            V += [(x - t / 2, y, bow), (x + t / 2, y, bow), (x + t / 2, y, top), (x - t / 2, y, top)]
+        for i in range(n):
+            for j in range(4):
+                a, b = 4 * i + j, 4 * i + (j + 1) % 4
+                F += [(a, b, b + 4), (a, b + 4, a + 4)]
+        F += [(3, 2, 1), (3, 1, 0), (4 * n, 4 * n + 1, 4 * n + 2), (4 * n, 4 * n + 2, 4 * n + 3)]
+        parts.append(_part((np.array(V, float), np.array(F, np.int64)[:, ::-1]), "wood", _shade(c["color"], 0.08, rng)))
+    cloth = folded_blanket({"size": [L * 0.62, W * 0.5, 0.05], "folds": 2, "color": c["cloth"]}, rng)
+    for V, *r in cloth:
+        parts.append((V + [0, 0, up + c["wall"] * 1.4 + 0.012], *r))
+    return parts
+
+
+def patched_mat(c, rng):
+    """An old rush mat with pieces of other matting sewn over its holes."""
+    (V, F, uv), (V2, F2, uv2) = props.flat_mat({k: c[k] for k in ("length", "width", "thickness", "binding")}, rng)
+    parts = [(V, F, uv, "rush_mat", GREY), (V2, F2, uv2, "palm_rope", GREY)]
+    for q in c["patches"]:
+        (P, G, w), _ = props.flat_mat({"length": q["size"][0], "width": q["size"][1], "thickness": 0.006, "binding": 0.0}, rng)
+        P = _rot(P, "z", q["turn"]) + [*q["at"], c["thickness"] + 0.002]
+        parts.append((P, G, w, q["mat"], GREY))
+        a, b = q["size"][0] / 2 - 0.012, q["size"][1] / 2 - 0.012
+        st = []
+        for (x0, y0), (x1, y1) in (((-a, -b), (a, -b)), ((a, -b), (a, b)), ((a, b), (-a, b)), ((-a, b), (-a, -b))):
+            n = max(3, int(math.hypot(x1 - x0, y1 - y0) / 0.04))
+            for i in range(n):
+                k = (i + 0.5) / n
+                x, y = x0 + (x1 - x0) * k, y0 + (y1 - y0) * k
+                d = 0.013 / math.hypot(x, y)
+                st.append(tube([(x * (1 - d), y * (1 - d), 0.0065), (x, y, 0.0095), (x * (1 + 1.8 * d), y * (1 + 1.8 * d), 0.002)], 0.0016, 4))
+        S, G = merge(*st)
+        parts.append(_part((_rot(S, "z", q["turn"]) + [*q["at"], c["thickness"] + 0.002], G), "twine"))
+    return parts
+
+
+def sandals(c, rng):
+    """A pair of leather sandals set down side by side."""
+    L, W, t = c["length"], c["width"], c["sole"]
+    parts = []
+    for s in (-1, 1):
+        n, ring = 26, []
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            x = L / 2 * math.cos(a)
+            w = W / 2 * (0.86 + 0.16 * math.cos(a) - 0.16 * math.exp(-((x + 0.01) / 0.035) ** 2))
+            ring.append((x, w * math.sin(a) + s * 0.006 * math.cos(a)))
+        V = [(x * k, y * k, z) for z, k in ((0, 0.97), (t, 1.0)) for x, y in ring]
+        F = [(i, (i + 1) % n, n + (i + 1) % n) for i in range(n)] + [(i, n + (i + 1) % n, n + i) for i in range(n)]
+        F += [(0, i + 1, i) for i in range(1, n - 1)] + [(n, n + i, n + i + 1) for i in range(1, n - 1)]
+        yaw, at = s * c["splay"] + rng.uniform(-5, 5), [rng.uniform(-0.02, 0.02), s * (W / 2 + 0.018), 0]
+        parts.append(_part(_turned((np.array(V, float), np.array(F, np.int64)), "z", yaw, at), "leather", tuple(c["color"])))
+        for x0, x1, h in ((L * 0.2, L * 0.12, 0.045), (-L * 0.3, -L * 0.18, 0.05)):        # straps over instep and heel
+            P = [(x0 + (x1 - x0) * math.sin(b), W * 0.43 * math.cos(b), t * 0.6 + h * math.sin(b) ** 0.8) for b in np.linspace(0, math.pi, 11)]
+            V, F = tube(P, 0.0035, 6)
+            parts.append(_part(_turned((V, F), "z", yaw, at), "leather", tuple(np.array(c["color"]) * 0.75)))
+    return parts
+
+
+def rubbing_stone(c, rng):
+    """An old saddle quern: a basalt slab worn hollow, and the stone that is
+    pushed to and fro on it."""
+    L, W, H = c["size"]
+    n, m, V, F = 14, 9, [], []
+    f = [(rng.uniform(5, 14), rng.uniform(5, 14), rng.uniform(0, 6)) for _ in range(3)]
+    w = lambda x, y: sum(math.sin(a * x + b * y + q) for a, b, q in f) / 3
+    prof = [(0.72, 0.0), (0.95, 0.35), (1.0, 0.75), (0.93, 1.0)]
+    seg = 28
+    out = lambda a: (abs(math.cos(a)) ** 3.2 + abs(math.sin(a)) ** 3.2) ** (-1 / 3.2)
+    dish = lambda x, y: H * (1 - c["dish"] * max(0.0, 1 - (2 * x / L) ** 2) * max(0.0, 1 - (1.7 * y / W) ** 4))
+    for k, z in prof:
+        for i in range(seg):
+            a = 2 * math.pi * i / seg
+            x, y = L / 2 * k * out(a) * math.cos(a), W / 2 * k * out(a) * math.sin(a)
+            V.append((x + 0.006 * w(x, y), y + 0.006 * w(y, x), dish(x, y) if z == 1.0 else z * H * 0.92))
+    for ring in range(len(prof) - 1):
+        for i in range(seg):
+            a, b = ring * seg + i, ring * seg + (i + 1) % seg
+            F += [(a, b, b + seg), (a, b + seg, a + seg)]
+    base = (len(prof) - 1) * seg
+    for k in (0.75, 0.5, 0.25):
+        for i in range(seg):
+            x, y = V[base + i][0] * k, V[base + i][1] * k
+            V.append((x, y, dish(x, y) + 0.002 * w(x, y)))
+    for r in range(3):
+        for i in range(seg):
+            a, b = base + r * seg + i, base + r * seg + (i + 1) % seg
+            F += [(a, b, b + seg), (a, b + seg, a + seg)]
+    V.append((0, 0, dish(0, 0)))
+    last = len(V) - 1
+    F += [(last - seg + i, last - seg + (i + 1) % seg, last) for i in range(seg)] + [(0, i + 1, i) for i in range(1, seg - 1)]
+    parts = [_part((np.array(V, float), np.array(F, np.int64)), "basalt", (0.085, 0.085, 0.09))]
+    r = c["rubber"]
+    B, G = _blob(r, rng, 14, 8, 0.04)
+    B = _rot(B, "z", 90 + rng.uniform(-14, 14))
+    top = max(dish(x + L * 0.08, y) - (z - B[:, 2].min()) for x, y, z in B if z < r[2] * 0.4 and abs(y) < W * 0.47)
+    parts.append(_part((B + [L * 0.08, 0, top + 0.002], G), "basalt", (0.12, 0.12, 0.125)))
+    return parts
+
+
+def tether(c, rng):
+    """A goat's tether: rope in loose coils with its neck loop laid out."""
+    r, R, P = c["rope"], c["coil"], []
+    for a in np.linspace(0, 2 * math.pi * c["turns"], int(16 * c["turns"])):
+        q = R * (1 - 0.06 * a / 6.28 + 0.03 * math.sin(2.3 * a))
+        P.append((q * math.cos(a), 0.9 * q * math.sin(a), r + 0.9 * r * 2 * a / 6.28))
+    x, y, z = P[-1]
+    ang = 2 * math.pi * c["turns"]
+    d = np.array([-math.sin(ang), math.cos(ang)])
+    for k in np.linspace(0.1, 1, 10):
+        p = np.array([x, y]) + d * k * (R + 0.2)
+        P.append((*p, max(r, z * (1 - k * 1.6) + (0.02 if np.hypot(*p) < R * 1.15 else 0))))
+    x, y = P[-1][:2]
+    n = np.array([-d[1], d[0]])
+    for a in np.linspace(0.2, 2 * math.pi, 18):
+        p = np.array([x, y]) + d * c["loop"] * math.sin(a) + n * c["loop"] * (1 - math.cos(a))
+        P.append((*p, r + (2 * r if a > 6 else 0)))
+    V, F, uv = rope(P, r, 6)
+    return [(V, F, uv, "palm_rope", GREY)]
+
+
 MODELS = {f.__name__: f for f in (folded_blanket, spread_blanket, window_cloth, rod, drawn_curtain, cloak, rolled_sail, sack, board, chest, stool, jar_lid, ladle, scoop,
                                   oar, bucket, trough, firewood, broom, wedge, filled_basket, onions, salt_bowl, mended_bowl, clay_doll, field_block,
-                                  hearth_stones, dust, float_string, netting_needle, net_heap, mending_net, gutting_knife, water_skin, flax)}
+                                  hearth_stones, dust, float_string, netting_needle, net_heap, mending_net, gutting_knife, water_skin, flax,
+                                  staff, spindle, yarn_hank, wool_basket, loom_weights, mattock, barley_heap, rag_ball, buzz_disc, cradle,
+                                  patched_mat, sandals, rubbing_stone, tether)}
