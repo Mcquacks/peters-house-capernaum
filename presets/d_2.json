@@ -1,0 +1,730 @@
+{
+ "_comment": "Type D, version 2: the fisherman. Two rooms and an open-fronted net shed in a bent row; the yard narrows toward the street like a funnel, with a wide street door for baskets and nets.",
+ "base": "village_base",
+ "preset": {
+  "title": "The fisherman",
+  "blend": "house_d_2",
+  "renders": "type_d",
+  "plot": [
+   15.0,
+   17.0
+  ],
+  "max_stage": 1,
+  "seed": 102
+ },
+ "plot_sides": {
+  "street_door": "south",
+  "may_touch": [
+   "east"
+  ]
+ },
+ "ground": {
+  "x": [
+   -4.0,
+   19.0
+  ],
+  "y": [
+   -4.0,
+   21.0
+  ]
+ },
+ "walls": [
+  {
+   "id": "r_n1",
+   "group": "rooms",
+   "kind": "room",
+   "a": [
+    0.5,
+    15.5
+   ],
+   "b": [
+    5.1,
+    16.4
+   ]
+  },
+  {
+   "id": "r_n2",
+   "group": "rooms",
+   "kind": "room",
+   "a": [
+    5.1,
+    16.4
+   ],
+   "b": [
+    8.85,
+    16.0
+   ]
+  },
+  {
+   "id": "r_w",
+   "group": "rooms",
+   "kind": "room",
+   "a": [
+    0.5,
+    15.5
+   ],
+   "b": [
+    0.95,
+    11.9
+   ]
+  },
+  {
+   "id": "r_p1",
+   "group": "rooms",
+   "kind": "room",
+   "a": [
+    5.1,
+    16.4
+   ],
+   "b": [
+    5.3,
+    12.6
+   ]
+  },
+  {
+   "id": "r_p2",
+   "group": "rooms",
+   "kind": "room",
+   "a": [
+    8.85,
+    16.0
+   ],
+   "b": [
+    8.95,
+    12.0
+   ]
+  },
+  {
+   "id": "r_s1",
+   "group": "rooms",
+   "kind": "room",
+   "a": [
+    0.95,
+    11.9
+   ],
+   "b": [
+    5.3,
+    12.6
+   ]
+  },
+  {
+   "id": "r_s2",
+   "group": "rooms",
+   "kind": "room",
+   "a": [
+    5.3,
+    12.6
+   ],
+   "b": [
+    8.95,
+    12.0
+   ]
+  },
+  {
+   "id": "s_n",
+   "group": "net_shed",
+   "kind": "room",
+   "a": [
+    8.867,
+    15.32
+   ],
+   "b": [
+    13.3,
+    14.45
+   ],
+   "thickness": 0.45
+  },
+  {
+   "id": "s_e",
+   "group": "net_shed",
+   "kind": "room",
+   "a": [
+    13.3,
+    14.45
+   ],
+   "b": [
+    12.75,
+    10.75
+   ],
+   "thickness": 0.45
+  },
+  {
+   "id": "y_w1",
+   "group": "yard_walls",
+   "kind": "court",
+   "a": [
+    0.95,
+    11.9
+   ],
+   "b": [
+    2.75,
+    6.1
+   ],
+   "thickness": 0.45
+  },
+  {
+   "id": "y_w2",
+   "group": "yard_walls",
+   "kind": "court",
+   "a": [
+    2.75,
+    6.1
+   ],
+   "b": [
+    2.4,
+    0.85
+   ],
+   "thickness": 0.45
+  },
+  {
+   "id": "y_s",
+   "group": "yard_walls",
+   "kind": "court",
+   "a": [
+    2.4,
+    0.85
+   ],
+   "b": [
+    10.35,
+    0.5
+   ],
+   "thickness": 0.45
+  },
+  {
+   "id": "y_e2",
+   "group": "yard_walls",
+   "kind": "court",
+   "a": [
+    10.35,
+    0.5
+   ],
+   "b": [
+    11.75,
+    5.7
+   ],
+   "thickness": 0.45
+  },
+  {
+   "id": "y_e1",
+   "group": "yard_walls",
+   "kind": "court",
+   "a": [
+    11.75,
+    5.7
+   ],
+   "b": [
+    12.75,
+    10.75
+   ],
+   "thickness": 0.45
+  }
+ ],
+ "openings": [
+  {
+   "id": "street_door",
+   "wall": "y_s",
+   "kind": "door",
+   "at": [
+    5.977,
+    0.693
+   ],
+   "width": 1.6
+  },
+  {
+   "id": "door_main",
+   "wall": "r_s1",
+   "kind": "door",
+   "at": [
+    3.343,
+    12.285
+   ]
+  },
+  {
+   "id": "door_inner",
+   "wall": "r_p1",
+   "kind": "door",
+   "at": [
+    5.224,
+    14.044
+   ]
+  },
+  {
+   "id": "win_main",
+   "wall": "r_w",
+   "kind": "window",
+   "at": [
+    0.725,
+    13.7
+   ]
+  },
+  {
+   "id": "win_inner",
+   "wall": "r_n2",
+   "kind": "window",
+   "at": [
+    7.162,
+    16.18
+   ]
+  }
+ ],
+ "labels": [
+  {
+   "text": "ROOM\n{main}",
+   "at": [
+    2.9,
+    14.1
+   ]
+  },
+  {
+   "text": "INNER\nROOM\n{inner}",
+   "at": [
+    7.4,
+    14.4
+   ]
+  },
+  {
+   "text": "NET SHED\nopen front\n{shed}",
+   "at": [
+    11.0,
+    13.45
+   ]
+  },
+  {
+   "text": "wide street door",
+   "at": [
+    6.0,
+    -0.05
+   ]
+  },
+  {
+   "text": "a neighbor may stand here",
+   "at": [
+    14.2,
+    7.6
+   ],
+   "size": 0.4,
+   "rot": 90
+  }
+ ],
+ "courtyards": [
+  {
+   "id": "yard",
+   "label": "YARD",
+   "label_at": [
+    7.0,
+    7.9
+   ],
+   "outline": [
+    [
+     0.95,
+     11.9
+    ],
+    [
+     2.75,
+     6.1
+    ],
+    [
+     2.4,
+     0.85
+    ],
+    [
+     10.35,
+     0.5
+    ],
+    [
+     11.75,
+     5.7
+    ],
+    [
+     12.75,
+     10.75
+    ],
+    [
+     8.95,
+     12.0
+    ],
+    [
+     5.3,
+     12.6
+    ]
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "id": "steps",
+   "label": "12 steps",
+   "label_at": [
+    7.0,
+    10.9
+   ],
+   "roof": "inner",
+   "wall": "r_s2",
+   "at": [
+    5.814,
+    11.907
+   ],
+   "toward": 1,
+   "width": 0.8,
+   "risers": 12,
+   "tread": 0.25,
+   "parapet_gap": [
+    0.06,
+    0.06
+   ],
+   "landing": 0.6
+  }
+ ],
+ "roofs": {
+  "rooms": [
+   {
+    "id": "main",
+    "label": "Room",
+    "outline": [
+     [
+      0.5,
+      15.5
+     ],
+     [
+      0.95,
+      11.9
+     ],
+     [
+      5.3,
+      12.6
+     ],
+     [
+      5.1,
+      16.4
+     ]
+    ]
+   },
+   {
+    "id": "inner",
+    "label": "Inner room",
+    "outline": [
+     [
+      5.1,
+      16.4
+     ],
+     [
+      5.3,
+      12.6
+     ],
+     [
+      8.95,
+      12.0
+     ],
+     [
+      8.867,
+      15.32
+     ],
+     [
+      8.85,
+      16.0
+     ]
+    ]
+   },
+   {
+    "id": "shed",
+    "label": "Net shed",
+    "outline": [
+     [
+      8.867,
+      15.32
+     ],
+     [
+      8.95,
+      12.0
+     ],
+     [
+      12.75,
+      10.75
+     ],
+     [
+      13.3,
+      14.45
+     ]
+    ]
+   }
+  ]
+ },
+ "marks": [
+  {
+   "id": "mat_1",
+   "shape": "rect",
+   "at": [
+    1.95,
+    15.15
+   ],
+   "size": [
+    1.75,
+    0.65
+   ],
+   "rot": 10,
+   "h": 0.05,
+   "color": "mat",
+   "label": "mats",
+   "label_at": [
+    1.95,
+    15.15
+   ]
+  },
+  {
+   "id": "mat_2",
+   "shape": "rect",
+   "at": [
+    3.75,
+    15.5
+   ],
+   "size": [
+    1.75,
+    0.65
+   ],
+   "rot": 12,
+   "h": 0.05,
+   "color": "mat"
+  },
+  {
+   "id": "mat_3",
+   "shape": "rect",
+   "at": [
+    6.6,
+    15.7
+   ],
+   "size": [
+    1.75,
+    0.65
+   ],
+   "rot": -5,
+   "h": 0.05,
+   "color": "mat"
+  },
+  {
+   "id": "jar_1",
+   "shape": "circle",
+   "at": [
+    8.25,
+    15.45
+   ],
+   "r": 0.18,
+   "h": 0.6,
+   "color": "clay",
+   "block": true
+  },
+  {
+   "id": "jar_2",
+   "shape": "circle",
+   "at": [
+    8.27,
+    14.95
+   ],
+   "r": 0.18,
+   "h": 0.6,
+   "color": "clay",
+   "block": true
+  },
+  {
+   "id": "water_jar",
+   "shape": "circle",
+   "at": [
+    1.75,
+    11.4
+   ],
+   "r": 0.18,
+   "h": 0.6,
+   "color": "water",
+   "block": true
+  },
+  {
+   "id": "tabun",
+   "shape": "circle",
+   "at": [
+    9.55,
+    1.45
+   ],
+   "r": 0.36,
+   "h": 0.5,
+   "color": "fire",
+   "block": true,
+   "label": "oven",
+   "label_at": [
+    9.45,
+    2.2
+   ]
+  },
+  {
+   "id": "mill",
+   "shape": "circle",
+   "at": [
+    9.9,
+    3.6
+   ],
+   "r": 0.22,
+   "h": 0.22,
+   "color": "stone",
+   "block": true
+  },
+  {
+   "id": "net_post_1",
+   "shape": "circle",
+   "at": [
+    3.95,
+    8.3
+   ],
+   "r": 0.06,
+   "h": 1.8,
+   "color": "wood",
+   "block": true
+  },
+  {
+   "id": "net_post_2",
+   "shape": "circle",
+   "at": [
+    3.85,
+    5.7
+   ],
+   "r": 0.06,
+   "h": 1.8,
+   "color": "wood",
+   "block": true
+  },
+  {
+   "id": "net_post_3",
+   "shape": "circle",
+   "at": [
+    3.75,
+    3.1
+   ],
+   "r": 0.06,
+   "h": 1.8,
+   "color": "wood",
+   "block": true
+  },
+  {
+   "id": "net_pole_1",
+   "shape": "strut",
+   "from": [
+    3.95,
+    8.3,
+    1.72
+   ],
+   "to": [
+    3.85,
+    5.7,
+    1.72
+   ],
+   "r": 0.05,
+   "color": "wood"
+  },
+  {
+   "id": "net_pole_2",
+   "shape": "strut",
+   "from": [
+    3.85,
+    5.7,
+    1.72
+   ],
+   "to": [
+    3.75,
+    3.1,
+    1.72
+   ],
+   "r": 0.05,
+   "color": "wood"
+  },
+  {
+   "id": "net_label",
+   "shape": "none",
+   "label": "net poles",
+   "label_at": [
+    4.85,
+    5.0
+   ]
+  },
+  {
+   "id": "nets",
+   "shape": "rect",
+   "at": [
+    11.6,
+    13.9
+   ],
+   "size": [
+    1.5,
+    0.7
+   ],
+   "rot": -18,
+   "h": 0.4,
+   "color": "straw",
+   "block": true
+  },
+  {
+   "id": "baskets",
+   "shape": "rect",
+   "at": [
+    12.35,
+    11.85
+   ],
+   "size": [
+    0.45,
+    0.9
+   ],
+   "rot": 8,
+   "h": 0.4,
+   "color": "reed",
+   "block": true
+  },
+  {
+   "id": "oars",
+   "shape": "rect",
+   "at": [
+    9.55,
+    14.2
+   ],
+   "size": [
+    0.16,
+    2.0
+   ],
+   "rot": 2,
+   "h": 0.2,
+   "color": "wood",
+   "block": true
+  }
+ ],
+ "checks": {
+  "from": [
+   5.977,
+   0.693
+  ],
+  "to": {
+   "room door": [
+    3.343,
+    12.285
+   ],
+   "inner door": [
+    5.224,
+    14.044
+   ],
+   "middle of the room": [
+    2.9,
+    13.8
+   ],
+   "middle of the inner room": [
+    7.0,
+    14.6
+   ],
+   "net shed": [
+    10.8,
+    12.9
+   ],
+   "roof steps": [
+    5.3,
+    11.5
+   ],
+   "behind the nets": [
+    3.3,
+    5.0
+   ]
+  }
+ }
+}

@@ -55,7 +55,7 @@ Stages: 1 plan, 2 stone walls, 3 roofs and steps, 4 doors and windows, 5 yard, 6
 
 ## Village houses
 
-Ordinary houses for the rest of the village, built from the same parts. So far: the five smallest (type D-small) and a mirror of each, ten in all, built, furnished and exported. Pictures: [renders/dsmall/](renders/dsmall/), each mirror beside its original: [mirrors.png](renders/dsmall/mirrors.png). Their evidence and guesses are in DECISIONS.md from D177 on.
+Ordinary houses for the rest of the village, built from the same parts. So far: the five smallest (type D-small) and a mirror of each, ten in all, built, furnished and exported. Pictures: [renders/dsmall/](renders/dsmall/), each mirror beside its original: [mirrors.png](renders/dsmall/mirrors.png). Their evidence and guesses are in DECISIONS.md from D177 on. Next comes type D, four small houses with a real yard: floor plans only so far, in [renders/type_d/](renders/type_d/).
 
 ```
 blender --background --python build_house.py -- --sheet dsmall

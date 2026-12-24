@@ -1019,3 +1019,31 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 **D200. The old house's pen.** A fallen beam lay across the way in. Its foot was moved 30 cm in the mirrored house so that a player can get through; in the original there was room.
 
 **D201. How the village houses are exported.** All in one folder that works alone (`export/village`), with the few maps it shares with the other two exports copied in unchanged. Building and furniture are separate; the furniture of the five families is the default set. Ladders and steps: a script walks a player 1.80 m tall and 0.60 m wide from the street through every door, room and yard and up to the roof of every house. Two things are eased for the player and not seen: collision over doors starts 14 cm above the 1.80 m opening, and the roof's collision laps 12 cm over the top step, where a narrow slit was left.
+
+### Type D: four small houses with a yard, floor plans (stage 1)
+
+**D202. What these plans are.** Four designs of our own, about 14 x 16 m each on a plot of 15 x 17 m: one storey, one row of rooms along the back of a yard, for poorer families. The type comes from the project's house list. None copies an excavated house. What was said about room sizes, stone, doors, windows and roofs for the smallest houses (D177) holds here too.
+
+*Found or written down:*
+- *Rooms round a yard.* Houses at Gamla, Yodfat, Capernaum, Khirbet Qana and Sepphoris in this period were rooms grouped round a yard or work area, well suited to a family with its relatives. [Article summary](https://cris.iucc.ac.il/en/publications/na%E1%B9%A3r-ed-din-bet-maon-near-tiberias-village-and-city-in-roman-peri/).
+- *Capernaum.* Blocks of houses with streets between, one entrance from the street, many ovens and basalt grinding stones in the yards, steps along the walls to the roof. [Overview](https://www.jewishvirtuallibrary.org/capernaum); some animal pens, [Grey](https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village).
+- *Work and trade at home.* Mishnah Bava Batra 2:3, about AD 200: someone who shares a yard may object to a shop opened in it, because of the customers, but not to the noise of a craftsman's hammer or a millstone. [Text](https://www.jewishvirtuallibrary.org/tractate-bava-batra-chapter-2). So the craftsman's workshop faces the yard and his shop faces the street.
+- *Brothers.* Several households could share one yard (same summary; Mark 1:29 names the house "of Simon and Andrew").
+
+*Guessed:* every outline, angle and position; the families; the fold, the reed-roofed shed, the net poles and the open net shed; the counter as the shop's only opening to the street; the low wall between the brothers.
+
+**D203. The four houses.** Areas include walls and yard.
+
+| | House | Over all | Rooms inside | Way to the roof | A neighbor may stand |
+|---|---|---|---|---|---|
+| 1 | The farmer | 14.5 x 16.2 m, 211 m2 | store 3.3 x 3.8, room 3.3 x 3.9, room 3.2 x 3.9 m | 12 steps along the yard wall | east, west |
+| 2 | The fisherman | 13.3 x 16.4 m, 166 m2 | room 3.2 x 4.0, inner room 3.1 x 3.4, net shed 3.2 x 3.7 m | 12 steps along the inner room | east |
+| 3 | The craftsman | 14.1 x 16.2 m, 193 m2 | store 3.0 x 3.3, room 3.2 x 4.0, workshop 4.3 x 5.1, shop 2.7 x 3.4 m | 12 steps in the angle by the workshop; a ladder to the shop's roof | west |
+| 4 | The two brothers | 14.8 x 16.6 m, 205 m2 | old rooms 3.0 x 3.2 and 3.0 x 3.3, new rooms 2.7 x 3.2 and 2.8 x 3.3 m | 12 steps beside the low wall | west |
+
+- The craftsman's shop is a small fourth room apart from the row, so that customers never enter the yard.
+- Each house has one street door that can be locked. The shop's counter opening is too high to walk through.
+- Silhouettes: a bow bent outward, a funnel, a deep block pushed forward with a corner shop, a row bent inward.
+- Yard and side walls bend, so against a straight neighbor a narrow wedge of ground stays open.
+
+**D204. Checks.** The same as D179, with a new one: steps may not run into a wall. It was added because the first draft of the brothers' steps ran into their new room.
