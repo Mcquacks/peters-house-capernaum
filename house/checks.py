@@ -22,7 +22,7 @@ def _solid_rects(walls):
     for w in walls:
         s = 0.0
         for op in w.openings:
-            if op.sill == 0 and op.height >= HEAD:
+            if op.sill == 0 and op.height >= min(HEAD, w.height):      # a gap as high as its wall is open to the sky
                 yield w, s, op.lo
                 s = op.hi
         yield w, s, w.length
@@ -474,6 +474,12 @@ def report(params, walls):
         bad += [] if ok else ["runs off its plot"]
     from .roofs import heights
     for st in params["stairs"]:
+        F = np.array(stair_poly(st))
+        T = np.stack(np.meshgrid(np.linspace(0.02, 0.98, 60), np.linspace(0.05, 0.95, 12)), -1).reshape(-1, 2)
+        Q = F[0] + T[:, :1] * (F[1] - F[0]) + T[:, 1:] * (F[3] - F[0])
+        if (wall_distance([_closed(w) for w in walls], Q[:, 0], Q[:, 1]) <= 0).mean() > 0.04:      # a slanted wall may clip a corner
+            print(f"[check] steps {st['id']} run into a wall")
+            bad.append(f"steps {st['id']} in a wall")
         top = heights(params)["mud_top"]
         print(f"[check] steps {st['id']}: roof {top:.3f} m / {st['risers']} risers = {top / st['risers']:.3f} m; "
               f"run {stair_run(st):.2f} m; footprint {[np.round(p, 2).tolist() for p in stair_poly(st)]}")

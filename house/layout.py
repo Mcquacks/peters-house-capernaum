@@ -107,6 +107,24 @@ def _merge(base, over):
     return out
 
 
+def tweaked(params, tweak):
+    """What a mirrored house has otherwise than the first, written in the
+    first house's own places: "set" is laid over its settings, "things" over
+    its household things by id (null leaves the thing out), "pegs" over its pegs."""
+    out = copy.deepcopy(_merge(params, tweak.get("set", {})))
+    todo, items = dict(tweak.get("things", {})), []
+    for it in out["home"]["items"]:
+        new = todo.pop(it["id"], {})
+        if new is not None:
+            items.append({**it, **new})
+    for g in out["home"]["pegs"]:
+        g.update(tweak.get("pegs", {}).get(g["id"], {}))
+    if todo:
+        raise ValueError(f"no such things to change: {sorted(todo)}")
+    out["home"]["items"] = items
+    return out
+
+
 def load_params(root, preset=DEFAULT_PRESET):
     """params.json holds the shared settings and Peter's layout; any other
     preset is presets/<name>.json laid over it. A preset with a "base" is laid
@@ -119,7 +137,7 @@ def load_params(root, preset=DEFAULT_PRESET):
         over = json.load(f)
     if "mirror_of" in over:         # the same plan with left and right changed over
         from .mirror import mirrored
-        first = load_params(root, over["mirror_of"])
+        first = tweaked(load_params(root, over["mirror_of"]), over.pop("tweak", {}))
         return _merge(mirrored(first, {w.id: w.length for w in build_layout(copy.deepcopy(first))}), over)
     if "base" in over:              # settings shared by several houses
         with open(os.path.join(root, "presets", "shared", f"{over['base']}.json"), encoding="utf-8") as f:

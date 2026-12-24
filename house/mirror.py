@@ -121,6 +121,18 @@ def mirrored(params, lengths):
     for f in k["home"].get("fires", []):
         move(f, "at")
 
+    if "plot_sides" in c:
+        q, ew = c["plot_sides"], {"east": "west", "west": "east"}
+        q["street_door"] = "-".join(ew.get(s, s) for s in q["street_door"].split("-"))
+        q["may_touch"] = [s for s in ("east", "north", "west", "south") if ew.get(s, s) in q["may_touch"]]
+    for w in c.get("party_walls", []):
+        w["line"] = pts(w["line"])
+    for m in c["materials"]["grime"].get("marks", []):
+        move(m, "at")
+        if "box" in m:
+            m["box"] = [W - m["box"][1], W - m["box"][0], *m["box"][2:]]
+        if "line" in m:
+            m["line"] = pts(m["line"])
     if c.get("sheds"):
         c["sheds"] = [pts(P) for P in c["sheds"]]
     if c.get("shade"):
@@ -168,5 +180,11 @@ def mirrored(params, lengths):
     for i in h["items"]:
         if "at" in i:                               # on another thing: measured from its middle
             i["at"] = [-i["at"][0], *i["at"][1:]] if "over" in i else i["at"] if "rack" in i else pt(i["at"])
-        turn(i, "turn", "tip", "roller")
+        if "tip" in i:                              # tipped along its length: it points the other way
+            i["turn"] = 180 - i.get("turn", 0.0)
+        else:
+            turn(i, "turn")
+        turn(i, "roller")
+    for m in h["models"].values():
+        turn(m, "side")                             # to which side a cloth is tied
     return c

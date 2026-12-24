@@ -659,11 +659,12 @@ def _counts(me):
 
 
 # A folder in front of a texture's name, up to the export's own textures/.
-_FOLDER = re.compile(rb'(?:[A-Za-z]:|\.\.)[\\/][^\x00-\x1f"<>|]*?[\\/](?=(?:textures[\\/])?[\w-]+\.png)')
+_FOLDER = re.compile(rb'(?:[A-Za-z]:|\.\.)[\\/][^\x00-\x1f"<>|]*?[\\/](?=(?:textures[\\/])?[\w-]+\.png|[\w-]+\.blend)')
 
 
 def strip_folders(path):
-    """Blender writes each texture's full path on this computer into the FBX.
+    """Blender writes each texture's full path on this computer into the FBX,
+    and that of the saved scene it was exported from.
     Put the same number of characters of "this folder" (.\\.\\) in its place, so
     only textures\\<name> is left and nothing else in the file moves."""
     def here(m):

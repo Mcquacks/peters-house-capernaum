@@ -510,8 +510,9 @@ def patch_mud(bm, plan, w):
     return [v for r in rows for v in r]
 
 
-def bulged_low_poly(plan, segs, collection, step):
-    """Give the plain box version of the bulging wall the same bulge."""
+def bulged_low_poly(plan, segs, collection, step, corner=0.05):
+    """Give the plain box version of the bulging wall the same bulge. corner:
+    how far past the wall's end its outer face may reach (slanted corners)."""
     b = plan.sw["bulge_out"]
     w = next(x for x in segs if x.id == b["wall"])
     for o in collection.objects:
@@ -522,7 +523,7 @@ def bulged_low_poly(plan, segs, collection, step):
         a, u, n = np.array(w.a), np.array(w.u), np.array(w.n)
         s0 = w.ext                      # the plan's start of the wall
         near = [f for f in bm.faces if all(abs((np.array(v.co[:2]) - a) @ n) < w.thickness / 2 + 0.02
-                                           and -0.4 < (np.array(v.co[:2]) - a) @ u < w.length + 0.05 for v in f.verts)]
+                                           and -max(0.4, corner) < (np.array(v.co[:2]) - a) @ u < w.length + corner for v in f.verts)]
         edges = {e for f in near for e in f.edges}
         geom = near + list(edges) + list({v for f in near for v in f.verts})
         A, Z = b["at"]

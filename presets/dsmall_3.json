@@ -2,6 +2,10 @@
   "_comment": "Type D-small, version 3: the laborer's house. One long room built against the neighbour's wall on the west: that wall stands on the plot's edge (x = 0) and has no openings. A narrow yard runs down the other side to a pen for a goat behind the room.",
   "base": "village_base",
   "preset": {"title": "The laborer's house", "blend": "house_dsmall_3", "renders": "dsmall", "plot": [7.5, 8.5], "seed": 30},
+  "_party_walls": "The west wall stands against a neighbour: its stones and the roof mud are pressed flat at the plot's edge.",
+  "party_walls": [{"line": [[0.0, 8.5], [0.0, 0.0]], "soft": 0.14, "past": 0.12}],
+  "_plot_sides": "Which way the street door looks, and which sides have no door, window or roof spout, so a neighbour may stand against them. Checked against the built house at every export.",
+  "plot_sides": {"street_door": "south", "may_touch": ["east", "west"]},
   "walls": [
     {"id": "r_west", "group": "room", "kind": "room", "a": [0.225, 6.55], "b": [0.225, 0.55], "thickness": 0.45},
     {"id": "r_south", "group": "room", "kind": "room", "a": [0.225, 0.55], "b": [3.1, 0.35]},

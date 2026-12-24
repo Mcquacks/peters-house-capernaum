@@ -69,6 +69,8 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
             b = beams_t.ray_cast(Vector((*g, 6.0)), DOWN)
             w = walls_t.ray_cast(Vector((*g, 6.0)), DOWN)
             n += 1
+            if not (a[0] or b[0] or w[0]) and np.linalg.norm(np.array(r.outer) - g, axis=1).min() < 0.2:
+                continue                             # open air beside a rounded corner
             if a[0] is None or (b[0] is not None and b[0].z > a[0].z - 0.02) or (w[0] is not None and w[0].z > a[0].z):
                 poke.append((*g.round(2).tolist(), *[None if x[0] is None else round(x[0].z, 2) for x in (a, b, w)]))
     say("poking through", not poke, f"{len(poke)} of {n} spots show wood, reeds or stone from above {poke[:4]}")

@@ -2,6 +2,8 @@
   "_comment": "Type D-small, version 1: the widow's house. One room of the Mishnah's 'small house' size (6 by 8 cubits), a yard round two sides, a reed lean-to over the oven beside the room, a ladder instead of steps.",
   "base": "village_base",
   "preset": {"title": "The widow's house", "blend": "house_dsmall_1", "renders": "dsmall", "plot": [7.5, 8.5], "seed": 10},
+  "_plot_sides": "Which way the street door looks, and which sides have no door, window or roof spout, so a neighbour may stand against them. Checked against the built house at every export.",
+  "plot_sides": {"street_door": "south", "may_touch": ["east", "west"]},
   "walls": [
     {"id": "r_north", "group": "room", "kind": "room", "a": [0.35, 7.2], "b": [4.55, 7.55]},
     {"id": "r_west", "group": "room", "kind": "room", "a": [0.35, 7.2], "b": [0.3, 4.0]},
@@ -255,7 +257,7 @@
       {"id": "jar_lid", "model": "jar_lid", "room": "main", "at": [0, 0], "turn": 10, "over": "jar_1"},
       {"id": "basket_lentils", "model": "basket_lentils", "room": "main", "at": [2.05, 4.5], "wall": "r_south", "turn": 20, "on_floor": true},
       {"id": "kitchen_stone", "model": "kitchen_stone", "room": "main", "at": [4.05, 6.95], "wall": "r_east", "on_floor": true},
-      {"id": "salt_bowl", "model": "salt_bowl", "room": "main", "at": [0.16, 0.02], "turn": 0, "over": "kitchen_stone"},
+      {"id": "salt_bowl", "model": "salt_bowl", "room": "main", "at": [0.11, 0.02], "turn": 0, "over": "kitchen_stone"},
       {"id": "oil_juglet", "model": "juglet", "room": "main", "at": [-0.17, 0.03], "turn": 140, "over": "kitchen_stone"},
       {"id": "stone_mug", "model": "stone_mug", "room": "main", "at": [-0.03, -0.02], "turn": 70, "over": "kitchen_stone"},
       {"id": "bowl", "model": "bowl_b", "room": "main", "at": [3.62, 6.95], "on_floor": true},

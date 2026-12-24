@@ -36,6 +36,7 @@ class Home:
         self.params, self.c, self.col, self.seed = params, params["home"], collection, seed
         self.walls = {w.id: w for w in segs}
         self.models, self.info, self.things, self.trees, self.states = {}, {}, {}, [], []
+        self.shape = {}                              # which shape of each model this house has
         self.other = None                            # a collection for things in their other state
         built = [o for n in ("walls_stone", "roofs", "stairs", "shade", "openings", "yard", "rooms") for o in bpy.data.collections[n].objects]
         self.static = tree_of([o for o in built if o.type == "MESH"])
@@ -49,7 +50,11 @@ class Home:
             return self.models[name]
         c = dict(self.c["models"].get(name, {}))
         kind = c.pop("as", name)
-        rng = random.Random(f"{self.seed}:home:{name}")
+        # Village houses draw each shape from a few, so that several houses can
+        # share one file and yet no two rooms hold all the same shapes.
+        few = self.c.get("shape_seeds")
+        self.shape[name] = random.Random(f"{self.seed}:shape:{name}").choice(few) if few else self.seed
+        rng = random.Random(f"{self.shape[name]}:home:{name}")
         if kind in objects.MODELS:
             path, build, _ = objects.MODELS[kind]
             q = self.params

@@ -3,6 +3,8 @@
   "base": "village_base",
   "preset": {"title": "The old house", "blend": "house_dsmall_5", "renders": "dsmall", "plot": [7.5, 8.5], "seed": 52},
   "walls_default": {"thickness": 0.55},
+  "_plot_sides": "Which way the street door looks, and which sides have no door, window or roof spout, so a neighbour may stand against them. Checked against the built house at every export.",
+  "plot_sides": {"street_door": "east", "may_touch": ["south"]},
   "walls": [
     {"id": "r_north", "group": "room", "kind": "room", "a": [0.6, 8.2], "b": [4.75, 7.95]},
     {"id": "r_west", "group": "room", "kind": "room", "a": [0.6, 8.2], "b": [0.4, 2.95]},

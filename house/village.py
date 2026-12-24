@@ -61,6 +61,37 @@ def _splinter(m, end, d, r, rgb, rng, length):
              [r * 0.42, r * 0.36, 0.003], 5, _shade(tuple(min(1, x * 1.5) for x in rgb), 0.12, rng))
 
 
+# ----------------------------------------------- a side against a neighbour
+
+def flatten_party(params, objs, flush=False):
+    """Where a house stands wall to wall with its neighbour, nothing passes
+    the line between them: it was built up against the other wall. All that
+    lies within 'soft' of the line, or up to 'past' beyond it, is pressed into
+    the 'soft' strip on the house's own side. (line = two plan points, the
+    house on the left of the way from the first to the second.) flush: only
+    what is past the line is moved, right up to it, so roof mud still covers
+    the stones."""
+    moved = 0
+    for c in params.get("party_walls", []):
+        a, b = (np.array(p, float) for p in c["line"])
+        u = (b - a) / np.linalg.norm(b - a)
+        n = np.array([-u[1], u[0]])
+        for o in objs:
+            me = o.data
+            P = np.empty(len(me.vertices) * 3)
+            me.vertices.foreach_get("co", P)
+            P = P.reshape(-1, 3)
+            Q = P[:, :2] + np.array(o.matrix_world.translation)[:2]
+            d, s = (Q - a) @ n, (Q - a) @ u
+            m = (d < c["soft"]) & (s > 0) & (s < np.linalg.norm(b - a))
+            new = np.maximum(d, 0.0) if flush else np.maximum(d + c["past"], 0.0) * c["soft"] / (c["soft"] + c["past"])
+            P[m, :2] += ((new - d)[m, None]) * n
+            me.vertices.foreach_set("co", P.ravel())
+            me.update()
+            moved += int(m.sum())
+    return moved
+
+
 # --------------------------------------------------------------- ladders
 
 def build_ladders(params, solid, collection, seed):

@@ -1,9 +1,54 @@
 {
   "_comment": "Type D-small, version 3 mirrored: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
   "mirror_of": "dsmall_3",
-  "preset": {
-    "title": "The laborer's house, mirrored",
-    "blend": "house_dsmall_3m",
-    "seed": 73
+  "preset": {"title": "The laborer's house, mirrored", "blend": "house_dsmall_3m", "seed": 73},
+  "_tweak_comment": "What this house has otherwise than the first one, written in the first house's own places (they are mirrored afterwards).",
+  "tweak": {
+    "pegs": {"cover_street": {"z": 2.12}},
+    "set": {
+      "checks": {"home": {"fires": [{"id": "hearth", "at": [2.6, 1.66], "r": 0.2, "rooms": ["main"], "below": 2.1, "clear": 1.0, "but": ["hearth", "pot_on_hearth", "ladle", "firewood"]}, {"id": "oven", "at": [5.4, 3.5], "r": 0.36, "rooms": ["yard"], "below": 1.9, "clear": 0.9, "but": []}]}},
+      "roofs": {
+        "remud": {
+          "patches": [
+            {"roof": "main", "at": [1.3, 2.2], "size": [0.7, 0.6], "angle_deg": 10, "raise": 0.014, "tone": 1.3},
+            {"roof": "main", "at": [2.0, 4.9], "size": [0.6, 0.45], "angle_deg": -35, "raise": 0.01, "tone": 0.8}
+          ]
+        },
+        "colors": {"mud": [0.337, 0.246, 0.159], "parapet": [0.304, 0.223, 0.145]}
+      },
+      "stone_walls": {
+        "colors": {"mud": [0.245, 0.179, 0.12]}
+      },
+      "materials": {
+        "recipes": {
+          "mud_joint": {
+            "base": {"colors": [ [0.206, 0.15, 0.1], [0.319, 0.233, 0.156] ]}
+          },
+          "mud_roof": {
+            "base": {"colors": [ [0.229, 0.167, 0.108], [0.344, 0.252, 0.163] ]}
+          }
+        }
+      },
+      "fittings": {"wood_color": [0.23, 0.165, 0.11]}
+    },
+    "things": {
+      "sandals_1": {"at": [2.58, 3.02]},
+      "hearth": {"at": [2.6, 1.66]},
+      "rolled_mat_1": {"at": [0.65, 5.9]},
+      "rolled_mat_2": {"at": [0.65, 5.2]},
+      "blanket_1": {"at": [1.05, 5.9]},
+      "blanket_2": {"at": [1.08, 5.22]},
+      "firewood": {"at": [2.75, 3.78]},
+      "casserole": {"at": [2.72, 4.25]},
+      "cloak": {"hook": "peg_row_4"},
+      "water_skin": {"hook": "peg_row_1"},
+      "clay_doll": {"at": [2.2, 5.2]},
+      "rag_ball": {"at": [1.9, 5.6]},
+      "buzz_disc": {"at": [1.95, 5.15]},
+      "floor_mat": {"turn": 96},
+      "bucket": {"at": [3.95, 1.3], "wall": "yard_south"},
+      "water_cup": {"at": [3.72, 1.55]},
+      "sitting_stone": {"at": [5.6, 2.3]}
+    }
   }
 }

@@ -2,6 +2,8 @@
   "_comment": "Type D-small, version 4: the corner house. A room along the back and a store of 4 by 6 cubits bent off its east end, following the lane. The yard's corner is cut off where two lanes meet, and the street door stands in that short side. The steps fill the angle between room and store.",
   "base": "village_base",
   "preset": {"title": "The corner house", "blend": "house_dsmall_4", "renders": "dsmall", "plot": [7.5, 8.5], "seed": 41},
+  "_plot_sides": "Which way the street door looks, and which sides have no door, window or roof spout, so a neighbour may stand against them. Checked against the built house at every export.",
+  "plot_sides": {"street_door": "south-east", "may_touch": []},
   "walls": [
     {"id": "r_north", "group": "room", "kind": "room", "a": [0.35, 7.65], "b": [4.8, 8.15]},
     {"id": "r_west", "group": "room", "kind": "room", "a": [0.35, 7.65], "b": [0.4, 4.6]},

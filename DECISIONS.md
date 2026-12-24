@@ -999,3 +999,23 @@ The families, the amounts and every position are guesses. Fourteen small models 
 - Wood: weathered wood was almost the color of the ground. It is now darker and browner, a little different in every house. No material of the houses is see-through.
 - Door mats: each its own tone, wear and rolled height. The laborer's room door has an old wool cloth instead of a mat.
 - Changing the corner stones lays the walls again, so a hearth, two ovens, a blanket, a rubbing stone, a curtain rod and some pegs were moved by up to 12 cm. No wall moved.
+
+**D197. Mirrored houses are houses of their own.** A mirror has the plan of its original with left and right changed over, and nothing else in common: its own stones, roof, repairs, mud tone, wear and places for things (`mirror_of`, with its own differences under `tweak`). Things that are held or used by hand are turned, not reflected. Which side a door is hung on does change over.
+
+**D198. Three shapes of every small thing.** Pots, jars, baskets, mats and tools exist in up to three shapes for all ten houses (`home.shape_seeds`), so the export holds each once and still no two neighbours have the same set in the same spot.
+
+**D199. Which sides may touch a neighbour** (`plot_sides`). A side is free when it has no door, window or roof spout. Every export measures this again on the built house and stops if the preset says something else.
+
+| House | Street door looks | A neighbour may stand |
+|---|---|---|
+| 1, widow | south | east, west |
+| 2, new couple | south | nowhere |
+| 3, laborer | south | east, west |
+| 4, corner house | south-east | nowhere |
+| 5, old house | east | south |
+
+In a mirror east and west change over. The laborer's long closed wall is flat, stones and roof mud too, and lies on the edge of its plot, so a neighbour can stand right against it (`party_walls`). Shared walls between poor houses are common in the dug village; which of our houses share one is a guess.
+
+**D200. The old house's pen.** A fallen beam lay across the way in. Its foot was moved 30 cm in the mirrored house so that a player can get through; in the original there was room.
+
+**D201. How the village houses are exported.** All in one folder that works alone (`export/village`), with the few maps it shares with the other two exports copied in unchanged. Building and furniture are separate; the furniture of the five families is the default set. Ladders and steps: a script walks a player 1.80 m tall and 0.60 m wide from the street through every door, room and yard and up to the roof of every house. Two things are eased for the player and not seen: collision over doors starts 14 cm above the 1.80 m opening, and the roof's collision laps 12 cm over the top step, where a narrow slit was left.

@@ -1,9 +1,53 @@
 {
   "_comment": "Type D-small, version 4 mirrored: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
   "mirror_of": "dsmall_4",
-  "preset": {
-    "title": "The corner house, mirrored",
-    "blend": "house_dsmall_4m",
-    "seed": 74
+  "preset": {"title": "The corner house, mirrored", "blend": "house_dsmall_4m", "seed": 74},
+  "_tweak_comment": "What this house has otherwise than the first one, written in the first house's own places (they are mirrored afterwards).",
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "patch": {"outline": [ [0.95, 1.68], [1.1, 1.35], [1.4, 1.12], [1.75, 1.05], [2.05, 0.86], [2.2, 1.2], [2.12, 1.66], [1.6, 1.8] ]},
+        "colors": {"mud": [0.302, 0.199, 0.135]}
+      },
+      "roofs": {
+        "roller": {"at": [3.95, 7.1], "angle_deg": 15},
+        "remud": {
+          "patches": [
+            {"roof": "main", "at": [1.6, 5.8], "size": [0.8, 0.55], "angle_deg": 25, "raise": 0.01, "tone": 0.82},
+            {"roof": "store", "at": [5.7, 3.4], "size": [0.6, 0.5], "angle_deg": 0, "raise": 0.01, "tone": 1.25}
+          ]
+        },
+        "colors": {"mud": [0.376, 0.258, 0.158], "parapet": [0.339, 0.233, 0.144]}
+      },
+      "materials": {
+        "recipes": {
+          "mud_joint": {
+            "base": {"colors": [ [0.254, 0.166, 0.113], [0.392, 0.259, 0.175] ]}
+          },
+          "mud_roof": {
+            "base": {"colors": [ [0.256, 0.175, 0.108], [0.384, 0.262, 0.161] ]}
+          }
+        }
+      },
+      "fittings": {"wood_color": [0.225, 0.16, 0.11]}
+    },
+    "things": {
+      "water_cup": {"at": [5.92, 2.62]},
+      "oil_juglet": {"at": [3.45, 5.58]},
+      "casserole": {"at": [3.68, 5.2]},
+      "firewood": {"at": [3.22, 5.2]},
+      "rolled_mat_1": {"at": [0.85, 6.05]},
+      "rolled_mat_2": {"at": [0.85, 6.9]},
+      "blanket_1": {"at": [1.2, 6.12]},
+      "blanket_2": {"at": [1.22, 6.9]},
+      "hank_1": {"hook": "peg_yarn_3"},
+      "hank_3": {"hook": "peg_yarn_1"},
+      "cloak": {"hook": "peg_row_4"},
+      "water_skin": {"hook": "peg_row_1"},
+      "stool": {"at": [2.72, 6.75], "turn": 50},
+      "basket_lentils": {"at": [5.5, 4.95], "turn": 80},
+      "sitting_stone": {"at": [2.75, 0.75], "turn": -30},
+      "bucket": {"at": [0.92, 2.95], "turn": 80}
+    }
   }
 }

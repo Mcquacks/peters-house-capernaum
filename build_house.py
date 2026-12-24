@@ -41,6 +41,8 @@ def parse_args():
     p.add_argument("--sheet", default=None, help="the pictures of all versions of one house type (presets/sheets/NAME.json)")
     p.add_argument("--sheet-house", type=int, default=None, help="used by --sheet itself: only this house's part, in --sheet-folder")
     p.add_argument("--sheet-folder", default=None)
+    p.add_argument("--village-export", default=None, help="Unreal export of many small houses (presets/exports/NAME.json): with --bake textures, "
+                   "with --preset one house from its saved stage 7 file, alone: join the lists and check the folder")
     p.add_argument("--no-render", action="store_true")
     p.add_argument("--look-round", action="store_true", help="photograph the saved house from every side, for checking")
     p.add_argument("--walkthrough", action="store_true",
@@ -194,6 +196,8 @@ def build_preset_stage2(params, scene, segs, rng, seed, splay=False, hollow=Fals
               f"{stone_checks.clear_beams(col, sw['lintel']['clear_gap'], sw['lintel'].get('dress_reach'))} points dressed off door beams")
     if "smear" in sw:
         village.build_smear(sw["smear"], segs, col, seed)
+    if "party_walls" in params:
+        print(f"[stage2] {village.flatten_party(params, col.objects)} points pressed flat against the neighbour's wall")
     cuts = hollows.cut(params, plan, col, seed) if hollow and "hollows" in params else {}
     if "prop" in sw:
         crooked.build_post(params, col, seed)
@@ -233,6 +237,8 @@ def build_preset_stage3(params, scene, segs, seed):
     stones = [o for o in bpy.data.collections["walls_stone"].objects]
     col, access = new_collection(scene, "roofs"), new_collection(scene, "stairs")
     objs = roofs.build_roofs(params, col, seed, access)
+    if "party_walls" in params:
+        village.flatten_party(params, objs.values(), flush=True)
     st = stairs.build_stairs(params, access, random.Random(f"{seed}:stairs"))
     shaded = new_collection(scene, "shade")
     cover, facts = (shade.build(params, segs, [o for o in stones if o.name in params["shade"]["rests_on"]], shaded, seed)
@@ -1039,6 +1045,14 @@ def main():
                 return sheet.tile_house(ROOT, OUT, args.sheet, args.stage, args.views, args.sheet_house, args.sheet_folder)
             return sheet.build_tiles(ROOT, OUT, args.sheet, args.stage, args.views, show_only)
         return sheet.build(ROOT, OUT, args.sheet, reset_scene(), show_only)
+    if args.village_export:
+        from house import export_village
+        if args.bake == "textures":
+            reset_scene()
+            return export_village.textures(ROOT, args.village_export, TEX, args.seed)
+        if args.preset != layout.DEFAULT_PRESET:
+            return export_village.house(ROOT, args.village_export, args.preset, TEX, args.seed, args.no_bake)
+        return export_village.finish(ROOT, args.village_export)
     if args.look_round:
         return look_round.run(ROOT, OUT, args.preset, args.stage, args.views, show_only)
     params = layout.load_params(ROOT, args.preset)
