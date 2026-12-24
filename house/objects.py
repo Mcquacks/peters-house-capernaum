@@ -28,16 +28,26 @@ GREY = (0.5, 0.5, 0.5)
 # ------------------------------------------------------------ the library
 
 def _sleeping_mat(c, rng):
-    mat = props.flat_mat(c, rng)
+    mat, edge = props.flat_mat(c, rng)
     bx, by, bz = c["blanket"]
     V, F = props.blanket(c, rng)
     V = V + [c["length"] / 2 - bx / 2 - 0.08, 0, c["thickness"]]
-    return [(mat, "reed"), ((V, F), "wool")]
+    return [(mat, "rush_mat"), (edge, "palm_rope"), ((V, F), "wool")]
+
+
+def _floor_mat(c, rng):
+    mat, edge = props.flat_mat(c, rng)
+    return [(mat, "rush_mat"), (edge, "palm_rope")]
+
+
+def _basket(c, rng):
+    body, ropes = props.basket(c, rng)
+    return [(body, "palm_plait"), (ropes, "palm_rope")]
 
 
 def _rolled(c, rng):
     roll, cords = props.rolled_mat(c, rng)
-    return [(roll, "reed"), (cords, "twine")]
+    return [(roll, "rush_mat"), (cords, "twine")]
 
 
 def _quern(part):
@@ -58,9 +68,9 @@ MODELS = {
     "stone_mug": (("props", "stone_mug"), lambda c, r: [(props.stone_mug(c, r), "chalkstone")], None),
     "stone_jug": (("props", "stone_jug"), lambda c, r: [(props.stone_jug(c, r), "chalkstone")], None),
     "oil_lamp": (("props", "oil_lamp"), lambda c, r: [(props.herodian_lamp(c, r), "terracotta")], None),
-    "basket": (("props", "basket"), lambda c, r: [(props.basket(c, r), "reed")], 0.1),
-    "fish_basket": (("props", "fish_basket"), lambda c, r: [(props.basket(c, r), "reed")], None),
-    "floor_mat": (("props", "floor_mat"), lambda c, r: [(props.flat_mat(c, r), "reed")], None),
+    "basket": (("props", "basket"), _basket, 0.07),
+    "fish_basket": (("props", "fish_basket"), _basket, None),
+    "floor_mat": (("props", "floor_mat"), _floor_mat, None),
     "sleeping_mat": (("props", "sleeping_mat"), _sleeping_mat, None),
     "rolled_mat": (("props", "rolled_mat"), _rolled, None),
     "low_table": (("props", "low_table"), lambda c, r: [(props.low_table(c, r), "wood")], 1.0),
@@ -97,20 +107,22 @@ class Library:
         return c
 
     def define(self, name, parts, surface=None):
-        """Make the asset from given parts [((V, F), material)]. The mesh is
+        """Make the asset from given parts [((V, F), material)], or
+        ((V, F, UV), material) for woven things (UVs in metres). The mesh is
         moved so its pivot is the base centre; info[name]['off'] remembers
         where that was in the model's own frame."""
         V = np.concatenate([vf[0] for vf, _ in parts])
         lo, hi = V.min(axis=0), V.max(axis=0)
         off = np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]])
         m = _Mesh()
-        for (Vp, Fp), mat in parts:
+        for (Vp, Fp, *uv), mat in parts:
             m.mat = mat
+            tile = self.params["materials"]["recipes"][mat].get("tile", self.params["materials"]["bake"]["tile"])
             base = len(m.v)
             for p in Vp - off:
                 m.vert(p, GREY)
-            for f in Fp:
-                m.face([base + i for i in f], smooth=True)
+            for j, f in enumerate(Fp):
+                m.face([base + i for i in f], smooth=True, uv=uv[0][j] / tile if uv else None)
         obj = m.to_object(f"asset_{name}", self.col)
         self.meshes[name] = obj.data
         size = hi - lo

@@ -48,7 +48,7 @@ CM = 100.0
 # ------------------------------------------------------------ mesh helpers
 
 def _arr(seq, attr, n, k):
-    a = np.empty(n * k, np.float64 if attr in ("co", "normal", "vector") else np.int64)
+    a = np.empty(n * k, np.float64 if attr in ("co", "normal", "vector", "uv") else np.int64)
     seq.foreach_get(attr, a)
     return a.reshape(n, k) if k > 1 else a
 
@@ -99,7 +99,12 @@ def tile_uvs(me, params):
         U[ok] = np.cross(n[ok], V[ok])
     t = tiles[mi]
     uv = np.stack([np.sum(P * U, 1) / t, np.sum(P * V, 1) / t], 1)
-    layer = me.uv_layers.get("UVMap") or me.uv_layers.new(name="UVMap")
+    layer = me.uv_layers.get("UVMap")
+    if layer is None:
+        layer = me.uv_layers.new(name="UVMap")
+    else:                              # woven things brought their own
+        own = np.array([bool(rec.get(n, {}).get("weave")) for n in names])[mi]
+        uv[own] = _arr(layer.data, "uv", len(me.loops), 2)[own]
     layer.data.foreach_set("uv", uv.astype(np.float32).ravel())
 
 
@@ -701,6 +706,7 @@ def write_readme(path, parts, sizes, placements, textures, params):
              f", or {t} m for {', '.join(sorted(k for k, r in params['materials']['recipes'].items() if r.get('tile') == t))}"
              for t in sorted({r['tile'] for r in params['materials']['recipes'].values() if 'tile' in r}))
          + "); their UVs are world-aligned at that scale, wood along its grain. "
+         "The woven ones (`M_rush_mat`, `M_palm_plait`, `M_palm_rope`) use UVs that follow each mat, basket and rope instead. "
          "Each wall block has its own maps `T_Walls_<block>_*`, baked from the high-detail stone walls onto the low-poly boxes:", ""]
     L += ["| Wall block | Map size | Wall area |", "|---|---|---|"]
     for g, (s, a) in sorted(sizes.items()):

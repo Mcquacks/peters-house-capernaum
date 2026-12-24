@@ -195,7 +195,7 @@ D1–D12 described the first Stage 1 layout, built from the spec's default table
 
 **D50. Curtains and mats, and no shutters for now.**
 - *Curtains:* undyed linen or brown wool cloth in soft folds, darker toward the hem.
-- *Curtains and mats:* each hangs from a wooden rod just under the lintel, on the room side, with the rod's ends set into the jamb stones. They are reed, rolled up from the foot and held by two cords.
+- *Curtains and mats:* each hangs from a wooden rod just under the lintel, on the room side, with the rod's ends set into the jamb stones. They are woven rush (D114), rolled up from the foot and held by two cords.
 - *Shutters:* the spec says "some have wooden shutters," but the user asked for none for now, so every window is an open hole. The shutter code is kept, and a window gets one with `"fit": {"shutter": "open"}` or `"closed"`.
 
 **D51. Splayed windows.** For 25 cm in from the outside face, each window is its full 0.3 m wide. From there to the room face, both sides slant out 12 cm, so the window is 0.54 m wide on the inside and spreads light into the room. The stones are cut back flat on the slant, as a mason dresses a reveal, and the mud core follows the slant. The cut is done when the walls are built, and only from Stage 4 on, so Stage 2 and 3 builds are unchanged. The low-poly walls keep straight window sides for now; Stage 9 will decide whether they need the splay.
@@ -610,3 +610,22 @@ The user chose (2026-12-23) to make room 1 an open courtyard for the AD 30 house
 **Checks.** All props were checked for floating and clipping: one sleeping mat still touches a wall stone by 1.4 cm (as D98 allows). The walkthrough path no longer crosses the removed roof. The video was not rendered again, so it still shows room 1 roofed.
 
 **Export.** 83 files, 1,104,615 triangles (1,103,588 before): the yard's paving costs about what room 1's floor and roof did. Files no longer used, which may still lie in an old `export` folder: `SM_Roof_room1.fbx`, `SM_Roof_room1_dug.fbx`, `SM_Room_room1_Floor.fbx`, and from earlier work `SM_Door_door_w3_south.fbx`. The tracked `stage7_floor_room1.png` shows the old room and is no longer made.
+
+## Woven mats and baskets
+
+Asked for by the project assistant, as a fix to how these looked: mats and baskets used the roof's `reed` material, which up close looked like green marbled cloth.
+
+**What the sources say**
+- *Baskets:* palm-leaf basketry from Qumran, 1st century BC to 1st century AD ([Library of Congress](https://www.loc.gov/exhibits/scrolls/art2.html)). One long braid of 13 strips in 2/2 twill winds from base to rim. Its courses are joined round cords, which show as ridges. Each basket had two arched rope handles. The ropes are 3-ply, 7–10 mm thick; a loose handle is 15–20 mm. This is Dead Sea evidence, not Galilee.
+- *Mats:* the Talmud names the reed mats of Usha and Tiberias, both in Galilee ([Sukkah 20](https://fuchsbergcenter.org/sukkah-daf-kaf-part-3/)). It doesn't say how they were woven, and says the Usha ones were for sitting on and the Tiberias ones were not.
+- *Later mats:* a 10th-century mat from Tiberias is reported as straw wefts packed over hemp warps in plain weave ([Met Museum](https://www.metmuseum.org/art/collection/search/449682)). That page would not open for me, so this comes from the project assistant's summary. In 1943 rush mats were still loom-woven in Palestinian villages, and papyrus mats at Lake Hule ([G. M. Crowfoot](https://doi.org/10.1017/S0001972000055200)).
+
+**D114. Mats: plain weave, undyed (a reasoned guess).** No 1st-century mat from Galilee was found in the sources, so the weave follows the later ones: 5 mm rushes across the mat, packed over cords 5 cm apart, with a cord round the edge. The floor mats, sleeping mats, rolled mats and the two doorway mats all use it (`rush_mat`). A rolled mat is a real spiral, so its ends show the turns.
+
+**D115. Baskets: one plaited braid wound in courses.** Both baskets follow the Qumran ones (`palm_plait`, `palm_rope`), including the ridge at each join and a rope rim. The open basket has two arched handles of 15 mm rope. The braid's width, about 3 cm, is my choice, as the page doesn't give it. The fish basket keeps its shape and has no handles.
+
+**D116. The weave follows each object.** Other materials are laid out in world space. These three use UVs made with the model, in metres, so the weave runs along each mat and round each basket at true size, in Blender and in the export. The strands are in the colour and normal maps, not the mesh. The roof's `reed` is unchanged.
+
+**The storage jars' pale specks are intended.** They are the grit in the clay, a `specks` layer in the `terracotta` recipe, so they stay.
+
+**Checks.** No basket or handle goes into a wall. Three mats touch wall stones, by 1.7 cm at most (as D98 allows). Export: 83 files, 1,110,735 triangles (1,104,615 before). New picture: `stage7_weaves.png`.

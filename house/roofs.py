@@ -235,13 +235,16 @@ class _Mesh:
         self.vn = {}                     # vertex -> normal its smooth faces must use
         self.wound = False               # faces added now already face outward ...
         self.fw = []                     # ... so to_object leaves these alone
+        self.uv = {}                     # face -> its corners' UVs, for woven materials
 
     def vert(self, co, rgb):
         self.v.append(tuple(co))
         self.c.append((*rgb, 1.0))
         return len(self.v) - 1
 
-    def face(self, idx, smooth=False):
+    def face(self, idx, smooth=False, uv=None):
+        if uv is not None:
+            self.uv[len(self.f)] = dict(zip(idx, uv))
         self.f.append(tuple(idx))
         self.smooth.append(smooth)
         self.fm.append(self.mat)
@@ -265,6 +268,14 @@ class _Mesh:
                 mesh.materials.append(mat)
             idx = {n: i for i, n in enumerate(names)}
             mesh.polygons.foreach_set("material_index", [idx.get(n, 0) for n in self.fm])
+        if self.uv:
+            # By vertex, since recalculating normals may have turned a face round.
+            uvs = np.zeros((len(mesh.loops), 2), np.float32)
+            for i, at in self.uv.items():
+                p = mesh.polygons[i]
+                for li, v in zip(p.loop_indices, p.vertices):
+                    uvs[li] = at[v]
+            mesh.uv_layers.new(name="UVMap").data.foreach_set("uv", uvs.ravel())
         if self.vn:
             # Where two rooms' roofs meet, both use the same normal, so the
             # join does not show. A zero vector keeps Blender's own normal.

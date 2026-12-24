@@ -25,6 +25,7 @@ import bmesh
 import bpy
 import numpy as np
 
+from . import props
 from .layout import opening_sides
 from .roofs import _Mesh, _prism, _shade
 from .walls import _splay_box, set_point_colors
@@ -298,7 +299,8 @@ def _mat(m, F, op, wall, cfg, ccfg, rng):
     d = wall.thickness / 2 - ccfg["inset"]
     zr = _rod(m, F, op, ccfg, d, ccfg["rod_color"], rng)
     rgb = cfg["color"]
-    m.mat = "reed"
+    m.mat = "rush_mat"
+    tile = cfg["_tile"]
     x0, x1 = op.lo + ccfg["side_gap"], op.hi - ccfg["side_gap"]
     z_top = zr - ccfg["rod_radius"]
     full = z_top - (ccfg["_thr_top"] + ccfg["hem_clear"])
@@ -311,11 +313,16 @@ def _mat(m, F, op, wall, cfg, ccfg, rng):
     rows = []
     for iz in range(nz + 1):
         z = z_top + (zc - z_top) * iz / nz
-        tone = 1 + cfg["stripe"] * (1 if iz % 2 else -1)
-        rows.append([m.vert(F.p(x, d, z), tuple(ch * tone for ch in rgb)) for x in (x0, x1)])
-    for r0, r1 in zip(rows, rows[1:]):
-        m.face((r0[0], r0[1], r1[1], r1[0]))
-    _prism(m, F.p(x0, d + R, zc), F.p(x1, d + R, zc), R, 12, rgb, rng)
+        rows.append((z, [m.vert(F.p(x, d, z), rgb) for x in (x0, x1)]))
+    # The wefts run across the doorway: u down the mat, v along x.
+    for (z0, r0), (z1, r1) in zip(rows, rows[1:]):
+        m.face((r0[0], r0[1], r1[1], r1[0]), uv=np.array([(-z0, x0), (-z0, x1), (-z1, x1), (-z1, x0)]) / tile)
+    V, Fc, UV = props.mat_roll(x1 - x0, R, cfg["thickness"], cfg["core_radius"])
+    base = len(m.v)
+    for x, y, z in V:
+        m.vert(F.p((x0 + x1) / 2 + x, d + R + y, zc + z), rgb)
+    for f, uv in zip(Fc, UV):
+        m.face([base + i for i in f], smooth=True, uv=uv / tile)
     # Two cords looped over the rod, down the front and under the roll.
     m.mat = "twine"
     cr = cfg["cord_width"] / 2
@@ -376,6 +383,7 @@ def build_openings(params, walls, collection, rng):
     thr = fc["threshold"]
     for c in (fc["plank_door"], fc["curtain"]):
         c["_thr_top"] = thr["height"]
+    fc["mat"]["_tile"] = params["materials"]["recipes"]["rush_mat"]["tile"]
     wood = fc["wood_color"]
     stone_bm = bmesh.new()
     m_doors, m_cloth, m_shut, m_chink = _Mesh(), _Mesh(), _Mesh(), _Mesh()

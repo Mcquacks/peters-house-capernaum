@@ -41,6 +41,7 @@ def parse_args():
     p.add_argument("--frames", default=None, help="walkthrough: only frames A-B (or a list A,B,C)")
     p.add_argument("--encode", action="store_true", help="walkthrough: join rendered frames into the MP4")
     p.add_argument("--check-path", action="store_true", help="walkthrough: report frames where the eye comes too close to geometry")
+    p.add_argument("--bake", default=None, help="bake only these materials (A,B,C)")
     p.add_argument("--no-bake", action="store_true",
                    help="stage 6+: skip baking, reuse texture maps already in textures/")
     return p.parse_args(argv)
@@ -241,11 +242,12 @@ def _maps_on_disk(params):
     return out
 
 
-def bake_stage6(params, seed, swatch):
+def bake_stage6(params, seed, swatch, only=None):
     """Bake every material to tileable maps in an otherwise empty scene,
     then (unless --no-render) render the swatch sheet there."""
     scene = reset_scene()
-    maps = materials.bake_all(params, TEX, seed)
+    maps = _maps_on_disk(params) if only else {}
+    maps.update(materials.bake_all(params, TEX, seed, only))
     if swatch:
         render_swatches(params, scene, maps, seed)
 
@@ -311,6 +313,28 @@ def render_stage7(params, scene):
         for o in hidden:
             o.hide_render = False
     scene.view_settings.exposure = base
+    # Mats and baskets close up, on a patch of earth of their own.
+    c = cfg["weaves"]
+    col = new_collection(scene, "weaves")
+    lib = objects.library(params, 0, scene)
+    ox, oy = c["origin"]
+    for it in c["items"]:
+        lib.place(it["model"], objects._rotz(math.radians(it["yaw"])), [ox + it["at"][0], oy + it["at"][1], it.get("z", 0.0)],
+                  col, f"weave_{it['model']}", model_frame=False)
+    bpy.ops.mesh.primitive_plane_add(size=c["ground"], location=(ox, oy, -0.002))
+    g = bpy.context.active_object
+    for k in list(g.users_collection):
+        k.objects.unlink(g)
+    col.objects.link(g)
+    g.data.materials.append(bpy.data.materials["mat_earth"])
+    show_only(scene, {"weaves"})
+    scene.view_settings.exposure = c.get("exposure", base)
+    view = dict(c, location=[ox + c["location"][0], oy + c["location"][1], c["location"][2]],
+                target=[ox + c["target"][0], oy + c["target"][1], c["target"][2]])
+    render.render_view(scene, render.look_camera(scene, "cam_weaves", view), c["resolution"],
+                       os.path.join(OUT, "stage7_weaves.png"), shadows=True)
+    scene.view_settings.exposure = base
+    bpy.data.collections.remove(col)
     # The sheet: its own collection, far from the house, rendered alone.
     sheet = new_collection(scene, "sheet")
     lib = objects.library(params, 0, scene)
@@ -477,7 +501,7 @@ def main():
         walk.apply_overrides(params)
         args.stage, args.no_bake, args.no_render = 8, True, True
     if args.stage >= 6 and not args.no_bake:
-        bake_stage6(params, args.seed, swatch=not args.no_render)
+        bake_stage6(params, args.seed, swatch=not args.no_render, only=args.bake.split(",") if args.bake else None)
     scene = reset_scene()
     segs = build_stage1(params, scene)
     if args.stage >= 2:

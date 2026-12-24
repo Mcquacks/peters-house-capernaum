@@ -63,6 +63,81 @@ def merge(*parts):
     return np.concatenate(V), np.concatenate(F)
 
 
+# Woven things carry their own UVs (DECISIONS D114-D116): a third part, per
+# triangle the (u, v) of its corners in metres, so that the weave in the
+# material follows each mat, braid and rope at its true size.
+
+def merge_uv(*parts):
+    """merge() for (V, F, UV) meshes."""
+    V, F = merge(*[(v, f) for v, f, _ in parts])
+    return V, F, np.concatenate([uv for _, _, uv in parts])
+
+
+def _quads(Q, UQ):
+    """Quads (index 4-tuples) and their corner UVs as triangles, dropping
+    the ones that have collapsed."""
+    F, U = [], []
+    for q, u in zip(Q, UQ):
+        for t in ((0, 1, 2), (0, 2, 3)):
+            if len({q[k] for k in t}) == 3:
+                F.append([q[k] for k in t])
+                U.append([u[k] for k in t])
+    return np.array(F, np.int64), np.array(U, float)
+
+
+def rope(path, radius, sides=6, turn=0.25 / 9):
+    """A tube with UVs: u along the rope, v round it. `turn` is the v that
+    goes once round (three plies of the palm_rope pattern)."""
+    V, F = tube(path, radius, sides)
+    L = np.cumsum([0.0] + [float(np.linalg.norm(np.asarray(q) - p)) for p, q in zip(path, path[1:])])
+    UV = []
+    for i in range(len(path) - 1):
+        for k in range(sides):
+            v0, v1 = turn * k / sides, turn * (k + 1) / sides
+            UV += [[(L[i], v0), (L[i], v1), (L[i + 1], v1)], [(L[i], v0), (L[i + 1], v1), (L[i + 1], v0)]]
+    return V, F, np.array(UV, float)
+
+
+def _braid(profile, cw, J):
+    """One long braid of width cw wound round and round into a turned shape:
+    profile [(r, z), ...] runs from the centre (r = 0) to the rim. Vertex i
+    of the winding is at angle 2 pi i / J, and the next course lies on it at
+    i + J, so the courses climb as a spiral with no seam. Returns
+    (V, quads, UVs, rim): rim = the last ring's J vertices."""
+    P = np.array(profile, float)
+    S = np.cumsum([0.0] + list(np.linalg.norm(np.diff(P, axis=0), axis=1)))
+    end = S[-1]
+
+    def at(s):
+        return np.interp(s, S, P[:, 0]), np.interp(s, S, P[:, 1])
+    V, idx = [(0.0, 0.0, P[0, 1])], {}
+
+    def vert(i):
+        s = min(max(i * cw / J, 0.0), end)
+        if s <= 0:
+            return 0
+        key = ("rim", i % J) if s >= end else i
+        if key not in idx:
+            r, z = at(s)
+            a = 2 * math.pi * i / J
+            idx[key] = len(V)
+            V.append((r * math.cos(a), r * math.sin(a), z))
+        return idx[key]
+    Q, UQ, u = [], [], 0.0
+    i = -J
+    while i * cw / J < end:
+        s0, s1 = i * cw / J, (i + 1) * cw / J
+        r = at(min(max((s0 + s1 + cw) / 2, 0.0), end))[0]
+        du = 2 * math.pi / J * r
+        q = (vert(i), vert(i + 1), vert(i + 1 + J), vert(i + J))
+        w = [min(max(s, 0.0), end) for s in (s0, s1, s1 + cw, s0 + cw)]
+        Q.append(q)
+        UQ.append([(u, w[0] - s0), (u + du, w[1] - s1), (u + du, w[2] - s1), (u, w[3] - s0)])
+        u += du
+        i += 1
+    return np.array(V), Q, UQ, [vert(10 ** 6 * J + j) for j in range(J)]
+
+
 def _handle(c, r0, r1, z0, z1, ang, thick, bulge):
     """A loop handle from (r0, z0) to (r1, z1) at angle ang, bowed outward."""
     u = np.array([math.cos(ang), math.sin(ang), 0.0])
@@ -267,22 +342,45 @@ def herodian_lamp(c, rng):
 
 
 def basket(c, rng):
-    """A coiled/woven basket: straight flaring wall, thick rim. The weave
-    itself is in the reed material."""
+    """A palm-leaf basket: one plaited braid wound in courses, inside and
+    out, with a rope along the rim and, if c has 'handles', two arched rope
+    handles. Returns (body, ropes); the plait itself is in the material."""
     H, R, rb, w = c["height"], c["radius"], c["base"], c["wall"]
-    out = [(0.0, 0.0), (rb, 0.0), (rb + 0.01, 0.012), (R * c.get("belly", 1.0), H * 0.55), (R, H)]
-    inner = [(R - w, H), (R * c.get("belly", 1.0) - w, H * 0.55), (rb - w, w * 1.2), (0.0, w * 1.2)]
-    V, F = lathe(inner + out[::-1], c["segments"])
+    belly = [(R * c["belly"], H * 0.55)] if "belly" in c else []
+    out = [(0.0, 0.0), (rb, 0.0), (rb + 0.01, 0.012), *belly, (R, H)]
+    inner = [(0.0, w * 1.2), (rb - w, w * 1.2), *[(r - w, z) for r, z in belly], (R - w, H)]
+    J, cw = c["segments"], c["course"]
+    V0, Q0, U0, r0 = _braid(out, cw, J)
+    V1, Q1, U1, r1 = _braid(inner, cw, J)
+    k = len(V0)
+    lip = [(r0[j], r0[(j + 1) % J], k + r1[(j + 1) % J], k + r1[j]) for j in range(J)]
+    F, UV = _quads(Q0 + [tuple(k + i for i in q) for q in Q1] + lip, U0 + U1 + [[(0, 0), (0.03, 0), (0.03, w), (0, w)]] * J)
+    body = (np.concatenate([V0, V1]), F, UV)
     ring = [(R * math.cos(2 * math.pi * k / 24) - 0.0, R * math.sin(2 * math.pi * k / 24), H)
             for k in range(25)]
-    rim = tube([np.array(p) - [w / 2 * math.cos(2 * math.pi * k / 24), w / 2 * math.sin(2 * math.pi * k / 24), 0]
-                for k, p in enumerate(ring)], w * 0.9, 5)
-    return merge((V, F), rim)
+    ropes = [rope([np.array(p) - [w / 2 * math.cos(2 * math.pi * k / 24), w / 2 * math.sin(2 * math.pi * k / 24), 0]
+                for k, p in enumerate(ring)], w * 0.9, 5)]
+    h = c.get("handles")
+    if h:
+        half, rm = math.radians(h["spread_deg"] / 2), R - w / 2
+        for side in (0.0, math.pi):
+            path = []
+            for i in range(h["steps"] + 1):
+                t = i / h["steps"]
+                a = side + half * math.cos(math.pi * t)
+                # Up from the wall below the rim, over, and back down into it.
+                up = math.sin(math.pi * t) ** 0.8
+                path.append((rm * math.cos(a), rm * math.sin(a), H - h["set_in"] + (h["rise"] + h["set_in"]) * up))
+            ropes.append(rope(path, h["thickness"] / 2, 6))
+    return body, merge_uv(*ropes)
 
 
 def flat_mat(c, rng):
-    """A woven reed mat lying flat: a thin slab, its edges a little wavy."""
-    L, W, T = c["length"], c["width"], c["thickness"]
+    """A woven rush mat lying flat: a thin slab, its edges a little wavy,
+    bound with a cord all round. Returns (mat, binding)."""
+    T = c["thickness"]
+    rb = T / 2 + c["binding"]
+    L, W = c["length"] - 2 * rb, c["width"] - 2 * rb
     nx, ny = 12, 6
     V, F = [], []
     for k, z in enumerate((0.0, T)):
@@ -303,7 +401,41 @@ def flat_mat(c, rng):
            [(i, ny) for i in range(nx, 0, -1)] + [(0, j) for j in range(ny, 0, -1)]
     for a, b in zip(edge, edge[1:] + edge[:1]):
         F += [(idx(0, *a), idx(0, *b), idx(1, *b)), (idx(0, *a), idx(1, *b), idx(1, *a))]
-    return np.array(V, float), np.array(F, np.int64)
+    V, F = np.array(V, float), np.array(F, np.int64)
+    # The warps run along the mat, the wefts across it.
+    UV = V[F][:, :, :2] + V[F][:, :, 2:]
+    path = [(V[idx(0, *e)] + V[idx(1, *e)]) / 2 * [1, 1, 0] + [0, 0, T / 2] for e in edge + edge[:1]]
+    return (V, F, UV), rope(path, rb, 6)
+
+
+def mat_roll(width, radius, pitch, core, seg=16):
+    """A mat rolled up: a sheet wound in a spiral about the x axis, so its
+    ends show the turns. The wefts run along the roll. The outer end of the
+    sheet is at the bottom, going away toward +y."""
+    turns = max(1.0, (radius - core) / pitch)
+    n = int(round(turns * seg))
+    t = pitch * 0.8
+    V, arc = [], [0.0]
+    for i in range(n + 1):
+        r = radius - pitch * (n - i) / seg if turns > 1 else radius
+        a = -math.pi / 2 - 2 * math.pi * (n - i) / seg
+        for rr in (r, max(r - t, 0.002)):
+            for x in (-width / 2, width / 2):
+                V.append((x, rr * math.cos(a), rr * math.sin(a)))
+        if i:
+            arc.append(arc[-1] + 2 * math.pi / seg * r)
+    Q, UQ = [], []
+    w = width
+    for i in range(n):
+        a, b, u0, u1 = 4 * i, 4 * (i + 1), arc[i], arc[i + 1]
+        Q += [(a, b, b + 1, a + 1), (a + 2, a + 3, b + 3, b + 2), (a, a + 2, b + 2, b), (a + 1, b + 1, b + 3, a + 3)]
+        UQ += [[(u0, 0), (u1, 0), (u1, w), (u0, w)], [(u0, 0), (u0, w), (u1, w), (u1, 0)],
+               [(u0, 0), (u0, t), (u1, t), (u1, 0)], [(u0, 0), (u1, 0), (u1, t), (u0, t)]]
+    for a, q in ((0, (0, 1, 3, 2)), (4 * n, (0, 2, 3, 1))):
+        Q.append(tuple(a + k for k in q))
+        UQ.append([(0, 0), (0, w), (t, w), (t, 0)] if a == 0 else [(0, 0), (t, 0), (t, w), (0, w)])
+    F, UV = _quads(Q, UQ)
+    return np.array(V, float), F, UV
 
 
 def blanket(c, rng):
@@ -325,17 +457,20 @@ def blanket(c, rng):
 
 
 def rolled_mat(c, rng):
-    """A sleeping mat rolled up for the day: a reed cylinder lying along x,
-    and (second part) two cords round it."""
+    """A sleeping mat rolled up for the day, lying along x, and (second
+    part) two cords round it."""
     L, r = c["length"], c["radius"]
-    V, F = lathe([(0.0, -L / 2), (r, -L / 2), (r, L / 2), (0.0, L / 2)], 12)
-    V = V[:, [2, 0, 1]] + [0, 0, r]
+    V, F, UV = mat_roll(L, r, c["pitch"], c["core"])
+    V = V + [0, 0, r]
     cords = []
     for x in (-L * 0.3, L * 0.3):
-        pts = [(x, (r + 0.003) * math.sin(2 * math.pi * k / 12), r + (r + 0.003) * math.cos(2 * math.pi * k / 12))
-               for k in range(13)]
+        # Snug on the outer turn, whose radius shrinks by one pitch round it.
+        pts = []
+        for k in range(21):
+            a, rr = -math.pi / 2 - 2 * math.pi * (k % 20) / 20, r - c["pitch"] * (k % 20) / 20 + 0.002
+            pts.append((x, rr * math.cos(a), r + rr * math.sin(a)))
         cords.append(tube(pts, 0.004, 4))
-    return (V, F), merge(*cords)
+    return (V, F, UV), merge(*cords)
 
 
 def low_table(c, rng):

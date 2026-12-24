@@ -10,6 +10,8 @@ few layers, all procedural noise or Voronoi:
     cracks   Voronoi cell edges, warped (drying cracks in mud)
     specks   small dots of another colour (grit in clay, charcoal in ash)
     fibre    a fine bump (cloth, wood, bark)
+    weave    a true-scale weave (mats, baskets, rope), drawn in the mesh's own
+             UVs so it follows each piece; its counts repeat across the tile
 
 The same recipe is built in one of three modes:
 
@@ -229,6 +231,73 @@ def _recipe(nb, r, vec, w):
     return col, rough, height
 
 
+def _weave(nb, k, uv, tile, col, height):
+    """Lay a weave over a recipe's colour and height. u, v are in tiles.
+    rush:  weft-faced plain weave. `wefts` run along v, over and under
+           `warps` cords that run along u; the cords show where a weft
+           passes under.
+    plait: 2/2 twill of palm strips on the diagonal, `strips` to the tile
+           each way, in `courses` braids laid edge to edge along u and
+           joined round a cord.
+    rope:  three plies: `lay` and `round` stripes to the tile along u, v."""
+    M, u, v = nb.math, uv[0], uv[1]
+
+    def hump(f, p):                     # 0 at both edges of a strand, 1 on its back
+        return M("POWER", M("SINE", M("MULTIPLY", f, math.pi)), p)
+
+    def rnd(i, n, add=0.0):             # one random number per strand
+        w = nb.node("ShaderNodeTexWhiteNoise", noise_dimensions="1D")
+        nb._set(w.inputs["W"], M("ADD", M("FLOORED_MODULO", i, float(n)), add + nb.rng.randint(0, 999) + 0.5))
+        return w.outputs["Value"]
+    seam = cord = None
+    if k["kind"] == "rush":
+        a, b = M("MULTIPLY", u, k["wefts"]), M("MULTIPLY", v, k["warps"])
+        i = M("FLOOR", a)
+        prof = hump(M("FRACT", a), 0.6)
+        side = M("SUBTRACT", M("MULTIPLY", M("FLOORED_MODULO", i, 2.0), 2.0), 1.0)
+        und = M("MULTIPLY", M("COSINE", M("MULTIPLY", b, math.pi)), side)
+        tone = rnd(i, k["wefts"])
+        # Each weft is several rushes, joined at random places.
+        piece = M("FLOOR", M("ADD", M("MULTIPLY", v, k["joins"]), M("MULTIPLY", tone, 7.0)))
+        t2 = rnd(M("ADD", M("MULTIPLY", M("FLOORED_MODULO", i, float(k["wefts"])), k["joins"]),
+                   M("FLOORED_MODULO", piece, float(k["joins"]))), k["wefts"] * k["joins"])
+        tone = M("MULTIPLY", M("ADD", tone, t2), 0.5)
+        h = M("MULTIPLY", prof, M("ADD", 0.7, M("MULTIPLY", und, 0.3)))
+        off = M("MULTIPLY", M("ABSOLUTE", M("SUBTRACT", M("FRACT", M("ADD", b, 0.5)), 0.5)), tile / k["warps"])
+        cord = M("MULTIPLY", nb.smooth(off, k["cord"] * 0.6, k["cord"] * 0.4), nb.smooth(und, 0.0, -0.4))
+    elif k["kind"] == "plait":
+        n = k["strips"]
+        x, y = M("MULTIPLY", u, n), M("MULTIPLY", v, n)
+        a, b = M("ADD", x, y), M("SUBTRACT", x, y)
+        ia, ib, fa, fb = M("FLOOR", a), M("FLOOR", b), M("FRACT", a), M("FRACT", b)
+        s = M("FLOORED_MODULO", M("ADD", ia, ib), 4.0)
+        over = M("LESS_THAN", s, 1.5)          # strips along b on top, else those along a
+        cross = nb.mixf(over, fb, fa)
+        pos = nb.mixf(over, M("MULTIPLY", M("ADD", M("SUBTRACT", s, 2.0), fa), 0.5), M("MULTIPLY", M("ADD", s, fb), 0.5))
+        prof = hump(cross, 0.45)
+        h = M("MULTIPLY", prof, M("ADD", 0.6, M("MULTIPLY", hump(pos, 0.7), 0.4)))
+        tone = nb.mixf(over, rnd(ib, n, 1000.0), rnd(ia, n))
+        c = M("FRACT", M("MULTIPLY", v, k["courses"]))
+        d = M("MULTIPLY", M("MINIMUM", c, M("SUBTRACT", 1.0, c)), tile / k["courses"])
+        seam = nb.smooth(d, k["seam"], k["seam"] * 0.45)
+        # The joining cord, pinched where the strips turn round it.
+        lump = M("ADD", 0.75, M("MULTIPLY", M("COSINE", M("MULTIPLY", u, 2 * math.pi * n)), 0.25))
+        h = nb.mixf(seam, h, M("MULTIPLY", nb.smooth(d, k["seam"] * 0.45, 0.0), lump))
+    else:
+        f = M("FRACT", M("SUBTRACT", M("MULTIPLY", u, k["lay"]), M("MULTIPLY", v, k["round"])))
+        prof = hump(f, 0.7)
+        h, tone = prof, 0.5
+    shade = M("ADD", 1.0 - k["tone"], M("MULTIPLY", tone, 2 * k["tone"]))
+    shade = M("MULTIPLY", shade, M("ADD", k["gap"], M("MULTIPLY", prof, 1.0 - k["gap"])))
+    if seam is not None:
+        shade = M("MULTIPLY", shade, M("SUBTRACT", 1.0, M("MULTIPLY", seam, k["seam_dark"])))
+    col = nb.scale_col(col, shade)
+    if cord is not None:
+        col = nb.mix(cord, col, k["cord_color"])
+        h = nb.mixf(cord, h, 0.45)
+    return col, M("ADD", h, height)
+
+
 def _var(nb):
     """Brightness from the mesh's own vertex colours (see _write_var)."""
     return nb.node("ShaderNodeAttribute", attribute_name="var").outputs["Fac"]
@@ -291,8 +360,11 @@ def build_material(mat, name, cfg, mode, seed):
         mat.use_nodes = True
     r = cfg["recipes"][name]
     nb = _NB(mat, random.Random(f"{seed}:mat:{name}"))
-    vec, w = _coords(nb, mode, r.get("tile", cfg["bake"]["tile"]), r.get("grain"))
+    tile = r.get("tile", cfg["bake"]["tile"])
+    vec, w = _coords(nb, "tile" if "weave" in r else mode, tile, r.get("grain"))
     col, rough, height = _recipe(nb, r, vec, w)
+    if "weave" in r:
+        col, height = _weave(nb, r["weave"], nb.xyz(nb.node("ShaderNodeTexCoord").outputs["UV"]), tile, col, height)
     if "wear" in r:
         col, rough, height = _wear(nb, r["wear"], mode, col, rough, height)
     if "top_soot" in r:
@@ -481,8 +553,8 @@ _MAPS = [("BaseColor", "DIFFUSE", "sRGB"), ("Roughness", "ROUGHNESS", "Non-Color
          ("Normal", "NORMAL", "Non-Color")]
 
 
-def bake_all(params, outdir, seed):
-    """Bake every recipe in tile mode to <outdir>/<recipe>_<Map>.png.
+def bake_all(params, outdir, seed, only=None):
+    """Bake every recipe (or just those named in `only`) in tile mode to <outdir>/<recipe>_<Map>.png.
     Run in an empty scene (only the bake plane), so Cycles has nothing
     else to load. Normal maps are DirectX style (green down), as Unreal
     expects. Returns {recipe: {map: path}}."""
@@ -499,7 +571,7 @@ def bake_all(params, outdir, seed):
     plane = _bake_plane(scene)
     os.makedirs(outdir, exist_ok=True)
     out = {}
-    for name in cfg["recipes"]:
+    for name in only or cfg["recipes"]:
         mat = build_material(bpy.data.materials.new(f"bake_{name}"), name, cfg, "tile", seed)
         plane.data.materials.clear()
         plane.data.materials.append(mat)
