@@ -387,7 +387,7 @@ def swatch_sheet(scene, cfg, entries, path):
     tilt = math.radians(cfg["camera_tilt_deg"])
     cam.rotation_euler = (tilt, 0, 0)
     cy = -H / 2 - 0.15
-    cam.location = (W / 2, cy - 30 * math.sin(tilt), 30 * math.cos(tilt))
+    cam.location = (W / 2, cy - 30 * math.sin(tilt), z + 30 * math.cos(tilt))
     rx, ry = cfg["resolution"]
     cam.data.ortho_scale = max(W + 0.3, (H * math.cos(tilt) + 0.6) * rx / ry)
     cam.data.clip_end = 100
@@ -400,7 +400,7 @@ def swatch_sheet(scene, cfg, entries, path):
     print(f"[render] wrote {path}")
 
 
-def ortho_view(scene, name, centre, size, tilt_deg, resolution, path):
+def ortho_view(scene, name, centre, size, tilt_deg, resolution, path, z=0.0):
     """A tilted orthographic view looking north onto a flat sheet laid out
     round centre (x, y) with extent size (w, h)."""
     cam = _camera(scene, name)

@@ -1,6 +1,11 @@
 """Pictures that need several finished houses in one scene: the street (all
 versions side by side along a lane) and the sheet of new models. Both read
-the houses' saved .blend files; nothing is built again."""
+the houses' saved .blend files; nothing is built again.
+
+Stains and grime are painted by position. A house is therefore never moved:
+the camera, the sun and the neighbours move round it instead. (Moving the
+materials along with it, by a Mapping node on every position, makes them so
+large that they fill the memory.)"""
 
 import math
 import os
@@ -12,33 +17,11 @@ from mathutils import Matrix, Vector
 from . import render, sheet
 
 
-def _shift_marks(mats, M):
-    """Stains and grime are painted by position, so a house that has been
-    moved needs its materials moved along with it."""
-    loc, rot, _ = M.decompose()
-    for m in mats:
-        nt = m.node_tree
-        for n in [n for n in nt.nodes if n.type == "NEW_GEOMETRY"] if nt else ():
-            links = [k for k in nt.links if k.from_node == n and k.from_socket.name == "Position"]
-            if not links:
-                continue
-            back = nt.nodes.new("ShaderNodeMapping")
-            back.vector_type = "TEXTURE"             # the inverse of the move
-            back.inputs["Location"].default_value = loc
-            back.inputs["Rotation"].default_value = rot.to_euler()
-            ends = [k.to_socket for k in links]
-            nt.links.new(n.outputs["Position"], back.inputs["Vector"])
-            for s in ends:
-                nt.links.new(back.outputs["Vector"], s)
-
-
-def _bring(path, want=None):
-    """Append a house's visible collections. Returns (objects, new materials)."""
-    before = set(bpy.data.materials)
+def _bring(path):
+    """Append a house's visible collections. Returns the objects."""
     with bpy.data.libraries.load(path) as (src, dst):
         dst.collections = list(src.collections)
-    objs = [o for c in dst.collections if c and not c.hide_render for o in c.objects if not o.hide_render]
-    return objs, [m for m in bpy.data.materials if m not in before], [c for c in dst.collections if c]
+    return [o for c in dst.collections if c and not c.hide_render for o in c.objects if not o.hide_render]
 
 
 def _begin(p, c):
@@ -77,8 +60,10 @@ def street(root, out, spec, c, stage, part, folder):
     houses = {h: sheet._load(root, h)[0] for h in spec["houses"]}
     scene = _begin(next(iter(houses.values())), c)
     earth, stands = None, {}
-    for h, (x, y, turn) in c["at"].items():
-        objs, mats, cols = _bring(os.path.join(root, f"{houses[h]['preset']['blend']}_stage{stage}.blend"))
+    own_first = sorted(c["at"], key=lambda h: h != list(c["at"])[part - 1])     # its materials keep their names, so Blender knows them
+    for h in own_first:
+        x, y, turn = c["at"][h]
+        objs = _bring(os.path.join(root, f"{houses[h]['preset']['blend']}_stage{stage}.blend"))
         M = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(turn), 4, "Z")
         own = set(objs)
         for o in objs:
@@ -92,7 +77,6 @@ def street(root, out, spec, c, stage, part, folder):
         for o in own:
             if o.parent not in own:
                 o.matrix_world = M @ o.matrix_world
-        _shift_marks([m for m in mats if m is not earth], M)
     x0, y0, x1, y1 = c["ground"]
     me = bpy.data.meshes.new("lane")
     me.from_pydata([(x0, y0, -0.002), (x1, y0, -0.002), (x1, y1, -0.002), (x0, y1, -0.002)], [], [(0, 1, 2, 3)])
@@ -102,6 +86,13 @@ def street(root, out, spec, c, stage, part, folder):
     me.materials.append(earth)
     scene.collection.objects.link(bpy.data.objects.new("lane", me))
     order = list(c["at"])
+    x, y, turn = c["at"][order[part - 1]]
+    back = (Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(turn), 4, "Z")).inverted()
+    bpy.context.view_layer.update()
+    everything = set(scene.objects)
+    for o in everything:                             # this part's house stands where it was built
+        if o.parent not in everything:
+            o.matrix_world = back @ o.matrix_world
     grey = bpy.data.materials.new("others")
     grey.use_nodes = True
     next(n for n in grey.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"].default_value = (0.12, 0.12, 0.12, 1.0)
@@ -111,6 +102,8 @@ def street(root, out, spec, c, stage, part, folder):
     shots = [(i, j, v) for i, line in enumerate(c["rows"]) for j, v in enumerate(line)]
     for i, j, v in shots:
         cam = render.look_camera(scene, f"cam_{i}_{j}", v)
+        bpy.context.view_layer.update()
+        cam.matrix_world = back @ cam.matrix_world
         scene.render.resolution_x, scene.render.resolution_y = v["resolution"]
         t = sheet._overlay(scene, cam, v["label"], (0.012, 0.97), v.get("text", 0.045), v["resolution"], True)
         render.render_view(scene, cam, v["resolution"], os.path.join(folder, f"{i}_{j}_{part}.png"), shadows=True)
@@ -161,31 +154,31 @@ def new_props(root, out, spec, c, stage, part, folder):
     ink, found = None, {}
     for h in spec["houses"]:
         ps = sheet._load(root, h)[0]["preset"]
-        objs, mats, _ = _bring(os.path.join(root, f"{ps['blend']}_stage{stage}.blend"))
+        objs = _bring(os.path.join(root, f"{ps['blend']}_stage{stage}.blend"))
         for o in objs:
             if o.get("model") in c["models"].get(h, ()):
                 found.setdefault((h, o["model"]), o.data)
-        _shift_marks(mats, Matrix.Translation(c["marks_away"]))   # no house stains or grime on the sheet
     lost = [(h, m) for h, L in c["models"].items() for m in L if (h, m) not in found]
     if lost:
         raise SystemExit(f"[sheet] models not found: {lost}")
     names, cw, rh, cols = [(h, m) for h, L in c["models"].items() for m in L], c["cell"], c["row"], c["columns"]
     ink = _ink()
+    X, Y, Z = c["stands_at"]                         # far off: no house stains or grime on the sheet
     for i, k in enumerate(names):
         me = found[k]
         V = [v.co for v in me.vertices]
         lo, hi = [Vector([f(v[a] for v in V) for a in range(3)]) for f in (min, max)]
         size = hi - lo
         s = min(c["fit"] * cw / max(size), c["max_scale"])
-        x, y = (i % cols) * cw, -(i // cols) * rh
+        x, y = X + (i % cols) * cw, Y - (i // cols) * rh
         o = bpy.data.objects.new(f"sheet_{k[1]}", me)
-        o.matrix_world = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(c["yaw_deg"]), 4, "Z") @ Matrix.Scale(s, 4) @ Matrix.Translation((-(lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, -lo.z))
+        o.matrix_world = Matrix.Translation((x, y, Z)) @ Matrix.Rotation(math.radians(c["yaw_deg"]), 4, "Z") @ Matrix.Scale(s, 4) @ Matrix.Translation((-(lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, -lo.z))
         scene.collection.objects.link(o)
-        t = render.add_text(f"{c['names'].get(k[1], k[1].replace('_', ' '))}\n{size.x:.2f} x {size.y:.2f} x {size.z:.2f} m", x, y - cw * 0.47, 0.001, c["label_size"], scene.collection)
+        t = render.add_text(f"{c['names'].get(k[1], k[1].replace('_', ' '))}\n{size.x:.2f} x {size.y:.2f} x {size.z:.2f} m", x, y - cw * 0.47, Z + 0.001, c["label_size"], scene.collection)
         t.data.materials.append(ink)
     rows = math.ceil(len(names) / cols)
-    mid = ((cols - 1) * cw / 2, -(rows - 1) * rh / 2)
-    bpy.ops.mesh.primitive_plane_add(size=1.0, location=(*mid, -0.001))
+    mid = (X + (cols - 1) * cw / 2, Y - (rows - 1) * rh / 2)
+    bpy.ops.mesh.primitive_plane_add(size=1.0, location=(*mid, Z - 0.001))
     g = bpy.context.active_object
     g.scale = (cols * cw + 4, rows * rh + 4, 1)
     fl = bpy.data.materials.new("sheet_floor")
@@ -194,7 +187,7 @@ def new_props(root, out, spec, c, stage, part, folder):
     b.inputs["Base Color"].default_value = (*c["ground_color"], 1.0)
     b.inputs["Roughness"].default_value = 1.0
     g.data.materials.append(fl)
-    render.ortho_view(scene, "cam_sheet", mid, (cols * cw, rows * rh), c["camera_tilt_deg"], c["resolution"], os.path.join(out, spec["renders"], "new_props.png"))
+    render.ortho_view(scene, "cam_sheet", mid, (cols * cw, rows * rh), c["camera_tilt_deg"], c["resolution"], os.path.join(out, spec["renders"], "new_props.png"), Z)
 
 
 KINDS = {"street": street, "new_props": new_props}
