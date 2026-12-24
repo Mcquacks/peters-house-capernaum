@@ -19,6 +19,7 @@ DOOR_MARK_COLOR = (0.75, 0.20, 0.12, 1.0)
 WINDOW_MARK_COLOR = (0.10, 0.35, 0.80, 1.0)
 GRID_Z = 0.008          # above the courtyard face
 LABEL_Z = 0.02
+MARK_LABEL_Z = 5.0      # above every stand-in (plan view only)
 
 
 # ---------------------------------------------------------------- helpers
@@ -158,6 +159,36 @@ def build_labels(params, walls, collection, cut_height):
     _strip_mesh("legend_win", [(lx - 0.3, lx + 0.3, ly - 1.0, ly - 0.7)], LABEL_Z,
                 WINDOW_MARK_COLOR, collection)
     add_text("window", lx + 1.4, ly - 0.85, LABEL_Z, size, collection, name="legend_win_t")
+
+
+def build_mark_labels(params, collection):
+    """Names of the marked things (a preset's "marks") and of the roof steps,
+    above everything else in the plan view."""
+    cfg = params["render"]["stage1"]
+    size = cfg["label_size"]
+    for m in params["marks"]:
+        if m.get("label") and m.get("view") != "iso":
+            add_text(m["label"], *m["label_at"], MARK_LABEL_Z, size, collection, name=f"label_{m['id']}")
+    for st in params["stairs"]:
+        add_text(f"{st['risers']} steps up to the roof", *cfg["stairs_label"], MARK_LABEL_Z, size,
+                 collection, name=f"label_steps_{st['id']}")
+
+
+def check_labels(collection):
+    """Print every pair of labels that overlap in plan."""
+    bpy.context.view_layer.update()
+    boxes = []
+    for o in collection.objects:
+        if o.type == "FONT":
+            P = [o.matrix_world @ Vector(c) for c in o.bound_box]
+            boxes.append((o.name, min(p.x for p in P), max(p.x for p in P), min(p.y for p in P), max(p.y for p in P)))
+    n = 0
+    for i, a in enumerate(boxes):
+        for b in boxes[i + 1:]:
+            if a[1] < b[2] and b[1] < a[2] and a[3] < b[4] and b[3] < a[4]:
+                print(f"[check] labels overlap: {a[0]} / {b[0]}")
+                n += 1
+    print(f"[check] {len(boxes)} labels, {n} overlaps")
 
 
 # ---------------------------------------------------------------- scene / cameras

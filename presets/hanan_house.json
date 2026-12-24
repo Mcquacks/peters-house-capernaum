@@ -1,0 +1,153 @@
+{
+  "_comment": "Hanan's house, the player's family home (DECISIONS.md D117-D127). Only what differs from params.json is here: dicts are merged into it, lists and numbers replace. Sizes in metres in the house's own frame: origin at the outer south-west corner, x east, y north. 'preset' holds the build's own settings.",
+  "preset": {
+    "title": "Hanan's house",
+    "blend": "house_hanan",
+    "renders": "hanan",
+    "max_stage": 1,
+    "_origin_comment": "World position of the local origin. The east wall's outer face then stands on the west edge of Peter's west lane.",
+    "origin": [-15.5, 0.0],
+    "neighbour": "peters_house",
+    "neighbour_lanes": ["west"]
+  },
+
+  "walls_default": { "thickness": 0.55, "room_height": 2.5, "court_height": 2.3 },
+  "doors": { "width": 0.9, "height": 1.8 },
+  "windows": { "width": 0.3, "height": 0.5, "sill": 1.7 },
+
+  "_walls_comment": "Wall centrelines, half a wall (0.275) inside the outer faces. The yard walls butt against the rooms' outer faces.",
+  "walls": [
+    { "id": "m_north", "group": "main_room", "kind": "room", "a": [0.275, 10.725], "b": [7.5, 10.725] },
+    { "id": "m_west",  "group": "main_room", "kind": "room", "a": [0.275, 10.725], "b": [0.275, 7.275] },
+    { "id": "m_south", "group": "main_room", "kind": "room", "a": [0.275, 7.275],  "b": [7.5, 7.275] },
+
+    { "id": "b_west",  "group": "brothers_room", "kind": "room", "a": [7.5, 10.725],   "b": [7.5, 5.275] },
+    { "id": "b_north", "group": "brothers_room", "kind": "room", "a": [7.5, 10.725],   "b": [10.725, 10.725] },
+    { "id": "b_east",  "group": "brothers_room", "kind": "room", "a": [10.725, 10.725], "b": [10.725, 5.275] },
+    { "id": "b_south", "group": "brothers_room", "kind": "room", "a": [7.5, 5.275],    "b": [10.725, 5.275] },
+
+    { "id": "yard_west",  "group": "yard_walls", "kind": "court", "a": [0.275, 0.275],  "b": [0.275, 6.725] },
+    { "id": "yard_south", "group": "yard_walls", "kind": "court", "a": [0.275, 0.275],  "b": [10.725, 0.275] },
+    { "id": "yard_east",  "group": "yard_walls", "kind": "court", "a": [10.725, 0.275], "b": [10.725, 4.725] },
+
+    { "id": "shed_east",  "group": "shed", "kind": "court", "a": [3.725, 0.275], "b": [3.725, 3.225] },
+    { "id": "jar_ledge",  "group": "shed", "kind": "half", "a": [0.55, 1.425], "b": [2.75, 1.425], "thickness": 0.45, "height": 0.85, "extend": 0.0 }
+  ],
+
+  "openings": [
+    { "id": "street_door",   "wall": "yard_south", "kind": "door", "at": [5.5, 0.275], "width": 1.0 },
+    { "id": "door_main",     "wall": "m_south",    "kind": "door", "at": [6.4, 7.275] },
+    { "id": "door_brothers", "wall": "b_west",     "kind": "door", "at": [7.5, 6.1] },
+    { "id": "win_main_west", "wall": "m_west",     "kind": "window", "at": [0.275, 9.0] }
+  ],
+
+  "labels": [
+    { "text": "MAIN ROOM", "at": [4.5, 10.2] },
+    { "text": "BROTHERS'\nROOM", "at": [9.1, 7.75] },
+    { "text": "SALTING SHED", "at": [2.15, 3.72] },
+    { "text": "street door", "at": [5.5, -0.32] },
+    { "text": "south lane (new, 2 m)", "at": [5.5, -1.3] },
+    { "text": "west\nlane", "at": [12.0, 3.0] }
+  ],
+
+  "courtyards": [
+    { "id": "yard", "label": "YARD", "label_at": [5.0, 4.4],
+      "outline": [[0.275, 3.5], [0.275, 7.275], [7.5, 7.275], [7.5, 5.275], [10.725, 5.275], [10.725, 0.275], [3.725, 0.275], [3.725, 3.5]] }
+  ],
+
+  "_stairs_comment": "Climbs west along the main room's south face. 'landing' is the depth of the top step: the climber turns north there onto the roof, so the parapet must open on the wall side of the landing, not straight ahead as at Peter's (stage 3 work).",
+  "stairs": [
+    { "id": "main_south", "roof": "main", "foot": [5.6, 7.0], "dir": [-1.0, 0.0], "out": [0.0, -1.0], "width": 0.8, "risers": 15, "tread": 0.26, "landing": 0.8, "parapet_gap": [0.0, 0.0] }
+  ],
+
+  "roofs": {
+    "rooms": [
+      { "id": "main", "label": "Main room", "outline": [[0.275, 10.725], [0.275, 7.275], [7.5, 7.275], [7.5, 10.725]] },
+      { "id": "brothers", "label": "Brothers' room", "outline": [[7.5, 10.725], [7.5, 5.275], [10.725, 5.275], [10.725, 10.725]] }
+    ]
+  },
+
+  "_sheds_comment": "Open sheds: ground the house covers that is neither room nor yard.",
+  "sheds": [ [[0.275, 0.275], [0.275, 3.5], [3.725, 3.5], [3.725, 0.275]] ],
+
+  "lanes": [ { "id": "south", "width": 2.0, "points": [[-1.6, -1.1], [12.9, -1.1]] } ],
+  "ground": { "x": [-24.0, 46.0], "y": [-22.0, 48.0] },
+
+  "_marks_comment": "Stage 1 stand-ins for what goes where. shape: rect (at = centre, size), circle or ring (r), ball (r, z = centre), strut (from, to, r). z = bottom, h = height. block: people must walk round it. clear: must be free of walls and blocking things. view: plan or iso only.",
+  "marks": [
+    { "id": "sleeping_area", "label": "sleeping area\n(low earth\nplatform)", "label_at": [1.6, 8.6], "shape": "rect", "at": [1.6, 9.0], "size": [2.1, 2.9], "h": 0.12, "color": "earth" },
+    { "id": "meal", "label": "floor for five\nto eat", "label_at": [4.2, 8.95], "shape": "ring", "at": [4.2, 8.85], "r": 1.15, "h": 0.01, "color": "space", "clear": true },
+    { "id": "hearth", "label": "hearth", "label_at": [6.5, 9.45], "shape": "circle", "at": [6.75, 9.98], "r": 0.27, "h": 0.12, "color": "fire", "block": true },
+
+    { "id": "mat_a", "label": "mat", "label_at": [8.5, 9.75], "shape": "rect", "at": [8.5, 9.45], "size": [0.7, 1.8], "h": 0.03, "color": "mat", "clear": true },
+    { "id": "mat_b", "label": "mat", "label_at": [9.6, 9.75], "shape": "rect", "at": [9.6, 9.45], "size": [0.7, 1.8], "h": 0.03, "color": "mat", "clear": true },
+    { "id": "loose_stone", "label": "loose\nstone", "label_at": [9.6, 9.1], "shape": "rect", "at": [9.6, 9.1], "size": [0.62, 0.6], "h": 0.04, "color": "repair" },
+
+    { "id": "hiding_space", "label": "hiding space", "label_at": [1.6, 0.87], "shape": "rect", "at": [1.6, 0.875], "size": [2.0, 0.6], "h": 0.01, "color": "hide", "clear": true },
+    { "id": "jar_1", "jar": true, "shape": "circle", "at": [0.75, 1.425], "r": 0.17, "z": 0.85, "h": 0.56, "color": "clay" },
+    { "id": "jar_2", "jar": true, "shape": "circle", "at": [1.11, 1.425], "r": 0.17, "z": 0.85, "h": 0.56, "color": "clay" },
+    { "id": "jar_3", "jar": true, "shape": "circle", "at": [1.47, 1.425], "r": 0.17, "z": 0.85, "h": 0.56, "color": "clay" },
+    { "id": "jar_4", "jar": true, "shape": "circle", "at": [1.83, 1.425], "r": 0.17, "z": 0.85, "h": 0.56, "color": "clay" },
+    { "id": "jar_5", "jar": true, "shape": "circle", "at": [2.19, 1.425], "r": 0.17, "z": 0.85, "h": 0.56, "color": "clay" },
+    { "id": "jar_6", "jar": true, "shape": "circle", "at": [2.55, 1.425], "r": 0.17, "z": 0.85, "h": 0.56, "color": "clay" },
+    { "id": "jars_label", "label": "jars on a ledge", "label_at": [2.15, 1.85], "shape": "none" },
+    { "id": "basin_1", "shape": "rect", "at": [0.9, 2.42], "size": [0.65, 0.65], "h": 0.4, "color": "plaster", "block": true },
+    { "id": "basin_2", "label": "2 basins", "label_at": [1.95, 2.75], "shape": "rect", "at": [0.9, 3.12], "size": [0.65, 0.65], "h": 0.4, "color": "plaster", "block": true },
+    { "id": "pole_1", "shape": "circle", "at": [1.35, 3.42], "r": 0.05, "h": 2.4, "color": "wood", "block": true },
+    { "id": "pole_2", "shape": "circle", "at": [3.38, 3.42], "r": 0.05, "h": 2.4, "color": "wood", "block": true },
+    { "id": "shade_front", "view": "iso", "shape": "strut", "from": [0.1, 3.42, 2.42], "to": [3.9, 3.42, 2.42], "r": 0.05, "color": "wood" },
+    { "id": "shade_back", "view": "iso", "shape": "strut", "from": [0.1, 0.4, 2.35], "to": [3.9, 0.4, 2.35], "r": 0.05, "color": "wood" },
+    { "id": "shade_r1", "view": "iso", "shape": "strut", "from": [0.3, 0.2, 2.42], "to": [0.3, 3.7, 2.5], "r": 0.03, "color": "reed" },
+    { "id": "shade_r2", "view": "iso", "shape": "strut", "from": [1.15, 0.2, 2.42], "to": [1.15, 3.7, 2.5], "r": 0.03, "color": "reed" },
+    { "id": "shade_r3", "view": "iso", "shape": "strut", "from": [2.0, 0.2, 2.42], "to": [2.0, 3.7, 2.5], "r": 0.03, "color": "reed" },
+    { "id": "shade_r4", "view": "iso", "shape": "strut", "from": [2.85, 0.2, 2.42], "to": [2.85, 3.7, 2.5], "r": 0.03, "color": "reed" },
+    { "id": "shade_r5", "view": "iso", "shape": "strut", "from": [3.7, 0.2, 2.42], "to": [3.7, 3.7, 2.5], "r": 0.03, "color": "reed" },
+
+    { "id": "tabun", "label": "tabun", "label_at": [9.9, 3.83], "shape": "circle", "at": [9.9, 4.45], "r": 0.4, "h": 0.55, "color": "fire", "block": true },
+    { "id": "mill", "label": "mill", "label_at": [8.85, 4.12], "shape": "circle", "at": [8.85, 4.6], "r": 0.25, "h": 0.25, "color": "stone", "block": true },
+    { "id": "water_jar", "label": "water jar", "label_at": [7.6, 4.3], "shape": "circle", "at": [7.75, 4.72], "r": 0.2, "h": 0.6, "color": "water", "block": true },
+    { "id": "rack", "label": "drying rack", "label_at": [7.4, 1.1], "shape": "rect", "at": [7.4, 1.1], "size": [2.0, 0.8], "h": 0.05, "color": "reed", "block": true },
+    { "id": "fig_trunk", "label": "fig tree", "label_at": [7.4, 2.55], "shape": "circle", "at": [7.4, 2.95], "r": 0.12, "h": 1.7, "color": "wood", "block": true },
+    { "id": "fig_crown_plan", "view": "plan", "shape": "ring", "at": [7.4, 2.95], "r": 1.05, "h": 0.01, "color": "leaf" },
+    { "id": "fig_crown_iso", "view": "iso", "shape": "ball", "at": [7.4, 2.95], "z": 2.3, "r": 0.95, "color": "leaf" },
+    { "id": "pen", "label": "lamb pen", "label_at": [9.55, 1.35], "shape": "rect", "at": [9.55, 1.35], "size": [1.8, 1.6], "h": 0.05, "color": "straw", "block": true },
+    { "id": "goat", "label": "goat", "label_at": [9.7, 2.85], "shape": "circle", "at": [9.7, 2.85], "r": 0.6, "h": 0.02, "color": "straw", "block": true },
+
+    { "id": "patch_plan", "view": "plan", "label": "wall patch", "label_at": [9.1, 5.28], "shape": "rect", "at": [9.1, 4.97], "size": [1.3, 0.1], "h": 1.3, "color": "repair" },
+    { "id": "patch_iso", "view": "iso", "shape": "rect", "at": [9.1, 4.99], "size": [1.3, 0.04], "z": 0.4, "h": 1.2, "color": "repair" },
+    { "id": "bulge", "label": "bulge and\nprop post", "label_at": [1.55, 4.45], "shape": "rect", "at": [0.59, 5.1], "size": [0.08, 1.4], "z": 0.4, "h": 1.2, "color": "repair" },
+    { "id": "prop_post", "shape": "strut", "from": [1.25, 5.1, 0.0], "to": [0.6, 5.1, 1.5], "r": 0.06, "color": "wood", "block": true }
+  ],
+  "mark_colors": {
+    "earth": [0.8, 0.68, 0.5], "space": [0.45, 0.6, 0.45], "fire": [0.88, 0.55, 0.35], "mat": [0.86, 0.8, 0.5],
+    "hide": [0.72, 0.6, 0.85], "clay": [0.78, 0.5, 0.36], "plaster": [0.96, 0.96, 0.94], "wood": [0.45, 0.31, 0.2],
+    "reed": [0.76, 0.68, 0.42], "stone": [0.45, 0.45, 0.48], "water": [0.5, 0.7, 0.85], "leaf": [0.45, 0.62, 0.32],
+    "straw": [0.88, 0.8, 0.5], "repair": [0.93, 0.68, 0.72], "steps": [0.6, 0.58, 0.54], "lane": [0.68, 0.62, 0.52]
+  },
+
+  "_checks_comment": "Measured on every stage 1 build. Paths run from the street door to each goal; 'min_width' is the clear width wanted. 'body' is the crouched man (x, y, z ranges) and 'eyes' where people may stand along the shed's open front. 'roof_mat' must fit inside the parapets, clear of the landing.",
+  "checks": {
+    "grid": 0.04,
+    "min_width": 0.8,
+    "from": [5.5, 0.28],
+    "to": { "main room door": [6.4, 7.28], "brothers' room door": [7.48, 6.12], "roof steps": [6.0, 6.6], "salting shed": [2.4, 2.6] },
+    "hiding": { "body": [[0.7, 1.9], [0.58, 1.18], [0.0, 0.9]], "eyes": { "x": [0.6, 3.4], "y": 3.5, "z": [1.4, 1.75] }, "samples": 9 },
+    "roof_mat": { "roof": "main", "size": [2.0, 1.2] }
+  },
+
+  "render": {
+    "stage1": {
+      "grid": { "x": [-1, 12], "y": [-2, 12] },
+      "plan": { "center": [5.1, 4.45], "ortho_scale": 18.4, "resolution": [1300, 1600] },
+      "iso": { "target": [5.6, 5.3, 0.8], "tilt_deg": 48.0, "heading_deg": 38.0, "distance": 70.0, "ortho_scale": 18.5, "resolution": [1920, 1500] },
+      "north_arrow_at": [11.7, 9.6], "legend_at": [9.3, -3.3], "label_size": 0.3, "coord_label_size": 0.36, "stairs_label": [3.4, 6.6],
+      "side_by_side": {
+        "grid": { "x": [-18, 23], "y": [-4, 30], "minor": 1.0, "major": 5.0, "minor_width": 0.03, "major_width": 0.09 },
+        "coord_label_size": 0.8,
+        "plan": { "center": [2.2, 12.8], "ortho_scale": 44.0, "resolution": [1800, 1700] },
+        "titles": [ { "text": "Hanan's house\n{house} m2", "at": [-10.0, 14.0], "size": 1.3 },
+                    { "text": "Peter's house\n{neighbour} m2", "at": [7.0, 31.9], "size": 1.3 } ]
+      }
+    }
+  }
+}

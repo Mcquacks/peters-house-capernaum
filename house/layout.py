@@ -79,9 +79,41 @@ class Wall:
         return s, abs(dx * nx + dy * ny)
 
 
-def load_params(root):
+DEFAULT_PRESET = "peters_house"
+# What makes one house different from another. A preset must bring its own of
+# each, so that no part of Peter's layout is built into another house.
+HOUSE_KEYS = ("walls", "openings", "labels", "courtyards", "stairs", "ground")
+
+
+def preset_names(root):
+    """Peter's house (params.json itself), then every file in presets/."""
+    folder = os.path.join(root, "presets")
+    found = sorted(f[:-5] for f in os.listdir(folder) if f.endswith(".json")) if os.path.isdir(folder) else []
+    return [DEFAULT_PRESET] + found
+
+
+def _merge(base, over):
+    """base with over laid on top: dicts merge, everything else replaces."""
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = _merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+def load_params(root, preset=DEFAULT_PRESET):
+    """params.json holds the shared settings and Peter's layout; any other
+    preset is presets/<name>.json laid over it."""
     with open(os.path.join(root, "params.json"), encoding="utf-8") as f:
-        return json.load(f)
+        params = json.load(f)
+    if preset == DEFAULT_PRESET:
+        return params
+    with open(os.path.join(root, "presets", f"{preset}.json"), encoding="utf-8") as f:
+        over = json.load(f)
+    missing = [k for k in HOUSE_KEYS if k not in over] + \
+        ([] if "rooms" in over.get("roofs", {}) else ["roofs.rooms"])
+    if missing:
+        raise ValueError(f"preset {preset} must have its own: {', '.join(missing)}")
+    return _merge(params, over)
 
 
 def _make_wall(params, w):

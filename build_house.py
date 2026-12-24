@@ -1,7 +1,8 @@
-"""Entry point: builds Peter's house (Capernaum, c. AD 30) from nothing.
+"""Entry point: builds a house (Peter's in Capernaum, c. AD 30, by default) from nothing.
 
 Run headless:
     blender --background --python build_house.py -- --stage 1 [--seed 1] [--no-render]
+        [--preset hanan_house]
 
 Every run resets Blender to an empty scene, reads params.json, builds the
 stages up to --stage, renders that stage's check images into renders/ and
@@ -23,7 +24,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from house import walkthrough as walk  # noqa: E402
-from house import courtyard, export, layout, materials, objects, openings, render, roofs, setting, stairs, walls  # noqa: E402
+from house import checks, courtyard, export, layout, marks, materials, objects, openings, render, roofs, setting, stairs, walls  # noqa: E402
 
 MAX_STAGE = 9   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
@@ -35,6 +36,8 @@ def parse_args():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--stage", type=int, default=1)
     p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--preset", default=layout.DEFAULT_PRESET, choices=layout.preset_names(ROOT),
+                   help="which house: peters_house is params.json; others are presets/<name>.json")
     p.add_argument("--no-render", action="store_true")
     p.add_argument("--walkthrough", action="store_true",
                    help="build to stage 8 and render the eye-level walkthrough frames")
@@ -97,6 +100,75 @@ def render_stage1(params, scene, segs):
     show_only(scene, {"site", "walls_lowpoly"})
     render.render_view(scene, render.iso_camera(scene, cfg["iso"]), cfg["iso"]["resolution"],
                        os.path.join(OUT, "stage1_iso_se.png"), shadows=True)
+
+
+def build_preset_stage1(params, scene, segs):
+    """What a preset's stage 1 adds: stand-ins for the contents, the roof
+    steps, the lanes, and the layout checks."""
+    ps = params["preset"]
+    site = bpy.data.collections["site"]
+    color = params["mark_colors"]["lane"]
+    marks.build_lanes(params["lanes"], site, color)
+    near = [p for p in params["setting"]["lanes"]["paths"] if p["id"] in ps["neighbour_lanes"]]
+    marks.build_lanes(near, site, color, offset=ps["origin"])
+    both = new_collection(scene, "marks")
+    marks.build_marks(params, new_collection(scene, "marks_plan"), new_collection(scene, "marks_iso"), both)
+    marks.build_steps(params, both, roofs.heights(params)["mud_top"])
+    if checks.report(params, segs):
+        raise SystemExit("[check] the layout does not pass its own checks")
+
+
+def place_in_world(scene, params):
+    """Move the whole house from its own frame to its place beside Peter's."""
+    for o in scene.objects:
+        if o.type not in {"CAMERA", "LIGHT"}:
+            o.location.x += params["preset"]["origin"][0]
+            o.location.y += params["preset"]["origin"][1]
+
+
+def render_preset_stage1(params, scene, segs, out):
+    """A preset's plan and isometric view in its own frame, then (moved to
+    its place in the world) from above beside the neighbouring house."""
+    ps, cfg = params["preset"], params["render"]["stage1"]
+    walls.build_box_walls(segs, new_collection(scene, "walls_plan_cut"), cap=cfg["plan_cut_height"], suffix="_cut")
+    overlay = new_collection(scene, "plan_overlay")
+    render.build_grid(cfg, overlay)
+    render.build_labels(params, segs, overlay, cfg["plan_cut_height"])
+    render.build_mark_labels(params, overlay)
+    render.build_north_arrow(*cfg["north_arrow_at"], overlay)
+    render.check_labels(overlay)
+
+    render.setup_workbench(scene)
+    show_only(scene, {"site", "walls_plan_cut", "plan_overlay", "marks", "marks_plan"})
+    render.render_view(scene, render.plan_camera(scene, cfg["plan"]), cfg["plan"]["resolution"],
+                       os.path.join(out, "stage1_plan.png"), shadows=False, flat=True)
+    show_only(scene, {"site", "walls_lowpoly", "marks", "marks_iso"})
+    render.render_view(scene, render.iso_camera(scene, cfg["iso"]), cfg["iso"]["resolution"],
+                       os.path.join(out, "stage1_iso_se.png"), shadows=True)
+
+    # Beside the neighbour: one camera from above, so both are at one scale.
+    place_in_world(scene, params)
+    other = layout.load_params(ROOT, ps["neighbour"])
+    osegs = layout.build_layout(other)
+    near = new_collection(scene, "neighbour")
+    courtyard.build_courtyard_outline(other, near)
+    walls.build_box_walls(osegs, near, cap=cfg["plan_cut_height"], suffix="_cut")
+    marks.build_lanes([p for p in other["setting"]["lanes"]["paths"] if p["id"] not in ps["neighbour_lanes"]],
+                      near, params["mark_colors"]["lane"])
+    side = cfg["side_by_side"]
+    text = new_collection(scene, "side_by_side")
+    render.build_grid(side, text)
+    size = {}
+    for key, p, sg in (("house", params, segs), ("neighbour", other, osegs)):
+        total, rooms = checks.areas(p, sg)
+        size[key] = f"{total:.0f}"
+        print(f"[area] {key}: {total:.0f} m2 in all; inside " +
+              ", ".join(f"{k} {v:.1f}" for k, v in rooms.items()) + f"; rooms {sum(rooms.values()):.0f} m2")
+    for t in side["titles"]:
+        render.add_text(t["text"].format(**size), *t["at"], render.LABEL_Z, t["size"], text)
+    show_only(scene, {"site", "walls_plan_cut", "marks", "marks_plan", "neighbour", "side_by_side"})
+    render.render_view(scene, render.plan_camera(scene, side["plan"]), side["plan"]["resolution"],
+                       os.path.join(out, "stage1_side_by_side.png"), shadows=False, flat=True)
 
 
 # ----------------------------------------------------------------- stage 2
@@ -483,13 +555,33 @@ def run_walkthrough(params, scene, frames, check_path=False):
     print(f"[walk] rendered {n} frames")
 
 
+def build_preset(args, params):
+    """Build a house from presets/. Its files get their own names, and it stops
+    at the last stage its layout is ready for."""
+    ps = params["preset"]
+    if args.stage > ps["max_stage"] or args.walkthrough or args.encode or args.bake:
+        raise SystemExit(f"{args.preset} is only ready for stages 1..{ps['max_stage']} so far "
+                         "(later stages, baking and the walkthrough still use Peter's contents)")
+    scene = reset_scene()
+    segs = build_stage1(params, scene)
+    build_preset_stage1(params, scene, segs)
+    if args.no_render:
+        place_in_world(scene, params)
+    else:
+        render_preset_stage1(params, scene, segs, os.path.join(OUT, ps["renders"]))
+    show_only(scene, {"site", "walls_lowpoly", "marks", "marks_iso"})
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, f"{ps['blend']}_stage{args.stage}.blend"))
+
+
 def main():
     args = parse_args()
     if not 1 <= args.stage <= MAX_STAGE:
         raise SystemExit(f"stage {args.stage} not implemented yet (have 1..{MAX_STAGE})")
     rng = random.Random(args.seed)   # every random choice in the build comes from here
 
-    params = layout.load_params(ROOT)
+    params = layout.load_params(ROOT, args.preset)
+    if "preset" in params:           # any house but Peter's
+        return build_preset(args, params)
     if args.encode:
         wc = params["walkthrough"]
         reset_scene()

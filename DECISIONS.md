@@ -629,3 +629,42 @@ Asked for by the project assistant, as a fix to how these looked: mats and baske
 **The storage jars' pale specks are intended.** They are the grit in the clay, a `specks` layer in the `terracotta` recipe, so they stay.
 
 **Checks.** No basket or handle goes into a wall. Three mats touch wall stones, by 1.7 cm at most (as D98 allows). Export: 83 files, 1,110,735 triangles (1,104,615 before). New picture: `stage7_weaves.png`.
+
+## Hanan's house (the player's home), stage 1: layout
+
+**Not approved yet.** This is a layout to look at; no stone is built. Its numbers are in `presets/hanan_house.json`.
+
+**What the sources say.** The project assistant read these as web pages or summaries, not as full excavation reports, and passed them on. I did not open them myself.
+- *House type:* rooms opening only onto a yard, one lockable street door, mats in the inner doorways, one storey ([Grey](https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village)).
+- *Size:* a small house at Nazareth covers about 51 m² with its courtyard (a secondary source).
+- *Salting:* Magdala has four plastered rectangular pools of about 0.5 × 0.5 × 0.7 m. A link to fish is suggested, not proven ([paper](https://core.ac.uk/download/84363323.pdf)). No household-scale salting place in Galilee was found.
+- *Sleeping platform:* the only parallel is a low platform of unknown use in Gamla Room 4012.
+
+**D117. The house is invented for the story.** It follows the general house type above, not a dig. It is the design doc's "small house" (one or two rooms on a courtyard, the commonest kind, for poorer families) plus a working shed, for a family of five.
+
+**D118. Small and simple, because the family is in debt.** Matt asked on 2026-12-24 whether the player's house should be simpler than Peter's, since the family is in debt and can't pay its taxes. It is 11 × 11 m, 121 m², against 451 m² for Peter's block measured the same way (walls, rooms and yards). That falls between the Nazareth house and the design doc's small compound (15 × 17 m). The written specs' 14 × 13 m and the design doc's 18 × 24 m are both set aside.
+
+**D119. Where it stands.** West of Peter's house, across the west lane, as in the design doc's Map tab; the written specs put it to the east. The shed is inside the yard, as in the specs; the Map tab has a separate shed on the shore. Matt has not ruled on the side or the shed, so both are easy to change.
+- *Position:* the south-west corner is at world (-15.5, 0). The target was about -15.4; the extra 0.1 m keeps the east wall off the lane's wavering edge. The lane is unchanged.
+- *South lane:* a new lane 2 m wide runs along the south wall and joins the west lane.
+- *For stage 8:* Peter's terrain is only flat near his house, so the flat area must grow to take in this one.
+
+**D120. Rooms and walls.** Walls are 0.55 m thick. Rooms are 2.5 m high (Peter's are 2.8 m) and yard walls 2.3 m.
+- *Main room:* 6.7 × 2.9 m inside. Door in the south wall, 0.9 × 1.8 m.
+- *Brothers' room:* 2.7 × 4.9 m inside, no window. Its door is in the west wall onto the yard; there is no door between the rooms. The two rooms share one wall, which closes the useless 0.5 m gap in the written specs.
+- *Window:* only one, high in the main room's west wall. Its sill is at 1.7 m, a little under the usual 1.8–2.2 m, so that a lintel still fits under the lower roof.
+- *Yard walls:* they close every open side, including the west side (y 3.5–7), which the written specs leave out although they say there is no other way in.
+
+**D121. Roof steps.** 15 steps of 0.199 m reach the roof's mud top at 2.98 m, which is the wall height plus the same beams, reeds and mud as Peter's. The flight is 0.8 m wide and 4.44 m long, climbs west along the main room's south face, and starts 0.35 m clear of the door. The top step is 0.8 m deep, because the climber turns right there onto the roof. At Peter's the climber walks straight on, so stage 3 must learn to open the parapet at the side. The roof has 5.5 × 3.3 m free inside the parapets beside that step, enough for flax mats over a man lying down.
+
+**D122. Salting shed (a guess).** A lean-to with a reed shade on poles, open to the north. The two small basins are 0.65 m square outside, scaled to the Magdala pools.
+
+**D123. The hiding space.** 2.0 × 0.6 m of clear floor against the south wall, reached by a 0.7 m gap at the east end of the jars. Household storage jars are only 0.56 m tall, too low to hide a crouched man, so the row of six stands on a stone ledge 0.85 m high. For a man up to 0.9 m high in the western part, about 99% of sight lines from the shed's open front are blocked. The rest are slits between the jars' bases, which stage 5 can close with a net or sacking. The ledge is invented.
+
+**D124. Main room floor.** The sleeping area at the west end is 2.1 × 2.9 m and only 0.12 m high (a guess, from the project specs). A clear circle 2.3 m across is kept for five people to eat. The hearth is in the north-east corner; with no north window its smoke leaves by the door and the west window.
+
+**D125. Brothers' room floor.** Two mats of 0.7 × 1.8 m lie side by side, the eastern one over the loose floor stone.
+
+**D126. Yard.** Tabun, hand mill, water jar, one drying rack, and the goat tether and lamb pen together in the south-east. The fig tree fits without blocking a path, so it stays. Two repairs are marked: a patch of newer stones in the brothers' room's south wall, and a bulge in the west yard wall braced with a post. Both places are my choice: they can be seen from the yard and are out of the way.
+
+**D127. Presets and checks.** `--preset` picks the house. `params.json` stays Peter's house and the shared settings; a file in `presets/` is laid over it and must bring its own walls, openings, labels, yards, stairs, roofs and ground. A preset stops at its own `max_stage`, because later stages would still use Peter's contents. Every build of this layout measures the paths, clear floors, hiding space and roof (`house/checks.py`), and stops if a path is under 0.8 m or a floor that must be clear is not.

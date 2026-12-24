@@ -12,4 +12,10 @@ Build (headless):
 blender --background --python build_house.py -- --stage 1
 ```
 
+The script can build other houses from the same parts. `--preset` picks one (default `peters_house`, which is `params.json` itself); any other name is a file in `presets/` holding only what differs. Hanan's house, the player's home, is at the layout stage:
+
+```
+blender --background --python build_house.py -- --preset hanan_house --stage 1
+```
+
 Check renders are written to `renders/`. Reference images in `reference/` are copyrighted and are not included in this repository.
