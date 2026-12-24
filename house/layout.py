@@ -7,6 +7,7 @@ need not be axis-aligned: the excavated block is skewed. Distances along a
 wall ("s") are measured from a, after a is pulled back by the end extension.
 """
 
+import copy
 import json
 import math
 import os
@@ -116,6 +117,10 @@ def load_params(root, preset=DEFAULT_PRESET):
         return params
     with open(os.path.join(root, "presets", f"{preset}.json"), encoding="utf-8") as f:
         over = json.load(f)
+    if "mirror_of" in over:         # the same plan with left and right changed over
+        from .mirror import mirrored
+        first = load_params(root, over["mirror_of"])
+        return _merge(mirrored(first, {w.id: w.length for w in build_layout(copy.deepcopy(first))}), over)
     if "base" in over:              # settings shared by several houses
         with open(os.path.join(root, "presets", "shared", f"{over['base']}.json"), encoding="utf-8") as f:
             over = _merge(json.load(f), over)

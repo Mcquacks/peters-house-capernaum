@@ -4,9 +4,9 @@ the houses' saved .blend files; nothing is built again."""
 
 import math
 import os
-import tempfile
 
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector
 
 from . import render, sheet
@@ -50,11 +50,33 @@ def _begin(p, c):
     return scene
 
 
-def street(root, out, spec, c, stage):
-    """Every house at its place on the lane, then each view of it."""
+def _flat(name, value):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    e, o = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeOutputMaterial")
+    e.inputs[0].default_value = (value, value, value, 1.0)
+    nt.links.new(e.outputs[0], o.inputs[0])
+    return m
+
+
+def _dress(objs, mat):
+    for me in {o.data for o in objs if o.type == "MESH"}:
+        me.materials.clear()
+        me.materials.append(mat)
+
+
+def street(root, out, spec, c, stage, part, folder):
+    """Every house at its place on the lane, then each view of it. The
+    materials of five houses together fill the memory, so each house is
+    photographed in its own Blender (part = 1, 2, ...) while the others stand
+    there in plain grey, with a mask of where it is seen; part 0 joins them."""
+    if part == 0:
+        return _join_street(root, out, spec, c, folder)
     houses = {h: sheet._load(root, h)[0] for h in spec["houses"]}
     scene = _begin(next(iter(houses.values())), c)
-    earth = None
+    earth, stands = None, {}
     for h, (x, y, turn) in c["at"].items():
         objs, mats, cols = _bring(os.path.join(root, f"{houses[h]['preset']['blend']}_stage{stage}.blend"))
         M = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(turn), 4, "Z")
@@ -65,6 +87,7 @@ def street(root, out, spec, c, stage):
                     earth = o.data.materials[0].copy()
                 continue
             scene.collection.objects.link(o)
+            stands.setdefault(h, []).append(o)
         bpy.context.view_layer.update()              # until then nothing knows where it stands
         for o in own:
             if o.parent not in own:
@@ -78,25 +101,59 @@ def street(root, out, spec, c, stage):
         v.color = (*c["ground_color"], 1.0)
     me.materials.append(earth)
     scene.collection.objects.link(bpy.data.objects.new("lane", me))
-    folder, rows = tempfile.mkdtemp(prefix="street_"), []
+    order = list(c["at"])
+    grey = bpy.data.materials.new("others")
+    grey.use_nodes = True
+    next(n for n in grey.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"].default_value = (0.12, 0.12, 0.12, 1.0)
+    for h in order:
+        if h != order[part - 1]:
+            _dress(stands[h], grey)
+    shots = [(i, j, v) for i, line in enumerate(c["rows"]) for j, v in enumerate(line)]
+    for i, j, v in shots:
+        cam = render.look_camera(scene, f"cam_{i}_{j}", v)
+        scene.render.resolution_x, scene.render.resolution_y = v["resolution"]
+        t = sheet._overlay(scene, cam, v["label"], (0.012, 0.97), v.get("text", 0.045), v["resolution"], True)
+        render.render_view(scene, cam, v["resolution"], os.path.join(folder, f"{i}_{j}_{part}.png"), shadows=True)
+        bpy.data.objects.remove(t)
+    _dress([o for o in scene.objects], _flat("mask_off", 0.0))
+    _dress(stands[order[part - 1]], _flat("mask_on", 1.0))
+    next(n for n in scene.world.node_tree.nodes if n.type == "BACKGROUND").inputs["Strength"].default_value = 0.0
+    scene.view_settings.view_transform, scene.view_settings.exposure = "Raw", 0.0
+    for i, j, v in shots:
+        render.render_view(scene, bpy.data.objects[f"cam_{i}_{j}"], v["resolution"], os.path.join(folder, f"{i}_{j}_{part}_mask.png"), shadows=False)
+
+
+def _pixels(path):
+    im = bpy.data.images.load(path)
+    im.colorspace_settings.name = "Non-Color"
+    a = np.empty(im.size[0] * im.size[1] * 4, np.float32)
+    im.pixels.foreach_get(a)
+    return a.reshape(im.size[1], im.size[0], 4)
+
+
+def _join_street(root, out, spec, c, folder):
+    rows = []
     for i, line in enumerate(c["rows"]):
         paths = []
-        for j, v in enumerate(line):
-            cam = render.look_camera(scene, f"cam_{i}_{j}", v)
-            scene.render.resolution_x, scene.render.resolution_y = v["resolution"]
-            t = [sheet._overlay(scene, cam, v["label"], (0.012, 0.97), v.get("text", 0.045), v["resolution"], True)]
-            for body, at in v.get("names", ()):
-                t.append(sheet._overlay(scene, cam, body, at, v.get("text", 0.045), v["resolution"], True))
+        for j in range(len(line)):
+            shots = [_pixels(os.path.join(folder, f"{i}_{j}_{n}.png")) for n in range(1, len(c["at"]) + 1)]
+            masks = [_pixels(os.path.join(folder, f"{i}_{j}_{n}_mask.png"))[:, :, :1] for n in range(1, len(c["at"]) + 1)]
+            rest = np.clip(1.0 - sum(masks), 0.0, 1.0)
+            a = sum(s * m for s, m in zip(shots, masks)) + shots[0] * rest       # sky and lane are the same in all
+            a = a / (sum(masks) + rest)
+            a[:, :, 3] = 1.0
+            im = bpy.data.images.new("joined", a.shape[1], a.shape[0])
+            im.colorspace_settings.name = "Non-Color"
+            im.pixels.foreach_set(a.astype(np.float32).ravel())
             paths.append(os.path.join(folder, f"{i}_{j}.png"))
-            render.render_view(scene, cam, v["resolution"], paths[-1], shadows=True)
-            for o in t:
-                bpy.data.objects.remove(o)
+            im.filepath_raw, im.file_format = paths[-1], "PNG"
+            im.save()
         rows.append(os.path.join(folder, f"row_{i}.png"))
         sheet.join(paths, len(paths), c["gap"], rows[-1])
     sheet.stack(rows, c["gap"], os.path.join(out, spec["renders"], "street.png"))
 
 
-def new_props(root, out, spec, c, stage):
+def new_props(root, out, spec, c, stage, part, folder):
     """The models made for these houses, one per cell, with their real sizes."""
     first = sheet._load(root, spec["houses"][0])[0]
     scene = _begin(first, c)
@@ -141,3 +198,4 @@ def new_props(root, out, spec, c, stage):
 
 
 KINDS = {"street": street, "new_props": new_props}
+PARTS = {"street": lambda c: len(c["at"])}      # how many Blenders come before the one that joins

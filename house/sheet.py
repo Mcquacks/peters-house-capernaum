@@ -298,14 +298,14 @@ def _todo(sheet, stage, views):
 
 def tile_house(root, out, name, stage, views, n, folder):
     """The pictures of house number n, for the sheets that show every house
-    alone; n = 0: the sheets that show all houses in one scene."""
+    alone; n = 0, -1, -2 ...: a part of a sheet that shows all in one scene."""
     with open(os.path.join(root, "presets", "sheets", f"{name}.json"), encoding="utf-8") as f:
         sheet = json.load(f)
     todo, t = _todo(sheet, stage, views), sheet["tiles"]
-    if n == 0:
+    if n <= 0:
         from . import row
         for k, v in todo.items():
-            row.KINDS[v["kind"]](root, out, sheet, v, stage)
+            row.KINDS[v["kind"]](root, out, sheet, v, stage, -n, folder)
         return
     h = sheet["houses"][n - 1]
     p, segs = _load(root, h)
@@ -341,8 +341,9 @@ def build_tiles(root, out, name, stage, views, show_only):
     from . import row
     t, todo, folder = sheet["tiles"], _todo(sheet, stage, views), tempfile.mkdtemp(prefix="sheet_")
     for k in [k for k, v in todo.items() if v["kind"] in row.KINDS]:      # all houses in one scene
-        todo.pop(k)
-        _apart(name, stage, k, 0, folder)
+        v = todo.pop(k)
+        for n in range(row.PARTS.get(v["kind"], lambda c: 0)(v), -1, -1):
+            _apart(name, stage, k, -n, folder)
         print(f"[sheet] {k} done", flush=True)
     if not todo:
         return
