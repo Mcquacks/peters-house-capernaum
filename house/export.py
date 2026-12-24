@@ -9,7 +9,8 @@ collection, then written to export/<name>.fbx with its collision:
   rooms      each room's floor, and the storeroom's stone shelf
   roofs      one per roof, plus the central room's dug-through variant, and the
              roof hatch's frame, lid and ladder
-  doors      the closures of each doorway (plank door, curtain, mat)
+  doors      the closures of each doorway (plank door, curtain, mat), and
+             each window's board shutter on its own, turning on its hinge
   courtyard  the paving, oven, loom, drying rack, fig tree, pen and stairs
   setting    terrain, lanes, shore, boulders, jetty, boat and awning
   props      each Stage 7 model once; where each copy stands is in the
@@ -135,10 +136,11 @@ def _face_points(me, mask):
     return co[idx]
 
 
-def join_mesh(name, sources, params, uv=True):
+def join_mesh(name, sources, params, uv=True, keep=()):
     """One mesh in world space from (object, face mask or None) sources,
     with material slots merged by material and tile UVs made per source
-    (before joining, while each source's grain attribute is to hand)."""
+    (before joining, while each source's grain attribute is to hand).
+    Of the paint attributes only those named in keep stay."""
     bm = bmesh.new()
     mats = []
     for obj, mask in sources:
@@ -168,7 +170,7 @@ def join_mesh(name, sources, params, uv=True):
     bm.free()
     for m in mats:
         out.materials.append(m)
-    for a in [a.name for a in out.attributes if a.name in ("var", "grain", "Col")]:
+    for a in [a.name for a in out.attributes if a.name in ("var", "grain", "Col") and a.name not in keep]:
         out.attributes.remove(out.attributes[a])
     return out
 
@@ -310,7 +312,7 @@ def _unwrap(obj, margin):
     bpy.ops.object.mode_set(mode="OBJECT")
 
 
-def bake_walls(scene, wall_objs, params, texdir):
+def bake_walls(scene, wall_objs, params, texdir, tag=""):
     """Bake each low-poly wall block from its high-detail stones, mud core
     and lintels (and the door chinking): base colour (with the Stage 6
     grime), roughness and a DirectX tangent-space normal map."""
@@ -345,7 +347,7 @@ def bake_walls(scene, wall_objs, params, texdir):
         low.data.materials.append(mat)
         maps = {}
         for label, kind, space in materials._MAPS:
-            img = bpy.data.images.new(f"T_Walls_{g}_{label}", size, size, alpha=False)
+            img = bpy.data.images.new(f"T_{tag}Walls_{g}_{label}", size, size, alpha=False)
             img.colorspace_settings.name = space
             node = mat.node_tree.nodes.new("ShaderNodeTexImage")
             node.image = img
@@ -359,15 +361,15 @@ def bake_walls(scene, wall_objs, params, texdir):
             bpy.context.view_layer.objects.active = low
             kw = {"pass_filter": {"COLOR"}} if kind == "DIFFUSE" else {}
             bpy.ops.object.bake(type=kind, **kw)
-            path = os.path.join(texdir, f"T_Walls_{g}_{label}.png")
+            path = os.path.join(texdir, f"T_{tag}Walls_{g}_{label}.png")
             img.filepath_raw = path
             img.file_format = "PNG"
             img.save()
             mat.node_tree.nodes.remove(node)
             maps[label] = path
         low.data.materials.clear()
-        m = materials.baked_material(f"Walls_{g}", maps)
-        m.name = f"M_Walls_{g}"
+        m = materials.baked_material(f"{tag}Walls_{g}", maps)
+        m.name = f"M_{tag}Walls_{g}"
         low.data.materials.append(m)
         print(f"[stage9] baked walls {g}: {size} px over {area:.0f} m2")
     return sizes
@@ -490,6 +492,34 @@ def build_doors(parts, params):
         kind = ops[k]["fit"]["closure"]
         ucx = [hull_points(_co(me))] if kind in ("plank", "hurdle") else []
         parts.add(f"SM_Door_{k}", me, "doors", "static", ucx, note=kind)
+
+
+def build_shutters(parts, params):
+    """Each board shutter on its own, shut, with its pivot on its hinge pins
+    at the foot. The manifest says how it turns and how it hangs by default."""
+    for obj in sorted((o for o in bpy.data.collections["openings"].objects if o.name.startswith("shutter_")), key=lambda o: o.name):
+        name, foot = "SM_Shutter_" + obj.name[len("shutter_"):], np.array(obj.location)
+        now = obj.rotation_euler.z
+        obj.rotation_euler.z = 0.0
+        bpy.context.view_layer.update()
+        me = join_mesh(name, [(obj, None)], params)
+        obj.rotation_euler.z = now
+        bpy.context.view_layer.update()
+        p = parts.add(name, me, "doors", "movable", [hull_points(_co(me), params["export"]["ucx_max_points"])], pivot=foot,
+                      note=f"board shutter, built shut; {obj['state']} by default")
+        # A turn seen from above is mirrored in Unreal, where Y runs the other way.
+        parts.list[-1]["hinge"] = {"axis": "Z, through the pivot", "opens_yaw_ue_deg": round(-obj["opens_deg"], 1),
+                                   "opens_to": "the room side", "default_state": obj["state"], "window": obj["window"],
+                                   "default_yaw_ue_deg": round(-math.degrees(now), 1)}
+        p["opens_yaw_ue_deg"] = round(-obj["opens_deg"], 1)
+
+
+def build_shutter_stops(parts, params):
+    """The laths the shutters close against, all windows in one part."""
+    o = bpy.data.objects.get("window_stops")
+    if o:
+        parts.add("SM_ShutterStops", join_mesh("SM_ShutterStops", [(o, None)], params), "doors", "static", [],
+                  note="the laths behind the shutters' sides, all six windows; no collision")
 
 
 def _obj(name):
@@ -627,7 +657,7 @@ def _counts(me):
     return int(len(tot)), int(np.sum(tot - 2))
 
 
-def write_fbx(part, path):
+def write_fbx(part, path, **how):
     """Write one part and its UCX shapes, moved to the origin so the pivot
     (the base centre) is the file's origin. Blender's own unit handling
     (apply unit scale, 'All Local') writes vertices in centimetres with the
@@ -644,7 +674,7 @@ def write_fbx(part, path):
                              apply_unit_scale=True, global_scale=1.0, apply_scale_options="FBX_SCALE_NONE",
                              bake_space_transform=True, axis_forward="-Z", axis_up="Y",
                              mesh_smooth_type="FACE", use_mesh_modifiers=False, use_custom_props=True,
-                             path_mode="RELATIVE", embed_textures=False, add_leaf_bones=False, bake_anim=False)
+                             path_mode="RELATIVE", embed_textures=False, add_leaf_bones=False, bake_anim=False, **how)
     for o, loc in zip(objs, keep):
         o.location = loc
         o.select_set(False)
@@ -676,7 +706,7 @@ def check_import(path, part):
 def write_readme(path, parts, sizes, placements, textures, params):
     ex = params["export"]
     cat_title = {"walls": "Walls (low-poly, baked)", "rooms": "Rooms (floors and shelf)", "roofs": "Roofs and roof hatch",
-                 "doors": "Doors", "courtyard": "Courtyard", "setting": "Setting", "props": "Props (one mesh per model)"}
+                 "doors": "Doors and shutters", "courtyard": "Courtyard", "setting": "Setting", "props": "Props (one mesh per model)"}
     L = ["# Peter's House: Unreal export", "",
          "Generated by `blender --background --python build_house.py -- --stage 9` (seed 1). "
          "Do not edit by hand: rebuild instead.", "",
@@ -699,6 +729,13 @@ def write_readme(path, parts, sizes, placements, textures, params):
          "- **Normal maps:** DirectX convention (green down), as Unreal expects.",
          "- **Placement:** each building part's world position is in `manifest.json` (`location_ue_cm`). Props are exported once per model; "
          "`manifest.json` → `placements` lists every copy with its location (cm, Unreal axes), yaw and scale, plus its full Blender matrix.",
+         "- **Shutters:** each `SM_Shutter_<window>` is movable and is built shut, with its pivot on the hinge line at its foot. Place it at its `location_ue_cm`, "
+         "then turn it about Z: `hinge.default_yaw_ue_deg` in the manifest is how it hangs in the house (0 = shut), `hinge.opens_yaw_ue_deg` is fully open. "
+         "It always swings into the room:",
+         "",
+         "| Shutter | Fully open (Unreal yaw) | Swings (seen from above) | As placed |", "|---|---:|---|---|",
+         *(f"| `{p['name']}` | {p['hinge']['opens_yaw_ue_deg']:+.0f}° | {'clockwise' if p['hinge']['opens_yaw_ue_deg'] > 0 else 'anticlockwise'} into the room | {p['hinge']['default_state']} |"
+           for p in parts if "hinge" in p),
          "",
          "## Textures", "",
          f"All in `textures/` (PNG). Materials named `M_<recipe>` use the tileable maps baked in Stage 6 (2048 px, one tile = "
@@ -749,6 +786,8 @@ def export_all(params, scene, segs, lib, root, tex, seed):
     build_rooms(parts, params)
     build_roofs(parts, params, seed)
     build_doors(parts, params)
+    build_shutters(parts, params)
+    build_shutter_stops(parts, params)
     build_courtyard(parts, params)
     build_setting(parts, params)
     placements = build_props(parts, params, lib)
@@ -765,7 +804,7 @@ def export_all(params, scene, segs, lib, root, tex, seed):
                      "materials": p["materials"], "collision": [u.name for u in p["ucx"]],
                      "location_m": np.round(loc, 4).tolist(),
                      "location_ue_cm": [round(loc[0] * CM, 2), round(-loc[1] * CM, 2), round(loc[2] * CM, 2)],
-                     "note": p["note"]})
+                     "note": p["note"]} | ({"hinge": p["hinge"]} if "hinge" in p else {}))
     textures = sorted(f for f in os.listdir(texdir) if f.endswith(".png"))
     with open(os.path.join(outdir, "manifest.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump({"units": "cm", "up": "Z", "seed_note": "regenerate with build_house.py --stage 9",

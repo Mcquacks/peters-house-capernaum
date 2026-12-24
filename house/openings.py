@@ -110,6 +110,7 @@ def _threshold(bm, F, op, wall, cfg, rng):
         edges[1] += rng.uniform(-0.1, 0.1) * op.width
     t = wall.thickness / 2 + cfg["proud"]
     for s0, s1 in zip(edges, edges[1:]):
+        whole, bm = bm, bmesh.new() if "worn" in cfg else bm
         r = bmesh.ops.create_cube(bm, size=1.0)
         vs = r["verts"]
         h = cfg["height"] + rng.uniform(-1, 1) * cfg["height_jitter"]
@@ -121,7 +122,36 @@ def _threshold(bm, F, op, wall, cfg, rng):
         geom = list({e for v in vs for e in v.link_edges})
         bmesh.ops.bevel(bm, geom=geom, offset=cfg["bevel"], segments=2, affect="EDGES",
                         clamp_overlap=True)
+        if "worn" in cfg:
+            _wear_slab(bm, F, cfg["worn"], random.Random(f"{op.id}:{s0:.3f}:worn"))
+            tmp = bpy.data.meshes.new("slab")
+            bm.to_mesh(tmp)
+            bm.free()
+            whole.from_mesh(tmp)
+            bpy.data.meshes.remove(tmp)
+            bm = whole
     return n
+
+
+def _wear_slab(bm, F, q, rng):
+    """A slab as feet and weather leave it: edges wandering, a shallow
+    dip where people step. Never higher than it was cut."""
+    for _ in range(3):
+        edges = [e for e in bm.edges if e.calc_length() > q["step"]]
+        bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True)
+    vs = list(bm.verts)
+    W = [(rng.uniform(4, 16), rng.uniform(4, 16), rng.uniform(0, 6)) for _ in range(5)]
+    top = max(v.co.z for v in vs)
+    P = np.array([v.co for v in vs])
+    s, d = (P[:, :2] - F.a) @ F.u, (P[:, :2] - F.a) @ F.v
+    mid, hw, hd = (s.max() + s.min()) / 2, np.ptp(s) / 2, np.ptp(d) / 2
+    wave = sum(np.sin(a * s + b * d + c) for a, b, c in W) / 5
+    dip = q["dip"] * np.clip(1 - ((s - mid) / hw) ** 2, 0, 1) * np.exp(-np.maximum(top - P[:, 2], 0) / 0.02)
+    for v, dz, w, a, b in zip(vs, dip, wave, (s - mid) / hw, d / hd):
+        v.co.z -= dz + q["rough"] * (0.5 + 0.5 * w) * (v.co.z > 0)
+        inn = -q["edge"] * (0.5 + 0.5 * w)                 # sides only ever drawn in
+        v.co.x += F.v[0] * inn * b ** 5
+        v.co.y += F.v[1] * inn * b ** 5
 
 
 def _ring_strip(m, pts_fn, ts, rgb):
@@ -470,6 +500,19 @@ def _hung_shutter(op, F, wall, cfg, scfg, wood, rng, name, collection):
     return o
 
 
+def _shutter_stops(m, op, F, wall, cfg, scfg, wood, rng):
+    """Two laths wedged between sill and lintel, just outside the shut leaf.
+    The stones beside a window do not all come up to its edge; the laths close
+    what the leaf cannot."""
+    c = cfg["hung"]["stop"]
+    d0, _ = _splay_box(wall, op, 1, scfg)
+    Z = np.array([0, 0, 1.0])
+    for s, sg in ((op.lo, 1), (op.hi, -1)):
+        x0, x1 = sorted((-c["into_wall"] * sg, c["inside"] * sg))
+        _box(m, F.p(s, d0, op.sill), F.U, F.V, Z, x0, x1, *c["behind"], -0.005, op.height + 0.005,
+             _shade(wood, cfg["hung"]["tone"], rng))
+
+
 def _hurdle(m, op, wall, cfg, rng):
     """A wattle hurdle across a doorway between two courts (built as the
     pen's gate): it stands on the threshold just inside the wall face on the
@@ -494,7 +537,7 @@ def build_openings(params, walls, collection, rng, seed=0):
     fc["mat"]["_tile"] = params["materials"]["recipes"]["rush_mat"]["tile"]
     wood = fc["wood_color"]
     stone_bm = bmesh.new()
-    m_doors, m_cloth, m_shut, m_chink = _Mesh(), _Mesh(), _Mesh(), _Mesh()
+    m_doors, m_cloth, m_shut, m_chink, m_stop = _Mesh(), _Mesh(), _Mesh(), _Mesh(), _Mesh()
     m_doors.mat, m_shut.mat, m_chink.mat = "wood", "wood", "mud_wall"
     chink_bm = bmesh.new()
     hung = {}
@@ -535,6 +578,8 @@ def build_openings(params, walls, collection, rng, seed=0):
             elif op.closure.get("shutter") and sign and "hung" in fc["shutter"]:
                 hung[f"shutter_{op.id}"] = _hung_shutter(op, _Frame(w, sign), w, fc["shutter"], fc["window_splay"], wood,
                                                          random.Random(f"{seed}:shutter:{op.id}"), f"shutter_{op.id}", collection)
+                m_stop.mat = "wood"
+                _shutter_stops(m_stop, op, _Frame(w, sign), w, fc["shutter"], fc["window_splay"], wood, random.Random(f"{seed}:stops:{op.id}"))
                 counts["shutter"] += 1
             elif op.closure.get("had_shutter") and sign:
                 # A cloth hangs here now (home.py). The board shutter it took
@@ -559,7 +604,7 @@ def build_openings(params, walls, collection, rng, seed=0):
         collection.objects.link(objs["chinks"])
     chink_bm.free()
     for name, m in (("doors", m_doors), ("door_chinking", m_chink), ("door_cloths", m_cloth),
-                    ("shutters", m_shut)):
+                    ("shutters", m_shut), ("window_stops", m_stop)):
         if m.f:
             objs[name] = m.to_object(name, collection)
     return objs, counts

@@ -195,7 +195,7 @@ def _oven(y):
         full = c["radius"] * max(1e-6, 1 - (p[2] / c["height"]) ** c["shape"]) ** 0.5
         inside = r < full - c["wall"] * 0.6
         s = max(0.85 * inside, float(_smooth((p[2] / c["height"] - 0.72) / 0.2)) * 0.92,
-                float(_smooth((c["opening"][0] / c["radius"] - t) / 0.35)) * float(_smooth((c["height"] * 0.85 - p[2]) / 0.15)) * 0.95)
+                0.9 * float(_smooth((c["lick"] - math.hypot(t / (c["opening"][0] / 2 / c["radius"]), p[2] / c["opening"][1])) / (c["lick"] - 1))))
         m.c[i] = (*[x * (1 - s) + 0.03 * s for x in rgb[:3]], 1.0)
     m.v = [(p[0], p[1], p[2] + z - 0.012) for p in m.v]
     m.to_object("tabun", y.col)
@@ -341,12 +341,18 @@ def _animals(y):
         o.location = (*mid, z)
     m = _Mesh()
     rng = y.rng("cords")
-    for p in q["ties"]:                                    # hurdles lashed at the corners
-        z = y.ground(p)
-        for h in (0.2, 0.52):
-            a = np.linspace(0, 6 * math.pi, 40)
+    H_ = [(np.array(h["a"], float), np.array(h["b"], float)) for h in q["hurdles"]]
+    for (a0, b0), (a1, b1) in zip(H_, H_[1:]):             # hurdles lashed end stake to end stake
+        p = b0 - (b0 - a0) / np.linalg.norm(b0 - a0) * 0.04
+        r = a1 + (b1 - a1) / np.linalg.norm(b1 - a1) * 0.04
+        z, d = y.ground((p + r) / 2), r - p
+        ang, rr = math.atan2(d[1], d[0]), q["lash"]
+        loop = [p + rr * np.array([math.cos(t), math.sin(t)]) for t in np.linspace(ang + math.pi / 2, ang + 1.5 * math.pi, 9)] + \
+               [r + rr * np.array([math.cos(t), math.sin(t)]) for t in np.linspace(ang - math.pi / 2, ang + math.pi / 2, 9)]
+        for h in q["lash_at"]:                             # between two rods, pulled tight round both
+            C = [(*loop[i % 18], z + h + 0.0095 * i / 18) for i in range(18 * 3 + 1)]
             m.mat = "twine"
-            tube(m, np.column_stack([p[0] + 0.05 * np.cos(a), p[1] + 0.05 * np.sin(a), z + h + a * 0.0016]), 0.0045, 5, _shade(q["cord"], 0.1, rng))
+            tube(m, C, 0.0045, 5, _shade(q["cord"], 0.1, rng))
     m.to_object("pen_lashings", y.col)
     P = _ccw(y.marks["pen"]["points"])
     m, rng, s, spots = _Mesh(), y.rng("straw"), q["straw"], []
@@ -358,7 +364,110 @@ def _animals(y):
     m.to_object("pen_straw", y.col)
 
 
+def _curve(P, n):
+    """n points along a smooth curve through the given ones."""
+    P = np.array(P, float)
+    Q = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]])
+    out = []
+    for t in np.linspace(0, len(P) - 1, n):
+        i = min(int(t), len(P) - 2)
+        a, b, c, d = Q[i:i + 4]
+        u = t - i
+        out.append(0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u ** 2 + (3 * b - a - 3 * c + d) * u ** 3))
+    return np.array(out)
+
+
+def _grown_tree(y):
+    """The fig tree with wood that runs on: each limb starts as a strand of
+    the trunk, each branch inside its limb, so nothing is joined end to end.
+    Its leaves sit on the twigs. Kept inside its circle, as _tree."""
+    c, at, rng = y.c["tree"], np.array(y.marks["fig_trunk"]["at"], float), y.rng("grown")
+    g, m = c["grown"], _Mesh()
+    H, R, bark = c["fork_height"], c["trunk_radius"], tuple(c["bark"])
+    turn, bend = rng.uniform(0, 2 * math.pi), c["bend"]
+
+    def keep(P):
+        """Pulled in under the circle the tree may fill, by height."""
+        d = P[:, :2] - at
+        r = np.linalg.norm(d, axis=1)
+        lim = c["reach_low"] + (c["reach"] - c["reach_low"]) * _smooth((P[:, 2] - c["head"]) / 0.3)
+        k = np.where(P[:, 2] > H, lim * np.tanh(r / lim) / np.maximum(r, 1e-6), 1.0)
+        return np.column_stack([at + d * k[:, None], P[:, 2]])
+
+    def wood(P, r0, r1, sides, power=1.0):
+        t = np.linspace(0, 1, len(P))
+        q, s = rng.uniform(0, 6), rng.uniform(5, 9)
+        m.mat = "bark"
+        tube(m, P, (r0 + (r1 - r0) * t ** power) * (1 + 0.05 * np.sin(s * 3 * t + q)), sides, _shade(bark, 0.06, rng))
+
+    lean = lambda z: at + bend * math.sin(math.pi * min(max(z / H, 0), 1)) * np.array([math.cos(turn), math.sin(turn)])
+    core = [(*lean(z), z) for z in np.linspace(-0.1, H * 1.02, 12)]
+    foot = 1 + c["flare"] * np.exp(-np.maximum(np.linspace(-0.1, H * 1.02, 12), 0) / 0.09)
+    m.mat = "bark"
+    tube(m, core, R * 0.9 * foot * np.linspace(1, 0.72, 12), 14, bark)
+    twigs = []
+
+    def branch(P, i, length, r0, depth, a):
+        """One that leaves the path P at its point i, first along it."""
+        T = P[min(i + 1, len(P) - 1)] - P[i - 1]
+        T /= np.linalg.norm(T)
+        out = np.array([math.cos(a), math.sin(a), 0.0])
+        up = np.array([0, 0, 1.0])
+        p0 = P[i] - T * 0.05
+        L = length * rng.uniform(0.85, 1.15)
+        way = [p0, p0 + T * L * 0.28 + out * L * 0.05, p0 + T * L * 0.45 + out * L * 0.36 + up * L * 0.14, p0 + T * L * 0.5 + out * L * 0.74 + up * L * rng.uniform(0.15, 0.5)]
+        Q = keep(_curve(way, 11))
+        wood(Q, r0, r0 * g["taper"], 9 if depth else 6)
+        if not depth:
+            twigs.append(Q)
+            return
+        for k in range(rng.randint(*g["twigs"])):
+            branch(Q, rng.randint(5, 10), g["twig"], r0 * g["taper"] * 0.95, depth - 1, a + rng.uniform(-1.5, 1.5) + (k % 2) * 0.8)
+
+    for k in range(c["limbs"]):
+        a = turn + 2 * math.pi * (k + rng.uniform(-0.18, 0.18)) / c["limbs"]
+        u, zf = np.array([math.cos(a), math.sin(a)]), H * rng.uniform(0.86, 1.0)
+        zs = [-0.1, H * 0.35, zf * 0.8, zf]
+        P = [(*(lean(z) + u * R * f), z) for z, f in zip(zs, (0.5, 0.36, 0.34, 0.5))]
+        P += [(*(lean(zf) + u * d), zf + h) for d, h in np.array(g["limb"]) * rng.uniform(0.86, 1.08)]
+        Q = keep(_curve(P, 26))
+        t = np.linspace(0, 1, 26)
+        m.mat = "bark"
+        tube(m, Q, R * (0.74 + 0.5 * c["flare"] * np.exp(-t / 0.06)) * (1 - 0.62 * _smooth((t - 0.35) / 0.65)) * (1 + 0.05 * np.sin(17 * t + k)), 12, _shade(bark, 0.06, rng))
+        twigs.append(Q[-6:])
+        for b in range(rng.randint(*g["branches"])):
+            branch(Q, rng.randint(17, 24), g["branch"], R * 0.33, 1, a + (b - 1) * 1.25 + rng.uniform(-0.4, 0.4))
+    # Leaves: broad, three- to five-lobed, folded a little along the middle.
+    outline = [(-0.16, 0.1), (-0.5, 0.2), (-0.36, 0.42), (-0.56, 0.68), (-0.22, 0.66), (0.0, 1.0), (0.22, 0.66), (0.56, 0.68), (0.36, 0.42), (0.5, 0.2), (0.16, 0.1)]
+    m.mat = "leaf"
+    for i in range(g["leaves"]):
+        Q = twigs[i % len(twigs)]
+        t = 1 - 0.75 * rng.random() ** 1.6
+        q = t * (len(Q) - 1)
+        p = Q[int(q)] + (Q[min(int(q) + 1, len(Q) - 1)] - Q[int(q)]) * (q % 1)
+        a, s = rng.uniform(0, 2 * math.pi), rng.uniform(*c["leaf_size"])
+        side = np.array([math.cos(a), math.sin(a), 0])
+        way = side + [0, 0, rng.uniform(-0.55, 0.45)]
+        way /= np.linalg.norm(way)
+        across = np.array([-side[1], side[0], rng.uniform(-0.35, 0.35)])
+        across /= np.linalg.norm(across)
+        nrm = np.cross(way, across)
+        nrm *= 1 if nrm[2] > 0 else -1
+        stem = p + way * rng.uniform(0.02, 0.05)
+        pts = [stem + way * s * 0.32] + [stem + way * s * v + across * s * h * 0.9 + nrm * s * (0.18 * abs(h) - 0.22 * v * v) for h, v in outline]
+        V = np.array(pts)
+        V[:, 2] += max(0.0, c["crown_bottom"] - V[:, 2].min())
+        col = _shade(tuple(c["leaf"]), c["leaf_variation"], rng)
+        ids = [m.vert(v, col) for v in keep(V)]
+        for j in range(1, len(ids) - 1):
+            m.face((ids[0], ids[j], ids[j + 1]))
+        m.face((ids[0], ids[-1], ids[1]))
+    m.to_object("fig_tree", y.col)
+
+
 def _tree(y):
+    if "grown" in y.c["tree"]:
+        return _grown_tree(y)
     m = _Mesh()
     at = y.marks["fig_trunk"]["at"]
     courtyard._tree(m, dict(y.c["tree"], at=at), y.rng("tree"))
@@ -560,7 +669,8 @@ def _basin(y, k):
 
 def _ledge(y):
     """The six jars standing on the ledge, and the old sacking stuffed
-    between their round bases and hanging over the ledge's front."""
+    between their round bases, hanging over the ledge's front, and folded
+    over its free end, where it hangs almost to the floor as a flap."""
     c, led = y.c["jars"], y.walls["jar_ledge"]
     A, u, n = np.array(led.a), np.array(led.u), np.array(led.n)
     top = {}
@@ -600,7 +710,20 @@ def _ledge(y):
         return face[k]
     H = [rng.uniform(*q["stuffed"]) for _ in range(len(jars) + 1)]
     wr, fold, hem = _wave(rng, n=4, lo=0.05, hi=0.2), _wave(rng, n=3, lo=0.12, hi=0.4), _wave(rng, n=4, lo=0.06, hi=0.5)
-    S = np.arange(q["along"][0], q["along"][1] + 1e-6, q["step"])
+    ends = {}
+
+    def wall_end(t, z):
+        """How far the ledge's stones reach at its free end, near there."""
+        k = (round(t / 0.03), round(z / 0.04))
+        if k not in ends:
+            p = A + u * (led.length + 0.4) + n * (k[0] * 0.03)
+            hit = y.stones.ray_cast(Vector((*p, k[1] * 0.04)), Vector((*-u, 0)), 0.7)
+            ends[k] = led.length + 0.4 - hit[3] if hit[0] is not None else 0.0
+        return ends[k]
+    # The bend lies a little inside the last stones' reach, on something solid,
+    # but past the low-poly ledge's own corner.
+    s1 = max(max(wall_end(t, led.height - 0.08) for t in np.arange(-0.15, 0.16, 0.03)) - q["bend"], led.length + 0.005)
+    S = np.linspace(q["from"], s1, int(round((s1 - q["from"]) / q["step"])) + 1)
     T = np.arange(q["back"], front + 0.012, q["step"])
     D = np.linspace(0.0, 1.0, q["hang_rows"])
     V, C = [], []
@@ -618,9 +741,13 @@ def _ledge(y):
                 if d < out[k, 0]:
                     lim = zj + np.interp(d, out[: k + 1, 0], out[: k + 1, 1]) - q["clear"]
                     z = min(z, lim)
-            V.append((*p, z))
+            # Rumpled along the front edge, and never lower than the ledge's plain
+            # top: the low-poly walls are a box of that height.
+            z += q["rumple"] * (1 + hem((s * 0.7, 2.0))) * float(_smooth((t - front + 0.06) / 0.07))
+            V.append((*p, max(z, led.height + 0.005)))
         z_top = V[-1][2]
         drop = q["hang"] * (1 + 0.45 * hem((s, 0.3)))
+        drop += (q["flap"] - drop) * float(_smooth((s - S[-1] + 0.1) / 0.25))
         for f in D[1:]:
             z = z_top - drop * f
             o = max(wall_front(s + a, z + b) for a in (-0.03, 0, 0.03) for b in (-0.04, 0, 0.04))
@@ -636,17 +763,84 @@ def _ledge(y):
         sm[1:-1] = np.maximum(off[1:-1], (off[:-2] + off[2:]) / 2)
         sm[:, 1:-1] = np.maximum(sm[:, 1:-1], (sm[:, :-2] + sm[:, 2:]) / 2)
         G[:, h:, :2] += (sm - off)[..., None] * n
+    off = (G[:, h + 1:, :2] - A) @ n                         # and the sharpest creases eased
+    sm = off.copy()
+    sm[1:-1] = off[:-2] * 0.25 + off[1:-1] * 0.5 + off[2:] * 0.25
+    G[:, h + 1:, :2] += (sm - off)[..., None] * n
+    # Round the corner and down the end: the same rows go on, first fanning out
+    # from the corner of the top, then hanging from its end edge.
+    cols = []
+    rows, corner = len(D), G[-1, h]
+    fan, back = np.linspace(0, math.pi / 2, q["fan"] + 2)[1:-1], T[::-1]
+    pleat = _wave(rng, n=3, lo=0.1, hi=0.3)
+    for i, ph in enumerate([*fan, *[math.pi / 2] * len(back)]):
+        t = back[max(0, i - len(fan))]
+        top_v = corner if i < len(fan) else G[-1, len(T) - 1 - (i - len(fan))]
+        along = 0.12 * min(1.0, (i + 1) / (len(fan) + 1)) + (T[-1] - t)
+        drop = corner[2] - G[-1, -1, 2]
+        drop += (q["flap"] - drop) * float(_smooth((along + 0.1) / 0.25) - _smooth(0.4)) / (1 - float(_smooth(0.4)))
+        drop *= 1 + 0.05 * hem((along * 0.5, 0.9)) * min(1, along / 0.12)
+        col = [top_v]
+        for f in D[1:]:
+            z = top_v[2] - drop * f
+            o = max(wall_end(t + a_, max(z + b_, 0.05)) for a_ in (-0.03, 0, 0.03) for b_ in (-0.04, 0, 0.04))
+            o = max(o, S[-1] + 0.01) + q["thick"]
+            fr = np.interp(z, G[-1, h:, 2][::-1], ((G[-1, h:, :2] - A) @ n)[::-1])
+            col.append((*(A + u * (S[-1] + math.sin(ph) * (o - S[-1])) + n * (t + math.cos(ph) * (fr - t))), z))
+        cols.append(col)
+    F_ = np.array(cols)
+    for _ in range(3):                                       # evened out like the front
+        off = (F_[len(fan):, 1:, :2] - A) @ u
+        sm = off.copy()
+        sm[1:-1] = np.maximum(off[1:-1], (off[:-2] + off[2:]) / 2)
+        sm[:, 1:-1] = np.maximum(sm[:, 1:-1], (sm[:, :-2] + sm[:, 2:]) / 2)
+        F_[len(fan):, 1:, :2] += (sm - off)[..., None] * u
+    for i in range(len(F_)):                                 # then the folds, deeper towards the hem
+        ph = fan[i] if i < len(fan) else math.pi / 2
+        along = 0.12 * min(1.0, (i + 1) / (len(fan) + 1)) + max(0, i - len(fan)) * q["step"]
+        for j in range(1, rows):
+            out = q["pleat"] * (1 + 1.4 * pleat((along, F_[i, j, 2] * 0.15))) * D[j] ** 0.7 * math.sin(ph)
+            F_[i, j, :2] += max(out, 0.0) * (u * math.sin(ph) + n * math.cos(ph))
     m = _Mesh()
-    m.mat = "sacking"
+    m.mat = "sackcloth"
+    # UVs in metres of cloth, along and across, so the weave keeps its scale.
+    run = lambda P: np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+    uv = []
     for i, s in enumerate(S):
+        d = run(G[i])
+        d = d - d[h]                                         # measured from the bend, so the threads line up
         for j in range(k):
             dirt = 1 - 0.3 * max(0, j - h) / (k - h)
             m.vert(G[i, j], tuple(x * dirt for x in _shade(q["color"], 0.07, rng)))
+            uv.append((s, d[j]))
     for i in range(len(S) - 1):
         for j in range(k - 1):
             m.face((i * k + j, (i + 1) * k + j, (i + 1) * k + j + 1, i * k + j + 1), smooth=True)
+    first = (len(S) - 1) * k                                 # the last column of the front, whose rows go on
+    ids = [[first + h + j for j in range(rows)]]
+    fuv = {}
+    wide = run(F_[:, rows // 2])
+    for i, col in enumerate(F_):
+        d = run(col)
+        row = [first + h if i < len(fan) else first + len(T) - 1 - (i - len(fan))]
+        for j in range(1, rows):
+            row.append(m.vert(col[j], tuple(x * (1 - 0.3 * j / rows) for x in _shade(q["color"], 0.07, rng))))
+        for j in range(rows):
+            fuv[i, j] = (S[-1] + 0.02 + wide[i], uv[first + h][1] + d[j])
+        ids.append(row)
+    face_uv = [[uv[v] for v in f] for f in m.f]
+    for i in range(len(F_)):
+        for j in range(rows - 1):
+            at = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
+            f = [ids[a_][b_] for a_, b_ in at]
+            w = [fuv[a_ - 1, b_] if a_ else uv[f[c_]] for c_, (a_, b_) in enumerate(at)]
+            if len(set(f)) < 4:
+                w = [w[c_] for c_ in range(4) if f[c_] not in f[:c_]]
+                f = [v for c_, v in enumerate(f) if v not in f[:c_]]
+            m.face(f, smooth=True)
+            face_uv.append(w)
     V = np.array(m.v)
-    y.item("jar_sacking", [(V, m.f, None, "sacking", np.array(m.c)[:, :3])], ((V.min(0) + V.max(0)) / 2)[:2], z=V[:, 2].min())
+    y.item("jar_sacking", [(V, m.f, [np.array(w) for w in face_uv], "sackcloth", np.array(m.c)[:, :3])], ((V.min(0) + V.max(0)) / 2)[:2], z=V[:, 2].min())
 
 
 def _baskets(y, fish_mesh):

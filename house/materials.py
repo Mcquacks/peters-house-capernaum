@@ -239,6 +239,7 @@ def _weave(nb, k, uv, tile, col, height):
     plait: 2/2 twill of palm strips on the diagonal, `strips` to the tile
            each way, in `courses` braids laid edge to edge along u and
            joined round a cord.
+    plain: coarse cloth, over one and under one, `threads` to the tile.
     rope:  three plies: `lay` and `round` stripes to the tile along u, v."""
     M, u, v = nb.math, uv[0], uv[1]
 
@@ -283,6 +284,14 @@ def _weave(nb, k, uv, tile, col, height):
         # The joining cord, pinched where the strips turn round it.
         lump = M("ADD", 0.75, M("MULTIPLY", M("COSINE", M("MULTIPLY", u, 2 * math.pi * n)), 0.25))
         h = nb.mixf(seam, h, M("MULTIPLY", nb.smooth(d, k["seam"] * 0.45, 0.0), lump))
+    elif k["kind"] == "plain":              # over one, under one, `threads` to the tile each way (an even number)
+        n = k["threads"]
+        a, b = M("MULTIPLY", u, n), M("MULTIPLY", v, n)
+        ia, ib, fa, fb = M("FLOOR", a), M("FLOOR", b), M("FRACT", a), M("FRACT", b)
+        over = M("FLOORED_MODULO", M("ADD", ia, ib), 2.0)
+        prof = hump(nb.mixf(over, fb, fa), 0.5)
+        h = M("MULTIPLY", prof, M("ADD", 0.5, M("MULTIPLY", hump(nb.mixf(over, fa, fb), 0.7), 0.5)))
+        tone = nb.mixf(over, rnd(ib, n, 1000.0), rnd(ia, n))
     else:
         f = M("FRACT", M("SUBTRACT", M("MULTIPLY", u, k["lay"]), M("MULTIPLY", v, k["round"])))
         prof = hump(f, 0.7)
@@ -476,7 +485,8 @@ def build_material(mat, name, cfg, mode, seed):
         iv = cfg.get("instance_variation", 0.0)
         rnd = nb.node("ShaderNodeObjectInfo").outputs["Random"]
         col = nb.scale_col(col, nb.math("ADD", 1.0 - iv / 2, nb.math("MULTIPLY", rnd, iv)))
-        col, rough = _grime(nb, cfg["grime"], col, rough, vec, w)
+        if name not in cfg["grime"].get("off_the_ground", []):
+            col, rough = _grime(nb, cfg["grime"], col, rough, vec, w)
         if cfg["grime"].get("stains") and name not in cfg["grime"].get("clean", []):
             col, rough = _stains(nb, cfg["grime"], col, rough, vec, w)
 

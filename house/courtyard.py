@@ -183,7 +183,7 @@ def _oven(m, cfg, rng):
     faces, the opening's edges closed across the wall."""
     cx, cy = cfg["at"]
     R, H, w, top = cfg["radius"], cfg["height"], cfg["wall"], cfg["top_hole"]
-    K, J = 12, 28
+    K, J = cfg.get("rows", 12), cfg.get("columns", 28)
     ang0 = math.atan2(cfg["opening_dir"][1], cfg["opening_dir"][0])
     half = cfg["opening"][0] / 2 / R
     hop = cfg["opening"][1]
@@ -213,6 +213,19 @@ def _oven(m, cfg, rng):
         d = math.atan2(math.sin(a - ang0), math.cos(a - ang0))
         z = H * t_top * (k + 0.5) / K
         return abs(d) < half and z < hop * math.sqrt(max(0.0, 1 - (d / half) ** 2))
+    if cfg.get("smooth_mouth"):                 # the opening's edge follows a true arch
+        for k in range(K + 1):
+            for j in range(J):
+                c4 = [hole(k + a, (j + b) % J) for a in (-1, 0) for b in (-1, 0)]
+                if not any(c4) or all(c4) or (k == 0 and sum(c4) == 2):
+                    continue
+                for S_ in (O, I):
+                    x, y, z = m.v[S_[k][j]]
+                    d = math.atan2(y - cy, x - cx) - ang0
+                    d = math.atan2(math.sin(d), math.cos(d))
+                    f = math.hypot(d / half, z / hop)
+                    r_ = math.hypot(x - cx, y - cy)
+                    m.v[S_[k][j]] = (cx + r_ * math.cos(ang0 + d / f), cy + r_ * math.sin(ang0 + d / f), z / f)
     for k in range(K):
         for j in range(J):
             j2 = (j + 1) % J
@@ -451,6 +464,10 @@ def _gate(m, cfg, rng):
     for j, z in enumerate(np.arange(0.12, cfg["height"] - 0.04, cfg["withy_step"])):
         path = [a + u * x + n * 0.025 * (1 if (i + j) % 2 else -1) + Z * (z0 + z)
                 for i, x in enumerate(np.linspace(0.0, L, 2 * k - 1))]
+        if "bend" in cfg:                       # rods that bend smoothly round the stakes
+            sg, (w0, w1) = 1 if j % 2 else -1, (rng.uniform(0, 6), rng.uniform(3, 7))
+            path = [a + u * (0.04 + (L - 0.08) * q / (k - 1)) + n * 0.031 * sg * math.cos(math.pi * q) +
+                    Z * (z0 + z + 0.007 * math.sin(w1 * q + w0)) for q in np.linspace(-cfg["tail"], k - 1 + cfg["tail"], cfg["bend"] * (k - 1) + 1)]
         _add(m, props.tube(path, 0.011, 5), np.eye(3), 0, _shade(cfg["withy"], 0.1, rng))
 
 

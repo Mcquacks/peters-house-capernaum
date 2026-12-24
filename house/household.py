@@ -80,13 +80,25 @@ def folded_blanket(c, rng):
     sx, sy, sz = c["size"]
     n, parts = c["folds"], []
     h = sz / n
-    for k in range(n):
-        W, D = sx * (1 - rng.uniform(0, 0.05)), sy * (1 - rng.uniform(0, 0.06))
-        r = h * 0.5
-        sec = [(-D / 2 + r * 0.3, 0), (D / 2 - r, 0), (D / 2, r), (D / 2 - r, h), (-D / 2 + r * 0.3, h)]
-        ox, oy = rng.uniform(-0.01, 0.01), rng.uniform(-0.01, 0.01)
-        nx = 5
-        V = [(-W / 2 + W * i / nx + ox, y + oy, z + k * h + 0.003 * math.sin(i * 1.9 + k)) for i in range(nx + 1) for y, z in sec]
+    sag = [(rng.uniform(5, 13), rng.uniform(5, 13), rng.uniform(0, 6)) for _ in range(3)]
+    low = lambda x, y: 0.5 * sum(math.sin(a * x + b * y + q) for a, b, q in sag) / 3
+    for k in range(n):                          # layer on layer, each lying in the hollows of the last
+        W, D = sx * (1 - rng.uniform(0, 0.07)), sy * (1 - rng.uniform(0, 0.08))
+        r, m0 = h * 0.5, 7
+        ys = np.linspace(-D / 2 + r, D / 2 - r, m0)
+        arc = [(D / 2 - r + r * math.sin(a), r - r * math.cos(a)) for a in np.linspace(0, math.pi, 7)[1:-1]]
+        back = [(-D / 2 + r - 0.7 * r * math.sin(a), r + r * math.cos(a)) for a in np.linspace(0, math.pi, 5)[1:-1]]
+        sec = [(y, 0.0) for y in ys] + arc + [(y, h) for y in ys[::-1]] + back
+        ox, oy = rng.uniform(-0.012, 0.012), rng.uniform(-0.012, 0.012)
+        edge = [(rng.uniform(4, 9), rng.uniform(0, 6)) for _ in range(2)]
+        nx, V = 18, []
+        for i in range(nx + 1):
+            x = -W / 2 + W * i / nx
+            pinch = 1 - 0.75 * max(0.0, abs(2 * i / nx - 1) - 0.86) / 0.14        # the cut ends lie flatter
+            for y, z in sec:
+                g = 1 + 0.02 * math.sin(edge[int(y > 0)][0] * x * 3 + edge[int(y > 0)][1])
+                lie = 0.35 * h * low(x, y) * (k + 1) ** 0.5
+                V.append((x + ox + 0.006 * math.sin(9 * y + k), y * g + oy, k * h + r + (z - r) * pinch * 1.02 + lie))
         m, F = len(sec), []
         for i in range(nx):
             for j in range(m):
@@ -203,20 +215,29 @@ def rod(c, rng):
 
 def drawn_curtain(c, rng):
     """An undyed curtain drawn aside on its pole: hangs from z = 0 at the
-    pole's middle (hook at the origin), gathered in deep pleats along x."""
-    W, H, n = c["gathered"], c["drop"], c["pleats"]
-    nu, nv = n * 6, 12
-    ph = [rng.uniform(-0.5, 0.5) for _ in range(n + 1)]
+    pole's middle (hook at the origin). Gathered small at the rings, the
+    cloth falls into fewer, wider and quite uneven folds that lean and
+    overhang a little; between the rings the top edge sags."""
+    W, H, n, D = c["gathered"], c["drop"], c["pleats"], c["depth"]
+    nu, nv = n * 18, 26
+    small, wide = _folds(rng, n, 0.5), _folds(rng, c["wide"], c["uneven"])
+    hem = [(rng.uniform(3, 12), rng.uniform(0, 6)) for _ in range(3)]
+    lean = [(rng.uniform(4, 11), rng.uniform(0, 6), rng.uniform(-1, 1)) for _ in range(4)]
+    soft = [(rng.uniform(14, 30), rng.uniform(3, 7), rng.uniform(0, 6)) for _ in range(3)]
     P = np.zeros((nu + 1, nv + 1, 3))
     for i in range(nu + 1):
         t = i / nu
-        k = t * n
-        w = ph[int(k) % (n + 1)] * (1 - k % 1) + ph[(int(k) + 1) % (n + 1)] * (k % 1)
+        low = c["hem"] * sum(math.sin(a * t + b) for a, b in hem) / 2
+        swag = c["swag"] * abs(math.sin(math.pi * n * t)) ** 1.5
         for j in range(nv + 1):
             s = j / nv
-            y = c["depth"] * math.sin(2 * math.pi * k + 0.6 * w * s) * (0.45 + 0.55 * min(1, s * 3)) * (1 + 0.3 * w)
-            x = (t - 0.5) * W * (1 + c["flare"] * s) + 0.012 * math.cos(4 * math.pi * k)
-            P[i, j] = (x, y, -c["pole"] - 0.012 - (H - 0.012) * s - (0.018 * abs(w) if j == nv else 0))
+            m = min(1.0, s / c["settle"]) ** 2 * (3 - 2 * min(1.0, s / c["settle"]))
+            g = lambda q: (1 - m) * 0.45 * small(q, s) + m * wide(q, 1.5 * s)
+            y = D * g(t) + c["soft"] * m * sum(math.sin(a * t + b * s + q) for a, b, q in soft) / 3
+            over = (g(min(1.0, t + 0.012)) - g(max(0.0, t - 0.012))) * g(t)           # folds roll over at their crests
+            x = (t - 0.5) * W * (1 + c["flare"] * s ** 1.5) - c["roll"] * m * over
+            x += c["lean"] * s * sum(k * math.sin(a * t + q) for a, q, k in lean) / 2
+            P[i, j] = (x, y, -c["pole"] - 0.012 - (H - 0.012) * s - low * s ** 4 - swag * max(0.0, 1 - 7 * s) + 0.25 * y * s ** 6)
     parts = [_part(_sheet(P, c["thickness"]), "linen", tuple(c["color"]))]
     r = c["pole"] + 0.007
     for k in range(n + 1):          # cord loops over the pole
@@ -229,16 +250,22 @@ def drawn_curtain(c, rng):
 def cloak(c, rng):
     """A cloak hung by its neck on a peg (hook at the origin), falling in
     folds; the wall is toward -y."""
-    W, H, nu, nv = c["width"], c["length"], 22, 12
-    ph = rng.uniform(0, 6)
+    W, H, nu, nv = c["width"], c["length"], 84, 30
+    f = _folds(rng, c["folds"], 0.6)
+    side = [(rng.uniform(4, 9), rng.uniform(0, 6)) for _ in range(2)]
+    hem = [(rng.uniform(2, 7), rng.uniform(0, 6)) for _ in range(3)]
     P = np.zeros((nu + 1, nv + 1, 3))
     for i in range(nu + 1):
-        t = 2 * i / nu - 1
+        u = i / nu
+        t = 2 * u - 1
+        a, b = side[int(t > 0)]
         for j in range(nv + 1):
             s = j / nv
-            w = W / 2 * (0.16 + 0.84 * min(1.0, s * 1.7) ** 0.7)
-            drop = 0.03 * abs(t) + H * s * (1 - 0.1 * t * t)
-            y = c["depth"] * (0.5 * math.cos(t * 9 + ph) * min(1, 0.25 + s) + 0.35 * (1 - t * t))
+            # From the neck the cloth falls almost straight; its edges wander.
+            w = W / 2 * (0.13 + 0.62 * min(1.0, s * 2.4) ** 0.6 + 0.2 * s) * (1 + 0.07 * math.sin(a * s + b))
+            drop = 0.035 * abs(t) ** 1.5 + H * s * (1 - 0.13 * t * t + c["askew"] * t)
+            drop += c["hem"] * s ** 4 * sum(math.sin(p * u + q) for p, q in hem) / 2
+            y = c["depth"] * ((0.25 + 0.4 * min(1, 1.5 * s)) * f(u, 2 * s) + 0.45 * (1 - t * t) * (1 - 0.4 * s))
             P[i, j] = (t * w, y, 0.012 - drop)
     return [_part(_sheet(P, c["thickness"]), "wool", tuple(c["color"]))]
 
@@ -246,34 +273,59 @@ def cloak(c, rng):
 def rolled_sail(c, rng):
     """A spare sail rolled up and tied, along x."""
     L, R = c["length"], c["radius"]
-    seg, n = 14, 16
-    V = []
+    seg, n = 30, 70
+    wr = [(rng.randint(2, 7), rng.uniform(3, 16), rng.uniform(0, 6)) for _ in range(5)]
+    loose = [(rng.uniform(4, 11), rng.uniform(0, 6)) for _ in range(3)]
+
+    def rad(t, a):
+        """The roll's surface: drawn in at the ties, slack and creased between."""
+        d = min(abs(t - q) for q in c["ties"])
+        k = 1 - 0.27 * math.exp(-(d / 0.028) ** 2) + 0.05 * sum(math.sin(p * t + q) for p, q in loose) / 3
+        k *= 1 + 0.035 * sum(math.sin(m * a + p * t + q) for m, p, q in wr) / 2
+        return R * k * (1 + 0.05 * ((a / (2 * math.pi)) % 1))            # the free edge stands proud along one line
+    slope = rng.uniform(-0.5, 0.5)
+    V, F = [], []
     for i in range(n + 1):
         t = i / n
-        pinch = min(abs(t - q) for q in c["ties"])
-        r = R * (1 - 0.3 * math.exp(-(pinch / 0.045) ** 2)) * (0.86 if i in (0, n) else 1)
         for j in range(seg):
             a = 2 * math.pi * j / seg
-            k = 1 + 0.05 * math.sin(3 * a + 4 * t) + rng.uniform(-0.025, 0.025)
-            V.append((-L / 2 + L * t, r * k * math.cos(a), r * k * math.sin(a)))
-    F = []
+            r = rad(t, a)
+            V.append((-L / 2 + L * t, r * math.cos(a + slope * t), r * math.sin(a + slope * t)))
     for i in range(n):
         for j in range(seg):
             a, b = i * seg + j, i * seg + (j + 1) % seg
             F += [(a, a + seg, b + seg), (a, b + seg, b)]
-    F += [(0, j, j + 1) for j in range(1, seg - 1)] + [(n * seg, n * seg + j + 1, n * seg + j) for j in range(1, seg - 1)]
-    V = np.array(V, float)
-    lo = V[:, 2].min()
-    parts = [_part((V - [0, 0, lo], np.array(F, np.int64)), "linen", tuple(c["color"]))]
-    for t in c["ties"]:
-        r = R * 0.71 + 0.004
-        parts.append(_part(tube([(-L / 2 + L * t, r * math.cos(a), r * math.sin(a) - lo) for a in np.linspace(0, 2 * math.pi, 13)], 0.005, 4), "twine"))
+    lo = min(v[2] for v in V)
+    parts, turns = [], c["turns"]
+    for e, sg in ((0, -1), (n * seg, 1)):        # each end: the coils of cloth, sunk between them
+        k0, m = len(V), 9
+        for q in range(1, m + 1):
+            for j in range(seg):
+                a = 2 * math.pi * j / seg
+                f = 1 - q / m
+                y, z = V[e + j][1] * f, V[e + j][2] * f
+                dip = 0.011 * (0.5 - 0.5 * math.cos(2 * math.pi * (turns * f + j / seg))) + 0.004 * q
+                V.append((sg * (L / 2 - dip), y, z))
+        for q in range(m):
+            for j in range(seg):
+                a, b = (e if q == 0 else k0 + (q - 1) * seg) + j, (e if q == 0 else k0 + (q - 1) * seg) + (j + 1) % seg
+                c0, d0 = k0 + q * seg + j, k0 + q * seg + (j + 1) % seg
+                F += [(a, d0, c0), (a, b, d0)] if sg > 0 else [(a, c0, d0), (a, d0, b)]
+    parts.append(_part((np.array(V, float) - [0, 0, lo], np.array(F, np.int64)), "linen", tuple(c["color"])))
+    for t in c["ties"]:                          # two turns of cord, knotted
+        for dx in (-0.006, 0.006):
+            ring = [(-L / 2 + L * t + dx, (rad(t, a) + 0.004) * math.cos(a + slope * t), (rad(t, a) + 0.004) * math.sin(a + slope * t) - lo) for a in np.linspace(0, 2 * math.pi, 31)]
+            parts.append(_part(tube(ring, 0.0055, 5), "twine"))
+        a = 1.9
+        k = np.array([-L / 2 + L * t, (rad(t, a) + 0.007) * math.cos(a), (rad(t, a) + 0.007) * math.sin(a) - lo])
+        for d in ((0.02, 0.035, -0.03), (-0.02, 0.028, -0.045)):
+            parts.append(_part(tube([k, k + np.array(d) * [0.6, 0.5, 0.2], k + np.array(d) * [1, 0.55, 1]], 0.0045, 5), "twine"))
     return parts
 
 
 def sack(c, rng):
     """A half-empty sack of goat hair, its mouth slumped over."""
-    R, H, seg = c["radius"], c["height"], 18
+    R, H, seg = c["radius"], c["height"], 34
     prof = [(0.0, 0.0), (0.82, 0.0), (1.0, 0.12), (1.04, 0.3), (0.92, 0.5), (0.66, 0.66), (0.5, 0.78), (0.6, 0.92), (0.66, 1.0),
             (0.6, 0.99), (0.44, 0.8), (0.3, 0.7), (0.0, 0.68)]
     V, F = lathe([(r * R, z * H) for r, z in prof], seg)
@@ -426,9 +478,12 @@ def bucket(c, rng):
     """A wooden bucket hollowed from a log, with a rope handle and its rope
     coiled beside it (no staves, no hoops)."""
     R, H, t = c["radius"], c["height"], c["wall"]
-    V, F = lathe([(0, 0), (R * 0.9, 0), (R, H * 0.5), (R * 0.97, H), (R * 0.97 - t, H), (R * 0.95 - t, t * 1.5), (0, t * 1.5)], 14)
-    V[:, :2] *= np.array([1 + rng.uniform(-0.015, 0.015) for _ in V])[:, None]
-    parts = [_part((V, F), "wood", tuple(c["color"]))]
+    V, F = lathe([(0, 0), (R * 0.9, 0), (R, H * 0.5), (R * 0.97, H), (R * 0.97 - t, H), (R * 0.95 - t, t * 1.5), (0, t * 1.5)], 26)
+    a = np.arctan2(V[:, 1], V[:, 0])
+    V[:, :2] *= (1 + 0.02 * np.sin(2 * a + rng.uniform(0, 6)) + 0.012 * np.sin(5 * a + rng.uniform(0, 6)))[:, None]
+    V[:, 2] += (V[:, 2] > H * 0.9) * 0.004 * np.sin(3 * a + 1)
+    dark = 1 - 0.45 * np.clip(1 - V[:, 2] / (H * 0.4), 0, 1)          # wet-stained toward the foot
+    parts = [_part((V, F), "wood", np.outer(dark, c["color"]))]
     r = R * 0.97 - t / 2
     arch = [(r * math.cos(a) * 0.98, 0.35 * r * math.sin(a) * math.sin(a), H - 0.03 + (c["handle"] + 0.03) * math.sin(a) ** 0.8) for a in np.linspace(0, math.pi, 13)]
     ropes = [rope(arch, c["rope"], 6)]
@@ -685,11 +740,65 @@ def netting_needle(c, rng):
     return [_part((V + [0, 0, 0.004], F), "wood", tuple(c["color"])), _part(tube([(x, y, max(z, 0.002) + 0.004) for x, y, z in w], 0.002, 3), "twine")]
 
 
+def _net_mound(c, rng):
+    """A net thrown down in a heap: folds lying over folds, with its meshes
+    showing all over it and slack loops round the foot."""
+    R, H, seg, rings = c["radius"], c["height"], 44, 18
+    lob = [(rng.randint(2, 6), rng.uniform(0, 6), rng.uniform(0.5, 1)) for _ in range(4)]
+    rol = [(rng.randint(2, 5), rng.uniform(5, 11), rng.uniform(0, 6)) for _ in range(4)]
+
+    def at(t, a):                               # t: 0 at the top, 1 at the foot
+        edge = 1 + 0.13 * sum(k * math.sin(m * a + q) for m, q, k in lob) / 2
+        r = R * edge * math.sin(min(1, t * 1.02) * math.pi / 2) ** 0.85
+        z = H * max(0.0, 1 - t ** 2.2) * (1 + 0.32 * sum(math.sin(m * a + p * t + q) for m, p, q in rol) / 3 * min(1, 3 * t))
+        return np.array([1.25 * r * math.cos(a), r * math.sin(a), max(z, 0.0)])
+    V = [at(0, 0)] + [at((i + 1) / rings, 2 * math.pi * j / seg) for i in range(rings) for j in range(seg)]
+    F = [(0, 1 + j, 1 + (j + 1) % seg) for j in range(seg)]
+    for i in range(rings - 1):
+        for j in range(seg):
+            a, b = 1 + i * seg + j, 1 + i * seg + (j + 1) % seg
+            F += [(a, a + seg, b + seg), (a, b + seg, b)]
+    last = 1 + (rings - 1) * seg
+    F += [(last, last + (j + 1) % seg, last + j) for j in range(1, seg - 1)]
+    parts = [_part((np.array(V), np.array(F, np.int64)), "twine", (0.36, 0.34, 0.31))]
+    lines, m = [], c.get("strands", 26)
+    for sg in (-1, 1):                          # the net's own diamonds, over the heap
+        for k in range(m):
+            off, wob = (2 * (k + 0.5 + rng.uniform(-0.25, 0.25)) / m - 1) * 1.2, (rng.uniform(3, 6), rng.uniform(0, 6))
+            run = []
+            for q in np.linspace(-1.3, 1.3, 40):
+                e = off + 0.09 * math.sin(wob[0] * q + wob[1])
+                x, y = R * 1.25 * (q * 0.8 - sg * e * 0.6), R * (sg * q * 0.6 + e * 0.8)
+                a = math.atan2(y, x / 1.25)
+                f = (math.hypot(x / 1.25, y) / math.hypot(*(at(1.0, a)[:2] / [1.25, 1]))) ** (1 / 0.85)
+                if f < 1:
+                    run.append(at(math.asin(f) * 2 / math.pi / 1.02, a) + [0, 0, 0.0025])
+                elif run:
+                    break
+            if len(run) > 2:
+                lines.append(tube(run, 0.0022, 3))
+    for k in range(c.get("loops", 9)):          # slack meshes round the foot
+        a0, w = rng.uniform(0, 2 * math.pi), rng.uniform(0.12, 0.3)
+        out = rng.uniform(1.04, 1.16)
+        P = []
+        for q in np.linspace(0, 1, 9):
+            p = at(1.0, a0 + (q - 0.5) * w)
+            p[:2] *= 0.97 + (out - 0.97) * math.sin(math.pi * q)
+            p[2] = 0.004
+            P.append(p)
+        lines.append(tube(P, 0.0028, 4))
+    parts.append(_part(merge(*lines), "twine", (0.62, 0.6, 0.55)))
+    return parts
+
+
+def net_heap(c, rng):
+    return _net_mound(c, rng)
+
+
 def mending_net(c, rng):
     """A net pulled half out of its heap to be mended: a low heap with a flap
     of open meshes lying in front of it."""
-    V, F = props.net_pile({"radius": c["radius"], "height": c["height"]}, rng)
-    parts = [_part((V, F), "twine")]
+    parts = _net_mound({"radius": c["radius"], "height": c["height"], "strands": 18, "loops": 5}, rng)
     L, W, n, m = *c["flap"], *c["meshes"]
     knots = {}
     for i in range(n + 1):
@@ -727,7 +836,12 @@ def water_skin(c, rng):
     """A goatskin for water, hung by a cord (hook at the origin)."""
     L, W, D = c["size"]
     prof = [(0.0, 0.0), (0.32, 0.03), (0.5, 0.22), (0.48, 0.48), (0.3, 0.74), (0.13, 0.86), (0.09, 0.93), (0.12, 1.0), (0, 1.0)]
-    V, F = lathe([(r, z) for r, z in prof], 14)
+    fine = np.linspace(0, 1, 27)
+    keys = np.linspace(0, 1, len(prof))
+    curve = [(float(np.interp(k, keys, [p[0] for p in prof])), float(np.interp(k, keys, [p[1] for p in prof]))) for k in fine]
+    for _ in range(2):                          # the corners of the outline rounded off
+        curve = [curve[0], *[tuple((np.array(a) + 2 * np.array(b) + c_) / 4) for a, b, c_ in zip(curve, curve[1:], curve[2:])], curve[-1]]
+    V, F = lathe(curve, 28)
     V = V * [W, D, L]
     V[:, 0] += 0.12 * W * np.sin(V[:, 2] / L * 3)
     top = np.array([0, 0, -c["cord"]])
@@ -763,10 +877,14 @@ def flax(c, rng):
         y = rng.uniform(-0.5, 0.5) * w * 0.98
         s = rng.uniform(*c["stalk"])
         x = rng.choice((-1, 1, 0)) * (l - s) / 2 + rng.uniform(-0.12, 0.05) if i % 4 else rng.uniform(-(l - s) / 2, (l - s) / 2)
+        if i % 5 == 1:                      # ends that hang down over the short sides
+            x = math.copysign((l - s) / 2 + rng.uniform(0.0, 0.05), x or 1)
+        if i % 9 == 2:                      # and the long sides kept as thick as the middle
+            y = math.copysign(rng.uniform(0.4, 0.5) * w * 0.99, y)
         t = rng.uniform(-0.1, 0.1)
         P = []
-        for k in range(3):
-            q = -s / 2 + s * k / 2
+        for k in range(6):
+            q = -s / 2 + s * k / 5
             px, py = x + q * math.cos(t), y + q * math.sin(t)
             P.append((px, py, max(top(max(-l / 2, min(l / 2, px)), max(-w / 2, min(w / 2, py))), c["mat"] + 0.004) + rng.uniform(-0.004, 0.01)))
         rgb = _shade((0.5, 0.45, 0.25), 0.22, rng)
@@ -779,4 +897,4 @@ def flax(c, rng):
 
 MODELS = {f.__name__: f for f in (folded_blanket, spread_blanket, window_cloth, rod, drawn_curtain, cloak, rolled_sail, sack, board, chest, stool, jar_lid, ladle, scoop,
                                   oar, bucket, trough, firewood, broom, wedge, filled_basket, onions, salt_bowl, mended_bowl, clay_doll, field_block,
-                                  hearth_stones, dust, float_string, netting_needle, mending_net, gutting_knife, water_skin, flax)}
+                                  hearth_stones, dust, float_string, netting_needle, net_heap, mending_net, gutting_knife, water_skin, flax)}

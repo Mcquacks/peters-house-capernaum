@@ -161,7 +161,20 @@ def _rect(s, z, k):
     return np.concatenate(P)
 
 
-def _lining(fr, name, outer, sections, crumbs, c, collection, rng):
+def _outline(P, gap, k):
+    """4k points round a stone's outline (s, z), `gap` clear of it, spread as
+    _rect spreads them."""
+    lo, hi = P.min(0), P.max(0)
+    mid, out = (lo + hi) / 2, []
+    for q in _rect((lo[0], hi[0]), (lo[1], hi[1]), k):
+        u = (q - mid) / np.linalg.norm(q - mid)
+        ang = np.arctan2(P[:, 1] - mid[1], P[:, 0] - mid[0]) - math.atan2(u[1], u[0])
+        near = np.abs(np.arctan2(np.sin(ang), np.cos(ang))) < 0.16
+        out.append(mid + u * ((P[near] - mid) @ u if near.any() else np.array([np.linalg.norm(q - mid)])).max() + u * gap)
+    return np.array(out)
+
+
+def _lining(fr, name, outer, sections, crumbs, c, collection, rng, form=None, neck=None):
     """The mud lining: a closed shell between the cut and the clear space.
     sections: [(d, s range, z range)] of the clear space, from front to back."""
     m = _Mesh()
@@ -170,25 +183,26 @@ def _lining(fr, name, outer, sections, crumbs, c, collection, rng):
     rgb = lambda: _shade(c["color"], 0.06, rng)
 
     def ring(d, s, z, rough):
-        P = _rect(s, z, k)
-        mid = np.array([sum(s) / 2, sum(z) / 2])
+        P = _rect(s, z, k) if s is not None else form
+        mid = np.array([sum(s) / 2, sum(z) / 2]) if s is not None else form.mean(0)
         way = (P - mid) / np.linalg.norm(P - mid, axis=1)[:, None]
         P = P + way * np.array([rng.uniform(0, rough) for _ in P])[:, None]      # only ever wider
         D = [d - rng.uniform(0, rough) for _ in P]
         return [m.vert(fr.out([(p[0], x, p[1])])[0], rgb()) for p, x in zip(P, D)]
     inner = [ring(d, s, z, c["rough"]) for d, s, z in sections]
     (os, od, oz) = outer
-    front, back = ring(sections[0][0] - 0.004, os, oz, 0.0), ring(od, os, oz, 0.0)
+    front, back = ring(sections[0][0] - (0.004 if neck is None else c["lip"] + 0.001), *(neck[1:] if neck else (os, oz)), 0.0), ring(od, os, oz, 0.0)
     loops = [front, *inner]
     n = len(front)
-    for p, q in [*zip(loops, loops[1:]), (back, front)]:
+    skin = [back, front] if not neck else [back, ring(neck[0] - 0.006, os, oz, 0.0), ring(neck[0], *neck[1:], 0.0), front]
+    for p, q in [*zip(loops, loops[1:]), *zip(skin, skin[1:])]:
         for i in range(n):
             j = (i + 1) % n
             m.face((p[i], p[j], q[j], q[i]), smooth=True)
     m.face(inner[-1])
     m.face(back)
     for _ in range(crumbs):                              # crumbs of mud in the joint
-        p = _rect(*[(a - 0.004, b + 0.004) for a, b in sections[0][1:]], 40)[rng.randrange(160)]
+        p = _rect(*[(a - 0.004, b + 0.004) for a, b in sections[0][1:]], 40)[rng.randrange(160)] if form is None else form[rng.randrange(len(form))]
         r = rng.uniform(*c["crumb"])
         o = fr.out([(p[0], sections[0][0] + r * 0.2, p[1])])[0]
         tube(m, [o - np.array([*fr.u, 0]) * r, o + [0, 0, r * 0.2], o + np.array([*fr.u, 0]) * r], [r * 0.5, r, r * 0.4], 5, rgb())
@@ -206,7 +220,7 @@ def cut(params, plan, collection, seed):
         stones, mud = (bpy.data.objects[f"wall_{k}_{w.group}"] for k in ("stones", "mud"))
         inset = plan.styles[w.id]["mud_inset"]
         lin, (W, H, D) = c["lining"], h["size"]
-        skip, f = [], {"frame": fr}
+        skip, f, form, neck = [], {"frame": fr}, None, None
         lip = fr.half - inset + c["lip"]
         if "stone" in h:
             # One of the wall's own stones comes out, and goes back in loose.
@@ -240,19 +254,36 @@ def cut(params, plan, collection, seed):
             hs, hz = (cs - W / 2, cs + W / 2), (cz + 0.002, cz + 0.002 + H)
             end = back - D
             sections = [(lip, s, z), (back - 0.01, s, z), (back - 0.02, hs, hz), (end, hs, hz)]
+            if "fit" in q:                           # the mud closes in to the stone's own outline
+                form = _outline(fr.to(V[idx])[:, [0, 2]], q["fit"], c["points"])
+                form[:, 1] = np.maximum(form[:, 1], z[0])
+                sections[:2] = [(d, None, None) for d, *_ in sections[:2]]
             os = (min(s[0], hs[0]) - lin, max(s[1], hs[1]) + lin)
             oz = (z[0] - lin, max(z[1], hz[1]) + lin)
+            if form is not None:                     # and the wall is opened no wider than that in front
+                e = q["edge"]
+                neck = (back - 0.006, (form[:, 0].min() - e, form[:, 0].max() + e), (form[:, 1].min() - e, form[:, 1].max() + e))
         else:
             s, z = (fr.s0 - W / 2, fr.s0 + W / 2), (h["z"], h["z"] + H)
             end = fr.half - D
             sections = [(lip, s, z), (fr.half - D / 2, s, z), (end, [s[0] + 0.01, s[1] - 0.01], [z[0], z[1] - 0.01])]
             os, oz = (s[0] - lin, s[1] + lin), (z[0] - lin, z[1] + lin)
         od = end - lin
-        a = _cut(stones, fr, os, (od, fr.half + 0.2), oz, skip)
-        b = _cut(mud, fr, os, (od, fr.half + 0.2), oz)
+        far = fr.half + 0.2 if neck is None else neck[0]
+        a = _cut(stones, fr, os, (od, far), oz, skip)
+        b = _cut(mud, fr, os, (od, far), oz)
+        if neck:
+            a2 = _cut(stones, fr, neck[1], (neck[0] - 0.001, fr.half + 0.2), neck[2])
+            b2 = _cut(mud, fr, neck[1], (neck[0] - 0.001, fr.half + 0.2), neck[2])
+            a, b = [p + q_ for p, q_ in zip(a, a2)], [p + q_ for p, q_ in zip(b, b2)]
         o = 0.004
-        _lining(fr, f"wall_mud_hollow_{h['id']}", ((os[0] - o, os[1] + o), od - o, (oz[0] - o, oz[1] + o)), sections,
-                h.get("crumbs", 0), c, collection, rng)
+        shell = _lining(fr, f"wall_mud_hollow_{h['id']}", ((os[0] - o, os[1] + o), od - o, (oz[0] - o, oz[1] + o)), sections,
+                h.get("crumbs", 0), c, collection, rng, form,
+                neck and (neck[0], (neck[1][0] - o, neck[1][1] + o), (neck[2][0] - o, neck[2][1] + o)))
+        # What was opened, for the low-poly walls of the export: a box, and in
+        # front of it the narrower mouth if there is one.
+        deep = _box(fr, os, (od, far if neck is None else neck[0]), oz)
+        shell["cuts"] = [float(x) for b in [deep] + ([_box(fr, neck[1], (neck[0] - 0.001, fr.half + 0.2), neck[2])] if neck else []) for x in b.ravel()]
         f.update(s=s, z=z, end=end)
         facts[h["id"]] = f
         print(f"[hollow] {h['id']}: {W:.2f} x {H:.2f} x {D:.2f} m, {fr.half + end:.2f} m of wall left behind it; "

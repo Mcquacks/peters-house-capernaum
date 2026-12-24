@@ -1276,7 +1276,7 @@ def _roller(m, cfg, top_at, rng):
     for v in bm.verts:
         idx[v.index] = m.vert(rot @ np.array(v.co) + c, rgb)
     for f in bm.faces:
-        m.face([idx[v.index] for v in f.verts])
+        m.face([idx[v.index] for v in f.verts], rc.get("round", False) and abs(f.normal.z) < 0.5)
     bm.free()
 
 

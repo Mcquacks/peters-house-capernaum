@@ -24,7 +24,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from house import walkthrough as walk  # noqa: E402
-from house import checks, courtyard, crooked, export, hollows, home, layout, marks, materials, objects, openings, render, roof_checks, roofs, setting, shade, stairs, stone_checks, walls, yard, yard_checks  # noqa: E402
+from house import checks, courtyard, crooked, export, export_checks, export_preset, hollows, home, layout, marks, materials, objects, openings, render, roof_checks, roofs, setting, shade, stairs, stone_checks, walls, yard, yard_checks  # noqa: E402
 
 MAX_STAGE = 9   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
@@ -45,6 +45,7 @@ def parse_args():
     p.add_argument("--encode", action="store_true", help="walkthrough: join rendered frames into the MP4")
     p.add_argument("--check-path", action="store_true", help="walkthrough: report frames where the eye comes too close to geometry")
     p.add_argument("--bake", default=None, help="bake only these materials (A,B,C)")
+    p.add_argument("--views", type=lambda v: v.split(","), default=None, help="stage 8: only these pictures (A,B,C)")
     p.add_argument("--no-bake", action="store_true",
                    help="stage 6+: skip baking, reuse texture maps already in textures/")
     return p.parse_args(argv)
@@ -674,6 +675,109 @@ def render_stage8(params, scene, views=STAGE8_VIEWS):
 
 # ----------------------------------------------------------------- stage 9
 
+def build_neighbourhood(params, scene, seed):
+    """For stage 8 of a preset house: Peter's house over the lane, his real
+    walls, roofs, doors and yard, and the lanes, shore and lake with this
+    house's own settings (preset 'setting'). Built first, in his own frame
+    (the world's), then kept out of the scene until the house stands."""
+    other = layout.load_params(ROOT, params["preset"]["neighbour"])
+    other["setting"] = params["setting"]
+    osegs = build_stage1(other, scene)
+    build_stage2(other, scene, osegs, random.Random(seed), splay=True)
+    build_stage3(other, scene, seed)
+    build_stage4(other, scene, osegs, seed)
+    build_stage5(other, scene, osegs, seed)
+    build_stage8(other, scene, seed)
+    build_stage6(other, scene, seed)
+    near, around = bpy.data.collections.new("neighbour"), bpy.data.collections["setting"]
+    for col in list(scene.collection.children):
+        if col is around:
+            scene.collection.children.unlink(col)
+            continue
+        for o in list(col.all_objects):
+            if col.name in STAGE8_SHOW - {"site"}:
+                o.name = o.data.name = f"peters_{o.name}"
+                near.objects.link(o)
+            else:
+                bpy.data.objects.remove(o)
+        for c in [*col.children_recursive, col]:
+            bpy.data.collections.remove(c)
+    for o in list(scene.collection.objects):
+        bpy.data.objects.remove(o)
+    return [near, around]
+
+
+def build_preset_stage8(params, scene, seed, around):
+    """The house in its place among its neighbours, with its night lights."""
+    for o in [o for o in bpy.data.collections["site"].objects if o.name.startswith(("ground", "lane_"))]:
+        bpy.data.objects.remove(o)
+    for col in around:
+        scene.collection.children.link(col)
+    bpy.context.view_layer.update()
+    setting.build_night(params["setting"]["night_lights"], new_collection(scene, "night"), seed)
+    print(f"[stage8] {len(around[0].objects)} objects of the neighbour's, {len(around[1].objects)} round about, "
+          f"{len(bpy.data.collections['night'].objects)} for the night")
+
+
+def render_timed_views(params, scene, cfg, out, only=None):
+    """Pictures in Cycles, each at its own time of day; one with 'strip' is
+    several views set side by side. Positions are in the house's own frame."""
+    import tempfile
+    dx, dy = params.get("preset", {}).get("origin", (0.0, 0.0))
+    preset = "preset" in params
+    show = PRESET_SHOW | {"setting", "neighbour"} if preset else STAGE8_SHOW
+    for name, pic in cfg["views"].items():
+        if only and name not in only:
+            continue
+        shots, W, H = [], *pic["resolution"]
+        for i, c in enumerate(pic.get("strip", [pic])):
+            night = setting.set_time(scene, params, c.get("time", pic.get("time", "midday")), cfg)
+            show_only(scene, show | ({"night", "home_other"} if night else set()))
+            scene.view_settings.exposure += c.get("exposure", 0.0)
+            turned = [(bpy.data.objects[k], bpy.data.objects[k].rotation_euler.z) for k in c.get("turn", {})]
+            for o, _ in turned:                            # a shutter swung to an angle for the picture
+                o.rotation_euler.z = math.radians(c["turn"][o.name])
+            cam = render.look_camera(scene, f"cam_{name}_{i}", dict(c, location=[c["location"][0] + dx, c["location"][1] + dy, c["location"][2]],
+                                                                   target=[c["target"][0] + dx, c["target"][1] + dy, c["target"][2]]))
+            cam.data.clip_end, cam.data.clip_start = cfg["clip_end"], 0.02
+            fill = None
+            if "fill" in c:                                # a soft lamp for this picture only
+                fill = bpy.data.objects.new("fill", bpy.data.lights.new("fill", "AREA"))
+                fill.data.energy, fill.data.size, fill.data.color = c["fill"]["power"], c["fill"]["size"], c["fill"]["color"]
+                fill.location = (c["fill"]["at"][0] + dx, c["fill"]["at"][1] + dy, c["fill"]["at"][2])
+                fill.rotation_euler = (Vector((c["target"][0] + dx, c["target"][1] + dy, c["target"][2])) - fill.location).to_track_quat("-Z", "Y").to_euler()
+                scene.collection.objects.link(fill)
+            path = os.path.join(tempfile.gettempdir() if "strip" in pic else out, f"{pic.get('file', 'stage8_' + name)}{f'_{i}' if 'strip' in pic else ''}.png")
+            render.render_view(scene, cam, [W, H], path, shadows=True)
+            for o, z in turned:
+                o.rotation_euler.z = z
+            if fill:
+                bpy.data.objects.remove(fill)
+            if "strip" in pic:
+                img = bpy.data.images.load(path)
+                img.colorspace_settings.name = "Non-Color"
+                px = np.empty(W * H * 4, np.float32)
+                img.pixels.foreach_get(px)
+                shots.append(px.reshape(H, W, 4))
+                bpy.data.images.remove(img)
+                os.remove(path)
+        if shots:
+            n, gap = pic.get("columns", len(shots)), 12
+            rows = -(-len(shots) // n)
+            sheet = np.ones((rows * H + (rows - 1) * gap, n * W + (n - 1) * gap, 4), np.float32)
+            for i, px in enumerate(shots):
+                y, x = (rows - 1 - i // n) * (H + gap), (i % n) * (W + gap)
+                sheet[y:y + H, x:x + W] = px
+            img = bpy.data.images.new("sheet", sheet.shape[1], sheet.shape[0])
+            img.colorspace_settings.name = "Non-Color"
+            img.pixels.foreach_set(sheet.ravel())
+            img.filepath_raw, img.file_format = os.path.join(out, f"{pic['file']}.png"), "PNG"
+            img.save()
+            bpy.data.images.remove(img)
+
+
+# ----------------------------------------------------------------- stage 9
+
 def build_stage9(params, scene, segs, seed):
     """Export every part to export/ as FBX (cm, pivot at base, UCX_ collision),
     with baked low-poly walls, a manifest and the README."""
@@ -688,6 +792,51 @@ def build_stage9(params, scene, segs, seed):
         print(f"[stage9] re-import: size {np.round(got, 3).tolist()} m (built {np.round(want, 3).tolist()}), "
               f"{len(ucx)} UCX e.g. {ucx[:2]}, physics={phys}")
     return parts, placements
+
+
+def build_preset_stage9(params, scene, segs, seed):
+    """Export a preset's house to its own folder, walk a player through its
+    collision, and bring some files back in to compare them."""
+    h, man, checks_ = export_preset.export_all(params, scene, segs, ROOT, TEX, seed)
+    for p in h.parts.list:
+        print(f"[stage9] {p['name']:40s} {p['tris']:9,d} tris  {len(p['ucx']):3d} UCX  {p['physics']:8s} {p['paint']}")
+    print(f"[stage9] {len(h.parts.list)} files, {sum(p['tris'] for p in h.parts.list):,} tris, {len(h.placements)} placements, "
+          f"{sum(h.shared.values())} with Peter's meshes: {h.shared}")
+    for name, (size, n, bad) in checks_.items():
+        print(f"[stage9] re-import {name}: {np.round(size, 3).tolist()} m, {n} UCX; differs in: {bad or 'nothing'}{'   <-- FAILS' if bad else ''}")
+    export_checks.report(h, params)
+    return h
+
+
+def render_preset_stage9(params, scene, h, out):
+    """The exported set as Unreal should show it: baked maps, vertex colours,
+    each thing at its placement; and its collision shapes."""
+    placed = bpy.data.collections.new("export_placed")
+    bpy.data.collections["export"].children.link(placed)
+    for pl in h.placements:
+        if "state_of" not in pl:
+            src = bpy.data.objects[pl["mesh"] if not pl["shared_with_peter"] else f"asset_{pl['mesh'][3:]}"]
+            o = bpy.data.objects.new(f"placed_{pl['name']}", src.data)
+            o.matrix_world = Matrix(pl["matrix_world_m"]) @ (src.matrix_world if pl["shared_with_peter"] else Matrix())
+            placed.objects.link(o)
+    ctx = bpy.data.collections.new("context")
+    scene.collection.children.link(ctx)
+    for name in ("water", "lake_bed", "far_land", "hills"):
+        ctx.objects.link(bpy.data.objects[name])
+    cfg = params["render"]["stage9"]
+    setting.set_time(scene, params, "midday", dict(params["render"]["stage8"], samples=cfg["samples"]))
+    show_only(scene, {"export", "context", "neighbour"})
+    cam = render.look_camera(scene, "cam_lowpoly", cfg["lowpoly"])
+    cam.data.clip_end = params["render"]["stage8"]["clip_end"]
+    render.render_view(scene, cam, cfg["lowpoly"]["resolution"], os.path.join(out, "stage9_lowpoly.png"), shadows=True)
+    scene.view_settings.exposure = 0.0
+    scene.render.engine = "BLENDER_WORKBENCH"
+    scene.display.shading.color_type = "OBJECT"
+    palette = [(0.85, 0.35, 0.25, 1), (0.25, 0.6, 0.85, 1), (0.95, 0.75, 0.2, 1), (0.4, 0.75, 0.35, 1), (0.7, 0.45, 0.85, 1)]
+    for i, o in enumerate(sorted(bpy.data.collections["export_ucx"].objects, key=lambda o: o.name)):
+        o.color = palette[i % len(palette)]
+    show_only(scene, {"export_ucx"})
+    render.render_view(scene, cam, cfg["lowpoly"]["resolution"], os.path.join(out, "stage9_collision.png"), shadows=True)
 
 
 def render_stage9(params, scene, parts, placements):
@@ -789,6 +938,7 @@ def build_preset(args, params):
     if args.stage >= 6 and not args.no_bake:
         bake_preset(params, args.seed, args.bake.split(",") if args.bake else None)
     scene = reset_scene()
+    around = build_neighbourhood(params, scene, args.seed) if args.stage >= 8 else []
     segs = build_stage1(params, scene)
     build_preset_stage1(params, scene, segs)
     out = os.path.join(OUT, ps["renders"])
@@ -815,7 +965,7 @@ def build_preset(args, params):
             render_preset_stage2(params, scene, out)
         elif not args.no_render and args.stage == 3:
             render_preset_stage3(params, scene, roof_objs, out, args.seed)
-        elif not args.no_render and args.stage >= 4:
+        elif not args.no_render and 4 <= args.stage <= 7:
             render_preset_views(params, scene, args.stage, PRESET_SHOW, roof_objs, out, args.seed)
             if args.stage == 7:
                 render_preset_sheet(params, scene, h, out)
@@ -824,7 +974,16 @@ def build_preset(args, params):
             params["materials"]["grime"]["origin"] = params["preset"]["origin"]
             for name in params["materials"]["recipes"]:
                 materials.build_material(bpy.data.materials[f"mat_{name}"], name, params["materials"], "scene", args.seed)
-    show_only(scene, PRESET_SHOW if args.stage >= 2 else {"site", "walls_lowpoly", "marks", "marks_iso"})
+    if args.stage >= 8:
+        build_preset_stage8(params, scene, args.seed, around)
+        if not args.no_render and args.stage == 8:
+            render_timed_views(params, scene, params["render"]["stage8"], out, args.views)
+        setting.set_time(scene, params, "midday", params["render"]["stage8"])
+    if args.stage >= 9:
+        done = build_preset_stage9(params, scene, segs, args.seed)
+        if not args.no_render:
+            render_preset_stage9(params, scene, done, out)
+    show_only(scene, {"export"} if args.stage >= 9 else PRESET_SHOW | {"setting", "neighbour"} if args.stage >= 8 else PRESET_SHOW if args.stage >= 2 else {"site", "walls_lowpoly", "marks", "marks_iso"})
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, f"{ps['blend']}_stage{args.stage}.blend"))
 
 
@@ -884,7 +1043,9 @@ def main():
         elif args.stage == 7:
             render_stage7(params, scene)
         elif args.stage == 8:
-            render_stage8(params, scene)
+            if not args.views:
+                render_stage8(params, scene)
+            render_timed_views(params, scene, params["render"]["shutters"], OUT, args.views)
         else:
             render_stage9(params, scene, parts9, placements9)
     if args.walkthrough:

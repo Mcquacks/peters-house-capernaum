@@ -221,7 +221,8 @@
     "hurdle": {"inset": 0.1, "side_gap": 0.03, "z": 0.05, "foot": 0.0, "height": 1.15, "stakes": 7, "withy_step": 0.09, "wood": [0.33, 0.24, 0.15], "withy": [0.4, 0.31, 0.19]},
     "mat": {"color": [0.5, 0.42, 0.25], "row_step": 0.25, "thickness": 0.008, "core_radius": 0.02, "cord_width": 0.008, "cord_color": [0.36, 0.3, 0.2]},
     "shutter": {"thickness": 0.025, "plank_width": [0.13, 0.17], "plank_gap": 0.004, "plank_jitter": 0.004, "variation": 0.12, "batten": [0.06, 0.02], "batten_at": [0.2, 0.8], "batten_inset": 0.02, "brace": false, "gap": 0.006, "pin": 0.03,
-      "hung": {"_comment": "Peter's board shutters (D168): each its own object. axis: the turning axis in from the window's hinge side; side, foot, head: clear all round; face: how far past the throat; opens_deg: square to the wall, so that it also clears the straight window sides of the low-poly walls.", "axis": 0.039, "side": 0.009, "face": 0.012, "foot": 0.012, "head": 0.014, "pin_radius": 0.011, "opens_deg": 90, "tone": 0.14}},
+      "hung": {"_comment": "Peter's board shutters (D168): each its own object. axis: the turning axis in from the window's hinge side; side, foot, head: clear all round; face: how far past the throat; opens_deg: square to the wall, so that it also clears the straight window sides of the low-poly walls.", "axis": 0.039, "side": 0.003, "face": 0.012, "foot": 0.012, "head": 0.014, "pin_radius": 0.011, "opens_deg": 90, "tone": 0.14,
+        "stop": {"_comment": "A thin lath wedged upright in the throat behind each side of the leaf, so no sky shows past it where the stones stand back. inside, into_wall: how far it reaches into the opening and into the wall; behind: its two faces, measured from the throat.", "inside": 0.016, "into_wall": 0.045, "behind": [-0.034, -0.009]}}},
     "window_splay": {"throat": 0.25, "splay": 0.12, "gap": 0.003, "remove_share": 0.85, "min_keep": 0.05, "face_reach": 0.15}
   },
   "_court_comment": "Stage 5 courtyard paving and contents (DECISIONS D53-D61). Positions are plan x, y in metres.",
@@ -441,7 +442,8 @@
               "foot": [[0, 7000, 350], [45, 4000, 250], [90, 1500, 150], [135, 2500, 200], [180, 5000, 300], [225, 9000, 350], [270, 12000, 350], [315, 9000, 350]],
               "colors": [[0.18, 0.16, 0.1], [0.3, 0.26, 0.16]], "noise_scale": 0.003, "haze": [500.0, 12000.0], "haze_min": 0.1, "haze_max": 0.85,
               "haze_color": [0.55, 0.62, 0.72]},
-    "sky": {"sun_elevation_deg": 14.0, "sun_rotation_deg": 270.0, "altitude": 0.0, "air": 1.0, "dust": 1.5, "strength": 0.25}
+    "sky": {"sun_elevation_deg": 14.0, "sun_rotation_deg": 270.0, "altitude": 0.0, "air": 1.0, "dust": 1.5, "strength": 0.25},
+    "times": {"afternoon": {"exposure": -1.3}}
   },
   "_export_comment": "Stage 9 (DECISIONS D82-D88): Unreal export. Wall maps: size from px_per_m over the block's wall area (uv_fill = share of the map the unwrap uses), clamped.",
   "export": {
@@ -605,6 +607,16 @@
     "stage9": {
       "samples": 64, "exposure": -1.3,
       "lowpoly": {"location": [44.0, -22.0, 24.0], "target": [11.0, 13.0, 1.0], "lens": 32.0, "resolution": [1920, 1080]}
+    },
+    "shutters": {
+      "samples": 128, "clip_end": 30000.0,
+      "views": {
+        "peter_shutters": {"file": "peter_shutters", "resolution": [900, 850], "strip": [
+          {"time": "afternoon", "location": [17.2, 3.55, 1.6], "target": [15.3, 3.2, 1.85], "lens": 42.0, "exposure": 6.0},
+          {"time": "afternoon", "location": [13.45, 25.3, 1.6], "target": [13.2, 23.4, 1.85], "lens": 42.0, "exposure": 6.0,
+           "fill": {"at": [14.3, 26.0, 2.0], "power": 0.9, "size": 0.8, "color": [1.0, 0.86, 0.7]}},
+          {"time": "afternoon", "location": [13.7, 3.7, 1.7], "target": [15.3, 3.2, 1.85], "lens": 42.0, "exposure": 0.2}]}
+      }
     },
     "stage8": {
       "_comment": "Cycles, physical sky, late-afternoon sun from the west.",

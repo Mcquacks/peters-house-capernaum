@@ -659,7 +659,7 @@ Asked for by the project assistant, as a fix to how these looked: mats and baske
 
 **D122. Salting shed (a guess).** A lean-to with a reed shade on poles, open to the north. The two small basins are about 0.65 m square outside, scaled to the Magdala pools.
 
-**D123. The hiding space.** About 2.0 × 0.6 m of clear floor against the south wall, reached by a gap of about 0.7 m at the east end of the jars. Household storage jars are only 0.56 m tall, too low to hide a crouched man, so the row of six stands on a stone ledge 0.85 m high. For a man up to 0.9 m high in the western part, about 99% of sight lines from the shed's open front are blocked. The rest are slits between the jars' bases, which stage 5 can close with a net or sacking. The ledge is invented.
+**D123. The hiding space.** About 2.0 × 0.6 m of clear floor against the south wall, reached by a gap of about 0.65 m at the east end of the jars. (The ledge was shortened by 7 cm at stage 9, D176, because the finished stones left only 58 cm.) Household storage jars are only 0.56 m tall, too low to hide a crouched man, so the row of six stands on a stone ledge 0.85 m high. For a man up to 0.9 m high in the western part, about 99% of sight lines from the shed's open front are blocked. The rest are slits between the jars' bases, which stage 5 can close with a net or sacking. The ledge is invented.
 
 **D124. Main room floor.** The sleeping area at the west end is about 2.1 × 2.4 m, room for three mats, and only 0.12 m high (a guess, from the project specs). A clear circle 2.3 m across is kept for five people to eat. The hearth is in the north-east corner; with no north window its smoke leaves by the door and the west window.
 
@@ -830,8 +830,56 @@ The evidence below was read as web pages or summaries, or is carried over from P
 **D167. Cloth covers for Hanan's windows.** Matt's choice: wood for Peter's, cloth for Hanan's. *Evidence:* a window plug tied on and hanging is discussed in Mishnah Shabbat 17:7 (R. Eliezer, late 1st century), which does not say what it was made of; Nazareth Village thinks both wooden shutters and fabric or skin covers probable for winter, and is still looking into it. So a cover is likely, and wood or cloth is a choice, not a finding.
 - Each is worn wool or undyed cloth, patched and frayed, looped to a peeled stick lying on two pegs on the room side. The three differ in tone and patches (a guess).
 - Each has two states with the same hook: drawn to one side and tied (day), and hanging shut (night). The shut one is kept in the collection `home_other`.
+- Shut, each hangs 8 to 10 cm below the sill, so no strip of light shows under it.
 
 **D168. Board shutters for Peter's windows.** Two or three planks and two battens, turning on wooden pins let into the sill and lintel, no iron. Four stand open; `win_w3b` and `win_n_east` are shut (which ones is a guess).
 - Each is its own object with its origin on the hinge line, and opens 90 degrees into the room side of the opening. Square to the wall, it also clears the straight window sides of the low-poly walls.
+- Shut, each fills its window but for 3 mm on either side. Where the stones beside the window stand a little back from its edge, sky still showed past the leaf, so a thin lath is wedged upright behind each side of it. Only a hairline of light is left. *A guess:* no such lath has been found.
 - Turned through the full swing in 5-degree steps, none touches the stones, the low-poly walls or anything in the rooms. The pins alone go into the stone.
 - Everything else in Peter's house is exactly as before: each shutter draws its own random numbers.
+
+**D169. Looked at from every side.** Matt asked on 2026-12-24 to move the camera about "to make sure there are no errors". Hanan's house was photographed from about 190 places: all round at eye height and from above, along the foot of every wall, inside each room with the roof on, up the steps, along the parapets, and close to every joint and object. What was wrong, and what was done:
+- *Fig tree:* rings showed at the branch joints and leaves floated beside them. The wood now grows in one piece and every leaf has a stalk on a twig.
+- *Curtain, cloak, blankets:* edges were square and the cloth was as stiff as board. They now fold, sag and hang unevenly. The curtain's folds are few, wide and unequal, not a row of ripples.
+- *Family boat:* it looked newly built. See D172.
+- *Far shore:* a dark gap showed between the lake and the hills. The far land now slopes down to the water.
+- *Spare sail:* looked like a sausage. It is now creased cloth with spiral ends and knotted cords, resting on its pegs.
+- *Nets, sack, water skin, bucket, roof roller:* flat facets showed. They are rounder, and netting lies over the heaps. The bucket also looked transparent and is darker at the foot.
+- *Tabun:* the mouth was stepped and its soot was square. It is now an arch, and the soot follows it.
+- *Mud joints:* the cracks looked like netting. This house has its own softer mud.
+- *Flax:* the mat showed bare at its ends. Stalks cover it.
+- *Goat pen:* the lashings were loose hoops. They are tight, and the rods bend. The goat has more to eat.
+- *Thresholds:* straight slabs with floor showing through. They are worn, with uneven edges, and stand 4 to 6 cm above the floor.
+- *Loose wall stone:* its pocket was square. It now follows the stone's outline.
+- *No holes, gaps or floating things* were found. The mug's facets stay: such mugs were cut with a knife.
+Pictures from the last round are in `renders/hanan/inspect_*.png`. The same outside and roof round of Peter's house found no holes, gaps or floating things. Two small things were left as they are: his roof rollers show facets, and a few cobbles trail past the south edge of the paving.
+
+### Hanan's house, stage 8: setting and light
+
+**D170. Where it stands.** Across Peter's west lane, its south-west corner 15.5 m west of his origin, not turned. The ground is made level under Hanan's plot in this preset only (`setting.flat_boxes`); Peter's own terrain is unchanged. Peter's real walls and roofs stand across the lane. *A guess* from the story: no such house is known there.
+
+**D171. Lanes.** Beaten earth, with two worn ruts, wandering edges that run out into the ground and a few small stones, and no footprints. The west lane goes on down towards the shore, the crooked south lane passes the street door, and a path goes from there to the family's boat. *Evidence:* the unpaved lanes of D76. The south lane and the path are guesses.
+
+**D172. The family's boat.** Drawn up about 30 m south of the house, bow up the beach. It is the Galilee boat of D78 (8.2 x 2.3 m), as an older boat, same shape: grey planks of uneven tone, black pitch in the seams and up to a wavering waterline, nailed patches in three other woods, and a furled sail whose loose edge hangs between its ties. *Evidence:* the Galilee boat was itself much repaired, with many kinds of wood (general knowledge; no source opened for this). The family owns this one boat. The neighbouring boat, jetty and awning are Peter's.
+
+**D173. Times of day.** Dawn (sun 5° up in the east, over the lake), midday, and night. The day picture of the main room is taken in the morning, when no sun falls straight through the door. At night three oil lamps burn, coals glow under the cooking pot, the moon is weak and bluish, and the window cloths hang shut. The night pictures are exposed much longer than an eye would see, so that the game artist can read them. Brightness is by eye, not measured.
+
+**D174. Pictures and checks.** `render.stage8` holds every view and its time of day; `--views name,name` renders some of them. Rooms by day need a much longer exposure than the yard, because the windows are small and high. There are no people in any scene. All stage 3 to 7 checks still pass with the setting in place.
+
+### Hanan's house, stage 9: export for Unreal
+
+**D175. What is exported.** To `export/hanan/`, never into Peter's `export/`. Conventions are Peter's (D103 and after): centimetres, pivots at the base, `UCX_` collision, low-poly walls with their stones baked into normal maps.
+- *One frame for both houses:* positions are measured from Peter's origin, so both exports can be placed without any offset. Hanan's own corner is at (-1550, 0, 0) cm, not turned.
+- *Nothing twice:* a thing that has the same shape as one in Peter's export (to 1.5 mm, after stretching) uses his file, and the manifest names it.
+- *Separate and movable:* the street door and its bar (both turn on the hinge line), the two loose stones, every jar, the flax, and all other loose things. Each window cloth has an open and a closed mesh.
+- *Soot, salt, damp and trodden earth* are masks in the vertex colours (red, green, blue, alpha), because tiling maps cannot hold them. On the walls they are baked in, with the mud wash. The masks are smooth: Unreal's material has to break up their edges.
+- *Peter's export* gains only his six shutters, one file each, pivot on the hinge line, and the laths they close against, in one fixed file (`SM_ShutterStops`, no collision).
+- The files have not been opened in Unreal.
+
+**D176. Walked through.** A script moves an upright cylinder 1.8 m tall and 0.6 m wide through the exported collision, from the lane to every room, the shed, the hiding space, the steps and both roofs; then a crouched one 0.9 m tall. It also checks that the shut street door keeps the player out. Places are in `export.walk`.
+- It found the hiding space closed off: a basket of fish stood in the way in, and the gap past the jar ledge was 58 cm. The basket now stands by the gutting board, and the ledge ends 7 cm earlier.
+- The old sacking had then been left sticking out 24 cm past the ledge's stones, with nothing under it. It now folds over the ledge's end and hangs there almost to the floor, as a flap without collision that the player brushes past. It has its own coarse plain weave (`sackcloth`), threads 6 mm wide, dark brown like goat hair. *A guess:* goat-hair sackcloth was common, but nothing shows it used like this.
+- On the level the player may step up 25 cm. On the roof steps he needs Unreal's own default of 45 cm (Max Step Height): the treads are only 26 cm deep, so his body, 30 cm from middle to edge, touches the second step up while he stands on the first.
+- With that done, a player up to 62 cm wide gets through to the back of the hiding space. Seen from outside it is as well hidden as before: 0.1% of sight lines from the shed's front get through, none from the yard, 0.2% from the steps, 0.3% from the roof and 1% from inside the shed (8% from the worst spot there).
+- The doorways are 1.8 m high, as tall as the player, so the collision over them starts 14 cm higher.
+- Crouched, a player sticks out of the flax, which is 34 cm high. He has to lie down.

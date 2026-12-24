@@ -21,7 +21,7 @@ from .roofs import _Mesh, _ccw, _inside, _shade, _wave, heights, tube
 from .yard_checks import _Say, _nearest, _points, mesh_of, tree_of
 
 DOWN = Vector((0, 0, -1))
-BURNS = ("wood", "wood_grey", "timber", "bark", "reed", "rush_mat", "palm_plait", "palm_rope", "linen", "wool", "sacking", "twine", "flax", "leather")
+BURNS = ("wood", "wood_grey", "timber", "bark", "reed", "rush_mat", "palm_plait", "palm_rope", "linen", "wool", "sacking", "sackcloth", "twine", "flax", "leather")
 
 
 def _R(axis, deg):
