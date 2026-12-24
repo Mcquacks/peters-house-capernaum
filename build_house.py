@@ -60,7 +60,9 @@ def new_collection(scene, name):
 def reset_scene():
     """Start from a truly empty file so every run is identical."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    return bpy.context.scene
+    scene = bpy.context.scene
+    scene.render.use_stamp_filename = False      # or every picture holds this computer's folder names
+    return scene
 
 
 def show_only(scene, visible):
