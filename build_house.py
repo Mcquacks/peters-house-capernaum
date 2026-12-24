@@ -105,6 +105,7 @@ def render_stage1(params, scene, segs):
 def build_preset_stage1(params, scene, segs):
     """What a preset's stage 1 adds: stand-ins for the contents, the roof
     steps, the lanes, and the layout checks."""
+    layout.attach(params, segs)
     ps = params["preset"]
     site = bpy.data.collections["site"]
     color = params["mark_colors"]["lane"]
@@ -164,6 +165,7 @@ def render_preset_stage1(params, scene, segs, out):
         size[key] = f"{total:.0f}"
         print(f"[area] {key}: {total:.0f} m2 in all; inside " +
               ", ".join(f"{k} {v:.1f}" for k, v in rooms.items()) + f"; rooms {sum(rooms.values()):.0f} m2")
+        print(f"[angles] {key}: {checks.describe_angles(checks.crookedness(p, sg))}")
     for t in side["titles"]:
         render.add_text(t["text"].format(**size), *t["at"], render.LABEL_Z, t["size"], text)
     show_only(scene, {"site", "walls_plan_cut", "marks", "marks_plan", "neighbour", "side_by_side"})

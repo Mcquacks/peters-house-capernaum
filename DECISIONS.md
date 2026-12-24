@@ -642,29 +642,43 @@ Asked for by the project assistant, as a fix to how these looked: mats and baske
 
 **D117. The house is invented for the story.** It follows the general house type above, not a dig. It is the design doc's "small house" (one or two rooms on a courtyard, the commonest kind, for poorer families) plus a working shed, for a family of five.
 
-**D118. Small and simple, because the family is in debt.** Matt asked on 2026-12-24 whether the player's house should be simpler than Peter's, since the family is in debt and can't pay its taxes. It is 11 × 11 m, 121 m², against 451 m² for Peter's block measured the same way (walls, rooms and yards). That falls between the Nazareth house and the design doc's small compound (15 × 17 m). The written specs' 14 × 13 m and the design doc's 18 × 24 m are both set aside.
+**D118. Small and simple, because the family is in debt.** Matt asked on 2026-12-24 whether the player's house should be simpler than Peter's, since the family is in debt and can't pay its taxes. It is about 11 × 11 m, 119 m², against 451 m² for Peter's block measured the same way (walls, rooms and yards). That falls between the Nazareth house and the design doc's small compound (15 × 17 m). The written specs' 14 × 13 m and the design doc's 18 × 24 m are both set aside.
 
 **D119. Where it stands.** West of Peter's house, across the west lane, as in the design doc's Map tab; the written specs put it to the east. The shed is inside the yard, as in the specs; the Map tab has a separate shed on the shore. Matt has not ruled on the side or the shed, so both are easy to change.
-- *Position:* the south-west corner is at world (-15.5, 0). The target was about -15.4; the extra 0.1 m keeps the east wall off the lane's wavering edge. The lane is unchanged.
-- *South lane:* a new lane 2 m wide runs along the south wall and joins the west lane.
+- *Position:* the south-west corner is at world (-15.5, 0). The target was about -15.4; the extra 0.1 m keeps the east wall off the lane's edge, even where that edge wavers most. The lane is unchanged.
+- *South lane:* a new, slightly crooked lane 2 m wide runs past the south wall and joins the west lane.
 - *For stage 8:* Peter's terrain is only flat near his house, so the flat area must grow to take in this one.
 
-**D120. Rooms and walls.** Walls are 0.55 m thick. Rooms are 2.5 m high (Peter's are 2.8 m) and yard walls 2.3 m.
-- *Main room:* 6.7 × 2.9 m inside. Door in the south wall, 0.9 × 1.8 m.
-- *Brothers' room:* 2.7 × 4.9 m inside, no window. Its door is in the west wall onto the yard; there is no door between the rooms. The two rooms share one wall, which closes the useless 0.5 m gap in the written specs.
+**D120. Rooms and walls.** Walls are 0.5 to 0.6 m thick (D128). Rooms are 2.5 m high (Peter's are 2.8 m) and yard walls 2.3 m.
+- *Main room:* about 6.7 m long inside, 2.3 m deep at the west end and 3.2 m at the east; 18.6 m². Door in the south wall, 0.9 × 1.8 m.
+- *Brothers' room:* about 2.3 to 2.4 × 5.1 m inside, 12.1 m², no window. Its door is in the west wall onto the yard; there is no door between the rooms. The two rooms share one wall, which closes the useless 0.5 m gap in the written specs.
 - *Window:* only one, high in the main room's west wall. Its sill is at 1.7 m, a little under the usual 1.8–2.2 m, so that a lintel still fits under the lower roof.
 - *Yard walls:* they close every open side, including the west side (y 3.5–7), which the written specs leave out although they say there is no other way in.
 
-**D121. Roof steps.** 15 steps of 0.199 m reach the roof's mud top at 2.98 m, which is the wall height plus the same beams, reeds and mud as Peter's. The flight is 0.8 m wide and 4.44 m long, climbs west along the main room's south face, and starts 0.35 m clear of the door. The top step is 0.8 m deep, because the climber turns right there onto the roof. At Peter's the climber walks straight on, so stage 3 must learn to open the parapet at the side. The roof has 5.5 × 3.3 m free inside the parapets beside that step, enough for flax mats over a man lying down.
+**D121. Roof steps.** 15 steps of 0.199 m reach the roof's mud top at 2.98 m, which is the wall height plus the same beams, reeds and mud as Peter's. The flight is 0.8 m wide and 4.44 m long, climbs west along the main room's south face, and starts about 0.4 m clear of the door. The top step is 0.8 m deep, because the climber turns right there onto the roof. At Peter's the climber walks straight on, so stage 3 must learn to open the parapet at the side. The roof has about 18 m² free inside the parapets beyond that step, enough for flax mats over a man lying down.
 
-**D122. Salting shed (a guess).** A lean-to with a reed shade on poles, open to the north. The two small basins are 0.65 m square outside, scaled to the Magdala pools.
+**D122. Salting shed (a guess).** A lean-to with a reed shade on poles, open to the north. The two small basins are about 0.65 m square outside, scaled to the Magdala pools.
 
-**D123. The hiding space.** 2.0 × 0.6 m of clear floor against the south wall, reached by a 0.7 m gap at the east end of the jars. Household storage jars are only 0.56 m tall, too low to hide a crouched man, so the row of six stands on a stone ledge 0.85 m high. For a man up to 0.9 m high in the western part, about 99% of sight lines from the shed's open front are blocked. The rest are slits between the jars' bases, which stage 5 can close with a net or sacking. The ledge is invented.
+**D123. The hiding space.** About 2.0 × 0.6 m of clear floor against the south wall, reached by a gap of about 0.7 m at the east end of the jars. Household storage jars are only 0.56 m tall, too low to hide a crouched man, so the row of six stands on a stone ledge 0.85 m high. For a man up to 0.9 m high in the western part, about 99% of sight lines from the shed's open front are blocked. The rest are slits between the jars' bases, which stage 5 can close with a net or sacking. The ledge is invented.
 
-**D124. Main room floor.** The sleeping area at the west end is 2.1 × 2.9 m and only 0.12 m high (a guess, from the project specs). A clear circle 2.3 m across is kept for five people to eat. The hearth is in the north-east corner; with no north window its smoke leaves by the door and the west window.
+**D124. Main room floor.** The sleeping area at the west end is about 2.1 × 2.4 m, room for three mats, and only 0.12 m high (a guess, from the project specs). A clear circle 2.3 m across is kept for five people to eat. The hearth is in the north-east corner; with no north window its smoke leaves by the door and the west window.
 
 **D125. Brothers' room floor.** Two mats of 0.7 × 1.8 m lie side by side, the eastern one over the loose floor stone.
 
 **D126. Yard.** Tabun, hand mill, water jar, one drying rack, and the goat tether and lamb pen together in the south-east. The fig tree fits without blocking a path, so it stays. Two repairs are marked: a patch of newer stones in the brothers' room's south wall, and a bulge in the west yard wall braced with a post. Both places are my choice: they can be seen from the yard and are out of the way.
 
-**D127. Presets and checks.** `--preset` picks the house. `params.json` stays Peter's house and the shared settings; a file in `presets/` is laid over it and must bring its own walls, openings, labels, yards, stairs, roofs and ground. A preset stops at its own `max_stage`, because later stages would still use Peter's contents. Every build of this layout measures the paths, clear floors, hiding space and roof (`house/checks.py`), and stops if a path is under 0.8 m or a floor that must be clear is not.
+**D127. Presets and checks.** `--preset` picks the house. `params.json` stays Peter's house and the shared settings; a file in `presets/` is laid over it and must bring its own walls, openings, labels, yards, stairs, roofs and ground. A preset stops at its own `max_stage`, because later stages would still use Peter's contents. Every build of this layout measures the paths, clear floors, hiding space, roof and angles (`house/checks.py`). It stops if a path is under 0.8 m, a floor that must be clear is not, the flax mat doesn't fit on the roof, the house touches a lane, or a corner is within 1° of square.
+
+**D128. Nothing is square.** Matt asked for this on 2026-12-24: Peter's rooms aren't square, and a square house next to his would look too perfect. The first drawing was made of rectangles and is replaced.
+- *Measured from the wall centrelines in `params.json` and the preset, in degrees:*
+
+| | Peter's house | Hanan's house |
+| --- | --- | --- |
+| Corners, off 90° | 0 to 11.0, median 0.4 (43 corners) | 1.1 to 11.4, median 5.3 (15 corners) |
+| Facing walls of a room, off parallel | 0 to 7.9, median 1.6 (24 pairs) | 1.9 to 7.9, median 6.2 (5 pairs) |
+
+- *Same range, but no square corners:* many of Peter's inner corners were drawn as exact right angles, which is why his median is low; his outer walls are the crooked ones. Hanan's house is small, so nearly all its walls are outer walls.
+- *Why it is crooked (invented):* the main room came first. The brothers' room was added when the sons grew, at its own angle, so the north wall bends where they meet and the shared wall bends beside the main room's door. The yard walls came last: the east one leans with the west lane's edge and the south one runs along the south lane. The shed's wall is the crookedest.
+- *Fittings:* the steps, basins, wall patch, platform, jar ledge and hiding space follow the real walls. The mats, basins and drying rack are each turned a little.
+- *Corners:* walls that meet share one slanted cut, so there are no gaps or overshooting ends. Peter's walls still use the older square ends.
+- *For later stages:* the stone walls (stage 2) and roofs (stage 3) must learn the slanted ends and the different wall thicknesses.

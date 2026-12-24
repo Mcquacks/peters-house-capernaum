@@ -42,12 +42,15 @@ class Wall:
     thickness: float
     height: float
     ext: float = 0.0   # how far a and b were pushed out past the measured ends
+    ext_b: float = None     # the same for b alone, when the two ends differ
+    skew_a: float = 0.0     # slanted ends: metres further along the wall per metre
+    skew_b: float = 0.0     # across it (0 = cut square)
     openings: list = field(default_factory=list)
 
     @property
     def ends(self):
         """The measured (unextended) end points, start then end."""
-        return self.point(self.ext), self.point(self.length - self.ext)
+        return self.point(self.ext), self.point(self.length - (self.ext if self.ext_b is None else self.ext_b))
 
     @property
     def length(self):
@@ -132,9 +135,119 @@ def _make_wall(params, w):
     return Wall(w["id"], w["group"], w["kind"], a, b, t, h, e)
 
 
+def _cross(a, b):
+    return a[0] * b[1] - a[1] * b[0]
+
+
+def _cut(P, d, h, line):
+    """Where a wall leaving P along d is cut by a line (point, direction):
+    (distance along d at the centreline, change per metre to the left of d)."""
+    Q, v = line
+    n = (-d[1], d[0])
+    k = _cross(d, v)
+    return _cross((Q[0] - P[0], Q[1] - P[1]), v) / k, -_cross(n, v) / k
+
+
+STRAIGHT_ON = math.radians(30)    # walls that bend less than this are cut on the bend's bisector
+
+
+def _joint_cut(P, d, wall, others):
+    """The cut that closes one wall's end at P, where others = [(kind, wall,
+    direction)]: 'end' for walls that end there too, 'side' for one it runs into."""
+    h = wall.thickness / 2
+    side = next((o for o in others if o[0] == "side"), None)
+    if side:                                    # butt against the near face
+        _, w, v = side
+        nv = (-v[1], v[0])
+        k = math.copysign(w.thickness / 2, d[0] * nv[0] + d[1] * nv[1])
+        return _cut(P, d, h, ((P[0] + nv[0] * k, P[1] + nv[1] * k), v))
+    if len(others) == 2:                        # the straightest two join; the third runs into them
+        (_, _, e), (_, _, f) = others
+        if e[0] * f[0] + e[1] * f[1] < min(d[0] * e[0] + d[1] * e[1], d[0] * f[0] + d[1] * f[1]):
+            return 0.0, 0.0
+        others = [min(others, key=lambda o: d[0] * o[2][0] + d[1] * o[2][1])]
+    _, w, e = others[0]
+    if d[0] * e[0] + d[1] * e[1] < -math.cos(STRAIGHT_ON):
+        c = (d[0] - e[0], d[1] - e[1])
+        return _cut(P, d, h, (P, (-c[1], c[0])))
+    # A corner: both walls end on the line from the inner to the outer corner.
+    g, pts = w.thickness / 2, []
+    for s in (1, -1):
+        A = (P[0] - s * h * -d[1], P[1] - s * h * d[0])
+        B = (P[0] + s * g * -e[1], P[1] + s * g * e[0])
+        t = _cross((B[0] - A[0], B[1] - A[1]), e) / _cross(d, e)
+        pts.append((A[0] + d[0] * t, A[1] + d[1] * t))
+    return _cut(P, d, h, (pts[0], (pts[1][0] - pts[0][0], pts[1][1] - pts[0][1])))
+
+
+def _mitre(walls, specs, tol=0.03):
+    """Close every corner exactly, whatever its angle: walls that meet end to
+    end share a slanted cut, and a wall that runs into another stops at its
+    face. Free ends keep their 'extend' (0 unless given)."""
+    ends = {}
+    for w, sp in zip(walls, specs):
+        a, b = tuple(sp["a"]), tuple(sp["b"])
+        L = math.dist(a, b)
+        ends[w.id] = (a, b, ((b[0] - a[0]) / L, (b[1] - a[1]) / L), L)
+    cuts = {}
+    for w in walls:
+        a, b, u, _ = ends[w.id]
+        for key, P, d in (("a", a, u), ("b", b, (-u[0], -u[1]))):
+            met = []
+            for o in walls:
+                if o is w:
+                    continue
+                oa, ob, ou, oL = ends[o.id]
+                if math.dist(P, oa) < tol:
+                    met.append(("end", o, ou))
+                elif math.dist(P, ob) < tol:
+                    met.append(("end", o, (-ou[0], -ou[1])))
+                else:
+                    r = (P[0] - oa[0], P[1] - oa[1])
+                    s = r[0] * ou[0] + r[1] * ou[1]
+                    if 0 < s < oL and abs(_cross(ou, r)) < tol:
+                        met.append(("side", o, ou))
+            cuts[w.id, key] = _joint_cut(P, d, w, met) if met else None
+    for w, sp in zip(walls, specs):
+        a, b, u, _ = ends[w.id]
+        free = sp.get("extend", 0.0)
+        ca, ka = cuts[w.id, "a"] or (-free, 0.0)
+        cb, kb = cuts[w.id, "b"] or (-free, 0.0)
+        w.a = (a[0] + u[0] * ca, a[1] + u[1] * ca)
+        w.b = (b[0] - u[0] * cb, b[1] - u[1] * cb)
+        w.ext, w.ext_b, w.skew_a, w.skew_b = -ca, -cb, ka, kb
+
+
+def attach(params, walls):
+    """Marks and stairs that name a "wall" are set against its face, on the
+    side their point is on, at the wall's own angle. "gap" is the space left
+    to the face and "turn" an extra turn in degrees."""
+    by_id = {w.id: w for w in walls}
+    for it in [*params.get("marks", []), *params["stairs"]]:
+        if "wall" not in it:
+            continue
+        w = by_id[it["wall"]]
+        p = it["at"]
+        s, _ = w.project(p)
+        c = w.point(s)
+        side = 1 if (p[0] - c[0]) * w.n[0] + (p[1] - c[1]) * w.n[1] > 0 else -1
+        n = (w.n[0] * side, w.n[1] * side)
+        off = w.thickness / 2 + it.get("gap", 0.0)
+        if "risers" in it:              # a stair: "toward" tells which way along the wall it climbs
+            k = it["toward"]
+            it["foot"], it["out"] = [c[0] + n[0] * off, c[1] + n[1] * off], list(n)
+            it["dir"] = [w.u[0] * k, w.u[1] * k]
+        else:
+            off += it["size"][1] / 2
+            it["at"] = [c[0] + n[0] * off, c[1] + n[1] * off]
+            it["rot"] = math.degrees(math.atan2(w.u[1], w.u[0])) + it.get("turn", 0.0)
+
+
 def build_layout(params):
     """Return all walls with their openings attached and checked."""
     walls = [_make_wall(params, w) for w in params["walls"]]
+    if params.get("joints") == "mitred":
+        _mitre(walls, params["walls"])
     by_id = {w.id: w for w in walls}
 
     d, win = params["doors"], params["windows"]

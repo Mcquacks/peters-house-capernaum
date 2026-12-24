@@ -33,8 +33,10 @@ def _prism(P, z0, z1):
     return V, F
 
 
-def _rect(cx, cy, w, h):
-    return [(cx - w / 2, cy - h / 2), (cx + w / 2, cy - h / 2), (cx + w / 2, cy + h / 2), (cx - w / 2, cy + h / 2)]
+def _rect(cx, cy, w, h, rot=0.0):
+    c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    return [(cx + x * c - y * s, cy + x * s + y * c)
+            for x, y in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))]
 
 
 def _circle(cx, cy, r):
@@ -78,7 +80,9 @@ def build_marks(params, plan_col, iso_col, both_col):
         z = m.get("z", 0.005)
         top = z + m.get("h", 0.0)
         if m["shape"] == "rect":
-            V, F = _prism(_rect(*m["at"], *m["size"]), z, top)
+            V, F = _prism(_rect(*m["at"], *m["size"], m.get("rot", 0.0)), z, top)
+        elif m["shape"] == "poly":
+            V, F = _prism([tuple(p) for p in m["points"]], z, top)
         elif m["shape"] == "circle":
             V, F = _prism(_circle(*m["at"], m["r"]), z, top)
         elif m["shape"] == "ring":

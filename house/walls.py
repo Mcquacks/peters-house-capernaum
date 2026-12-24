@@ -22,7 +22,11 @@ def _add_box(bm, wall, s0, s1, z0, z1):
     if s1 - s0 < 1e-4 or z1 - z0 < 1e-4:
         return
     h = wall.thickness / 2
-    corners = [wall.point(s0, -h), wall.point(s1, -h), wall.point(s1, h), wall.point(s0, h)]
+    # An end piece follows the wall's end, which may be cut at a slant.
+    k0 = wall.skew_a if s0 == 0.0 else 0.0
+    k1 = wall.skew_b if s1 == wall.length else 0.0
+    corners = [wall.point(s0 - k0 * h, -h), wall.point(s1 - k1 * h, -h),
+               wall.point(s1 + k1 * h, h), wall.point(s0 + k0 * h, h)]
     v = [bm.verts.new((x, y, z0)) for x, y in corners] + \
         [bm.verts.new((x, y, z1)) for x, y in corners]
     for f in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4),
