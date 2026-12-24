@@ -132,7 +132,7 @@ def render_stage2(params, scene):
 
 def build_stage3(params, scene, seed):
     """Flat layered roofs, parapets, spouts, roller, and the hidden
-    dug-through variant of room 1's roof."""
+    dug-through variant of the central room's roof."""
     col = new_collection(scene, "roofs")
     access = new_collection(scene, "stairs")     # ways up: stairs, hatch and ladder
     objs = roofs.build_roofs(params, col, seed, access)
@@ -145,7 +145,7 @@ def build_stage3(params, scene, seed):
 
 
 def render_stage3(params, scene, objs, seed):
-    """Aerial view, a cutaway through room 1's roof, and the dug-through roof."""
+    """Aerial view, a cutaway through the central roof, and the dug-through roof."""
     cfg = params["render"]["stage3"]
     render.setup_eevee_preview(scene, params["render"]["preview"])
     show_only(scene, {"site", "walls_stone", "roofs", "stairs"})
@@ -153,7 +153,7 @@ def render_stage3(params, scene, objs, seed):
     render.render_view(scene, render.iso_camera(scene, a), a["resolution"],
                        os.path.join(OUT, "stage3_aerial.png"), shadows=True)
 
-    # Cutaway: room 1's roof swapped for a copy cut on the section plane.
+    # Cutaway: the central roof swapped for a copy cut on the section plane.
     rid = params["roofs"]["cutaway"]["roof"]
     main_roof = objs[f"roof_{rid}"]
     cut = roofs.build_cutaway(params, bpy.data.collections["roofs"], seed)
@@ -164,7 +164,7 @@ def render_stage3(params, scene, objs, seed):
                        os.path.join(OUT, "stage3_cutaway.png"), shadows=True)
     bpy.data.objects.remove(cut)
 
-    # The dug-through variant in place of room 1's roof.
+    # The dug-through variant in place of the central roof.
     dug = objs[f"roof_{params['roofs']['dug']['roof']}_dug"]
     main_roof.hide_render, dug.hide_render = True, False
     d = cfg["dug"]
@@ -186,7 +186,7 @@ def build_stage4(params, scene, segs, seed):
 
 
 def render_stage4(params, scene):
-    """Street entrance from outside, the courtyard toward room 1, and two
+    """Street entrance from outside, the courtyard toward the east court, and two
     extra checks: the entrance's bar from inside, a splayed window."""
     cfg = params["render"]["stage4"]
     render.setup_eevee_preview(scene, params["render"]["preview"])
@@ -195,9 +195,9 @@ def render_stage4(params, scene):
         c = cfg[name]
         render.render_view(scene, render.look_camera(scene, f"cam_{name}", c), c["resolution"],
                            os.path.join(OUT, f"stage4_{name}.png"), shadows=True)
-    roof = bpy.data.objects["roof_room1"]
-    roof.hide_render = True
     c = cfg["window_inside"]
+    roof = bpy.data.objects[c["hide"]]
+    roof.hide_render = True
     render.render_view(scene, render.look_camera(scene, "cam_window", c), c["resolution"],
                        os.path.join(OUT, "stage4_window_inside.png"), shadows=True)
     roof.hide_render = False
@@ -290,11 +290,11 @@ def build_stage7(params, scene, segs, seed):
     print(f"[stage7] {len(lib.meshes)} models, {n} instances; per room {counts}; missed {len(missed)}")
 
 
-STAGE7_VIEWS = ("interior", "floor_room1", "floor_central", "floor_earth", "w2_store")
+STAGE7_VIEWS = ("interior", "floor_central", "floor_earth", "w2_store")
 
 
 def render_stage7(params, scene):
-    """Rooms from inside (room 1, the two kinds of floor, the storeroom), and
+    """Rooms from inside (North room middle, the two kinds of floor, the storeroom), and
     the object sheet."""
     cfg = params["render"]["stage7"]
     render.setup_eevee_preview(scene, params["render"]["preview"], keep_materials=True)
@@ -337,7 +337,7 @@ def build_stage8(params, scene, seed):
     print(f"[stage8] {counts}; {len(col.objects)} objects")
 
 
-STAGE8_VIEWS = ("hero", "lake", "aerial", "roof_edge", "hatch", "hatch_inside")
+STAGE8_VIEWS = ("hero", "lake", "aerial", "roof_edge", "hatch", "hatch_inside", "east_court")
 
 
 def render_stage8(params, scene, views=STAGE8_VIEWS):

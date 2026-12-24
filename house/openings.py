@@ -353,6 +353,22 @@ def _shutter(m, F, op, wall, cfg, scfg, wood, rng):
     _leaf(m, o, X, Y, Z, min(w, reveal - 2 * cfg["gap"]), z1 - z0, cfg, rng, wood)
 
 
+def _hurdle(m, op, wall, cfg, rng):
+    """A wattle hurdle across a doorway between two courts (built as the
+    pen's gate): it stands on the threshold just inside the wall face on the
+    side fit.face (+1 / -1 across the wall) and swings that way."""
+    from .courtyard import _gate                # courtyard builds on this module
+    fit = op.closure
+    F = _Frame(wall, fit.get("face", 1))
+    d = wall.thickness / 2 - cfg["inset"]
+    lo, hi = op.lo + cfg["side_gap"], op.hi - cfg["side_gap"]
+    s0, sg = (lo, 1) if fit.get("hinge", "lo") == "lo" else (hi, -1)
+    t = math.radians(fit.get("open_deg", 0))
+    a, L = F.p(s0, d, 0.0), hi - lo
+    b = a + (F.U * sg * math.cos(t) + F.V * math.sin(t)) * L
+    _gate(m, dict(cfg, a=a[:2], b=b[:2]), rng)
+
+
 def build_openings(params, walls, collection, rng):
     """Thresholds, doors, curtains, mats and shutters for every opening."""
     fc = params["fittings"]
@@ -365,7 +381,7 @@ def build_openings(params, walls, collection, rng):
     m_doors, m_cloth, m_shut, m_chink = _Mesh(), _Mesh(), _Mesh(), _Mesh()
     m_doors.mat, m_shut.mat, m_chink.mat = "wood", "wood", "mud_wall"
     chink_bm = bmesh.new()
-    counts = {"threshold": 0, "plank": 0, "curtain": 0, "mat": 0, "shutter": 0, "open": 0}
+    counts = {"threshold": 0, "plank": 0, "curtain": 0, "mat": 0, "hurdle": 0, "shutter": 0, "open": 0}
     for w in walls:
         for op in w.openings:
             op.closure = by_id[op.id].get("fit", {})
@@ -374,7 +390,7 @@ def build_openings(params, walls, collection, rng):
             if op.kind == "door":
                 F = _Frame(w, sign if sign else 1)
                 counts["threshold"] += _threshold(stone_bm, F, op, w, thr, rng)
-                if kind != "none" and not sign:
+                if kind not in ("none", "hurdle") and not sign:
                     raise ValueError(f"{op.id}: a {kind} needs a room or courtyard on one side only")
                 if kind == "plank":
                     _plank_door(m_doors, F, op, w, fc["plank_door"], wood, rng)
@@ -383,6 +399,8 @@ def build_openings(params, walls, collection, rng):
                     _curtain(m_cloth, F, op, w, fc["curtain"], rng)
                 elif kind == "mat":
                     _mat(m_cloth, F, op, w, fc["mat"], fc["curtain"], rng)
+                elif kind == "hurdle":
+                    _hurdle(m_doors, op, w, fc["hurdle"], rng)
                 else:
                     kind = "open"
                 counts[kind] += 1

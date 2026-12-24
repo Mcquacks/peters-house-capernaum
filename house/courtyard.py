@@ -37,7 +37,7 @@ def build_courtyard_outline(params, collection):
 
 
 # ================================================================ stage 5
-# Paving and contents of the two courtyards. Everything is placed from
+# Paving and contents of the three courtyards. Everything is placed from
 # params.json -> court; models that recur (pottery, querns, loom weights,
 # fish) come from props.py.
 
@@ -429,7 +429,9 @@ def _rack(m, cfg, rng, inst):
 
 def _gate(m, cfg, rng):
     """A wattle hurdle closing the pen's gap: upright stakes with withies
-    woven in and out between them."""
+    woven in and out between them. cfg z: what it stands on; foot: how far
+    the stakes go in."""
+    z0, foot = cfg.get("z", 0.0), cfg.get("foot", 0.05)
     a, b = np.array([*cfg["a"], 0.0]), np.array([*cfg["b"], 0.0])
     u = (b - a) / np.linalg.norm(b - a)
     n = np.array([-u[1], u[0], 0])
@@ -438,11 +440,37 @@ def _gate(m, cfg, rng):
     k = cfg["stakes"]
     xs = np.linspace(0.04, L - 0.04, k)
     for x in xs:
-        _prism(m, a + u * x - Z * 0.05, a + u * x + Z * cfg["height"], 0.02, 6, cfg["wood"], rng)
+        _prism(m, a + u * x + Z * (z0 - foot), a + u * x + Z * (z0 + cfg["height"]), 0.02, 6, cfg["wood"], rng)
     for j, z in enumerate(np.arange(0.12, cfg["height"] - 0.04, cfg["withy_step"])):
-        path = [a + u * x + n * 0.025 * (1 if (i + j) % 2 else -1) + Z * z
+        path = [a + u * x + n * 0.025 * (1 if (i + j) % 2 else -1) + Z * (z0 + z)
                 for i, x in enumerate(np.linspace(0.0, L, 2 * k - 1))]
         _add(m, props.tube(path, 0.011, 5), np.eye(3), 0, _shade(cfg["withy"], 0.1, rng))
+
+
+def _straw(m, pen, court, walls, z, rng):
+    """A little loose straw: single flat stalks lying in the pen and strewn
+    thinly outside its gate."""
+    c = pen["straw"]
+    inner = _ccw(pen["interior"])
+    lo, hi = inner.min(axis=0), inner.max(axis=0)
+    spots = []
+    while len(spots) < c["in_pen"] + c["strewn"]:
+        inside = len(spots) < c["in_pen"]
+        p = np.array([rng.uniform(lo[0], hi[0]), rng.uniform(lo[1], hi[1])] if inside else
+                     [rng.gauss(c["at"][k], c["spread"] / 2) for k in (0, 1)])
+        if _inside(inner if inside else court, p[None])[0] and \
+                _wall_clear(walls, p[None])[0] > c["wall_clear"] + c["length"][1] / 2:
+            spots.append((p, inside))
+    for p, inside in spots:
+        a = rng.uniform(0, 2 * math.pi)
+        u = np.array([math.cos(a), math.sin(a), 0.0])
+        n = np.array([-u[1], u[0], 0.0]) * rng.uniform(*c["width"]) / 2
+        h = rng.uniform(*c["length"]) / 2
+        # On the earth in the pen; outside, over the tops of the cobbles.
+        o = np.array([*p, (z if inside else pen["_cobble_top"]) + rng.uniform(0.3, 1.0) * c["lift"]])
+        tilt = np.array([0, 0, rng.uniform(-0.25, 0.25) * c["lift"]])
+        rgb = _shade(c["color"], c["variation"], rng)
+        m.face([m.vert(q, rgb) for q in (o - u * h - n - tilt, o + u * h - n + tilt, o + u * h + n + tilt, o - u * h + n - tilt)])
 
 
 # ------------------------------------------------------------ assembly
@@ -456,7 +484,7 @@ def build_courtyards(params, walls, collection, seed):
     from .objects import library
     lib = library(params, seed, bpy.context.scene)
     inst = []
-    """Stage 5: cobbles and packed earth in both courtyards, the oven,
+    """Stage 5: cobbles and packed earth in the courtyards, the oven,
     querns, jars and pots, loom, animal pen, fig tree and drying rack.
     The stone steps to a roof were built with the roofs (D45)."""
     import random
@@ -495,7 +523,7 @@ def build_courtyards(params, walls, collection, seed):
     cb = cc["cobbles"]
     protos = _make_prototypes(cb["prototypes"], cb["shape"], rng)
     sm = _StoneMesh()
-    counts["cobbles"] = sum(_cobbles(sm, poly, cid, cb, all_walls, exclude, rng, protos)
+    counts["cobbles"] = sum(_cobbles(sm, poly, cid, dict(cb, **cb["per_court"].get(cid, {})), all_walls, exclude, rng, protos)
                             for cid, poly in courts.items())
 
     # Basalt things go with the cobbles (stone material).
@@ -548,6 +576,12 @@ def build_courtyards(params, walls, collection, seed):
         inst.append(("storage_jar" if j["kind"] == "storage" else "cooking_pot", M @ np.diag([kr, kr, kh]),
                      np.array([*j["at"], cc["earth"]["z"] - pc["sink"]])))
     counts["pots"] = len(cc["jars"])
+
+    m = _Mesh()
+    m.mat = "twine"
+    _straw(m, dict(cc["pen"], _cobble_top=cb["top"][1]), courts[cc["pen"]["straw"]["court"]], all_walls, cc["earth"]["z"],
+           random.Random(f"{seed}:straw"))
+    m.to_object("yard_straw", collection)
 
     # Loom, tree, rack, pen gate.
     for name, fn in (("loom", lambda m: _loom(m, cc["loom"], walls, courts, rng, inst)),

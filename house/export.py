@@ -7,7 +7,7 @@ collection, then written to export/<name>.fbx with its collision:
              colour, roughness and normal maps baked from the high-detail
              stone walls (selected-to-active in Cycles)
   rooms      each room's floor, and the storeroom's stone shelf
-  roofs      one per roof, plus the room 1 dug-through variant, and the
+  roofs      one per roof, plus the central room's dug-through variant, and the
              roof hatch's frame, lid and ladder
   doors      the closures of each doorway (plank door, curtain, mat)
   courtyard  the paving, oven, loom, drying rack, fig tree, pen and stairs
@@ -38,8 +38,8 @@ import numpy as np
 from mathutils import Matrix
 from mathutils.geometry import tessellate_polygon
 
-from . import hatch, materials
-from .roofs import _inside, heights as roof_heights
+from . import hatch, materials, stairs
+from .roofs import _inside, _subtract, heights as roof_heights
 from .walls import _add_box, wall_pieces
 
 CM = 100.0
@@ -391,9 +391,10 @@ def build_rooms(parts, params):
                   note=f"low fieldstone shelf in {sh['room']}")
 
 
-def _roof_ucx(me, outline, rc, ex, z_bot, hole=None):
+def _roof_ucx(me, outline, rc, ex, z_bot, hole=None, gaps=()):
     """A slab from the wall top to the walking surface over the room's
-    outline (prisms, open at the hatch), plus one box along each edge that has a parapet."""
+    outline (prisms, open at the hatch), plus a box along each edge that has a parapet, left open where a stair
+    arrives (gaps: pairs of plan points)."""
     co = _co(me)
     P = np.array(outline, float)
     inside = _inside(P, co[:, :2])
@@ -416,8 +417,18 @@ def _roof_ucx(me, outline, rc, ex, z_bot, hole=None):
         off = float(np.mean((co[near, :2] - a) @ n))
         h = rc["parapet_thickness"] / 2
         z1 = float(co[near, 2].max())
-        out.append(np.array([(*(p + n * (off + s * h)), z) for p in (a, b) for s in (-1, 1)
-                             for z in (z_top - 0.05, z1)]))
+        L = float(np.linalg.norm(b - a))
+        cuts = []
+        for p, q in gaps:
+            tp, tq = sorted(float((np.asarray(r) - a) @ e) / L for r in (p, q))
+            if max(abs((np.asarray(r) - a) @ n) for r in (p, q)) < rc["parapet_thickness"] * 2 and tq > 0 and tp < 1:
+                cuts.append((max(tp, 0.0), min(tq, 1.0)))
+                # The slab stops at the wall's middle: carry it to the top step.
+                ends = [np.asarray(r, float) for r in (p, q)]
+                out.append(np.array([(*x, z) for r in ends for x in (r, a + e * ((r - a) @ e)) for z in (z_bot, z_top)]))
+        for t0, t1 in _subtract([(0.0, 1.0)], sorted(cuts)):
+            out.append(np.array([(*(a + (b - a) * t + n * (off + s * h)), z) for t in (t0, t1) for s in (-1, 1)
+                                 for z in (z_top - 0.05, z1)]))
     return out
 
 
@@ -425,6 +436,7 @@ def build_roofs(parts, params, seed):
     rc, ex = params["roofs"], params["export"]
     z_bot = roof_heights(params)["bed"]
     H = hatch.placement(params, seed)
+    gaps = [stairs.gap_segment(st, roof_heights(params)["mud_top"]) for st in params.get("stairs", [])]
     outlines = {r["id"]: r["outline"] for r in rc["rooms"]}
     for obj in sorted((o for o in bpy.data.collections["roofs"].objects), key=lambda o: o.name):
         rid = obj.name[len("roof_"):]
@@ -432,7 +444,7 @@ def build_roofs(parts, params, seed):
         me = join_mesh(f"SM_Roof_{rid}", [(obj, None)], params)
         note = "dug-through variant (collision as the whole roof)" if rid.endswith("_dug") else ""
         parts.add(f"SM_Roof_{rid}", me, "roofs", "static", _roof_ucx(me, outlines[base], rc, ex, z_bot,
-                            H["hole"] if H and H["roof"] == rid else None), note)
+                            H["hole"] if H and H["roof"] == rid else None, gaps), note)
     if H:
         # The frame gets one box per board; the lid can be lifted off; the
         # ladder is one leaning slab to climb.
@@ -447,7 +459,7 @@ def build_roofs(parts, params, seed):
 
 def build_doors(parts, params):
     """The closures of each doorway, split by nearest opening. Plank doors
-    get a hull; curtains and mats get none (they don't stop you)."""
+    and hurdles get a hull; curtains and mats get none (they don't stop you)."""
     ops = {o["id"]: o for o in params["openings"] if (o.get("fit") or {}).get("closure")}
     at = {k: np.array(o["at"], float) for k, o in ops.items()}
     groups = {}
@@ -471,7 +483,7 @@ def build_doors(parts, params):
                 srcs.append((obj, m))
         me = join_mesh(f"SM_Door_{k}", srcs, params)
         kind = ops[k]["fit"]["closure"]
-        ucx = [hull_points(_co(me))] if kind == "plank" else []
+        ucx = [hull_points(_co(me))] if kind in ("plank", "hurdle") else []
         parts.add(f"SM_Door_{k}", me, "doors", "static", ucx, note=kind)
 
 
@@ -518,6 +530,7 @@ def build_courtyard(parts, params):
     for name, src in (("SM_Loom", "loom"), ("SM_DryingRack", "drying_rack"), ("SM_PenGate", "pen_gate")):
         o = _obj(src)
         single(name, [src], [hull_points(np.array([tuple(o.matrix_world @ v.co) for v in o.data.vertices]))])
+    single("SM_YardStraw", ["yard_straw"], [], "loose straw in the animal yard; flat stalks, two-sided material")
     tree = _obj("fig_tree")
     tm = tree.data.copy()
     tm.transform(tree.matrix_world)
@@ -674,6 +687,8 @@ def write_readme(path, parts, sizes, placements, textures, params):
          "Set *Simulate Physics* on the movable props.",
          "- **Floors:** each room's floor has flat collision at its usual walking height. The mesh itself rises and dips up to about 2 cm round that, "
          "and storage jars are set about 4 cm into it, so start the props asleep (or use the floor's complex collision) if they should not shift when physics begins.",
+         "- **Names:** files with `room1` in their name (walls, stair, north doorway) belong to the open east courtyard; it was a roofed \"Room 1\" in earlier exports. "
+         "The hidden dug-through roof is now `SM_Roof_central_dug`.",
          "- **Nanite:** the big static meshes (roofs, cobbled floors, paving, terrain, boulders, jetty, stairs, pen walls) are plain triangulatable meshes with no modifiers, suitable for Nanite; enable it on import. "
          "The low-poly walls are tiny and need not use it. Wall pieces are separate boxes that touch, so a few faces between them are hidden.",
          "- **Normal maps:** DirectX convention (green down), as Unreal expects.",

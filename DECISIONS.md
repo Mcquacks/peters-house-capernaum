@@ -30,7 +30,7 @@ These are kept because they are in the excavated plan. The spec's "about 22 × 2
 - **North range:** three rooms. *North room W* is about 5.5 × 3.4 m, *North room middle* about 4.7 × 3.8 m, and *North room E* about 2.6 × 3.6 m.
 - **West rooms:** *W1* (small, with a door north into North room W), *W2* (narrow, door north onto a passage from the courtyard), and *W3a* and *W3b* (connected by a door, with W3b's door opening east onto the north courtyard (D94; it first opened south onto the south courtyard)).
 - **Central room:** about 3.3 × 6.7 m, with its door facing west onto the oven strip of the north courtyard.
-- **Room 1 (largest):** the "venerated room" of the plan, about 6.2 × 6.8 m inside.
+- **Room 1 (largest)** *(now the open east courtyard, D107)***:** the "venerated room" of the plan, about 6.2 × 6.8 m inside.
 - **South-east building:** one building divided into *SE room N* and *SE room S*, with an inside doorway between them (D19).
 
 **D16. Wall sizes.** All walls are 0.6 m thick, matching the plan's drawn thickness of about 8 px (0.6 m) and inside the spec's 0.55–0.7 m. Heights:
@@ -46,7 +46,7 @@ These are kept because they are in the excavated plan. The spec's "about 22 × 2
 All doors are 1.85 m high. Windows are not shown on any plan, so I placed 7 small high windows on courtyard-facing walls:
 - size 0.3 × 0.5 m, sill at 1.9 m;
 - none in walls facing the street.
-- Room 1's west window was moved from y 16.6 to y 17.7 in Stage 3 (D45), so the new roof stair doesn't block it.
+- *(Removed: D108.)* Room 1's west window was moved from y 16.6 to y 17.7 in Stage 3 (D45), so the new roof stair doesn't block it.
 
 **D18. Plan view is a section cut at 1.2 m.** This is a rendering choice, not a historical one. Seen from straight above, the wall over each door hides the gap, so the plan render uses copies of the walls cut off at 1.2 m. Door gaps show in red. Windows sit above the cut, so they are marked in blue on the cut wall tops.
 
@@ -123,7 +123,7 @@ Both rest 20–28 cm on the stonework at each side, and the courses break at the
 
 ## Stage 3: Roofs
 
-**D36. Which rooms are roofed.** Eleven rooms get a roof, each as one object (`roof_<id>`): the three north rooms, W1, W2, W3a, W3b, the central room, room 1, and SE rooms N and S. The two courtyards (the north one is the spec's walled, unroofed inner court) and the 1.5 m passage between W1 and W2 stay open. Room outlines are the wall centrelines in `params.json` → `roofs.rooms`. Where two rooms share a wall, their roofs meet over its centreline and neither has a parapet there.
+**D36. Which rooms are roofed.** *(Now ten: room 1 is open, D107.)* Eleven rooms get a roof, each as one object (`roof_<id>`): the three north rooms, W1, W2, W3a, W3b, the central room, room 1, and SE rooms N and S. The two courtyards (the north one is the spec's walled, unroofed inner court) and the 1.5 m passage between W1 and W2 stay open. Room outlines are the wall centrelines in `params.json` → `roofs.rooms`. Where two rooms share a wall, their roofs meet over its centreline and neither has a parapet there.
 
 **D37. How the roof sits on the walls.** *(Beam ends and the mud's outer edge were changed later: see D99 and D100.)* The evidence gives the layers but not how they meet the wall. I chose the plainest build:
 - *Beams:* the log beams rest on the wall tops (2.8 m) instead of being set into sockets, so the stone walls stay as built. Their tops are levelled, as if shimmed with mud. A thinner log sits a little higher on its bed.
@@ -148,7 +148,7 @@ Both rest 20–28 cm on the stonework at each side, and the courses break at the
 
 **D41. Roof roller.** It is a basalt cylinder 0.5 m long and 0.3 m across, with a socket in each end for the wooden handle. It lies on the north room middle roof.
 
-**D42. Dug-through roof (Mark 2:4).** The variant is a ragged hole in the middle of room 1's roof, about 2.3 m long and 1.0 m wide. Room 1 is the large, nearly square room east of the central room, the one later venerated.
+**D42. Dug-through roof (Mark 2:4).** *(Now in the central room's roof: D111.)* The variant is a ragged hole in the middle of room 1's roof, about 2.3 m long and 1.0 m wide. Room 1 is the large, nearly square room east of the central room, the one later venerated.
 - *Shape:* the hole runs along the beams, as the user directed. A man on a stretcher about 2 m long was lowered through it, so it is long enough for that and lies between two beams.
 - *Position:* it is centred on the room's floor plan by default (`dug.center` null). Across the beams, it moves to the widest gap between two beams within 1 m of that centre. To give a stretcher room, room 1's beams are spaced a little wider than elsewhere: 0.70–0.82 m centre to centre, against the spec's 0.5–0.7 m, as the user directed. That is set in `params.json` as `beam_spacing` on room 1, which any room may override. With seed 1 the gap at the hole is 0.63 m clear. The edge is torn raggedly, with a smoothed wobble of up to 16 cm.
 - *What's removed:* the reeds and mud are gone, and the torn reed ends stick a little into the hole.
@@ -156,11 +156,11 @@ Both rest 20–28 cm on the stonework at each side, and the courses break at the
 - *The object:* it is a complete second roof, `roof_room1_dug`, hidden by default, so a game or render swaps one object for the other.
 - *Matching:* each roof draws its randomness from its own generator, seeded from `--seed` and the room id. The variant and the cutaway therefore have exactly the same beams as the normal roof, and the build stays deterministic: two builds hash identically.
 
-**D43. Room 1's span: no central post.** Room 1 is about 5.9 m wide between wall faces, and SE room N's lobby end about 4.5 m. Single 15–20 cm logs carrying 25 cm of wet-season mud over 5.9 m is near the limit of what such timber can bear. Wide rooms in the region were sometimes helped by a central post or beam. The user confirmed there is no archaeological evidence of one here, so the logs span the room unaided.
+**D43. Room 1's span: no central post.** *(Superseded by D107: no roof there. SE room N's part still holds.)* Room 1 is about 5.9 m wide between wall faces, and SE room N's lobby end about 4.5 m. Single 15–20 cm logs carrying 25 cm of wet-season mud over 5.9 m is near the limit of what such timber can bear. Wide rooms in the region were sometimes helped by a central post or beam. The user confirmed there is no archaeological evidence of one here, so the logs span the room unaided.
 
 **D44. Corners where nearly parallel edges meet.** Where a shared roof edge and an outside edge meet almost in line, their offset lines cross metres away. The roof outline now steps from one to the other at the corner whenever that crossing is more than four offsets from the corner. Before, it used a fixed angle limit, which missed a corner of the north-west room. There, the south parapet had collapsed to almost nothing, and a spout placed on it went astray. Parapets no longer use these per-room outlines (see D40, One band), but the mud slab still does.
 
-**D45. Stair to room 1's roof.** The user placed it in the north courtyard, against the outside of room 1's west wall, between the central room's north wall and room 1's north-west corner.
+**D45. Stair to room 1's roof.** *(The stair is unchanged, but it now reaches only the central room's roof, and the window is gone: D107, D108.)* The user placed it in the north courtyard, against the outside of room 1's west wall, between the central room's north wall and room 1's north-west corner.
 - *Direction:* it climbs from north to south, as the user directed. The foot is at the courtyard end and the top meets the central room's north wall.
 - *Arrival:* the top step is level with the roof's mud top (3.28 m), and the parapet straight ahead of it is open. The climber walks straight on, with no turn, over the central room's north wall onto that roof. Over their shared wall, the central room's roof runs on into room 1's roof.
 - *Build:* it is a solid flight of 12 steps, 0.9 m wide, with 27 cm risers and 26 cm treads, which gives a pitch of about 46°, steep but usual for outside stone steps. It is laid the same way as the walls (D26–D35), as the user asked, around a mud core:
@@ -179,7 +179,7 @@ D1–D12 described the first Stage 1 layout, built from the spec's default table
 
 **D47. Thresholds.** Every doorway has a rough basalt slab sunk 12 cm into the ground, with its top 6 cm (±1.2 cm) above it. The slab runs through the wall and stands 3 cm proud of both faces. Doorways over 1.05 m wide get two slabs. Wear comes with the materials in Stage 6.
 
-**D48. Which doors have plank doors.** The spec gives plank doors with a bar lock to exterior doors, and a mat or curtain to most inner rooms. I read "exterior" as any doorway that leads outdoors from the household:
+**D48. Which doors have plank doors.** *(Room 1's north doorway now has a wattle hurdle, not a curtain: D110.)* The spec gives plank doors with a bar lock to exterior doors, and a mat or curtain to most inner rooms. I read "exterior" as any doorway that leads outdoors from the household:
 - *Plank doors (3):* the street entrance, W3b's door onto the courtyard (D94), and the south-east building's entrance. The south courtyard is open toward the shore (D20), so the south-east entrance is an outside door too.
 - *Curtains (3) and reed mats (2):* these are for the rooms opening off the walled north courtyard. The curtains were taken out during Stage 4 and put back after Stage 5, at the user's request.
   - *Curtains:* North room middle's hangs straight. Room 1's and the central room's are drawn aside and tied.
@@ -206,7 +206,7 @@ D1–D12 described the first Stage 1 layout, built from the spec's default table
 
 ## Stage 5: Courtyard
 
-**D53. Which courtyard holds what.** The north courtyard is the walled inner court (D22). It holds the household's work: the oven, the querns, jars and pots, the loom, the animal pen and the fig tree. The south courtyard opens toward the shore (D20), so the fishing gear goes there: the drying rack with a net and fish, plus a few more jars. The spec's "rough stone steps against a wall, leading up to a roof" were built with the roofs (D45) and are not repeated. Every position is in `params.json` → `court`.
+**D53. Which courtyard holds what.** *(The animal pen is now in the east courtyard: D109.)* The north courtyard is the walled inner court (D22). It holds the household's work: the oven, the querns, jars and pots, the loom, the animal pen and the fig tree. The south courtyard opens toward the shore (D20), so the fishing gear goes there: the drying rack with a net and fish, plus a few more jars. The spec's "rough stone steps against a wall, leading up to a roof" were built with the roofs (D45) and are not repeated. Every position is in `params.json` → `court`.
 
 **D54. Paving.** Both courtyards have a packed-earth surface, gently uneven (±8 mm), with irregular rounded basalt cobbles 6–26 cm across set into it. The cobbles stand 4–6 cm proud of the earth. Big stones are laid first and small ones go into the gaps.
 - *Packed earth:* it shows between the stones, in patches across both courtyards, and inside the pen.
@@ -231,7 +231,7 @@ The models are in `house/props.py`, ready to be reused in Stage 7.
 - *Frame:* two posts 1.95 m tall, the cloth beam across their tops with 55 cm of woven cloth below it, a heddle bar on pegs, and a shed rod.
 - *Warps and weights:* the warp threads hang in bundles of four to two rows of ring-shaped clay loom weights. The front row's threads run forward over the heddle bar.
 
-**D59. Animal pen.** It is a low stone enclosure, 2.4 × 2.2 m, in the north courtyard's west part, clear of the doors of North room W, North room middle and W2. Its walls are 0.9 m high and 0.5 m thick, laid stone by stone like the house walls, with their own random seed so the house walls are unchanged. The floor is bare earth, and a woven wattle hurdle closes the gap on its east side.
+**D59. Animal pen.** *(Moved and rebuilt in the east courtyard: D109.)* It is a low stone enclosure, 2.4 × 2.2 m, in the north courtyard's west part, clear of the doors of North room W, North room middle and W2. Its walls are 0.9 m high and 0.5 m thick, laid stone by stone like the house walls, with their own random seed so the house walls are unchanged. The floor is bare earth, and a woven wattle hurdle closes the gap on its east side.
 
 **D60. Fig tree and drying rack.**
 - *Fig tree:* the spec allows a fig or an olive. A fig is the usual courtyard shade tree, so the north courtyard has one. It is about 3 m tall, with smooth grey bark and a short trunk forking low into four spreading limbs, each branching twice more, with big lobed leaves. It stands in the open middle of the courtyard, clear of the stair, the pen and the loom.
@@ -327,7 +327,7 @@ These effects depend on where a surface is in the house, so they are in the scen
 **D71. Room floors.** *(Superseded by D102–D104: three rooms now have cobbled floors and the earth floors are no longer flat.)* The rooms had no floor until now. Each roofed room gets a packed-earth floor, uneven by ±1 cm, darker and more trodden than the courtyards (`floor` material). The spec allows basalt cobbles indoors, but earth is the plainer choice for rooms people sleep on mats in.
 
 **D72. What each room is for.** The evidence doesn't say, so these are household guesses (`params.json` → `furnish.rooms`):
-- *(W2 is a storeroom since D105, no longer a sleeping room.)*
+- *(W2 is a storeroom since D105, no longer a sleeping room. Room 1 is an open yard since D107; its things moved, D112.)*
 - *Living and sleeping:* Room 1, North room W, North room middle and W2. They have sleeping mats laid out and rolled, lamps, a jar or two and baskets. Room 1 also has a floor mat with the low table set with bowls, cups and a lamp. Each living room has a chalkstone jug or mug for handwashing, the marker of a Jewish household.
 - *Cooking and eating:* the central room, next to the oven court. It has cooking pots and casseroles, and a floor mat with bowls, cups and a lamp.
 - *Stores:* North room E, W1, W3a and SE room S, the south room the spec names as storage. They hold storage jars, baskets and jugs.
@@ -340,7 +340,7 @@ These effects depend on where a surface is in the house, so they are in the scen
 
 Nothing goes within 0.85 m of a doorway, inside a wall, or over another item. Each room draws from its own random generator seeded from `--seed`. With seed 1 every item finds a place.
 
-**D74. Stage 7 check renders.**
+**D74. Stage 7 check renders.** *(`stage7_interior.png` now shows North room middle: D112.)*
 - *`stage7_interior.png`:* Room 1 from its south-east corner at eye level. Its roof is hidden so the room is lit, as in D52.
 - *`stage7_objects.png`:* the object sheet. Every model has its own cell, scaled to fit, and its label gives its real size.
 
@@ -419,7 +419,7 @@ Nothing goes within 0.85 m of a doorway, inside a wall, or over another item. Ea
 - *Ground tiles:* the four ground materials (field, lane, shore, lake bed) are now baked as 8 m tiles instead of 2 m, because 2 m tiles visibly repeated across the open ground.
 - *Lost in export:* per-copy brightness variation (D69) and wall-foot grime on non-wall parts exist only in Blender. In Unreal they would be a material instance parameter or decal.
 
-**D86. Collision (`UCX_`).** Each part's convex collision shapes sit in its file as `UCX_<mesh>_NN`:
+**D86. Collision (`UCX_`).** *(Parapet boxes now stop at the stair's gap: D113.)* Each part's convex collision shapes sit in its file as `UCX_<mesh>_NN`:
 - *Walls:* one box per wall piece (solid run, above a door, below a window), so doorways stay open.
 - *Floors and courtyard paving:* triangular prisms filling the outline, up to the walking surface.
 - *Roofs:* prisms from the lowest beam up to the mud's walking surface (the median of the highest points over the roof's interior), plus one box per edge that has a parapet. The dug-through variant uses the same collision as the whole roof, so a scene that uses the hole must handle that itself.
@@ -539,7 +539,7 @@ The user asked (2026-12-23) for floors based on research into what they were pro
 - *Yodefat* (New Encyclopedia of Archaeological Excavations, https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/yodfat/): floors of levelled rock or beaten earth.
 - *Not found in any source:* which room of this house had which floor, how jars stood in a storeroom, or what W2 was used for.
 
-**D102. Which room has which floor (a guess).** Both kinds are attested, but not room by room.
+**D102. Which room has which floor (a guess).** *(Room 1 is an open yard since D107, with courtyard paving instead.)* Both kinds are attested, but not room by room.
 - *Cobbles:* Room 1, the central room (cooking) and SE room N (the way in with wet fishing gear). These rooms get the most traffic, spills and wet.
 - *Beaten earth:* the other eight.
 - To change a room, edit `furnish.floor.rooms` in `params.json`.
@@ -576,3 +576,37 @@ There is no plaster and no raised sleeping platform. The only parallel found, at
 **Export.** Floors have their own collision height per room (`level_<room>`), and the shelf is a file of its own, `SM_shelf_w2`. The floors grew from 2,357 to 187,861 triangles, nearly all of it the cobbles (Room 1: 90,449). The whole export goes from 916,488 to 1,103,588.
 
 The walkthrough video was not rendered again, so it still shows the old floors.
+
+## The east courtyard
+
+The user chose (2026-12-23) to make room 1 an open courtyard for the AD 30 house. **This overrides the spec, which asks for room 1 as an ordinary roofed room.**
+
+*Sources, which disagree:*
+- *Leen Ritmeyer* (https://www.ritmeyer.com/2022/03/): the house had ten rooms round three courtyards: a north one for most of the housework, an east one (our room 1, 5.80 × 6.45 m) for animals and a south one for fishing. The east one was open to the sky and was roofed only in the late 1st century. The page could not be opened from here, so this rests on a summary passed on by the project's assistant.
+- *Matthew Grey* (Brigham Young University, https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village): calls the same space the house's largest room, not a court. Grey also says Capernaum's courtyards were paved with basalt cobbles, and that some had areas for animals.
+- The excavation volumes themselves were not read. No source was found for mangers, troughs or other fittings in this yard, so there are none.
+
+**D107. Room 1 is the open east courtyard.** It has no roof, beams, spouts or indoor floor. The plan and `params.json` → `courtyards` call it `east_courtyard`. The ids that begin `room1` or `r1_` (wall group, stair, north doorway) keep their old names, so nothing that refers to them breaks.
+- *Roofs beside it:* the central room and SE room N now have their own parapets, beam ends and spouts on the sides that used to join room 1's roof (D40, D99, D100). The parapet stays open where the stair arrives.
+
+**D108. Its walls.** The north and east walls, and the south wall as far as SE room N, carry no roof. They are courtyard walls 2.4 m high (D16) with the same bare stone tops. The rest stays at 2.8 m: the west wall, which the central room and the stair lean on, and the stretch shared with SE room N. The south wall is therefore two walls in `params.json`, `r1_south_w` and `r1_south_e`.
+- *West window:* removed. A window between two open yards serves no purpose.
+
+**D109. An animal yard.** The paving is the courtyards' rough cobbles in earth (D54), with somewhat larger stones and more bare earth, not the flat indoor cobbling.
+- *Pen:* moved here from the north courtyard, following Ritmeyer's use of the courts. It now stands in the south-east corner and uses the house walls for two of its sides, so it needs only two walls of its own. It is about 2.0 × 2.0 m inside, with the same 0.9 m walls and wattle gate, and its floor is bare earth. The old spot is paved.
+- *Straw:* a few loose stalks in the pen and by its gate. There are no animals, mangers or troughs.
+
+**D110. The yard's doorway** has a wattle hurdle 1.15 m high, made like the pen's gate. It keeps animals in and lets air through. This is a guess. `fit.open_deg` swings it into the yard.
+
+**D111. The Mark 2:4 hole is in the central room's roof,** which the stair reaches directly. It is the hidden object `roof_central_dug`.
+- *Size:* about 2.3 × 1.0 m along the beams, which are all intact. The room is 3.0 m wide inside, so the hole stays clear of both parapets. It is about 3 m from the stair's arrival.
+- *Beams:* the central room's beams are now spaced 0.70–0.82 m, as room 1's were (D42). With seed 1 the clear gap at the hole is 0.63 m, the same as before.
+- *Cutaway:* the section view is of this roof too.
+
+**D112. Room 1's household things.** The floor mat, low table, tableware and a lamp went to North room middle, clear of the hatch ladder, with the stone mug and a jug. One sleeping mat and one rolled mat went to North room W. The other mats, jars, jug, lamp and baskets are left out so the rooms don't get crowded.
+
+**D113. Stair landing in the export.** The central roof's collision used to have an unbroken parapet box across the top of the stair, which would have stopped a player there. It is now open at the gap, and a landing block joins the roof to the top step.
+
+**Checks.** All props were checked for floating and clipping: one sleeping mat still touches a wall stone by 1.4 cm (as D98 allows). The walkthrough path no longer crosses the removed roof. The video was not rendered again, so it still shows room 1 roofed.
+
+**Export.** 83 files, 1,104,615 triangles (1,103,588 before): the yard's paving costs about what room 1's floor and roof did. Files no longer used, which may still lie in an old `export` folder: `SM_Roof_room1.fbx`, `SM_Roof_room1_dug.fbx`, `SM_Room_room1_Floor.fbx`, and from earlier work `SM_Door_door_w3_south.fbx`. The tracked `stage7_floor_room1.png` shows the old room and is no longer made.

@@ -10,7 +10,7 @@ Each roofed room gets one object, built bottom-up the way the evidence says:
      another roof, with a few basalt or clay spouts through it. Its outer
      face runs down over the slab's edge onto the top stones as one
      hand-laid mud skin, uneven, slumped and patched (D99).
-Room 1 also gets a hidden variant with a ragged hole dug through reeds and
+The room under dug.roof also gets a hidden variant with a ragged hole dug through reeds and
 mud (beams intact), one roof carries a basalt roof roller, and one has a
 hatch with a ladder (hatch.py).
 
@@ -538,7 +538,7 @@ def _beams(m, R, cfg, z, rng, clip=None):
             # The log's shape has its own generator, so it can change without
             # moving any beam. The main one skips the numbers the shape used
             # to take, which keeps the beam spacing of every earlier build
-            # (the gap over room 1 for the stretcher, D42).
+            # (the gap for the stretcher, D42).
             rings = max(2, int(np.linalg.norm(b - a) / cfg["beam_ring_step"]) + 1)
             for _ in range(1 + rings + 2 * (rings - 2)):
                 rng.random()
@@ -1157,7 +1157,7 @@ def _roller(m, cfg, top_at, rng):
 
 
 def _hole_outline(R, cfg, rng, u, nrm, beams):
-    """A ragged outline for the hole dug through room 1's roof. It runs
+    """A ragged outline for the hole dug through the roof. It runs
     along the beams (nrm), long enough for a stretcher, and is centred
     across them on the clearest gap between two beams near the middle of
     the room (or on params' centre), so a stretcher can be lowered
@@ -1315,7 +1315,7 @@ def build_roof(R, cfg, z, seed, spec, dug=False, clip=None, roller=False):
 
 
 def build_roofs(params, collection, seed, access):
-    """Every roof (one object each), plus room 1's hidden dug-through
+    """Every roof (one object each), plus the hidden dug-through
     variant. The hatch's frame, lid and ladder go in the `access`
     collection, beside the stairs. Returns {name: object} for the roofs."""
     from . import hatch
@@ -1338,7 +1338,7 @@ def build_roofs(params, collection, seed, access):
 
 
 def build_cutaway(params, collection, seed):
-    """Room 1's roof cut on the section plane, for the cutaway render only."""
+    """The cutaway roof cut on the section plane, for the cutaway render only."""
     roofs, cfg = plan_roofs(params)
     z = heights(params)
     c = cfg["cutaway"]
