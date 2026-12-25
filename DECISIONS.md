@@ -1173,3 +1173,4 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 **D223. Unreal export of the eight L-shaped houses.** To `export/village_a/`, made as in D201 and working alone: 705 FBX files, 204 textures, 922 MB. Settings: `presets/exports/a.json`.
 - *Checked:* each house's own checks, some files read back into Blender and compared, the walk from the street through every door and up to the roofs, the free sides measured on the built house, and the whole folder for missing, left over or differing files. No failures. Not tested in Unreal.
 - *The cloth trader's shop* opens onto the street, so the ground in front of its counter must stay free.
+- *Published* on 2026-12-25 with Matt's go-ahead, as a fifth package (`village-houses-a.zip`) in the release of D215. The other four packages did not change and still have the ladle as it was before D222.
