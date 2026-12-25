@@ -164,9 +164,11 @@ def mirrored(params, lengths):
     y = c["yard"]
     move(y["ground"], "low_at")
     for q in (y, *y.get("second_households", [])):
-        aim(q["oven"], "mouth_deg")
-        turn(q["mill"], "mat_turn")
-        aim(q["mill"], "peg_deg")
+        if "oven" in q:                              # a set of its own can be only a water jar
+            aim(q["oven"], "mouth_deg")
+        if "mill" in q:
+            turn(q["mill"], "mat_turn")
+            aim(q["mill"], "peg_deg")
         if "water_jar" in q:
             turn(q["water_jar"], "turn")
             if "chock_from" in q["water_jar"]:       # three stones, 120 degrees apart

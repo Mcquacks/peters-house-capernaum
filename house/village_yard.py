@@ -23,12 +23,13 @@ def build(params, segs, collection, seed):
     n = _earth(y)
     for q in y.sets:
         had = set(collection.objects)
-        yard._oven(q)
+        if "tabun" in q.marks:
+            yard._oven(q)
+            yard._brushwood(q)
         if "mill" in q.marks:
             yard._mill(q)
         if "water_jar" in q.marks:
             yard._water_jar(q)
-        yard._brushwood(q)
         if q is not y:
             for o in sorted(set(collection.objects) - had, key=lambda o: o.name):
                 o.name = o.name.split(".")[0] + q.suffix
@@ -43,7 +44,8 @@ def build(params, segs, collection, seed):
 
 def _other(y, k, spec):
     """The yard as another household in it sees it: its own oven, mill, jar
-    and brushwood, at the marks whose names end in _2 (_3 ...)."""
+    and brushwood, at the marks whose names end in _2 (_3 ...). One that has
+    no oven of its own has only the things it has marks for."""
     q = copy.copy(y)
     q.suffix = f"_{k}"
     q.seed = f"{y.seed}{q.suffix}"
@@ -79,7 +81,8 @@ def _earth(y):
     sm = _StoneMesh()
     n = courtyard._cobbles(sm, yards[0], "yard", dict(q, earth_patch=9.0, thin_courts=[], mask=mask, ground=y.ground), y.segs, keep, rng, protos)
     for s in y.sets:
-        yard._ring(s, sm, protos)
+        if "tabun" in s.marks:
+            yard._ring(s, sm, protos)
         if "water_jar" in s.marks:
             yard._chocks(s, sm, protos, s.rng("pebbles"))
     sm.to_object("wall_stones_yard", y.params["court"]["basalt"], y.col)
@@ -261,7 +264,7 @@ def stains(params):
     M = {m["id"]: m for m in params["marks"]}
     out = []
     others = list(enumerate(params["yard"].get("second_households", []), 2))
-    for name, o in [("tabun", params["yard"]["oven"]), *((f"tabun_{i}", {**params["yard"]["oven"], **s.get("oven", {})}) for i, s in others)]:
+    for name, o in [("tabun", params["yard"]["oven"]), *((f"tabun_{i}", {**params["yard"]["oven"], **s.get("oven", {})}) for i, s in others if f"tabun_{i}" in M)]:
         at, a = np.array(M[name]["at"], float), math.radians(o["mouth_deg"])
         if name == "tabun":
             g["oven_at"] = [float(x) for x in at]

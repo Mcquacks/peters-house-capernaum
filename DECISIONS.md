@@ -1204,3 +1204,19 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 - *The net maker:* rolled shore stones in grey mud, squarer ones in the daughter's wing.
 - Where a neighbor may stand, the roof beams stop inside the wall and no spout drains that way.
 - *Changed since the plans:* the reed roofs of houses 1 and 3 are shorter, so that no spout drips on them and each leans on one straight stretch of wall; one window and one door moved by 25 and 9 cm; a wall corner of house 1 by 9 cm.
+
+**D227. New things for the U-shaped houses** (`house/crafts.py`: `pack_saddle`, `saddle_rail`, `flax_sheaf`, `scutching_board`, `flax_comb`, `cord_posts`).
+- *Pack saddle:* two pairs of crossed wooden pieces joined by side bars, on a stuffed pad. Mishnah Kelim 23:3 mentions a donkey's pack frame with gaps between its slats ([mishnah.org](https://www.mishnah.org/?p=2881)). That donkeys were hired by the weight and volume of the load is in Bava Metzia 6:5 ([mishnah.org](https://www.mishnah.org/?p=1735)). No local saddle of the period was found, so the shape is a guess, and so is the rack.
+- *Flax comb:* long needles set in a wooden block, after Kelim 13:8 ([mishnah.org](https://mishnah.org/?p=2800)).
+- *Board and blade for beating flax, dried sheaves:* the steps of the work are described [here](https://link.springer.com/article/10.1007/s12520-018-0677-8) and [here](https://acoup.blog/2021/03/12/collections-clothing-how-did-they-make-it-part-ii-scouring-in-the-shire/); the shapes are a guess.
+- *Linen nets, mended with needle and linen thread:* [Jerusalem Perspective](https://www.jerusalemperspective.com/2451/).
+- *Cord-twisting frame:* rope laying is known from Egyptian tomb scenes ([paper](https://arxiv.org/abs/1004.0814)). A frame like this in Roman Galilee is a guess.
+- *Treading trough at home:* a stone trough used for treading grapes in the yard is a guess; no find of one in a house like this turned up.
+
+**D228. How the three U-shaped houses are furnished.** Counted with lids and window cloths: 1 three generations 157 things, 2 carrier 128, 3 net maker 129. What each family owns is a guess.
+- *Three generations:* three hearths, a cradle in each son's rooms, one loom in the grandparents' second room, oil and wine jars, figs, lentils and barley in the shared store, a treading trough with baskets of grapes, two ovens and two mills in the yard. The only roof roller of the three.
+- *The carrier:* two mangers, tethers and straw in the stable, a water trough in the yard, two pack saddles on a rack, ropes and carrying baskets in the harness room, a third saddle in the yard, sacks and jars in the goods store, a room with a hearth and mats for hired drivers. The street gate has two leaves, 1.6 m wide.
+- *The net maker:* net heaps, floats, sinkers and netting needles in the net room, flax, comb and beating board in the store, nets on poles in the long back yard, the twisting frame under the reed roof.
+- *Doors between two rooms are open,* as before: only doors to the yard or the street have a leaf, a mat or a cloth.
+- *Changed by the camera check:* the flax sheaves were hollow seen from above, and the flax on the comb looked like stiff sticks.
+- *In the builder:* a yard may have a kitchen without its own oven or mill.
