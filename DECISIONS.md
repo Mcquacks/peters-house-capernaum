@@ -1197,3 +1197,10 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 
 - The U opens another way in each: to the street, to the east side, to the back. At the net maker's the way in lies between two street rooms.
 - They pass the checks of D179 and D204. Mirrors follow once the houses are built.
+
+**D226. Stone and roofs of the three U-shaped houses** (stages 2 and 3; Matt approved the plans on 2026-12-25). All guessed, to keep them apart, with the parapets of D212.
+- *Three generations:* dark worn stones and washed-out mud in the old rooms, longer field stones at the eldest son's, the best sorted ones at the younger son's. The only one of the three with a roof roller.
+- *The carrier with donkeys:* squared stones in reddish mud along the street, field stones in the west wing, the foot of the stable's wall mended.
+- *The net maker:* rolled shore stones in grey mud, squarer ones in the daughter's wing.
+- Where a neighbor may stand, the roof beams stop inside the wall and no spout drains that way.
+- *Changed since the plans:* the reed roofs of houses 1 and 3 are shorter, so that no spout drips on them and each leans on one straight stretch of wall; one window and one door moved by 25 and 9 cm; a wall corner of house 1 by 9 cm.

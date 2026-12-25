@@ -14,8 +14,8 @@
     {"id": "t_n2", "group": "street_wing", "kind": "room", "a": [4.92, 5.31], "b": [12.52, 5.85]},
     {"id": "v_w1", "group": "west_wing", "kind": "room", "a": [0.55, 5.72], "b": [0.85, 10.84]},
     {"id": "v_w2", "group": "west_wing", "kind": "room", "a": [0.85, 10.84], "b": [0.65, 15.96]},
-    {"id": "v_e1", "group": "west_wing", "kind": "room", "a": [4.6, 5.34], "b": [4.86, 10.46]},
-    {"id": "v_e2", "group": "west_wing", "kind": "room", "a": [4.86, 10.46], "b": [4.5, 16.338]},
+    {"id": "v_e1", "group": "west_wing", "kind": "room", "a": [4.6, 5.340023], "b": [4.86, 10.46]},
+    {"id": "v_e2", "group": "west_wing", "kind": "room", "a": [4.86, 10.46], "b": [4.5, 16.337612]},
     {"id": "v_p", "group": "west_wing", "kind": "room", "a": [0.85, 10.84], "b": [4.86, 10.46]},
     {"id": "k_w", "group": "back_rooms", "kind": "room", "a": [0.65, 15.96], "b": [0.95, 20.59]},
     {"id": "k_n1", "group": "back_rooms", "kind": "room", "a": [0.95, 20.59], "b": [5.17, 21.42]},
@@ -30,22 +30,37 @@
     {"id": "y_n", "group": "yard_walls", "kind": "court", "a": [14.84, 16.89], "b": [18.52, 15.2], "thickness": 0.45},
     {"id": "y_e1", "group": "yard_walls", "kind": "court", "a": [18.52, 15.2], "b": [19.16, 8.21], "thickness": 0.45},
     {"id": "y_e2", "group": "yard_walls", "kind": "court", "a": [19.16, 8.21], "b": [17.73, 1.54], "thickness": 0.45},
-    {"id": "y_s", "group": "yard_walls", "kind": "court", "a": [12.239, 2.1], "b": [17.73, 1.54], "thickness": 0.45}
+    {"id": "y_s", "group": "yard_walls", "kind": "court", "a": [12.238951, 2.1], "b": [17.73, 1.54], "thickness": 0.45}
   ],
+  "stone_walls": {
+    "_comment": "Bought work and own work: the street wing of squared stones in reddish mud, the west wing of field stones, the family's rooms between the two. The foot of the stable's street wall is mended.",
+    "quoins": {"height": [0.19, 0.36], "long": [0.44, 0.62], "knock": [0.03, 0.28], "round": 6.0, "turn_deg": 3.0, "gap": [0.005, 0.017]},
+    "stone_length": [0.16, 0.56],
+    "course_height": [0.17, 0.34],
+    "joint_gap": [0.01, 0.024],
+    "roll_deg": 6.5,
+    "skip_chance": 0.23,
+    "cut_shape": {"kinds": {"rect": 2, "trapezoid": 4, "polygon": 3}},
+    "colors": {"mud": [0.41, 0.272, 0.175], "basalt_variation": 0.44},
+    "waver": {"top": 0.055, "course": 0.035},
+    "styles": {"street_wing": {"stone_length": [0.22, 0.62], "course_height": [0.2, 0.33], "skip_chance": 0.15, "roll_deg": 3.5, "cut_shape": {"kinds": {"rect": 5, "trapezoid": 4, "polygon": 1}}, "waver": {"course": 0.018}, "colors": {"basalt_variation": 0.3}}, "west_wing": {"stone_length": [0.14, 0.5], "skip_chance": 0.28, "roll_deg": 9.0, "cut_shape": {"kinds": {"rect": 1, "trapezoid": 2, "polygon": 5}}}, "yard_walls": {"waver": {"top": 0.12}}},
+    "bulge_out": {"wall": "y_e1", "at": [3.4, 1.0], "reach": [1.5, 0.95], "depth": -0.1, "fullness": 1.5, "low_poly_step": 0.25},
+    "patch": {"wall": "t_s2", "side": -1, "tone": 1.25, "mud": [0.46, 0.33, 0.22], "mud_inset": 0.045, "outline": [[1.0, -0.1], [0.95, 0.35], [1.25, 0.62], [1.7, 0.55], [2.05, 0.8], [2.5, 0.72], [2.9, 0.46], [3.15, 0.2], [3.1, -0.1]], "fill": {"max_size": [0.2, 0.14], "sizes": [[0.08, 0.055], [0.065, 0.05], [0.05, 0.04], [0.04, 0.034]], "small_chance": 0.6, "roll_deg": 14.0}}
+  },
   "openings": [
-    {"id": "street_door", "wall": "y_s", "kind": "door", "at": [15.0, 1.818], "width": 1.6},
-    {"id": "door_stable", "wall": "t_n2", "kind": "door", "at": [9.4, 5.628], "width": 1.2},
-    {"id": "door_goods", "wall": "t_n1", "kind": "door", "at": [2.6, 5.528], "width": 0.8},
-    {"id": "door_packs", "wall": "v_e1", "kind": "door", "at": [4.809, 9.45], "width": 0.95},
-    {"id": "door_drivers", "wall": "v_e2", "kind": "door", "at": [4.729, 12.6]},
-    {"id": "door_main", "wall": "k_s2", "kind": "door", "at": [8.2, 16.197]},
-    {"id": "door_inner", "wall": "k_p1", "kind": "door", "at": [5.279, 18.2], "width": 0.8},
-    {"id": "door_store", "wall": "k_s3", "kind": "door", "at": [12.2, 16.441]},
-    {"id": "win_stable", "wall": "t_s2", "kind": "window", "at": [8.8, 0.992]},
-    {"id": "win_drivers", "wall": "v_e2", "kind": "window", "at": [4.606, 14.6]},
-    {"id": "win_main", "wall": "k_n2", "kind": "window", "at": [7.6, 21.207]},
-    {"id": "win_inner", "wall": "k_n1", "kind": "window", "at": [3.0, 20.993]},
-    {"id": "win_store", "wall": "k_n3", "kind": "window", "at": [12.5, 21.343]}
+    {"id": "street_door", "wall": "y_s", "kind": "door", "at": [15.0, 1.818417], "width": 1.6},
+    {"id": "door_stable", "wall": "t_n2", "kind": "door", "at": [9.4, 5.628316], "width": 1.2},
+    {"id": "door_goods", "wall": "t_n1", "kind": "door", "at": [2.6, 5.527666], "width": 0.8},
+    {"id": "door_packs", "wall": "v_e1", "kind": "door", "at": [4.80414, 9.36], "width": 0.95},
+    {"id": "door_drivers", "wall": "v_e2", "kind": "door", "at": [4.728926, 12.6]},
+    {"id": "door_main", "wall": "k_s2", "kind": "door", "at": [8.2, 16.197143]},
+    {"id": "door_inner", "wall": "k_p1", "kind": "door", "at": [5.27948, 18.2], "width": 0.8},
+    {"id": "door_store", "wall": "k_s3", "kind": "door", "at": [12.2, 16.440984]},
+    {"id": "win_stable", "wall": "t_s2", "kind": "window", "at": [8.8, 0.992229]},
+    {"id": "win_drivers", "wall": "v_e2", "kind": "window", "at": [4.606428, 14.6]},
+    {"id": "win_main", "wall": "k_n2", "kind": "window", "at": [7.6, 21.206587]},
+    {"id": "win_inner", "wall": "k_n1", "kind": "window", "at": [3.0, 20.993199]},
+    {"id": "win_store", "wall": "k_n3", "kind": "window", "at": [12.5, 21.342993]}
   ],
   "labels": [
     {"text": "GOODS\n{goods}", "at": [2.9, 3.5]},
@@ -61,22 +76,41 @@
     {"text": "a neighbor may stand here", "at": [20.0, 9], "rot": 90, "size": 0.5}
   ],
   "courtyards": [
-    {"id": "yard", "label": "YARD", "label_at": [10.9, 11.2], "outline": [[4.6, 5.34], [4.92, 5.31], [12.52, 5.85], [12.239, 2.1], [17.73, 1.54], [19.16, 8.21], [18.52, 15.2], [14.84, 16.89], [9.96, 16.06], [5.34, 16.42], [4.5, 16.338], [4.86, 10.46]]}
+    {"id": "yard", "label": "YARD", "label_at": [10.9, 11.2], "outline": [[4.6, 5.340023], [4.92, 5.31], [12.52, 5.85], [12.238951, 2.1], [17.73, 1.54], [19.16, 8.21], [18.52, 15.2], [14.84, 16.89], [9.96, 16.06], [5.34, 16.42], [4.5, 16.337612], [4.86, 10.46]]}
   ],
-  "sheds": [[[16.2, 8.6], [19.124, 8.6], [18.666, 13.6], [15.9, 13.4]]],
+  "sheds": [[[16.2, 8.8], [19.10598, 8.8], [18.684807, 13.4], [15.9, 13.1]]],
   "stairs": [
-    {"id": "steps", "label": "12 steps", "label_at": [7.0, 8.0], "roof": "stable", "wall": "v_e1", "at": [5.117, 8.62], "toward": -1, "width": 0.8, "gap": 0.03, "risers": 12, "tread": 0.25, "parapet_gap": [0.06, 0.06]}
+    {"id": "steps", "label": "12 steps", "label_at": [7.0, 8.0], "roof": "stable", "wall": "v_e1", "at": [5.116562, 8.62], "toward": -1, "width": 0.8, "gap": 0.03, "risers": 12, "tread": 0.25, "parapet_gap": [0.06, 0.06]}
   ],
   "roofs": {
     "rooms": [
-      {"id": "goods", "label": "Goods store", "outline": [[0.9, 1.31], [5.35, 0.8], [4.92, 5.31], [4.6, 5.34], [0.55, 5.72]]},
-      {"id": "stable", "label": "Stable", "outline": [[5.35, 0.8], [12.17, 1.18], [12.52, 5.85], [4.92, 5.31]]},
-      {"id": "packs", "label": "Packs and harness", "outline": [[0.55, 5.72], [4.6, 5.34], [4.86, 10.46], [0.85, 10.84]]},
-      {"id": "drivers", "label": "Drivers' room", "outline": [[0.85, 10.84], [4.86, 10.46], [4.5, 16.338], [0.65, 15.96]]},
-      {"id": "inner", "label": "Inner room", "outline": [[0.65, 15.96], [4.5, 16.338], [5.34, 16.42], [5.17, 21.42], [0.95, 20.59]]},
-      {"id": "main", "label": "Room", "outline": [[5.34, 16.42], [9.96, 16.06], [10.18, 20.98], [5.17, 21.42]]},
-      {"id": "store", "label": "Grain and food store", "outline": [[9.96, 16.06], [14.84, 16.89], [14.59, 21.67], [10.18, 20.98]]}
-    ]
+      {"id": "goods", "label": "Goods store", "outline": [[0.9, 1.31], [5.35, 0.8], [4.92, 5.31], [4.6, 5.340023], [0.55, 5.72]], "bearing": [[0, 1], [4, 3, 2]], "spouts": [[0, 0.45]]},
+      {"id": "stable", "label": "Stable", "outline": [[5.35, 0.8], [12.17, 1.18], [12.52, 5.85], [4.92, 5.31]], "bearing": [[0, 1], [3, 2]], "spouts": [[1, 0.7]]},
+      {"id": "packs", "label": "Packs and harness", "outline": [[0.55, 5.72], [4.6, 5.340023], [4.86, 10.46], [0.85, 10.84]], "bearing": [[0, 3], [1, 2]], "spouts": [[1, 0.955]], "blind": [3]},
+      {"id": "drivers", "label": "Drivers' room", "outline": [[0.85, 10.84], [4.86, 10.46], [4.5, 16.337612], [0.65, 15.96]], "bearing": [[0, 3], [1, 2]], "spouts": [[1, 0.18]], "blind": [3]},
+      {"id": "inner", "label": "Inner room", "outline": [[0.65, 15.96], [4.5, 16.337612], [5.34, 16.42], [5.17, 21.42], [0.95, 20.59]], "bearing": [[0, 1, 2], [4, 3]], "spouts": [[3, 0.3]]},
+      {"id": "main", "label": "Room", "outline": [[5.34, 16.42], [9.96, 16.06], [10.18, 20.98], [5.17, 21.42]], "bearing": [[0, 1], [3, 2]], "spouts": [[2, 0.25]]},
+      {"id": "store", "label": "Grain and food store", "outline": [[9.96, 16.06], [14.84, 16.89], [14.59, 21.67], [10.18, 20.98]], "bearing": [[0, 1], [3, 2]], "spouts": [[2, 0.2]]}
+    ],
+    "parapet_bend_round": 3.0,
+    "colors": {"mud": [0.45, 0.318, 0.212], "parapet": [0.405, 0.286, 0.191]},
+    "roller": null,
+    "slumps": {"spacing": [1.8, 4.0], "depth": [0.03, 0.08]},
+    "remud": {"patches": [{"roof": "stable", "at": [9.0, 3.4], "size": [1.2, 0.8], "angle_deg": 5, "raise": 0.011, "tone": 1.2}, {"roof": "drivers", "at": [2.6, 13.4], "size": [0.8, 0.6], "angle_deg": 80, "raise": 0.011, "tone": 0.84}, {"roof": "main", "at": [7.8, 18.9], "size": [0.9, 0.7], "angle_deg": -15, "raise": 0.011, "tone": 1.18}]}
+  },
+  "shade": {
+    "walls": {"left": {"line": [[18.684807, 13.4], [15.8, 13.15]]}, "right": {"line": [[19.10598, 8.8], [16.099999999999998, 8.700000000000001]]}, "back": {"path": [[18.664807, 13.4], [19.10598, 8.8]]}},
+    "rests_on": ["wall_stones_yard_walls"],
+    "front_clear": 1.93,
+    "side_gap": 0.06,
+    "bearing": 0.34,
+    "poles": {"at": [[16.0, 13.0], [16.3, 8.950000000000001]], "radius": [0.075, 0.06], "sides": 10, "planted": 0.4, "bend": 0.045, "fork": 0.24},
+    "cross": {"radius": 0.058, "bend": 0.06},
+    "rafters": {"count": 7, "radius": [0.036, 0.05], "sides": 8, "inset": 0.13, "jitter": 0.16, "overhang": [0.2, 0.45], "bite": 0.008, "sag": 0.07, "bend": 0.07, "taper": 0.75},
+    "reeds": {"radius": [0.008, 0.014], "sides": 5, "sag": 0.008, "skew": 0.07, "short_share": 0.3, "end_jitter": 0.22, "variation": 0.28, "hole": [0.03, 0.075], "layers": [{"from": 0.0, "to": 1.0, "gap": [0.0, 0.009], "hole_chance": 0.09, "lift": 0.0}, {"from": 0.0, "to": 0.93, "gap": [0.0, 0.012], "hole_chance": 0.05, "lift": 0.021}]},
+    "canes": {"over": [0, 2, 4, 6], "radius": 0.014, "lift": 0.03, "tie_every": 2},
+    "cord": {"radius": 0.004, "turns": 3, "color": [0.45, 0.36, 0.22]},
+    "_comment": "The shade for waiting donkeys leans on the east yard wall."
   },
   "marks": [
     {"id": "manger_1", "shape": "rect", "at": [7.2, 1.45], "size": [1.2, 0.5], "rot": 3, "h": 0.6, "color": "stone", "block": true},
@@ -96,9 +130,9 @@
     {"id": "trough", "shape": "rect", "at": [14.2, 7.6], "size": [1.5, 0.6], "rot": 60, "h": 0.5, "color": "stone", "block": true, "label": "water trough", "label_at": [14.3, 6.3]},
     {"id": "tabun", "shape": "circle", "at": [16.9, 14.5], "r": 0.36, "h": 0.5, "color": "fire", "block": true, "label": "oven", "label_at": [15.4, 14.6]},
     {"id": "mill", "shape": "circle", "at": [13.6, 15.7], "r": 0.22, "h": 0.22, "color": "stone", "block": true},
-    {"id": "post_1", "shape": "circle", "at": [16.35, 8.75], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
-    {"id": "post_2", "shape": "circle", "at": [16.05, 13.2], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
-    {"id": "shed_roof", "shape": "poly", "points": [[16.2, 8.6], [19.124, 8.6], [18.666, 13.6], [15.9, 13.4]], "z": 1.95, "h": 0.1, "color": "reed", "view": "iso"}
+    {"id": "post_1", "shape": "circle", "at": [16.3, 8.950000000000001], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "post_2", "shape": "circle", "at": [16.0, 13.0], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "shed_roof", "shape": "poly", "points": [[16.2, 8.8], [19.10598, 8.8], [18.684807, 13.4], [15.9, 13.1]], "z": 1.95, "h": 0.1, "color": "reed", "view": "iso"}
   ],
-  "checks": {"from": [15.0, 1.818], "to": {"stable": [9.0, 3.0], "goods": [2.8, 2.8], "packs": [3.2, 8.6], "drivers": [3.2, 12.8], "room": [8.0, 18.6], "inner room": [3.6, 18.0], "store": [12.4, 18.6], "shade": [17.2, 10.5], "roof steps": [5.6, 9.2]}}
+  "checks": {"from": [15.0, 1.818417], "to": {"stable": [9.0, 3.0], "goods": [2.8, 2.8], "packs": [3.2, 8.6], "drivers": [3.2, 12.8], "room": [8.0, 18.6], "inner room": [3.6, 18.0], "store": [12.4, 18.6], "shade": [17.2, 10.5], "roof steps": [5.6, 9.2]}}
 }
