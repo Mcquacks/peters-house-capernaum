@@ -30,6 +30,33 @@
     {"id": "fold_w", "group": "fold_walls", "kind": "court", "a": [15.2, 16.544], "b": [14.9, 12.4], "thickness": 0.45, "height": 1.3},
     {"id": "fold_s", "group": "fold_walls", "kind": "court", "a": [14.9, 12.4], "b": [18.991, 13.2], "thickness": 0.45, "height": 1.3}
   ],
+  "stone_walls": {
+    "_comment": "Field stones and boulders from his own land in ochre mud; the ox wing is later, of longer stones; the foot of the street wall mended.",
+    "quoins": {"height": [0.18, 0.38], "long": [0.44, 0.62], "knock": [0.05, 0.36], "round": 5.2, "turn_deg": 4.0, "gap": [0.006, 0.02]},
+    "stone_length": [0.15, 0.6],
+    "course_height": [0.18, 0.38],
+    "joint_gap": [0.012, 0.028],
+    "roll_deg": 8.5,
+    "skip_chance": 0.26,
+    "cut_shape": {"kinds": {"rect": 1, "trapezoid": 3, "polygon": 5}},
+    "colors": {"mud": [0.395, 0.29, 0.158], "basalt_variation": 0.52},
+    "waver": {"top": 0.07, "course": 0.04},
+    "styles": {
+      "wing": {"stone_length": [0.2, 0.62], "course_height": [0.2, 0.36], "skip_chance": 0.2, "roll_deg": 6.0, "colors": {"basalt_variation": 0.38}},
+      "yard_walls": {"waver": {"top": 0.13}},
+      "fold_walls": {"waver": {"top": 0.12, "course": 0.05}, "skip_chance": 0.34, "joint_gap": [0.014, 0.034]}
+    },
+    "bulge_out": {"wall": "y_s2", "at": [5.0, 1.0], "reach": [1.5, 0.95], "depth": -0.1, "fullness": 1.5, "low_poly_step": 0.25},
+    "patch": {
+      "wall": "y_s1",
+      "side": -1,
+      "tone": 1.3,
+      "mud": [0.45, 0.35, 0.21],
+      "mud_inset": 0.045,
+      "outline": [[1.0, -0.1], [0.95, 0.35], [1.25, 0.62], [1.7, 0.55], [2.05, 0.8], [2.5, 0.72], [2.9, 0.46], [3.15, 0.2], [3.1, -0.1]],
+      "fill": {"max_size": [0.2, 0.14], "sizes": [[0.08, 0.055], [0.065, 0.05], [0.05, 0.04], [0.04, 0.034]], "small_chance": 0.6, "roll_deg": 14.0}
+    }
+  },
   "openings": [
     {"id": "street_door", "wall": "y_s1", "kind": "door", "at": [7.6, 0.72], "width": 1.3},
     {"id": "door_main", "wall": "r_s2", "kind": "door", "at": [7.9, 17.0]},
@@ -99,12 +126,63 @@
   ],
   "roofs": {
     "rooms": [
-      {"id": "store", "label": "Grain store", "outline": [[0.6, 20.2], [0.45, 16.2], [4.2, 16.75], [4.3, 21.0]]},
-      {"id": "main", "label": "Room", "outline": [[4.3, 21.0], [4.2, 16.75], [4.95, 16.8], [9.5, 17.1], [9.3, 21.35]]},
-      {"id": "east", "label": "East room", "outline": [[9.3, 21.35], [9.5, 17.1], [13.9, 16.3], [14.2, 20.6]]},
-      {"id": "fodder", "label": "Fodder room", "outline": [[0.45, 16.2], [0.95, 11.5], [5.45, 12.25], [4.95, 16.8], [4.2, 16.75]]},
-      {"id": "stable", "label": "Ox stable", "outline": [[0.95, 11.5], [1.5, 6.4], [5.75, 7.0], [5.45, 12.25]]}
-    ]
+      {"id": "store", "label": "Grain store", "outline": [[0.6, 20.2], [0.45, 16.2], [4.2, 16.75], [4.3, 21.0]], "bearing": [[1, 2], [0, 3]], "spouts": [[3, 0.244]]},
+      {
+        "id": "main",
+        "label": "Room",
+        "outline": [[4.3, 21.0], [4.2, 16.75], [4.95, 16.8], [9.5, 17.1], [9.3, 21.35]],
+        "bearing": [[1, 2, 3], [0, 4]],
+        "spouts": [[4, 0.18]]
+      },
+      {"id": "east", "label": "East room", "outline": [[9.3, 21.35], [9.5, 17.1], [13.9, 16.3], [14.2, 20.6]], "bearing": [[1, 2], [0, 3]], "spouts": [[3, 0.163]]},
+      {
+        "id": "fodder",
+        "label": "Fodder room",
+        "outline": [[0.45, 16.2], [0.95, 11.5], [5.45, 12.25], [4.95, 16.8], [4.2, 16.75]],
+        "bearing": [[0, 1], [3, 2]],
+        "spouts": [[0, 0.808]]
+      },
+      {"id": "stable", "label": "Ox stable", "outline": [[0.95, 11.5], [1.5, 6.4], [5.75, 7.0], [5.45, 12.25]], "bearing": [[0, 1], [3, 2]], "spouts": [[0, 0.804]]}
+    ],
+    "colors": {"mud": [0.445, 0.33, 0.185], "parapet": [0.4, 0.297, 0.167]},
+    "parapet_bend_round": 3.0,
+    "roller": null,
+    "mud_sag": 0.025,
+    "remud": {
+      "patches": [
+        {"roof": "main", "at": [7.6, 19.4], "size": [1.1, 0.7], "angle_deg": 20, "raise": 0.012, "tone": 1.22},
+        {"roof": "stable", "at": [3.4, 9.6], "size": [0.9, 0.7], "angle_deg": 75, "raise": 0.013, "tone": 1.25},
+        {"roof": "store", "at": [2.3, 18.2], "size": [0.6, 0.5], "angle_deg": -15, "raise": 0.011, "tone": 0.82},
+        {"roof": "fodder", "at": [2.6, 14.4], "size": [0.7, 0.5], "angle_deg": 40, "raise": 0.011, "tone": 0.86}
+      ]
+    }
+  },
+  "shade": {
+    "walls": {"left": {"line": [[1.33, 3.8], [5.3, 3.95]]}, "right": "g_s", "back": {"path": [[1.34, 3.9], [1.5, 6.4]]}},
+    "rests_on": ["wall_stones_yard_walls"],
+    "front_clear": 1.93,
+    "side_gap": 0.06,
+    "bearing": 0.34,
+    "poles": {"at": [[5.2, 4.1], [5.42, 6.45]], "radius": [0.075, 0.06], "sides": 10, "planted": 0.4, "bend": 0.045, "fork": 0.24},
+    "cross": {"radius": 0.058, "bend": 0.06},
+    "rafters": {"count": 7, "radius": [0.036, 0.05], "sides": 8, "inset": 0.13, "jitter": 0.16, "overhang": [0.2, 0.45], "bite": 0.008, "sag": 0.07, "bend": 0.07, "taper": 0.75},
+    "reeds": {
+      "radius": [0.008, 0.014],
+      "sides": 5,
+      "sag": 0.008,
+      "skew": 0.07,
+      "short_share": 0.3,
+      "end_jitter": 0.22,
+      "variation": 0.28,
+      "hole": [0.03, 0.075],
+      "layers": [
+        {"from": 0.0, "to": 1.0, "gap": [0.0, 0.009], "hole_chance": 0.09, "lift": 0.0},
+        {"from": 0.0, "to": 0.93, "gap": [0.0, 0.012], "hole_chance": 0.05, "lift": 0.021}
+      ]
+    },
+    "canes": {"over": [0, 2, 4, 6], "radius": 0.014, "lift": 0.03, "tie_every": 2},
+    "cord": {"radius": 0.004, "turns": 3, "color": [0.45, 0.36, 0.22]},
+    "_comment": "The plough shed leans on the west yard wall, beside the end of the ox wing, open to the yard."
   },
   "marks": [
     {"id": "mat_1", "shape": "rect", "at": [6.0, 20.5], "size": [1.75, 0.65], "rot": 4, "h": 0.05, "color": "mat", "label": "mats", "label_at": [6.0, 20.5]},
@@ -130,7 +208,7 @@
     },
     {"id": "straw", "shape": "rect", "at": [1.75, 13.0], "size": [1.3, 1.7], "rot": 8, "h": 0.9, "color": "straw", "block": true},
     {"id": "plough", "shape": "rect", "at": [2.75, 6.08], "size": [1.9, 0.35], "rot": 8, "h": 0.4, "color": "wood", "block": true},
-    {"id": "post_1", "shape": "circle", "at": [1.75, 3.95], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "post_1", "shape": "circle", "at": [5.42, 6.45], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
     {"id": "post_2", "shape": "circle", "at": [5.2, 4.1], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
     {"id": "shed_roof", "shape": "poly", "points": [[1.4, 3.9], [5.35, 4.1], [5.75, 7.0], [1.5, 6.4]], "z": 1.95, "h": 0.1, "color": "reed", "view": "iso"},
     {"id": "tabun", "shape": "circle", "at": [16.9, 2.4], "r": 0.36, "h": 0.5, "color": "fire", "block": true, "label": "oven", "label_at": [16.9, 3.35]},

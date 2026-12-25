@@ -27,6 +27,26 @@
     {"id": "y_n", "group": "yard_walls", "kind": "court", "a": [5.1, 18.9], "b": [16.7, 16.6], "thickness": 0.45},
     {"id": "oven_wall", "group": "low_wall", "kind": "court", "a": [13.6, 1.393], "b": [13.9, 4.2], "thickness": 0.4, "height": 1.1}
   ],
+  "stone_walls": {
+    "_comment": "A trader's money: stones picked and knocked square, even courses, pale reddish mud; the street rooms are the best work. The top of the back yard wall was laid again.",
+    "quoins": {"height": [0.2, 0.34], "long": [0.46, 0.62], "knock": [0.0, 0.18], "round": 8.0, "bumps": 9, "turn_deg": 2.0, "gap": [0.004, 0.012]},
+    "stone_length": [0.18, 0.56],
+    "course_height": [0.18, 0.31],
+    "joint_gap": [0.009, 0.02],
+    "height_shrink": [0.0, 0.1],
+    "roll_deg": 5.0,
+    "skip_chance": 0.2,
+    "cut_shape": {"kinds": {"rect": 4, "trapezoid": 4, "polygon": 2}},
+    "colors": {"mud": [0.4, 0.288, 0.198], "basalt_variation": 0.4},
+    "waver": {"top": 0.045, "course": 0.03},
+    "styles": {
+      "street_wing": {"stone_length": [0.22, 0.6], "skip_chance": 0.15, "roll_deg": 3.5, "waver": {"course": 0.018}, "colors": {"basalt_variation": 0.3}},
+      "yard_walls": {"waver": {"top": 0.09}, "roll_deg": 7.0},
+      "low_wall": {"waver": {"top": 0.08}}
+    },
+    "bulge_out": {"wall": "y_s", "at": [6.7, 1.0], "reach": [1.5, 0.95], "depth": -0.09, "fullness": 1.5, "low_poly_step": 0.25},
+    "relaid": [{"wall": "y_n", "s": [5.0, 7.2], "z": [1.4, 2.3], "tone": 1.35, "length": [0.38, 0.6]}]
+  },
   "openings": [
     {"id": "shop_front", "wall": "t_s2", "kind": "window", "at": [6.4, 0.84], "width": 1.7, "sill": 0.9, "height": 0.95, "beam": true},
     {"id": "street_door", "wall": "y_s", "kind": "door", "at": [11.0, 1.68], "width": 1.1},
@@ -78,12 +98,78 @@
   ],
   "roofs": {
     "rooms": [
-      {"id": "cloth", "label": "Cloth store", "outline": [[0.9, 1.1], [4.2, 0.7], [4.1, 4.85], [0.6, 5.3]]},
-      {"id": "shop", "label": "Shop", "outline": [[4.2, 0.7], [8.8, 1.0], [9.0, 5.15], [4.7, 4.887], [4.1, 4.85]]},
-      {"id": "loom", "label": "Loom room", "outline": [[0.6, 5.3], [4.1, 4.85], [4.7, 4.887], [5.0, 9.95], [0.45, 10.3]]},
-      {"id": "main", "label": "Room", "outline": [[0.45, 10.3], [5.0, 9.95], [4.75, 14.35], [0.95, 14.9]]},
-      {"id": "inner", "label": "Inner room", "outline": [[0.95, 14.9], [4.75, 14.35], [5.1, 18.9], [0.6, 19.5]]}
-    ]
+      {
+        "id": "cloth",
+        "label": "Cloth store",
+        "outline": [[0.9, 1.1], [4.2, 0.7], [4.1, 4.85], [0.6, 5.3]],
+        "bearing": [[3, 0], [2, 1]],
+        "spouts": [[0, 0.394]],
+        "blind": [3]
+      },
+      {"id": "shop", "label": "Shop", "outline": [[4.2, 0.7], [8.8, 1.0], [9.0, 5.15], [4.7, 4.887], [4.1, 4.85]], "bearing": [[0, 1], [4, 3, 2]], "spouts": [[1, 0.41]]},
+      {
+        "id": "loom",
+        "label": "Loom room",
+        "outline": [[0.6, 5.3], [4.1, 4.85], [4.7, 4.887], [5.0, 9.95], [0.45, 10.3]],
+        "bearing": [[0, 4], [2, 3]],
+        "spouts": [[2, 0.959]],
+        "blind": [4]
+      },
+      {
+        "id": "main",
+        "label": "Room",
+        "outline": [[0.45, 10.3], [5.0, 9.95], [4.75, 14.35], [0.95, 14.9]],
+        "bearing": [[0, 3], [1, 2]],
+        "spouts": [[1, 0.193]],
+        "blind": [3]
+      },
+      {
+        "id": "inner",
+        "label": "Inner room",
+        "outline": [[0.95, 14.9], [4.75, 14.35], [5.1, 18.9], [0.6, 19.5]],
+        "bearing": [[0, 3], [1, 2]],
+        "spouts": [[2, 0.8]],
+        "blind": [3]
+      }
+    ],
+    "colors": {"mud": [0.452, 0.332, 0.226], "parapet": [0.407, 0.299, 0.203]},
+    "parapet_bend_round": 3.0,
+    "roller": null,
+    "slumps": {"spacing": [2.4, 4.8], "depth": [0.03, 0.06]},
+    "remud": {
+      "patches": [
+        {"roof": "shop", "at": [6.8, 3.0], "size": [1.1, 0.8], "angle_deg": 5, "raise": 0.01, "tone": 1.18},
+        {"roof": "main", "at": [2.6, 12.6], "size": [0.8, 0.5], "angle_deg": 80, "raise": 0.011, "tone": 0.84},
+        {"roof": "inner", "at": [2.9, 17.0], "size": [0.7, 0.6], "angle_deg": 30, "raise": 0.011, "tone": 1.2}
+      ]
+    }
+  },
+  "shade": {
+    "walls": {"left": {"line": [[17.2, 14.2], [14.5, 13.75]]}, "right": {"line": [[18.2, 9.2], [14.9, 9.1]]}, "back": {"path": [[17.18, 14.2], [18.18, 9.2]]}},
+    "rests_on": ["wall_stones_yard_walls"],
+    "front_clear": 1.93,
+    "side_gap": 0.06,
+    "bearing": 0.34,
+    "poles": {"at": [[14.7, 13.5], [15.1, 9.4]], "radius": [0.075, 0.06], "sides": 10, "planted": 0.4, "bend": 0.045, "fork": 0.24},
+    "cross": {"radius": 0.058, "bend": 0.06},
+    "rafters": {"count": 7, "radius": [0.036, 0.05], "sides": 8, "inset": 0.13, "jitter": 0.16, "overhang": [0.2, 0.45], "bite": 0.008, "sag": 0.07, "bend": 0.07, "taper": 0.75},
+    "reeds": {
+      "radius": [0.008, 0.014],
+      "sides": 5,
+      "sag": 0.008,
+      "skew": 0.07,
+      "short_share": 0.3,
+      "end_jitter": 0.22,
+      "variation": 0.28,
+      "hole": [0.03, 0.075],
+      "layers": [
+        {"from": 0.0, "to": 1.0, "gap": [0.0, 0.009], "hole_chance": 0.09, "lift": 0.0},
+        {"from": 0.0, "to": 0.93, "gap": [0.0, 0.012], "hole_chance": 0.05, "lift": 0.021}
+      ]
+    },
+    "canes": {"over": [0, 2, 4, 6], "radius": 0.014, "lift": 0.03, "tie_every": 2},
+    "cord": {"radius": 0.004, "turns": 3, "color": [0.45, 0.36, 0.22]},
+    "_comment": "The shade over the second loom leans on the east yard wall."
   },
   "marks": [
     {"id": "loom", "shape": "rect", "at": [1.05, 7.9], "size": [0.45, 1.8], "rot": 2, "h": 1.8, "color": "wood", "label": "loom", "label_at": [1.75, 9.2], "block": true},
@@ -102,7 +188,7 @@
     {"id": "dye_2", "shape": "circle", "at": [17.45, 7.0], "r": 0.32, "h": 0.7, "color": "clay", "block": true},
     {"id": "dye_3", "shape": "circle", "at": [17.53, 7.8], "r": 0.32, "h": 0.7, "color": "clay", "block": true, "label": "dye jars", "label_at": [16.0, 7.0]},
     {"id": "loom_2", "shape": "rect", "at": [17.08, 12.0], "size": [0.45, 1.6], "rot": 12, "h": 1.7, "color": "wood", "block": true},
-    {"id": "post_1", "shape": "circle", "at": [15.1, 9.3], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "post_1", "shape": "circle", "at": [15.1, 9.4], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
     {"id": "post_2", "shape": "circle", "at": [14.7, 13.5], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
     {"id": "shed_roof", "shape": "poly", "points": [[15.0, 9.2], [18.18, 9.2], [17.2, 14.2], [14.6, 13.6]], "z": 1.95, "h": 0.1, "color": "reed", "view": "iso"}
   ],

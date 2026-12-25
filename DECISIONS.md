@@ -1140,3 +1140,10 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 
 - The L lies differently in each: back and west; back and east, swinging outward; street and west; back and east with the corner still open.
 - They pass the checks of D179 and D204. Mirrors follow once the houses are built.
+
+**D218. Stone and roofs of the four L-shaped houses** (stages 2 and 3; Matt approved the plans on 2026-12-25). All guessed, to keep them apart, with the parapets of D212.
+- *The farmer with oxen:* field stones in ochre mud, the later ox wing in longer ones, the foot of the street wall mended.
+- *The boat owner:* shore stones in grey mud, the wing squarer, mud smeared over a stretch between two doors.
+- *The cloth trader:* stones knocked square, the street rooms best of all, the top of the north yard wall laid again. The roof beams stop inside the west wall, where a neighbor may stand.
+- *The stonemason's family:* dark worn stones in the old rooms, better sorted ones in the sons' rooms, the squarest in the workshop. The only one of the four with a roof roller.
+- *The plough shed* leans on the west yard wall and is open to the east and south. On the plan it leaned on the ox wing, but there its rafters would have run into the roof's edge. One post moved 4 m for this; the covered ground is the same.
