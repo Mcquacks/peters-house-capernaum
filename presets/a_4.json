@@ -1,0 +1,170 @@
+{
+  "_comment": "Type A, version 4: the stonemason's family. The parents' two old rooms along the back; down the east side a room for each married son and an open workshop, built one after another and each a little out of line. The corner between is still open, under a reed roof.",
+  "base": "village_base",
+  "preset": {"title": "The stonemason's family", "blend": "house_a_4", "renders": "type_a", "plot": [20.0, 22.0], "seed": 204},
+  "plot_sides": {"street_door": "south", "may_touch": ["west"]},
+  "ground": {"x": [-4.0, 24.0], "y": [-4.0, 26.0]},
+  "walls": [
+    {"id": "o_n1", "group": "old_rooms", "kind": "room", "a": [0.6, 19.6], "b": [5.0, 20.4]},
+    {"id": "o_n2", "group": "old_rooms", "kind": "room", "a": [5.0, 20.4], "b": [9.9, 20.0]},
+    {"id": "o_w", "group": "old_rooms", "kind": "room", "a": [0.6, 19.6], "b": [1.0, 15.4]},
+    {"id": "o_p", "group": "old_rooms", "kind": "room", "a": [5.0, 20.4], "b": [5.2, 16.0]},
+    {"id": "o_e", "group": "old_rooms", "kind": "room", "a": [9.9, 20.0], "b": [9.75, 15.5]},
+    {"id": "o_s1", "group": "old_rooms", "kind": "room", "a": [1.0, 15.4], "b": [5.2, 16.0]},
+    {"id": "o_s2", "group": "old_rooms", "kind": "room", "a": [5.2, 16.0], "b": [9.75, 15.5]},
+    {"id": "a_n", "group": "son_1", "kind": "room", "a": [14.3, 18.9], "b": [18.6, 18.2]},
+    {"id": "a_w", "group": "son_1", "kind": "room", "a": [14.3, 18.9], "b": [14.0, 14.6]},
+    {"id": "a_e", "group": "son_1", "kind": "room", "a": [18.6, 18.2], "b": [18.3, 14.2]},
+    {"id": "a_s", "group": "son_1", "kind": "room", "a": [14.0, 14.6], "b": [18.3, 14.2]},
+    {"id": "b_w", "group": "son_2", "kind": "room", "a": [14.6, 14.544], "b": [14.4, 10.58]},
+    {"id": "b_e", "group": "son_2", "kind": "room", "a": [18.3, 14.2], "b": [18.75, 10.2]},
+    {"id": "b_s", "group": "workshop", "kind": "room", "a": [13.6, 10.65], "b": [18.75, 10.2]},
+    {"id": "k_w", "group": "workshop", "kind": "room", "a": [13.6, 10.65], "b": [13.9, 5.6]},
+    {"id": "k_e", "group": "workshop", "kind": "room", "a": [18.75, 10.2], "b": [18.4, 5.1]},
+    {"id": "k_s", "group": "workshop", "kind": "room", "a": [13.9, 5.6], "b": [18.4, 5.1]},
+    {"id": "y_n", "group": "yard_walls", "kind": "court", "a": [9.9, 20.0], "b": [14.3, 18.9], "thickness": 0.45},
+    {"id": "y_w1", "group": "yard_walls", "kind": "court", "a": [1.0, 15.4], "b": [0.55, 8.6], "thickness": 0.45},
+    {"id": "y_w2", "group": "yard_walls", "kind": "court", "a": [0.55, 8.6], "b": [1.3, 1.5], "thickness": 0.45},
+    {"id": "y_s1", "group": "yard_walls", "kind": "court", "a": [1.3, 1.5], "b": [8.9, 0.7], "thickness": 0.45},
+    {"id": "y_s2", "group": "yard_walls", "kind": "court", "a": [8.9, 0.7], "b": [15.8, 1.5], "thickness": 0.45},
+    {"id": "y_e", "group": "yard_walls", "kind": "court", "a": [18.4, 5.1], "b": [15.8, 1.5], "thickness": 0.45}
+  ],
+  "openings": [
+    {"id": "street_door", "wall": "y_s1", "kind": "door", "at": [6.2, 1.0], "width": 1.2},
+    {"id": "door_old_1", "wall": "o_s1", "kind": "door", "at": [3.5, 15.76]},
+    {"id": "door_old_2", "wall": "o_s2", "kind": "door", "at": [7.2, 15.77]},
+    {"id": "door_son_1", "wall": "a_w", "kind": "door", "at": [14.17, 17.0]},
+    {"id": "door_son_2", "wall": "b_w", "kind": "door", "at": [14.5, 12.6]},
+    {"id": "work_front", "wall": "k_w", "kind": "door", "at": [13.75, 8.1], "width": 2.4},
+    {"id": "win_old_1", "wall": "o_n1", "kind": "window", "at": [2.7, 19.98]},
+    {"id": "win_old_2", "wall": "o_n2", "kind": "window", "at": [7.5, 20.2]},
+    {"id": "win_son_1", "wall": "a_e", "kind": "window", "at": [18.45, 16.2]},
+    {"id": "win_son_2", "wall": "b_e", "kind": "window", "at": [18.5, 12.3]},
+    {"id": "win_work", "wall": "k_e", "kind": "window", "at": [18.55, 7.5]}
+  ],
+  "labels": [
+    {"text": "PARENTS\n{old_1}", "at": [3.0, 17.8]},
+    {"text": "OLD ROOM\n{old_2}", "at": [7.45, 18.0]},
+    {"text": "SON'S ROOM\n{son_1}", "at": [16.4, 16.0]},
+    {"text": "SON'S ROOM\n{son_2}", "at": [16.5, 12.0]},
+    {"text": "WORKSHOP\nopen front\n{work}", "at": [16.1, 8.2]},
+    {"text": "SHADE\n(reed roof)", "at": [12.0, 18.45], "size": 0.46},
+    {"text": "street door", "at": [6.0, -0.1]},
+    {"text": "joint", "at": [19.6, 14.2], "size": 0.46},
+    {"text": "a neighbor may stand here", "at": [-0.35, 8.0], "rot": 90, "size": 0.5}
+  ],
+  "courtyards": [
+    {
+      "id": "yard",
+      "label": "YARD",
+      "label_at": [7.6, 9.6],
+      "outline": [
+        [1.0, 15.4],
+        [0.55, 8.6],
+        [1.3, 1.5],
+        [8.9, 0.7],
+        [15.8, 1.5],
+        [18.4, 5.1],
+        [13.9, 5.6],
+        [13.6, 10.65],
+        [14.4, 10.58],
+        [14.6, 14.544],
+        [14.0, 14.6],
+        [14.3, 18.9],
+        [9.9, 20.0],
+        [9.75, 15.5],
+        [5.2, 16.0]
+      ]
+    }
+  ],
+  "sheds": [[[9.82, 17.6], [14.21, 17.4], [14.3, 18.9], [9.9, 20.0]]],
+  "stairs": [
+    {
+      "id": "steps",
+      "label": "12 steps",
+      "label_at": [3.0, 13.2],
+      "roof": "old_1",
+      "wall": "y_w1",
+      "at": [1.1, 12.27],
+      "toward": -1,
+      "width": 0.8,
+      "gap": 0.03,
+      "risers": 12,
+      "tread": 0.25,
+      "parapet_gap": [0.06, 0.06]
+    }
+  ],
+  "ladders": [
+    {
+      "id": "ladder",
+      "label": "ladder",
+      "label_at": [12.0, 14.6],
+      "roof": "son_1",
+      "wall": "a_w",
+      "at": [13.6, 15.3],
+      "lean": 0.75,
+      "width": 0.42,
+      "past": 0.95,
+      "rungs": 9
+    }
+  ],
+  "roofs": {
+    "rooms": [
+      {"id": "old_1", "label": "Parents' room", "outline": [[0.6, 19.6], [1.0, 15.4], [5.2, 16.0], [5.0, 20.4]]},
+      {"id": "old_2", "label": "Old room", "outline": [[5.0, 20.4], [5.2, 16.0], [9.75, 15.5], [9.9, 20.0]]},
+      {"id": "son_1", "label": "First son", "outline": [[14.3, 18.9], [14.0, 14.6], [14.6, 14.544], [18.3, 14.2], [18.6, 18.2]]},
+      {"id": "son_2", "label": "Second son", "outline": [[14.6, 14.544], [14.4, 10.58], [18.75, 10.2], [18.3, 14.2]]},
+      {"id": "work", "label": "Workshop", "outline": [[13.6, 10.65], [13.9, 5.6], [18.4, 5.1], [18.75, 10.2], [14.4, 10.58]]}
+    ]
+  },
+  "marks": [
+    {"id": "mat_1", "shape": "rect", "at": [2.1, 19.25], "size": [1.75, 0.65], "rot": 10, "h": 0.05, "color": "mat", "label": "mats", "label_at": [2.1, 19.25]},
+    {"id": "mat_2", "shape": "rect", "at": [6.4, 19.6], "size": [1.75, 0.65], "rot": -5, "h": 0.05, "color": "mat"},
+    {"id": "mat_3", "shape": "rect", "at": [8.3, 19.45], "size": [1.75, 0.65], "rot": -5, "h": 0.05, "color": "mat"},
+    {"id": "mat_4", "shape": "rect", "at": [16.0, 18.0], "size": [1.75, 0.65], "rot": -9, "h": 0.05, "color": "mat"},
+    {"id": "mat_5", "shape": "rect", "at": [17.0, 11.0], "size": [1.75, 0.65], "rot": -5, "h": 0.05, "color": "mat"},
+    {"id": "jar_1", "shape": "circle", "at": [5.65, 16.5], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "jar_2", "shape": "circle", "at": [6.1, 16.45], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "jar_3", "shape": "circle", "at": [18.0, 14.95], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "jar_4", "shape": "circle", "at": [18.05, 13.7], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "water_jar", "shape": "circle", "at": [9.3, 15.0], "r": 0.18, "h": 0.6, "color": "water", "block": true},
+    {"id": "water_jar_2", "shape": "circle", "at": [13.75, 14.15], "r": 0.18, "h": 0.6, "color": "water", "block": true},
+    {"id": "tabun", "shape": "circle", "at": [2.1, 3.0], "r": 0.36, "h": 0.5, "color": "fire", "block": true, "label": "oven", "label_at": [2.2, 4.0]},
+    {"id": "mill", "shape": "circle", "at": [1.55, 5.6], "r": 0.22, "h": 0.22, "color": "stone", "block": true},
+    {"id": "tabun_2", "shape": "circle", "at": [15.4, 3.2], "r": 0.36, "h": 0.5, "color": "fire", "block": true, "label": "oven", "label_at": [14.0, 2.75]},
+    {"id": "mill_2", "shape": "circle", "at": [12.9, 4.7], "r": 0.22, "h": 0.22, "color": "stone", "block": true},
+    {"id": "bench", "shape": "rect", "at": [17.9, 7.3], "size": [0.6, 1.7], "rot": -5, "h": 0.6, "color": "stone", "block": true},
+    {"id": "block_1", "shape": "rect", "at": [11.3, 8.9], "size": [0.9, 0.55], "rot": 15, "h": 0.5, "color": "stone", "block": true},
+    {"id": "block_2", "shape": "rect", "at": [11.2, 7.7], "size": [0.8, 0.6], "rot": -8, "h": 0.5, "color": "stone", "block": true},
+    {
+      "id": "block_3",
+      "shape": "rect",
+      "at": [11.4, 6.5],
+      "size": [0.95, 0.5],
+      "rot": 4,
+      "h": 0.45,
+      "color": "stone",
+      "label": "cut stones",
+      "label_at": [10.0, 5.6],
+      "block": true
+    },
+    {"id": "post_1", "shape": "circle", "at": [10.1, 17.6], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "post_2", "shape": "circle", "at": [13.0, 17.45], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "shed_roof", "shape": "poly", "points": [[9.82, 17.6], [14.21, 17.4], [14.3, 18.9], [9.9, 20.0]], "z": 1.95, "h": 0.1, "color": "reed", "view": "iso"},
+    {"id": "joint_1", "shape": "poly", "points": [[18.35, 14.32], [18.6, 14.3], [18.58, 14.08], [18.33, 14.1]], "h": 2.42, "color": "repair"},
+    {"id": "joint_2", "shape": "poly", "points": [[18.55, 10.32], [19.02, 10.28], [19.0, 10.08], [18.53, 10.12]], "h": 2.42, "color": "repair"}
+  ],
+  "checks": {
+    "from": [6.2, 0.984],
+    "to": {
+      "parents' room": [3.2, 17.4],
+      "old room": [7.4, 17.8],
+      "first son's room": [16.0, 16.6],
+      "second son's room": [16.4, 12.4],
+      "workshop": [15.6, 8.0],
+      "shade": [12.0, 18.5],
+      "roof steps": [1.5, 11.6],
+      "ladder": [12.6, 15.9]
+    }
+  }
+}

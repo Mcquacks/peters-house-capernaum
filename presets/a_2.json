@@ -1,0 +1,131 @@
+{
+  "_comment": "Type A, version 2: the boat owner. Three rooms along the back and a wing down the east side that swings outward: a salting room and a net store open to the yard. Wide street door for baskets and nets.",
+  "base": "village_base",
+  "preset": {"title": "The boat owner", "blend": "house_a_2", "renders": "type_a", "plot": [20.0, 22.0], "seed": 202},
+  "plot_sides": {"street_door": "south", "may_touch": ["west"]},
+  "ground": {"x": [-4.0, 24.0], "y": [-4.0, 26.0]},
+  "walls": [
+    {"id": "r_n1", "group": "rooms", "kind": "room", "a": [0.8, 19.1], "b": [5.4, 20.0]},
+    {"id": "r_n2", "group": "rooms", "kind": "room", "a": [5.4, 20.0], "b": [9.8, 19.95]},
+    {"id": "r_n3", "group": "rooms", "kind": "room", "a": [9.8, 19.95], "b": [14.6, 19.1]},
+    {"id": "r_w", "group": "rooms", "kind": "room", "a": [0.8, 19.1], "b": [1.2, 15.0]},
+    {"id": "r_p1", "group": "rooms", "kind": "room", "a": [5.4, 20.0], "b": [5.5, 15.8]},
+    {"id": "r_p2", "group": "rooms", "kind": "room", "a": [9.8, 19.95], "b": [9.9, 15.6]},
+    {"id": "r_e", "group": "rooms", "kind": "room", "a": [14.6, 19.1], "b": [15.0, 14.8]},
+    {"id": "r_s1", "group": "rooms", "kind": "room", "a": [1.2, 15.0], "b": [5.5, 15.8]},
+    {"id": "r_s2", "group": "rooms", "kind": "room", "a": [5.5, 15.8], "b": [9.9, 15.6]},
+    {"id": "r_s3", "group": "rooms", "kind": "room", "a": [9.9, 15.6], "b": [15.0, 14.8]},
+    {"id": "g_w1", "group": "wing", "kind": "room", "a": [10.8, 15.459], "b": [11.35, 10.8]},
+    {"id": "g_w2", "group": "wing", "kind": "room", "a": [11.35, 10.8], "b": [12.2, 5.4]},
+    {"id": "g_e1", "group": "wing", "kind": "room", "a": [15.0, 14.8], "b": [15.7, 10.4]},
+    {"id": "g_e2", "group": "wing", "kind": "room", "a": [15.7, 10.4], "b": [17.0, 4.8]},
+    {"id": "g_p", "group": "wing", "kind": "room", "a": [11.35, 10.8], "b": [15.7, 10.4]},
+    {"id": "g_s", "group": "wing", "kind": "room", "a": [12.2, 5.4], "b": [17.0, 4.8]},
+    {"id": "y_w1", "group": "yard_walls", "kind": "court", "a": [1.2, 15.0], "b": [0.5, 8.4], "thickness": 0.45},
+    {"id": "y_w2", "group": "yard_walls", "kind": "court", "a": [0.5, 8.4], "b": [1.9, 2.0], "thickness": 0.45},
+    {"id": "y_s", "group": "yard_walls", "kind": "court", "a": [1.9, 2.0], "b": [15.5, 0.9], "thickness": 0.45},
+    {"id": "y_e", "group": "yard_walls", "kind": "court", "a": [17.0, 4.8], "b": [15.5, 0.9], "thickness": 0.45}
+  ],
+  "openings": [
+    {"id": "street_door", "wall": "y_s", "kind": "door", "at": [7.6, 1.54], "width": 1.6},
+    {"id": "door_west", "wall": "r_s1", "kind": "door", "at": [3.5, 15.43]},
+    {"id": "door_main", "wall": "r_s2", "kind": "door", "at": [6.55, 15.75]},
+    {"id": "door_inner", "wall": "r_p2", "kind": "door", "at": [9.95, 17.7], "width": 0.8},
+    {"id": "door_salt", "wall": "g_w1", "kind": "door", "at": [11.2, 12.0]},
+    {"id": "net_front", "wall": "g_w2", "kind": "door", "at": [11.8, 8.0], "width": 2.6},
+    {"id": "win_west", "wall": "r_n1", "kind": "window", "at": [3.0, 19.53]},
+    {"id": "win_main", "wall": "r_n2", "kind": "window", "at": [7.7, 19.95]},
+    {"id": "win_inner", "wall": "r_n3", "kind": "window", "at": [12.3, 19.5]},
+    {"id": "win_salt", "wall": "g_e1", "kind": "window", "at": [15.35, 12.6]}
+  ],
+  "labels": [
+    {"text": "ROOM\n{west}", "at": [3.2, 17.2]},
+    {"text": "ROOM\n{main}", "at": [7.6, 17.3]},
+    {"text": "INNER ROOM\n{inner}", "at": [12.5, 16.8]},
+    {"text": "SALTING\nROOM\n{salt}", "at": [13.0, 12.9]},
+    {"text": "NET STORE\nopen front\n{nets}", "at": [14.15, 8.1]},
+    {"text": "wide street door", "at": [7.6, 0.55]},
+    {"text": "a neighbor may stand here", "at": [-0.5, 8.6], "rot": 90, "size": 0.5}
+  ],
+  "courtyards": [
+    {
+      "id": "yard",
+      "label": "YARD",
+      "label_at": [6.5, 10.4],
+      "outline": [[1.2, 15.0], [0.5, 8.4], [1.9, 2.0], [15.5, 0.9], [17.0, 4.8], [12.2, 5.4], [11.35, 10.8], [10.8, 15.459], [9.9, 15.6], [5.5, 15.8]]
+    }
+  ],
+  "stairs": [
+    {
+      "id": "steps",
+      "label": "12 steps",
+      "label_at": [8.9, 14.0],
+      "roof": "salt",
+      "wall": "r_s2",
+      "at": [7.64, 15.3],
+      "toward": 1,
+      "width": 0.8,
+      "gap": 0.03,
+      "risers": 12,
+      "tread": 0.25,
+      "parapet_gap": [0.06, 0.06]
+    }
+  ],
+  "roofs": {
+    "rooms": [
+      {"id": "west", "label": "West room", "outline": [[0.8, 19.1], [1.2, 15.0], [5.5, 15.8], [5.4, 20.0]]},
+      {"id": "main", "label": "Room", "outline": [[5.4, 20.0], [5.5, 15.8], [9.9, 15.6], [9.8, 19.95]]},
+      {"id": "inner", "label": "Inner room", "outline": [[9.8, 19.95], [9.9, 15.6], [10.8, 15.459], [15.0, 14.8], [14.6, 19.1]]},
+      {"id": "salt", "label": "Salting room", "outline": [[10.8, 15.459], [11.35, 10.8], [15.7, 10.4], [15.0, 14.8]]},
+      {"id": "nets", "label": "Net store", "outline": [[11.35, 10.8], [12.2, 5.4], [17.0, 4.8], [15.7, 10.4]]}
+    ]
+  },
+  "marks": [
+    {"id": "mat_1", "shape": "rect", "at": [2.35, 18.65], "size": [1.75, 0.65], "rot": 11, "h": 0.05, "color": "mat", "label": "mats", "label_at": [2.35, 18.65]},
+    {"id": "mat_2", "shape": "rect", "at": [4.15, 19.0], "size": [1.75, 0.65], "rot": 11, "h": 0.05, "color": "mat"},
+    {"id": "mat_3", "shape": "rect", "at": [6.7, 19.2], "size": [1.75, 0.65], "rot": -1, "h": 0.05, "color": "mat"},
+    {"id": "mat_4", "shape": "rect", "at": [8.55, 19.1], "size": [1.75, 0.65], "rot": -1, "h": 0.05, "color": "mat"},
+    {"id": "mat_5", "shape": "rect", "at": [11.6, 18.9], "size": [1.75, 0.65], "rot": -10, "h": 0.05, "color": "mat"},
+    {"id": "mat_6", "shape": "rect", "at": [13.4, 18.45], "size": [1.75, 0.65], "rot": -10, "h": 0.05, "color": "mat"},
+    {"id": "fish_jar_1", "shape": "circle", "at": [14.65, 14.2], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "fish_jar_2", "shape": "circle", "at": [14.75, 13.7], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "fish_jar_3", "shape": "circle", "at": [14.83, 13.2], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "fish_jar_4", "shape": "circle", "at": [14.9, 12.0], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "fish_jar_5", "shape": "circle", "at": [14.98, 11.5], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "fish_jar_6", "shape": "circle", "at": [15.05, 11.0], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "salt_bench", "shape": "rect", "at": [12.5, 14.65], "size": [1.7, 0.45], "rot": -9, "h": 0.6, "color": "stone", "block": true},
+    {"id": "net_pile", "shape": "rect", "at": [15.55, 6.1], "size": [1.3, 1.1], "rot": -10, "h": 0.5, "color": "reed", "block": true},
+    {"id": "oars", "shape": "rect", "at": [13.35, 10.22], "size": [2.6, 0.16], "rot": -5.3, "h": 0.2, "color": "wood", "block": true},
+    {"id": "water_jar", "shape": "circle", "at": [1.75, 14.35], "r": 0.18, "h": 0.6, "color": "water", "block": true},
+    {"id": "tabun", "shape": "circle", "at": [3.0, 3.0], "r": 0.36, "h": 0.5, "color": "fire", "block": true, "label": "oven", "label_at": [3.1, 4.0]},
+    {"id": "mill", "shape": "circle", "at": [1.9, 5.1], "r": 0.22, "h": 0.22, "color": "stone", "block": true},
+    {
+      "id": "sorting_stone",
+      "shape": "rect",
+      "at": [9.9, 5.0],
+      "size": [1.5, 0.8],
+      "rot": 20,
+      "h": 0.45,
+      "color": "stone",
+      "label": "fish sorting",
+      "label_at": [9.3, 6.05],
+      "block": true
+    },
+    {"id": "net_line_1", "shape": "strut", "from": [3.6, 6.8, 1.6], "to": [3.9, 12.2, 1.6], "r": 0.04, "color": "wood", "label": "net poles", "label_at": [5.2, 8.1]},
+    {"id": "net_post_1", "shape": "circle", "at": [3.6, 6.8], "r": 0.06, "h": 1.7, "color": "wood", "block": true},
+    {"id": "net_post_2", "shape": "circle", "at": [3.75, 9.5], "r": 0.06, "h": 1.7, "color": "wood", "block": true},
+    {"id": "net_post_3", "shape": "circle", "at": [3.9, 12.2], "r": 0.06, "h": 1.7, "color": "wood", "block": true}
+  ],
+  "checks": {
+    "from": [7.6, 1.539],
+    "to": {
+      "west room": [3.3, 17.0],
+      "room door": [6.55, 15.75],
+      "middle of the room": [7.6, 17.6],
+      "inner room": [12.2, 17.0],
+      "salting room": [13.2, 12.4],
+      "net store": [13.8, 8.2],
+      "roof steps": [7.05, 14.9]
+    }
+  }
+}

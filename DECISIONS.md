@@ -1115,3 +1115,28 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 - *Checked:* every mirror from the same camera places as the first four (outside, above, roofs, steps, both sides of every door and window, yard corners at 1.65 and 0.5 m, wall feet, wall joints, ceilings, floors, each thing by itself) and walked with a player 0.60 m wide and 1.80 m tall. Found and put right: a stool in the way in the middle of 1, a cloak, a cup and a loose stone in 2, a cloak, a water skin and a bowl in 3, and curtain pegs, a bed, a cloak and firewood in 4 that touched a wall in the new stones.
 
 **D215. Second release for Unreal.** `export-2026-12-25` holds four packages: Peter's house, Hanan's house, the ten D-small houses and the eight type D houses. It replaces the packages of 2026-12-24, which stay in place but have the lower parapets. Peter's and both village packages work alone; Hanan's also needs Peter's, whose textures some of its models use. Peter's package no longer holds four old files (`SM_Roof_room1`, `SM_Roof_room1_dug`, `SM_Room_room1_Floor`, `SM_Door_door_w3_south`): they date from when the east courtyard was a roofed room, and its parts list has not named them since. Nothing in the packages has been tested in Unreal.
+
+### Type A: four L-shaped houses, floor plans (stage 1)
+
+**D216. What these plans are.** Four designs of our own on plots of 20 x 22 m: one storey, rooms along two sides of one yard, for families better off than those of type D. The type comes from the project's house list. None copies an excavated house, and **no page we read describes a house with rooms on exactly two adjoining sides of its yard.** The L is our reading of houses that grew room by room round a yard.
+
+*Found or written down:*
+- *Rooms round a yard.* Houses in Capernaum had three or four rooms round a yard, one locked street door, mats or curtains in most inner doorways and high windows. In the yards were ovens, hand mills, loom weights, places for animals and stone steps to the roofs, and some had a small shop to the street. Peter's house had four or five rooms round an L-shaped yard. There it is the yard that is L-shaped, not the rooms. [Grey](https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village).
+- *Houses with the yard at one side* are one of three kinds at Khirbet Qana. The page doesn't say how their rooms lay. [Overview](https://en.wikipedia.org/wiki/Khirbet_Qana).
+- *Growth.* A small house becomes a yard house as sons marry and build round the same yard. [Article](https://thewaterfieldsjournal.substack.com/p/nazareths-houses-village-layout-and), a secondary source about Nazareth.
+- *Craft and trade in a yard.* Mishnah Bava Batra 2:3, see D202.
+- *Salted fish* was the trade of Magdala, down the shore. [Article](https://www.worldhistory.org/article/1219/the-archaeological-excavations-at-magdala/). *Hired men* in a fishing family's boat: Mark 1:20.
+
+*Guessed:* every outline, angle and position; the families; that a farmer kept his oxen in a room of the house; that a boat owner salted fish at home; the loom room, the dye jars and the cloth shop; the mason's open workshop; the reed roofs. Room sizes, heights, doors and windows follow D177.
+
+**D217. The four houses.** Areas include walls and yard.
+
+| | House | Over all | Rooms inside | Way to the roof | A neighbor may stand |
+|---|---|---|---|---|---|
+| 1 | The farmer with oxen | 19.3 x 21.2 m, 359 m2 | grain store 3.2 x 3.6, rooms 3.8 x 4.7 and 3.7 x 4.2, fodder room 4.0 x 4.2, ox stable 3.9 x 4.7 m | 12 steps in the angle | east |
+| 2 | The boat owner | 17.0 x 19.6 m, 282 m2 | rooms 3.6 x 4.0 and 3.8 x 3.9, inner room 3.7 x 4.5, salting room 3.6 x 4.0, net store 3.8 x 5.1 m | 12 steps in the angle | west |
+| 3 | The cloth trader | 18.3 x 19.3 m, 303 m2 | cloth store 2.9 x 3.7, shop 3.6 x 4.3, loom room 3.8 x 4.6, room 3.7 x 4.0, inner room 3.5 x 4.1 m | 12 steps in the angle | west, east |
+| 4 | The stonemason's family | 18.7 x 20.2 m, 337 m2 | old rooms 3.8 x 3.9 and 3.9 x 4.2, sons' rooms 3.6 x 3.8 and 3.4 x 3.5, workshop 4.3 x 4.6 m | 12 steps along the yard wall; a ladder to the sons' roofs | west |
+
+- The L lies differently in each: back and west; back and east, swinging outward; street and west; back and east with the corner still open.
+- They pass the checks of D179 and D204. Mirrors follow once the houses are built.

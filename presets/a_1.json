@@ -1,0 +1,153 @@
+{
+  "_comment": "Type A, version 1: the farmer with oxen. Three rooms along the back and a later wing down the west side: fodder room and ox stable. A walled fold in the far corner of the yard, a reed roof for the plough at the end of the wing.",
+  "base": "village_base",
+  "preset": {"title": "The farmer with oxen", "blend": "house_a_1", "renders": "type_a", "plot": [20.0, 22.0], "seed": 201},
+  "plot_sides": {"street_door": "south", "may_touch": ["east"]},
+  "ground": {"x": [-4.0, 24.0], "y": [-4.0, 26.0]},
+  "walls": [
+    {"id": "r_n1", "group": "rooms", "kind": "room", "a": [0.6, 20.2], "b": [4.3, 21.0]},
+    {"id": "r_n2", "group": "rooms", "kind": "room", "a": [4.3, 21.0], "b": [9.3, 21.35]},
+    {"id": "r_n3", "group": "rooms", "kind": "room", "a": [9.3, 21.35], "b": [14.2, 20.6]},
+    {"id": "r_w", "group": "rooms", "kind": "room", "a": [0.6, 20.2], "b": [0.45, 16.2]},
+    {"id": "r_p1", "group": "rooms", "kind": "room", "a": [4.3, 21.0], "b": [4.2, 16.75]},
+    {"id": "r_p2", "group": "rooms", "kind": "room", "a": [9.3, 21.35], "b": [9.5, 17.1]},
+    {"id": "r_e", "group": "rooms", "kind": "room", "a": [14.2, 20.6], "b": [13.9, 16.3]},
+    {"id": "r_s1", "group": "rooms", "kind": "room", "a": [0.45, 16.2], "b": [4.2, 16.75]},
+    {"id": "r_s2", "group": "rooms", "kind": "room", "a": [4.2, 16.75], "b": [9.5, 17.1]},
+    {"id": "r_s3", "group": "rooms", "kind": "room", "a": [9.5, 17.1], "b": [13.9, 16.3]},
+    {"id": "g_w1", "group": "wing", "kind": "room", "a": [0.45, 16.2], "b": [0.95, 11.5]},
+    {"id": "g_w2", "group": "wing", "kind": "room", "a": [0.95, 11.5], "b": [1.5, 6.4]},
+    {"id": "g_e1", "group": "wing", "kind": "room", "a": [4.95, 16.8], "b": [5.45, 12.25]},
+    {"id": "g_e2", "group": "wing", "kind": "room", "a": [5.45, 12.25], "b": [5.75, 7.0]},
+    {"id": "g_p", "group": "wing", "kind": "room", "a": [0.95, 11.5], "b": [5.45, 12.25]},
+    {"id": "g_s", "group": "wing", "kind": "room", "a": [1.5, 6.4], "b": [5.75, 7.0]},
+    {"id": "y_w", "group": "yard_walls", "kind": "court", "a": [1.5, 6.4], "b": [1.15, 1.0], "thickness": 0.45},
+    {"id": "y_s1", "group": "yard_walls", "kind": "court", "a": [1.15, 1.0], "b": [10.2, 0.6], "thickness": 0.45},
+    {"id": "y_s2", "group": "yard_walls", "kind": "court", "a": [10.2, 0.6], "b": [18.6, 1.3], "thickness": 0.45},
+    {"id": "y_e2", "group": "yard_walls", "kind": "court", "a": [18.6, 1.3], "b": [19.3, 9.0], "thickness": 0.45},
+    {"id": "y_e1", "group": "yard_walls", "kind": "court", "a": [19.3, 9.0], "b": [18.7, 17.2], "thickness": 0.45},
+    {"id": "y_n", "group": "yard_walls", "kind": "court", "a": [13.9, 16.3], "b": [18.7, 17.2], "thickness": 0.45},
+    {"id": "fold_w", "group": "fold_walls", "kind": "court", "a": [15.2, 16.544], "b": [14.9, 12.4], "thickness": 0.45, "height": 1.3},
+    {"id": "fold_s", "group": "fold_walls", "kind": "court", "a": [14.9, 12.4], "b": [18.991, 13.2], "thickness": 0.45, "height": 1.3}
+  ],
+  "openings": [
+    {"id": "street_door", "wall": "y_s1", "kind": "door", "at": [7.6, 0.72], "width": 1.3},
+    {"id": "door_main", "wall": "r_s2", "kind": "door", "at": [7.9, 17.0]},
+    {"id": "door_store", "wall": "r_p1", "kind": "door", "at": [4.25, 18.6], "width": 0.8},
+    {"id": "door_east", "wall": "r_s3", "kind": "door", "at": [11.3, 16.77]},
+    {"id": "door_fodder", "wall": "g_e1", "kind": "door", "at": [5.35, 13.02]},
+    {"id": "door_feed", "wall": "g_p", "kind": "door", "at": [3.6, 11.94], "width": 0.8},
+    {"id": "door_stable", "wall": "g_e2", "kind": "door", "at": [5.6, 9.6], "width": 1.2},
+    {"id": "gate_fold", "wall": "fold_s", "kind": "door", "at": [16.4, 12.7], "width": 0.95, "height": 1.3},
+    {"id": "win_main", "wall": "r_n2", "kind": "window", "at": [6.6, 21.16]},
+    {"id": "win_east", "wall": "r_n3", "kind": "window", "at": [12.0, 20.94]},
+    {"id": "win_store", "wall": "r_n1", "kind": "window", "at": [2.4, 20.6]},
+    {"id": "win_fodder", "wall": "g_w1", "kind": "window", "at": [0.72, 13.8]},
+    {"id": "win_stable", "wall": "g_w2", "kind": "window", "at": [1.2, 9.2]}
+  ],
+  "labels": [
+    {"text": "GRAIN\nSTORE\n{store}", "at": [2.45, 18.6]},
+    {"text": "ROOM\n{main}", "at": [7.1, 18.7]},
+    {"text": "ROOM\n{east}", "at": [11.8, 18.5]},
+    {"text": "FODDER\n{fodder}", "at": [2.75, 14.6]},
+    {"text": "OX STABLE\n{stable}", "at": [3.75, 8.9]},
+    {"text": "street door", "at": [7.6, -0.35]},
+    {"text": "PLOUGH SHED\n(reed roof)", "at": [3.5, 5.2], "size": 0.46},
+    {"text": "fold gate", "at": [16.4, 11.9], "size": 0.46},
+    {"text": "a neighbor may stand here", "at": [20.2, 8.5], "rot": 90, "size": 0.5}
+  ],
+  "courtyards": [
+    {
+      "id": "yard",
+      "label": "YARD",
+      "label_at": [11.0, 9.0],
+      "outline": [
+        [4.2, 16.75],
+        [4.95, 16.8],
+        [5.45, 12.25],
+        [5.75, 7.0],
+        [1.5, 6.4],
+        [1.15, 1.0],
+        [10.2, 0.6],
+        [18.6, 1.3],
+        [19.3, 9.0],
+        [18.991, 13.2],
+        [14.9, 12.4],
+        [15.2, 16.544],
+        [13.9, 16.3],
+        [9.5, 17.1]
+      ]
+    },
+    {"id": "fold", "label": "FOLD", "label_at": [16.9, 15.2], "outline": [[15.2, 16.544], [14.9, 12.4], [18.991, 13.2], [18.7, 17.2]]}
+  ],
+  "sheds": [[[1.4, 3.9], [5.35, 4.1], [5.75, 7.0], [1.5, 6.4]]],
+  "stairs": [
+    {
+      "id": "steps",
+      "label": "12 steps",
+      "label_at": [7.2, 14.6],
+      "roof": "main",
+      "wall": "g_e1",
+      "at": [5.6, 13.72],
+      "toward": -1,
+      "width": 0.8,
+      "gap": 0.03,
+      "risers": 12,
+      "tread": 0.25,
+      "parapet_gap": [0.06, 0.06]
+    }
+  ],
+  "roofs": {
+    "rooms": [
+      {"id": "store", "label": "Grain store", "outline": [[0.6, 20.2], [0.45, 16.2], [4.2, 16.75], [4.3, 21.0]]},
+      {"id": "main", "label": "Room", "outline": [[4.3, 21.0], [4.2, 16.75], [4.95, 16.8], [9.5, 17.1], [9.3, 21.35]]},
+      {"id": "east", "label": "East room", "outline": [[9.3, 21.35], [9.5, 17.1], [13.9, 16.3], [14.2, 20.6]]},
+      {"id": "fodder", "label": "Fodder room", "outline": [[0.45, 16.2], [0.95, 11.5], [5.45, 12.25], [4.95, 16.8], [4.2, 16.75]]},
+      {"id": "stable", "label": "Ox stable", "outline": [[0.95, 11.5], [1.5, 6.4], [5.75, 7.0], [5.45, 12.25]]}
+    ]
+  },
+  "marks": [
+    {"id": "mat_1", "shape": "rect", "at": [6.0, 20.5], "size": [1.75, 0.65], "rot": 4, "h": 0.05, "color": "mat", "label": "mats", "label_at": [6.0, 20.5]},
+    {"id": "mat_2", "shape": "rect", "at": [7.95, 20.65], "size": [1.75, 0.65], "rot": 4, "h": 0.05, "color": "mat"},
+    {"id": "mat_3", "shape": "rect", "at": [11.2, 20.4], "size": [1.75, 0.65], "rot": -9, "h": 0.05, "color": "mat"},
+    {"id": "mat_4", "shape": "rect", "at": [12.9, 19.95], "size": [1.75, 0.65], "rot": -9, "h": 0.05, "color": "mat"},
+    {"id": "jar_1", "shape": "circle", "at": [1.05, 19.8], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "jar_2", "shape": "circle", "at": [1.5, 19.9], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "jar_3", "shape": "circle", "at": [1.95, 20.0], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "jar_4", "shape": "circle", "at": [1.0, 19.3], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "water_jar", "shape": "circle", "at": [9.1, 16.6], "r": 0.18, "h": 0.6, "color": "water", "block": true},
+    {
+      "id": "manger",
+      "shape": "rect",
+      "at": [1.72, 9.2],
+      "size": [0.5, 2.6],
+      "rot": 6,
+      "h": 0.6,
+      "color": "stone",
+      "label": "manger",
+      "label_at": [2.6, 10.85],
+      "block": true
+    },
+    {"id": "straw", "shape": "rect", "at": [1.75, 13.0], "size": [1.3, 1.7], "rot": 8, "h": 0.9, "color": "straw", "block": true},
+    {"id": "plough", "shape": "rect", "at": [2.75, 6.08], "size": [1.9, 0.35], "rot": 8, "h": 0.4, "color": "wood", "block": true},
+    {"id": "post_1", "shape": "circle", "at": [1.75, 3.95], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "post_2", "shape": "circle", "at": [5.2, 4.1], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "shed_roof", "shape": "poly", "points": [[1.4, 3.9], [5.35, 4.1], [5.75, 7.0], [1.5, 6.4]], "z": 1.95, "h": 0.1, "color": "reed", "view": "iso"},
+    {"id": "tabun", "shape": "circle", "at": [16.9, 2.4], "r": 0.36, "h": 0.5, "color": "fire", "block": true, "label": "oven", "label_at": [16.9, 3.35]},
+    {"id": "mill", "shape": "circle", "at": [17.6, 4.6], "r": 0.22, "h": 0.22, "color": "stone", "block": true},
+    {"id": "trough", "shape": "rect", "at": [18.45, 8.2], "size": [0.45, 1.3], "rot": -5, "h": 0.4, "color": "stone", "block": true}
+  ],
+  "checks": {
+    "from": [7.6, 0.715],
+    "to": {
+      "room door": [7.9, 17.0],
+      "store": [2.5, 18.0],
+      "east room": [11.6, 18.6],
+      "fodder room": [3.4, 13.6],
+      "ox stable": [3.6, 9.2],
+      "plough shed": [3.6, 4.9],
+      "fold": [16.9, 14.6],
+      "roof steps": [5.95, 13.25]
+    }
+  }
+}
