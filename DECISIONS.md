@@ -1160,3 +1160,12 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 - `knock` in `stone_trough`: how uneven the block is (1 as before).
 
 **D221. How the four are furnished.** 1 farmer: 81 things, among them the plough, two mangers, a threshing sledge, straw, a yoke, jars and sacks. 2 boat owner: 103 things, nets on poles, a gutting board, a salting trough and six fish jars, oars, a spare sail, net heaps. 3 cloth trader: 93 things, a counter to the street, shelves of cloth, two looms, three dye jars. 4 stonemason: 116 things, three hearths, two ovens and mills for two kitchens in the yard, a workshop with stones and tools. Only house 4 has a roof roller. What each family owns is a guess.
+
+**D222. Mirrors of the four L-shaped houses, and what the camera check changed.** `a_1m` to `a_4m`, made like the mirrors of D214: left and right of the plan are changed over, then the house is built from its own seed, so its stones, roof, repairs, mud and wood color are its own, and a few household things stand elsewhere.
+- *Neighbor sides change over too:* 1 west, 2 east, 3 east and west, 4 east. The street door stays on the south side.
+- *Roller:* only house 4's mirror has one, lying in another place.
+- *Checked:* build checks, walk tests and photos from every side, as in D214.
+- *Put right in the mirrors:* straw, a sickle and an ox goad in 1, a bucket and a sitting stone in 2, two cloth rolls, the yard loom and a stirring stick in 3, curtain pegs and a row of pegs in 4.
+- *Put right in the first four:* a bowl hanging in the air in 4, a mud patch too bright and lumpy in 2, dye showing outside a jar in 3.
+- *The ladle:* it lay with its bowl on the rim of the cooking pot and its handle in the air. Now the bowl is inside the pot and the handle rests on the rim. The earlier houses (Hanan's, D-small, D) still have the old placing.
+- *New setting:* `"to_ground": true` on a leaning thing makes it go down to the floor when it would otherwise stop on a stone that sticks out.
