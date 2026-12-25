@@ -291,7 +291,7 @@ def build_smear(c, walls, collection, seed):
                 if "cover" in c:                 # a real repair: its rim rounds off and dives in between the stones
                     e = min(1.0, max(0.0, (K[i, j] + step) / c["feather"]))
                     e = math.sin(e * math.pi / 2)
-                    d = (1 - e) * (low[i, j] - 0.012) + e * (A[i, j] + c["thick"] * (1 + 0.5 * wave((s, z))))
+                    d = (1 - e) * (low[i, j] - 0.012) + e * (A[i, j] + c["thick"] * (1 + c.get("wavy", 0.5) * wave((s, z))))
                 else:
                     d = A[i, j] + c["thick"] * (k * (1 + 0.5 * wave((s, z))) - 1.2 * (1 - k)) - (c["thick"] if K[i, j] < 0 else 0.0)
                 p = np.array([*w.point(s, side * w.thickness / 2), z]) + n * d

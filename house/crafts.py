@@ -106,6 +106,30 @@ def _only(V, F):
     return V[used], G.reshape(F.shape)
 
 
+def _parted(V, F, w, at):
+    """A mesh cut in two along the line where w crosses a value, straight
+    through the faces: (where w is lower, where it is higher)."""
+    out = []
+    for s in (-1, 1):
+        P, G = [], []
+        for f in F:
+            d = [s * (w[i] - at) for i in f]
+            ring = []
+            for k in range(3):
+                a, b = k, (k + 1) % 3
+                if d[a] >= 0:
+                    ring.append(V[f[a]])
+                if d[a] * d[b] < 0:
+                    ring.append(V[f[a]] + (V[f[b]] - V[f[a]]) * d[a] / (d[a] - d[b]))
+            G += [(len(P), len(P) + i, len(P) + i + 1) for i in range(1, len(ring) - 1)]
+            P += ring
+        P, at_ = np.unique(np.round(np.array(P), 6), axis=0, return_inverse=True)
+        G = at_.ravel()[np.array(G, np.int64)]
+        G = G[(G[:, 0] != G[:, 1]) & (G[:, 1] != G[:, 2]) & (G[:, 2] != G[:, 0])]
+        out.append(_only(P, G))
+    return out
+
+
 def dye_jar(c, rng):
     """A wide-mouthed clay jar with dye standing in it and stains down its side."""
     H, R, w = c["height"], c["radius"], 0.014
@@ -115,7 +139,7 @@ def dye_jar(c, rng):
     level = H * c["full"]
     inner = [(R * 0.8, H), (R * 0.74, H * 0.92), (R * 0.95 - w, H * 0.76)]
     n = 72
-    V, F = lathe(out + inner + [(R * 0.95 - w, level - 0.02)], n)
+    V, F = lathe(out + inner + [(R * 0.95 - w, min(level - 0.02, H * 0.74))], n)
     clay, dye = tuple(c["clay"]), tuple(c["dye"])
     lobes = [(rng.uniform(0, 6.28), rng.uniform(0.12, 0.34), rng.uniform(0.35, 0.95)) for _ in range(5)]
     wet = np.empty(len(V))
@@ -123,10 +147,11 @@ def dye_jar(c, rng):
         a, r = math.atan2(y, x), math.hypot(x, y)
         run = max([math.exp(-(math.atan2(math.sin(a - b), math.cos(a - b)) / (s * (0.35 + 0.65 * z / H))) ** 2) * min(1.0, max(0.0, (z / H - 1 + d) / 0.12)) for b, s, d in lobes])
         wet[i] = 1.0 if r < R * 0.81 and level - 0.03 < z < H * 0.999 else run
-    stained = wet[F].mean(1) > 0.45
-    V2, F2 = lathe([(0, level), (R * 0.95 - w * 0.6, level)], n)
+    clean, stained = _parted(V, F, wet, 0.45)
+    rim = float(np.interp(level / H, (0.76, 0.92), (R * 0.95 - w, R * 0.74))) + 0.003         # just into the wall, not through it
+    V2, F2 = lathe([(0, level), (rim, level)], n)
     F2 = np.array([f if np.cross(V2[f[1]] - V2[f[0]], V2[f[2]] - V2[f[0]])[2] > 0 else f[::-1] for f in F2])
-    return [_part(_only(V, F[~stained]), "terracotta", clay), _part(_only(V, F[stained]), "leather", tuple(1.6 * v for v in dye)), _part((V2, F2), "leather", dye)]
+    return [_part(clean, "terracotta", clay), _part(stained, "leather", tuple(1.6 * v for v in dye)), _part((V2, F2), "leather", dye)]
 
 
 # ------------------------------------------------------------ the fish salter

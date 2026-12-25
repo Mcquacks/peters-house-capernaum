@@ -232,7 +232,9 @@ class Home:
                         t[:3] += way * (q - it.get("off_wall", 0.006))
                     t[2] -= self.meet(W + t, info["F"], (0, 0, -1)) - 0.001
                     for _ in range(45 if self.c.get("back_off") and "roller" not in it else 0):
-                        if t[2] + W[:, 2].min() < self.c["caught"] and not BVHTree.FromPolygons((W + t + [0, 0, 0.012]).tolist(), info["F"]).overlap(self.static):
+                        foot = (W + t)[W[:, 2].argmin()] + [0, 0, 0.02]
+                        up = it.get("to_ground") and self.gaps(foot[None], (0, 0, -1))[0] > 0.035
+                        if t[2] + W[:, 2].min() < self.c["caught"] and not up and not BVHTree.FromPolygons((W + t + [0, 0, 0.012]).tolist(), info["F"]).overlap(self.static):
                             break                    # else it caught on the wall's face: draw it out
                         t[:3] -= way * 0.01
                         t[2] = high - W[:, 2].min()
@@ -535,6 +537,14 @@ def report(params, segs, home, doors, facts):
         high = [(k, round(z, 2)) for k, o in T.items() if k not in aloft and not k.startswith("peg_")
                 and (z := float(mesh_of(o)[0][:, 2].min())) > home.c["caught"]]
         say("on the ground", not high, f"caught on a wall or on something else: {high}")
+
+    loose = []                                   # set on another thing, yet caught on something above it
+    for it in home.c["items"]:
+        if "over" in it and it["id"] in T and it["over"] in T:
+            d = float(mesh_of(T[it["id"]])[0][:, 2].min() - mesh_of(T[it["over"]])[0][:, 2].max())
+            if d > 0.02:
+                loose.append((it["id"], it["over"], round(d, 2)))
+    say("on its stand", not loose, f"hanging above the thing it should lie on: {loose}")
 
     # Clear ways through each room, past everything taller than a shin.
     y = params["checks"]["yard"]
