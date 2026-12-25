@@ -15,9 +15,11 @@ def write(path, ex, men, man, params, pale):
     of_peter = sorted({base(f)[2:] for f in maps if base(f) in peters})
     of_hanan = sorted({base(f)[2:] for f in maps if base(f)[2:] in ex["plain_from"]["hanan"]})
     st = next(m["way_to_the_roof"] for m in men if m["way_to_the_roof"]["kind"] == "steps")
-    L = ["# Village houses, type D-small: Unreal export", "",
-         f"Ten tiny houses for the poorest families of Capernaum, about 7.5 x 8.5 m each: five floor plans, and each of them mirrored. Made by the scripts in <{REPO}> "
-         "(`build_house.py --village-export dsmall`). Do not edit by hand: rebuild instead.", "",
+    say = ex["readme"]
+    pre = man["houses"][0]["house"].rsplit("_", 1)[0] + "_"
+    L = [f"# {say['title']}: Unreal export", "",
+         f"{say['intro']} Made by the scripts in <{REPO}> (`build_house.py --village-export {ex['name']}`). Do not edit by hand: rebuild instead.", "",
+         f"The finished files are here: <{REPO}/releases/tag/{say['release']}>", "",
          "**Not yet tested in Unreal.** Some files were read back into Blender and compared, and a player-sized shape was walked through the collision by script, "
          "but nobody has opened them in Unreal. Check one house first.", "",
          "**This folder works alone.** You do not need Peter's or Hanan's files for it.", "",
@@ -36,7 +38,7 @@ def write(path, ex, men, man, params, pale):
           "### Beside other houses", "",
           "- `outline_ue_cm` is everything the house covers seen from above, with roof edges, beam ends and spouts. Two houses fit when their outlines do not cross.",
           "- `sides` says for east, north, west and south whether a neighbour may stand against it (`may_touch`), and if not, why: a door, a window or a roof spout is there.",
-          "- The laborer's house is made to lean on a neighbour: its long closed wall lies exactly on the edge of its plot.",
+          *[f"- {x}" for x in say["beside"]],
           "- `street_door` says where the door is and which way it looks.", "",
           "## Furniture", "",
           "Building and furniture are separate files. In `placements`, `kind` is `fitting` (door, bar, ladder, pegs, lamp, window cloths: leave them in) or `furniture` (the family's own things: "
@@ -44,21 +46,22 @@ def write(path, ex, men, man, params, pale):
           "## Things that move", "",
           "- **Street door** `SM_<house>_StreetDoor_leaf`: pivot on the hinge line, built shut; `hinge.opens_yaw_ue_deg` in `placements`.",
           "- **Door bar** `SM_<house>_StreetDoor_bar`: same pivot. Slide it by `slide.to_unbar_ue_cm`, then turn it with the leaf. Bar in place = the door is locked.",
-          "- **Pen gate** (old house) `SM_<house>_Gate_door_pen`: a wattle hurdle, pivot at its hinge, built standing open.",
+          *[f"- {x}" for x in say["moves"]],
           "- **Window cloths**: each has an open (day) and a closed (night) mesh; `state_of` says which go together. Show one of the two.",
           "- Keep physics off on doors, gates, ladders and pegs, and start loose things asleep.", "",
           "## Up to the roof", "",
           f"- **Stone steps:** steep and real, as the old ones were: each {st['rise_cm']:g} cm high and {st['tread_cm']:g} cm deep. Keep the character's *Max Step Height* at Unreal's default of 45 cm. If he judders on them, lay a hidden ramp over the steps.",
           "- **Ladder:** a mesh cannot be climbed by itself. **Make a climbing volume** from `way_to_the_roof.climb` in the manifest: from `foot_ue_cm` to `top_ue_cm` (the player's middle, in front of the ladder), "
-          "`width_cm` and `depth_cm` wide; at the top put the player on the roof at `step_off_ue_cm`. The ladder's collision stops at the roof's edge, so its ends do not block him.",
+          "`width_cm` and `depth_cm` wide; at the top put the player on the roof at `step_off_ue_cm`. The ladder's collision stops at the roof's edge, so its ends do not block him." + say.get("ladder", ""),
+          "- **Roof edges** stand 75 to 87 cm high and block the player; where a stair turns onto the roof from the side, a mud guard closes the landing's open sides.",
           f"- **Doorways** are 180 cm high; the collision over them starts {ex['export']['door_headroom'] * 100:.0f} cm higher so a 180 cm player gets through. A small ducking animation would help.", "",
           "## Materials", "",
-          "- Every house has its own mud and wood tones: `M_DSmall1_mud_roof` and so on. They differ from the plain material only in the BaseColor map; `village.json` > `materials` names the three maps of each.",
+          f"- Every house has its own mud and wood tones: `M_{men[0]['street_door']['part'].split('_')[1]}_mud_roof` and so on. They differ from the plain material only in the BaseColor map; `village.json` > `materials` names the three maps of each.",
           "- **Shared things** (`SM_V_…`) carry the plain material. `material_swaps` in a house's manifest says which of the house's tones to put on them.",
           "- Walls have their own baked maps (`T_<house>_Walls_…`), soot and mud wash included.",
           "- Floors, yards, roofs, steps and ovens carry their marks as **vertex colours** (linear, 0 to 1):", "",
           "| Channel | Mark | How to use it in the material |", "|---|---|---|"]
-    for ch, name, k in zip("RGBA", ("soot", "sun-bleached patches (old house only)", "damp", "trodden earth"), looks(params, pale)):
+    for ch, name, k in zip("RGBA", ("soot", "sun-bleached patches (old house only)" if any(q["mask"] == "pale" for q in pale) else "not used", "damp", "trodden earth"), looks(params, pale)):
         c = "leave out" if k is None else (f"mix toward linear colour ({', '.join(f'{v:g}' for v in k['color'])})" if "color" in k else f"multiply the colour by {k['tint']:g}") + f", strength {k['strength']:g} × mask; roughness toward {k['rough']:g}"
         L.append(f"| {ch} | {name} | {c} |")
     w = {f"M_{k}": r["vertex"] for k, r in params["materials"]["recipes"].items() if r.get("vertex")}
@@ -72,7 +75,7 @@ def write(path, ex, men, man, params, pale):
           f"- from Hanan's house (`export/hanan/textures/`): {', '.join(f'`{r}`' for r in of_hanan)}", "",
           "No mesh is shared with those two folders.", "", "## Shared things", "", "| File | Triangles | Physics | In |", "|---|---:|---|---|"]
     for r in man["shared_things"]:
-        L.append(f"| `{r['file']}` | {r['triangles']:,} | {r['physics']} | {', '.join(h.replace('dsmall_', '') for h in r['in_houses'])} |")
+        L.append(f"| `{r['file']}` | {r['triangles']:,} | {r['physics']} | {', '.join(h.replace(pre, '') for h in r['in_houses'])} |")
     L += ["", "A letter at the end (a, b, c) is another shape of the same thing.", "", "## Building parts", "", "| Part | What | Collision |", "|---|---|---|"]
     seen = {}
     for m in men:
@@ -81,7 +84,7 @@ def write(path, ex, men, man, params, pale):
                 n = r["name"].split("_", 2)[2]
                 q = seen.setdefault(n, [r["note"], set(), []])
                 q[1].add(len(r["collision"]))
-                q[2].append(m["house"].replace("dsmall_", ""))
+                q[2].append(m["house"].replace(pre, ""))
     for n, (note, c, hs) in sorted(seen.items()):
         L.append(f"| `{n}` | {note or n.replace('_', ' ').lower()} (in {'all' if len(hs) == len(men) else ', '.join(hs)}) | {'none' if c == {0} else f'{min(c)} to {max(c)} UCX' if len(c) > 1 else f'{max(c)} UCX'} |")
     tot = sum(r["triangles"] for r in parts.values())
@@ -96,6 +99,6 @@ def looks(params, pale):
     k = params["materials"]["grime"]["make"]
     out = []
     for c in ("soot", "pale", "damp", "trodden"):
-        s = [q for q in [*k.values(), *pale] if q["mask"] == c]
+        s = [q for q in [*k.values(), *pale] if isinstance(q, dict) and q["mask"] == c]
         out.append(max(s, key=lambda q: q["strength"]) if s else None)
     return out

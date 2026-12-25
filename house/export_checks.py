@@ -83,8 +83,9 @@ class Walk:
             if "state_of" in pl:
                 continue
             M = np.array(pl["matrix_world_m"])
-            if opened and pl["name"] in self.c["swings"]:
-                t = math.radians(-next(q for q in house.placements if "hinge" in q and q["name"] == self.c["swings"][0])["hinge"]["opens_yaw_ue_deg"])
+            swings = next((g for g in (self.c.get("leaves") or [self.c["swings"]]) if pl["name"] in g), None)      # a leaf and what turns with it
+            if opened and swings:
+                t = math.radians(-next(q for q in house.placements if "hinge" in q and q["name"] == swings[0])["hinge"]["opens_yaw_ue_deg"])
                 R = np.eye(4)
                 R[:2, :2] = [[math.cos(t), -math.sin(t)], [math.sin(t), math.cos(t)]]
                 M = M @ R

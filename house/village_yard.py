@@ -2,6 +2,7 @@
 left on them (stage 6). Everything stands where the approved plan's marks put
 it. The oven, mill, jar and brushwood are Hanan's (yard.py)."""
 
+import copy
 import math
 
 import bmesh
@@ -11,25 +12,45 @@ from mathutils import Vector
 
 from . import checks, courtyard, yard
 from .walls import _StoneMesh, _make_prototypes
-from .roofs import _Mesh, _ccw, _dist, _inside, _shade, _wave
+from .roofs import _Mesh, _ccw, _dist, _inside, _shade, _wave, tube
 from .shade import _loop_tie
 from .village import _pole, tree
 
 
 def build(params, segs, collection, seed):
     y = yard._Yard(params, segs, collection, seed)
+    y.sets = [y, *(_other(y, k, s) for k, s in enumerate(y.c.get("second_households", []), 2))]
     n = _earth(y)
-    yard._oven(y)
-    if "mill" in y.marks:
-        yard._mill(y)
-    if "water_jar" in y.marks:
-        yard._water_jar(y)
-    yard._brushwood(y)
+    for q in y.sets:
+        had = set(collection.objects)
+        yard._oven(q)
+        if "mill" in q.marks:
+            yard._mill(q)
+        if "water_jar" in q.marks:
+            yard._water_jar(q)
+        yard._brushwood(q)
+        if q is not y:
+            for o in sorted(set(collection.objects) - had, key=lambda o: o.name):
+                o.name = o.name.split(".")[0] + q.suffix
+    if "net_poles" in y.c:
+        _net_poles(y)
     if "rails" in y.c:
         _rails(y)
     if "straw" in y.c:
         _straw(y)
     return {"cobbles": n, "yard": y}
+
+
+def _other(y, k, spec):
+    """The yard as another household in it sees it: its own oven, mill, jar
+    and brushwood, at the marks whose names end in _2 (_3 ...)."""
+    q = copy.copy(y)
+    q.suffix = f"_{k}"
+    q.seed = f"{y.seed}{q.suffix}"
+    q.c = {n: {**v, **spec.get(n, {})} if isinstance(v, dict) else v for n, v in y.c.items()}
+    own = ("tabun", "mill", "water_jar")
+    q.marks = {**{n: m for n, m in y.marks.items() if n not in own}, **{n: y.marks[n + q.suffix] for n in own if n + q.suffix in y.marks}}
+    return q
 
 
 def _earth(y):
@@ -50,16 +71,17 @@ def _earth(y):
     keep += [("poly", np.array(checks.stair_poly(s))) for s in y.params["stairs"]]
     keep += [("poly", np.array(checks.ladder_poly(s))) for s in y.params["ladders"]]
     thin = _wave(rng, n=3, lo=0.5, hi=1.6)
-    jar = np.array(y.marks["water_jar"]["at"]) if "water_jar" in y.marks else np.array([99.0, 99.0])
+    jars = [np.array(s.marks["water_jar"]["at"]) for s in y.sets if "water_jar" in s.marks] or [np.array([99.0, 99.0])]
 
     def mask(P):
-        near = np.linalg.norm(P - jar, axis=1) < q["jar_reach"]
+        near = np.min([np.linalg.norm(P - jar, axis=1) for jar in jars], axis=0) < q["jar_reach"]
         return ((y.worn(P) > 0.5) | near) & (np.array([thin(p) for p in P]) < q["cover"])
     sm = _StoneMesh()
     n = courtyard._cobbles(sm, yards[0], "yard", dict(q, earth_patch=9.0, thin_courts=[], mask=mask, ground=y.ground), y.segs, keep, rng, protos)
-    yard._ring(y, sm, protos)
-    if "water_jar" in y.marks:
-        yard._chocks(y, sm, protos, y.rng("pebbles"))
+    for s in y.sets:
+        yard._ring(s, sm, protos)
+        if "water_jar" in s.marks:
+            yard._chocks(s, sm, protos, s.rng("pebbles"))
     sm.to_object("wall_stones_yard", y.params["court"]["basalt"], y.col)
     return n
 
@@ -94,10 +116,93 @@ def _rails(y):
     m.to_object("pen_rails", y.col)
 
 
+def _net_poles(y):
+    """Forked posts in the ground with long poles laid across them, lashed
+    down, and nets hung over the poles to dry."""
+    c, rng, Z = y.c["net_poles"], y.rng("net_poles"), np.array([0, 0, 1.0])
+    P, h, r = [np.array(y.marks[k]["at"], float) for k in c["posts"]], c["height"], c["pole_radius"]
+    for i, p in enumerate(P):
+        m, z = _Mesh(), y.ground(p)
+        m.mat = "wood"
+        rgb = _shade(c["color"], 0.14, rng)
+        t = P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]
+        v = np.array([-t[1], t[0], 0]) / np.linalg.norm(t)
+        lean = np.array([rng.uniform(-1, 1), rng.uniform(-1, 1), 0]) * c["lean"]
+        foot, neck = np.array([*p, z - c["planted"]]) + lean, np.array([*p, h - 0.09])
+        _pole(m, foot, neck, *c["post_radius"], 10, rgb, rng, 0.02)
+        pr = c["post_radius"][1]
+        for s in (-1, 1):
+            tube(m, [neck - Z * 0.05, neck + v * s * (r + 0.024) + Z * 0.05, neck + v * s * (r + 0.036) + Z * c["fork"]],
+                 [pr * 0.95, pr * 0.72, pr * 0.5], 7, rgb)
+        m.to_object(f"net_post_{i + 1}", y.col)
+    lines = []
+    for i, (a, b) in enumerate(zip(P, P[1:])):      # each pole runs a little past its posts; the second lies on the first
+        m = _Mesh()
+        m.mat = "wood"
+        u = (b - a) / np.linalg.norm(b - a)
+        A, B = np.array([*(a - u * c["past"]), h + (2 * r + 0.004) * (i > 0)]), np.array([*(b + u * c["past"]), h])
+        lines.append(_pole(m, A, B, r, r * 0.8, 9, _shade(c["color"], 0.14, rng), rng, 0.0))
+        v = np.array([*u, 0.0])
+        for q in (a, b) if i == 0 else (b,):
+            Q = lines[-1]
+            zz = float(np.interp((q - A[:2]) @ u, (Q[:, :2] - A[:2]) @ u, Q[:, 2]))
+            _loop_tie(m, np.array([*q, zz - r * 0.6]), v + [0, 0, 0.8], (r * 2.0, r * 2.3), 0.004, 4, _shade(c["cord"], 0.1, rng), rng)
+        m.to_object(f"net_pole_{i + 1}", y.col)
+    for k, n in enumerate(c["nets"], 1):
+        _hung_net(y, {**c["net"], **n}, lines[n["pole"]], r, f"net_drying_{k}", y.rng(f"net{k}"))
+
+
+def _hung_net(y, c, line, r, name, rng):
+    """A net over a pole: gathered in folds, one side longer than the other,
+    floats along one edge, stone sinkers along the other."""
+    a, b = line[0], line[-1]
+    L = float(np.linalg.norm((b - a)[:2]))
+    u = np.array([*(b - a)[:2], 0.0]) / L
+    v = np.array([-u[1], u[0], 0.0]) * c.get("side", 1)
+    S = (line[:, :2] - a[:2]) @ u[:2]
+    s0, s1, drops = c["from"], c["to"], c["drop"]
+    fold, hem = _wave(rng, n=4, lo=0.18, hi=0.5), _wave(rng, n=4, lo=0.3, hi=1.1)
+
+    def at(s, t):                                    # t: -1 one hem, 0 on the pole, 1 the other hem
+        q, front = abs(t), t > 0
+        x = s0 + (s1 - s0) * s
+        mid = np.array([np.interp(x, S, line[:, k]) for k in range(3)])
+        out = (r + 0.012) * min(1.0, q * 9) + c["splay"] * q + c["folds"] * min(1.0, q * 5) * (1 + fold((x * 1.6, q * 0.35 + 5 * front))) / 2
+        p = mid + u * c["slack"] * q * fold((s * 2 + 7, q * 0.5)) + v * out * (1 if front else -1)
+        z = mid[2] + r * 0.9 - drops[front] * (1 + 0.1 * hem((s * 3, 9.0 * front))) * q
+        return np.array([p[0], p[1], max(z, y.ground(p[:2]) + 0.03)])
+    m = _Mesh()
+    m.mat = "twine"
+    nx, nt = int((s1 - s0) * c["full"] / c["mesh"]), int(sum(drops) / c["mesh"])
+    f = drops[0] / sum(drops)
+    T = [(j / nt - f) / (f if j / nt < f else 1 - f) for j in range(nt + 1)]
+    G = [[at(i / nx, t) for t in T] for i in range(nx + 1)]
+    for odd in (0, 1):                               # diamond meshes: strands that zigzag from hem to hem
+        for i in range(odd, nx + 1, 2):
+            for d in (-1, 1):
+                tube(m, [G[min(max(i + (d if j % 2 else 0), 0), nx)][j] for j in range(nt + 1)], c["twine"], 3, _shade(c["color"], 0.06, rng))
+    for j, kind in ((0, "float"), (nt, "sinker")):
+        E = np.array([G[i][j] for i in range(nx + 1)])
+        m.mat = "twine"
+        tube(m, E, c["rope"], 5, _shade(c["color"], 0.1, rng))
+        run = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(E, axis=0), axis=1))])
+        for d in np.arange(c[kind + "_step"] / 2, run[-1], c[kind + "_step"]):
+            p, e = (np.array([np.interp(q, run, E[:, k]) for k in range(3)]) for q in (d, d + 0.01))
+            e = (e - p) / max(np.linalg.norm(e - p), 1e-6)
+            if kind == "float":
+                m.mat = "wood"
+                tube(m, [p - e * 0.028, p - e * 0.018, p + e * 0.018, p + e * 0.028], [0.012, 0.022, 0.022, 0.012], 8, _shade(c["float_color"], 0.15, rng))
+            else:
+                m.mat = "basalt"
+                q = p + [0, 0, 0.012]
+                tube(m, [q, q - [0, 0, 0.012], q - [0, 0, 0.03], q - [0, 0, 0.04]], [0.007, 0.018, 0.016, 0.006], 7, _shade((0.13, 0.13, 0.135), 0.2, rng))
+    m.to_object(name, y.col)
+
+
 def _straw(y):
     """Old straw on the pen's floor, thicker where the animal lies."""
     c, rng = y.c["straw"], y.rng("straw")
-    P = _ccw(y.marks["pen_straw"]["points"])
+    P = _ccw(c["points"] if "points" in c else y.marks["pen_straw"]["points"])
     m, spots = _Mesh(), []
     lie, tries = np.array(c["lies_at"], float), 0
     while len(spots) < c["count"] and tries < 40 * c["count"]:
@@ -155,13 +260,19 @@ def stains(params):
     g, k = params["materials"]["grime"], params["materials"]["grime"]["make"]
     M = {m["id"]: m for m in params["marks"]}
     out = []
-    at, a = np.array(M["tabun"]["at"], float), math.radians(params["yard"]["oven"]["mouth_deg"])
-    g["oven_at"] = [float(x) for x in at]
-    near = min(params["walls"], key=lambda w: _wall_far(w, at))
-    foot = _foot(near, at)
-    out.append(dict(k["oven_wall"], at=foot))
-    r = params["yard"]["oven"]["radius"]
-    out.append(dict(k["oven_mouth"], at=[float(at[0] + r * math.cos(a)), float(at[1] + r * math.sin(a))]))
+    others = list(enumerate(params["yard"].get("second_households", []), 2))
+    for name, o in [("tabun", params["yard"]["oven"]), *((f"tabun_{i}", {**params["yard"]["oven"], **s.get("oven", {})}) for i, s in others)]:
+        at, a = np.array(M[name]["at"], float), math.radians(o["mouth_deg"])
+        if name == "tabun":
+            g["oven_at"] = [float(x) for x in at]
+        near = min(params["walls"], key=lambda w: _wall_far(w, at))
+        out.append(dict(k["oven_wall"], at=_foot(near, at)))
+        if k.get("soot_stays_in"):                   # soot does not come through a wall to its other face
+            out[-1]["sides"] = _sides(params["walls"], at, k["soot_stays_in"])
+            if name == "tabun":
+                g["oven_sides"] = out[-1]["sides"]
+        r = o["radius"]
+        out.append(dict(k["oven_mouth"], at=[float(at[0] + r * math.cos(a)), float(at[1] + r * math.sin(a))]))
     rooms = {q["id"]: np.array(q["outline"], float) for q in params["roofs"]["rooms"]}
     box = lambda P: [float(P[:, 0].min()), float(P[:, 0].max()), float(P[:, 1].min()), float(P[:, 1].max())]
     for it in params["home"]["items"] if "home" in params else ():
@@ -175,11 +286,26 @@ def stains(params):
             n /= np.linalg.norm(n)
             p = [float(x) for x in np.array(s) + n * (params["walls_default"]["thickness"] / 2 - 0.03)]
             out.append(dict(k["lamp"], at=p, z=[h["z"] + h["size"][1] * 0.6, h["z"] + 1.0], box=[p[0] - 0.6, p[0] + 0.6, p[1] - 0.6, p[1] + 0.6]))
-    if "water_jar" in M:
-        out.append(dict(k["jar"], at=M["water_jar"]["at"]))
+    for name in ["water_jar", *(f"water_jar_{i}" for i, _ in others)]:
+        if name in M:
+            out.append(dict(k["jar"], at=M[name]["at"]))
     for line in params["yard"]["paths"]["lines"]:
         out.append(dict(k["trodden"], line=line))
     g["stains"] = out + g.get("marks", [])
+
+
+def _sides(walls, p, near):
+    """For each wall closer than 'near' to p: [nx, ny, c], so that a point q
+    is on p's side of the wall's middle line where nx*x + ny*y > c."""
+    out = []
+    for w in walls:
+        f = np.array(_foot(w, p))
+        if 0 < np.linalg.norm(p - f) < near:
+            a, b = np.array(w["a"], float), np.array(w["b"], float)
+            n = np.array([a[1] - b[1], b[0] - a[0]]) / np.linalg.norm(b - a)
+            n = n if (p - a) @ n > 0 else -n
+            out.append([float(n[0]), float(n[1]), float(a @ n)])
+    return out
 
 
 def _foot(w, p):

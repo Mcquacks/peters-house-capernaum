@@ -312,6 +312,13 @@ def _var(nb):
     return nb.node("ShaderNodeAttribute", attribute_name="var").outputs["Fac"]
 
 
+def _on_sides(nb, p, sides, m):
+    """Mask m, only on the near side of each wall in 'sides'."""
+    for nx, ny, c in sides:
+        m = nb.math("MULTIPLY", m, nb.math("GREATER_THAN", nb.math("ADD", nb.math("MULTIPLY", p[0], nx), nb.math("MULTIPLY", p[1], ny)), c))
+    return m
+
+
 def _grime(nb, g, col, rough, vec, w):
     """Soot round the oven and splashed dirt at the foot of walls.
     Scene mode only: both depend on where the surface is in the house."""
@@ -328,6 +335,7 @@ def _grime(nb, g, col, rough, vec, w):
     # Patchy, but never fully clean inside the plume.
     m = nb.math("MULTIPLY", m, nb.math("ADD", 0.55, nb.math("MULTIPLY", nb.smooth(nb.noise(vec, w, 3.0, 3.0), 0.3, 0.7), 0.45)))
     m = nb.math("MULTIPLY", m, g["soot_strength"])
+    m = _on_sides(nb, pos, g.get("oven_sides", ()), m)
     col = nb.mix(m, col, g["soot_color"])
     rough = nb.mixf(m, rough, 1.0)
     # Dirt: on steep faces only, strongest at the ground, patchy.
@@ -385,6 +393,7 @@ def _stains(nb, g, col, rough, vec, w):
                 m = M("MULTIPLY", m, M("MULTIPLY", M("GREATER_THAN", p[i], lo), M("LESS_THAN", p[i], hi)))
         m = M("MULTIPLY", m, M("ADD", 1.0 - s.get("patchy", 0.4), M("MULTIPLY", nb.smooth(n, 0.35, 0.65), s.get("patchy", 0.4))))
         m = M("MULTIPLY", m, s["strength"])
+        m = _on_sides(nb, p, s.get("sides", ()), m)
         if "tint" in s:
             col = nb.scale_col(col, M("SUBTRACT", 1.0, M("MULTIPLY", m, 1.0 - s["tint"])))
         else:

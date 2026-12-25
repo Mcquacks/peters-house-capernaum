@@ -85,11 +85,15 @@ def stain_masks(P, g, origin):
         if "box" in s:
             x0, x1, y0, y1 = s["box"]
             m *= (q[:, 0] > x0) & (q[:, 0] < x1) & (q[:, 1] > y0) & (q[:, 1] < y1)
+        for nx, ny, c in s.get("sides", ()):
+            m = m * (q[:, 0] * nx + q[:, 1] * ny > c)
         k = CHANNELS.index(s["mask"])
         out[:, k] = np.maximum(out[:, k], m)
     # The plume over the oven (materials._grime).
     d = np.linalg.norm(q[:, :2] - g["oven_at"], axis=1) / (g["soot_radius"] + q[:, 2] * g["soot_spread"])
     m = np.clip(1 - d, 0, 1) * np.clip(1 - q[:, 2] / g["soot_height"], 0, 1) * g["soot_strength"]
+    for nx, ny, c in g.get("oven_sides", ()):
+        m = m * (q[:, 0] * nx + q[:, 1] * ny > c)
     out[:, 0] = np.maximum(out[:, 0], m)
     return np.clip(out, 0, 1)
 
@@ -216,6 +220,8 @@ class House:
             q = np.array([w.project(p[:2]) for p in b])
             cuts.append((q[:, 0].min(), q[:, 0].max(), b[:, 2].min(), b[:, 2].max(), q[:, 1].min(), q[:, 1].max()))
         for s0, s1, z0, z1 in wall_pieces(w):
+            if z1 - z0 < 0.01:                              # a gate as high as its wall: open to the sky
+                continue
             if z0 > 0 and round(s0, 6) in over:
                 z0 = min(z0 + raise_, z1 - 0.05)
             mine = [c for c in cuts if c[0] > s0 and c[1] < s1 and c[2] > z0 and c[3] < z1]
@@ -278,7 +284,9 @@ class House:
         for r in rc["rooms"]:
             obj = bpy.data.objects[f"roof_{r['id']}"]
             me = self.join([obj.name])
-            ucx = export._roof_ucx(me, _shift(r["outline"], self.o), rc, ex, h["bed"], None, gaps)
+            guards = [_shift(b, self.o) for st in self.params["stairs"] if st["roof"] == r["id"]
+                      for b in stairs.guard_boxes(st, rc["parapet_thickness"], h["mud_top"] - 0.05, h["mud_top"] + rc["parapet_height"])]
+            ucx = export._roof_ucx(me, _shift(r["outline"], self.o), rc, ex, h["bed"], None, gaps, guards, self.o)
             stone = _mat_faces(obj, "basalt")
             tm = obj.data.copy()
             tm.transform(obj.matrix_world)

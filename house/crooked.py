@@ -40,7 +40,11 @@ class Plan:
     """walls: the same walls laid out for masonry. At a corner each runs on to
     the other's outer face (the two take turns there); where a wall butts
     against another's side it runs on to that wall's middle, so the mud cores
-    join, and its stones stop at the face."""
+    join, and its stones stop at the face. Where a wall only bends, its two
+    halves meet on the bend's middle line and their courses interlock."""
+
+    BEND = math.cos(math.radians(45))      # straighter than this is a bend, not a corner
+    levels = {}                            # each part's course heights, set by the masonry
 
     def __init__(self, walls, params, seed):
         self.sw = params["stone_walls"]
@@ -81,6 +85,9 @@ class Plan:
             j = sp[f"join_{key}"]
             return j["to"], j["how"], j.get("gap", 0.0)
         P = sp[key]
+        odd = self._bend(w, P, specs, raw)
+        if odd:
+            return odd
         for o in specs.values():
             if o["id"] == w.id:
                 continue
@@ -94,6 +101,45 @@ class Plan:
                 return o["id"], "butt", 0.0
         return None
 
+    def _bend(self, w, P, specs, raw):
+        """How w ends where a wall bends at P, or where three or more walls
+        end there; None for a plain corner of two."""
+        away = {}
+        for o in specs.values():
+            u = raw[o["id"]].u
+            if math.dist(P, o["a"]) < 0.03:
+                away[o["id"]] = u
+            elif math.dist(P, o["b"]) < 0.03:
+                away[o["id"]] = (-u[0], -u[1])
+        dot = lambda p, q: away[p][0] * away[q][0] + away[p][1] * away[q][1]
+        others = [i for i in away if i != w.id]
+        if not others or (len(others) == 1 and dot(w.id, others[0]) > -self.BEND):
+            return None
+        square = lambda ids: max(ids, key=lambda i: abs(_cross(w.u, raw[i].u)))
+        top = max(raw[i].height for i in away)
+        tall = [i for i in others if raw[i].height > top - 0.01]
+        if w.height < top - 0.01:               # a lower wall runs up against the higher ones
+            B = square(tall)
+            if abs(_cross(w.u, raw[B].u)) > 0.5:
+                return B, "butt", 0.0
+            return B, "cap", 0.015
+        if not tall:                            # the higher wall ends here, over the lower one that goes on
+            return others[0], "free", raw[others[0]].thickness / 2
+        p, q = min(((p, q) for p in [w.id, *tall] for q in [w.id, *tall] if p < q), key=lambda x: dot(*x))
+        if dot(p, q) > -self.BEND:
+            return tall[0], "corner", 0.0
+        if w.id in (p, q):
+            return (q if w.id == p else p), "bend", 0.0
+        return square((p, q)), "butt", 0.0
+
+    def tooth(self, w, i, z):
+        """How far the course at height z runs past a bend (its other half
+        falls short by as much), so that no joint goes straight up."""
+        ids = tuple(sorted((w.id, self.ends[w.id, i]["to"])))
+        n = int(np.searchsorted(self.levels.get(w.group, ()), z))
+        rng = random.Random(f"{self.seed}:bend:{ids}:{n}")
+        return rng.uniform(0.06, 0.17) * (1 if (n % 2 == 0) == (w.id == ids[0]) else -1)
+
     def _stone_wall(self, w, specs, raw):
         self.shift = getattr(self, "shift", {})
         sp = specs[w.id]
@@ -106,6 +152,20 @@ class Plan:
                 self.ends[w.id, i] = None
                 continue
             B = raw[m[0]]
+            if m[1] == "free":
+                new[key] = (pts[key][0] - d[0] * m[2], pts[key][1] - d[1] * m[2])
+                self.ends[w.id, i] = None
+                continue
+            if m[1] in ("bend", "cap"):
+                if m[1] == "bend":                  # the line halfway between the two halves
+                    e = B.u if math.dist(pts[key], specs[B.id]["a"]) < 0.03 else (-B.u[0], -B.u[1])
+                    v, near = (-(d[1] - e[1]), d[0] - e[0]), 0.0
+                else:                               # the higher wall's end face
+                    v, near = (-B.u[1], B.u[0]), B.thickness / 2 + m[2]
+                new[key] = pts[key]
+                self.ends[w.id, i] = {"to": m[0], "kind": "butt" if m[1] == "cap" else "bend", "near": near,
+                                      "skew": -_cross(w.n, v) / _cross(w.u, v)}
+                continue
             reach = B.thickness / 2 / abs(_cross(d, B.u))
             out = reach if m[1] == "corner" else 0.0
             new[key] = (pts[key][0] - d[0] * out, pts[key][1] - d[1] * out)
@@ -296,6 +356,9 @@ class Plan:
         e = self.ends[w.id, i]
         if e is None:
             return free, "plain"        # its own stack of end stones
+        if e["kind"] == "bend":
+            t = self.tooth(w, i, z1 - 0.05)
+            return (-t if i == 0 else w.length + t), "plain"
         if e["B"].height < z1 - 0.01:
             return free, "through"
         near = e["near"] if i == 0 else w.length - e["near"]
@@ -308,6 +371,8 @@ class Plan:
         e = self.ends[w.id, i]
         if e is None or e["B"].height < z1 - 0.01:
             return None
+        if e["kind"] == "bend":
+            return self.limit(w, i, 0, z1)[0]
         d = e["near"] if e["kind"] == "butt" else self.styles[w.id]["quoins"]["fill_from"]
         return d if i == 0 else w.length - d
 
@@ -452,6 +517,8 @@ def mud_piece(bm, plan, w, core, s0, s1, z0, z1, doors, free=()):
         if at_end and e and e["kind"] == "corner":
             B = e["B"]
             pos += d * (plan.styles[B.id]["mud_inset"] / abs(_cross(w.u, B.u)) + back)
+        elif at_end and e and e["kind"] == "bend":
+            pos -= d * 0.004                         # the two halves of the core touch
         elif at_end and e:
             pos += d * st["mud_end_inset"]
         elif at_end or door:

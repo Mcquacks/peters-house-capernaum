@@ -1,0 +1,47 @@
+{
+  "_comment": "Type D, version 2 mirrored: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "d_2",
+  "preset": {"title": "The fisherman, mirrored", "blend": "house_d_2m", "seed": 172},
+  "_tweak_comment": "What this house has otherwise than the first one, written in the first house's own places (they are mirrored afterwards).",
+  "tweak": {
+    "set": {
+      "stairs": [
+        {"id": "steps", "label": "12 steps", "label_at": [7.0, 10.9], "roof": "inner", "wall": "r_s2", "at": [8.833, 11.411], "toward": -1, "gap": -0.02, "width": 0.83, "risers": 12, "tread": 0.25, "parapet_gap": [0.06, 0.06], "landing": 0.6, "guard": {"margin": 0.05}}
+      ],
+      "stone_walls": {
+        "colors": {"mud": [0.299, 0.245, 0.175]}
+      },
+      "roofs": {
+        "remud": {
+          "patches": [
+            {"roof": "main", "at": [3.4, 14.2], "size": [0.8, 0.6], "angle_deg": -15, "raise": 0.013, "tone": 0.8},
+            {"roof": "inner", "at": [6.4, 14.2], "size": [0.7, 0.55], "angle_deg": 20, "raise": 0.011, "tone": 1.25},
+            {"roof": "shed", "at": [10.6, 14.0], "size": [0.6, 0.5], "angle_deg": 40, "raise": 0.013, "tone": 1.22}
+          ]
+        },
+        "colors": {"mud": [0.367, 0.297, 0.209], "parapet": [0.331, 0.267, 0.188]}
+      },
+      "materials": {
+        "recipes": {
+          "mud_joint": {"base": {"colors": [[0.251, 0.206, 0.147], [0.389, 0.319, 0.228]]}},
+          "mud_roof": {"base": {"colors": [[0.25, 0.202, 0.142], [0.374, 0.303, 0.213]]}}
+        }
+      },
+      "fittings": {"wood_color": [0.27, 0.215, 0.155]}
+    },
+    "things": {
+      "stool": {"at": [3.55, 14.05], "turn": 70},
+      "blanket_1": {"turn": 0},
+      "blanket_2": {"turn": 26},
+      "sandals_1": {"turn": 70},
+      "net_heap_1": {"turn": 30},
+      "net_heap_2": {"at": [12.1, 13.55], "turn": 75},
+      "rope_coil": {"at": [10.4, 14.2], "turn": 10},
+      "stone_anchor": {"turn": 70},
+      "stool_2": {"turn": 85},
+      "spindle": {"turn": 80},
+      "bucket": {"at": [2.45, 11.4], "turn": 120},
+      "water_cup": {"turn": 130}
+    }
+  }
+}

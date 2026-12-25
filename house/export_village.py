@@ -48,7 +48,7 @@ SIDES = ("east", "north", "west", "south")
 
 def settings(root, name):
     with open(os.path.join(root, "presets", "exports", f"{name}.json"), encoding="utf-8") as f:
-        return json.load(f)
+        return {**json.load(f), "name": name}
 
 
 def _tag(preset):
@@ -248,7 +248,9 @@ class VillageHouse(House):
         for r in rc["rooms"]:
             obj = bpy.data.objects[f"roof_{r['id']}"]
             me = self.join([obj.name])
-            ucx = export._roof_ucx(me, r["outline"], rc, ex, h["bed"], None, gaps)
+            guards = [b for st in self.params["stairs"] if st["roof"] == r["id"]
+                      for b in stairs.guard_boxes(st, rc["parapet_thickness"], h["mud_top"] - 0.05, h["mud_top"] + rc["parapet_height"])]
+            ucx = export._roof_ucx(me, r["outline"], rc, ex, h["bed"], None, gaps, guards)
             tm = obj.data.copy()
             tm.transform(obj.matrix_world)
             isl, stone = export._islands(tm), export._mat_faces(obj, "basalt")
@@ -607,8 +609,11 @@ def house(root, name, preset, tex, seed, only_walk=False):
 
 # ------------------------------------------------------------ up to the roof
 
-def roof_way(h):
+def roof_way(h, ladder=False):
+    """How one gets up. A house may have steps and, to a roof apart, a ladder."""
     p = h.params
+    if p.get("ladders") and p["stairs"] and not ladder:
+        return {**roof_way_steps(h), "ladder": roof_way(h, True)}
     if p.get("ladders"):
         ld = p["ladders"][0]
         o = bpy.data.objects[f"ladder_{ld['id']}"]
@@ -624,7 +629,11 @@ def roof_way(h):
             "foot_ue_cm": ue_point(foot + out * 0.38), "top_ue_cm": ue_point(top + out * 0.38), "step_off_ue_cm": ue_point(step_off),
             "faces_yaw_ue_deg": round(-math.degrees(math.atan2(-out[1], -out[0])), 1), "width_cm": 60.0, "depth_cm": 70.0,
             "leans_deg": round(math.degrees(math.asin(d[2])), 1)}, "_m": {"foot": foot + out * 0.38, "top": top + out * 0.38, "off": step_off}}
-    st = p["stairs"][0]
+    return roof_way_steps(h)
+
+
+def roof_way_steps(h):
+    st = h.params["stairs"][0]
     return {"kind": "steps", "part": f"SM_{h.tag}_Steps", "steps": st["risers"], "rise_cm": round(h.mud_top / st["risers"] * CM, 1), "tread_cm": round(st["tread"] * CM, 1)}
 
 
@@ -633,7 +642,7 @@ def roof_way(h):
 def walk(h, params, ex, door, way):
     """A player-sized shape goes from the street through every room, over the
     yard and up to every roof; and with the door shut it stays outside."""
-    c = {**ex["walk"], "swings": ["door_street_door", "door_street_door_bar"]}
+    c = {**ex["walk"], "leaves": [[q["name"], q["name"] + "_bar"] for q in h.placements if "hinge" in q and q["name"].startswith("door_")]}
     W = params["preset"]["plot"]
     c["area"] = [-2.0, W[0] + 2.0, -2.0, W[1] + 2.0]
     start = np.array([*(np.array(door[2]) + door[1] * 1.0), 0.0])
@@ -657,8 +666,11 @@ def walk(h, params, ex, door, way):
         d = near(P, p, 0.0)
         say(name, d < c["within"], f"gets to within {d * 100:.0f} cm")
     up = Walk(h, {**P_, "export": {**P_["export"], "walk": {**c, "step": c["stairs_step"]}}})
-    if way["kind"] == "ladder":
-        k = way.pop("_m")
+    lad, R = way if way["kind"] == "ladder" else way.get("ladder"), np.empty((0, 3))
+    if way["kind"] == "steps":
+        R = up.reach(start, c["radius"], c["height"])
+    if lad:
+        k = lad.pop("_m")
         d = near(P, k["foot"], 0.0)
         say("foot of the ladder", d < 0.3, f"gets to within {d * 100:.0f} cm")
         hits = set()
@@ -672,10 +684,8 @@ def walk(h, params, ex, door, way):
                     if len(H) and _gap(q[None, :2], H)[0] < 0.25:
                         hits.add(s.name)
         say("climbing the ladder", not hits, f"in the way: {sorted(hits) or 'nothing'}")
-        R = up.reach(k["off"], c["radius"], c["height"])
-        R = R[R[:, 2] > h.mud_top - 0.4]
-    else:
-        R = up.reach(start, c["radius"], c["height"])
+        R2 = up.reach(k["off"], c["radius"], c["height"])
+        R = np.vstack([R, R2[R2[:, 2] > h.mud_top - 0.4]])
     for r in params["roofs"]["rooms"]:
         O = np.array(r["outline"])
         m = O.mean(0)

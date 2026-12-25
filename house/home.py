@@ -15,7 +15,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import delaunay_2d_cdt
 
-from . import checks, floors, hollows, household, objects
+from . import checks, floors, hollows, household, objects, trades  # noqa: F401 (trades adds its models to household.MODELS)
 from .layout import _merge
 from .roofs import _Mesh, _ccw, _inside, _shade, _wave, heights, tube
 from .yard_checks import _Say, _nearest, _points, mesh_of, tree_of
@@ -529,7 +529,7 @@ def report(params, segs, home, doors, facts):
             low.append((k, round(d, 3)))
     say("standing", not air and not low, f"{len(T)} things; hanging in the air {air}; sunk {low}")
     if "caught" in home.c:                       # set on the ground, yet resting on a stone of the wall
-        aloft = {it["id"] for it in home.c["items"] if {"hook", "rack", "over", "roller"} & set(it)}
+        aloft = {it["id"] for it in home.c["items"] if {"hook", "rack", "over", "roller", "sill"} & set(it)}
         high = [(k, round(z, 2)) for k, o in T.items() if k not in aloft and not k.startswith("peg_")
                 and (z := float(mesh_of(o)[0][:, 2].min())) > home.c["caught"]]
         say("on the ground", not high, f"caught on a wall or on something else: {high}")

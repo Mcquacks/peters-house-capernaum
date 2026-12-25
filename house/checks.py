@@ -480,6 +480,15 @@ def report(params, walls):
         if (wall_distance([_closed(w) for w in walls], Q[:, 0], Q[:, 1]) <= 0).mean() > 0.04:      # a slanted wall may clip a corner
             print(f"[check] steps {st['id']} run into a wall")
             bad.append(f"steps {st['id']} in a wall")
+        if "guard" in st:                 # the block under a guarded landing: on the plot, off the other walls and the doorways
+            from . import stairs
+            B = stairs.guard_poly(st, params["roofs"]["parapet_thickness"])
+            near = min((min(_seg_dist(np.asarray(o["at"], float), a, b) for a, b in zip(B, np.roll(B, -1, 0))) - o.get("width", params["doors"]["width"]) / 2, o["id"])
+                       for o in params["openings"])
+            plot = params.get("preset", {}).get("plot")
+            ok = near[0] > 0.1 and (not plot or (B.min() >= 0 and (B.max(0) <= plot).all()))
+            print(f"[check] guarded landing of {st['id']}: block {B.round(2).tolist()}; nearest opening {near[1]}, {near[0]:.2f} m clear")
+            bad += [] if ok else [f"landing of {st['id']}"]
         top = heights(params)["mud_top"]
         print(f"[check] steps {st['id']}: roof {top:.3f} m / {st['risers']} risers = {top / st['risers']:.3f} m; "
               f"run {stair_run(st):.2f} m; footprint {[np.round(p, 2).tolist() for p in stair_poly(st)]}")

@@ -63,6 +63,8 @@ def mirrored(params, lengths):
             o["fit"]["hinge"] = SWAP[o["fit"]["hinge"]]
         elif o.get("fit", {}).get("closure") in ("plank", "hurdle"):
             o["fit"]["hinge"] = "hi"
+        if "side" in o.get("fit", {}):           # the side a curtain is drawn to
+            o["fit"]["side"] = SWAP[o["fit"]["side"]]
     for d in c["labels"]:
         move(d, "at")
     for d in c["courtyards"]:
@@ -71,7 +73,7 @@ def mirrored(params, lengths):
     for d in c["stairs"]:
         move(d, "at", "label_at")
         turn(d, "toward")
-        if "parapet_gap" in d:
+        if "parapet_gap" in d and "landing" not in d:      # beside a landing it is counted along the flight, which turns with it
             d["parapet_gap"] = d["parapet_gap"][::-1]
     for d in c.get("ladders", []):
         move(d, "at", "label_at")
@@ -94,6 +96,8 @@ def mirrored(params, lengths):
     for p in (r.get("remud") or {}).get("patches", []):
         move(p, "at")
         turn(p, "angle_deg")
+    if "necks" in r:
+        r["necks"]["at"] = [pt(p) for p in r["necks"]["at"]]
     if r.get("roller"):
         move(r["roller"], "at")
         aim(r["roller"], "angle_deg")
@@ -138,10 +142,16 @@ def mirrored(params, lengths):
     if c.get("shade"):
         q = c["shade"]
         q["walls"]["left"], q["walls"]["right"] = q["walls"]["right"], q["walls"]["left"]
+        for w in q["walls"].values():
+            for k in ("line", "path"):
+                if isinstance(w, dict) and k in w:
+                    w[k] = pts(w[k])
         q["poles"]["at"] = pts(q["poles"]["at"])
     if c.get("roof_post"):
         move(c["roof_post"], "at")
         aim(c["roof_post"], "along_deg")
+    for b in c.get("front_beams", []):
+        b["a"], b["b"] = pt(b["b"]), pt(b["a"])
     if c.get("fallen_roof"):
         for b in c["fallen_roof"]["beams"]:
             move(b, "from", "to")
@@ -153,16 +163,19 @@ def mirrored(params, lengths):
 
     y = c["yard"]
     move(y["ground"], "low_at")
-    aim(y["oven"], "mouth_deg")
-    turn(y["mill"], "mat_turn")
-    aim(y["mill"], "peg_deg")
-    if "water_jar" in y:
-        turn(y["water_jar"], "turn")
-        if "chock_from" in y["water_jar"]:           # three stones, 120 degrees apart
-            y["water_jar"]["chock_from"] = (180 - y["water_jar"]["chock_from"] - 240.6) % 360
-    if "brushwood" in y:
-        move(y["brushwood"], "at")
-        aim(y["brushwood"], "dir_deg")
+    for q in (y, *y.get("second_households", [])):
+        aim(q["oven"], "mouth_deg")
+        turn(q["mill"], "mat_turn")
+        aim(q["mill"], "peg_deg")
+        if "water_jar" in q:
+            turn(q["water_jar"], "turn")
+            if "chock_from" in q["water_jar"]:       # three stones, 120 degrees apart
+                q["water_jar"]["chock_from"] = (180 - q["water_jar"]["chock_from"] - 240.6) % 360
+        if "brushwood" in q:
+            move(q["brushwood"], "at")
+            aim(q["brushwood"], "dir_deg")
+    for n in y.get("net_poles", {}).get("nets", []):
+        n["side"] = -n.get("side", 1)               # which hem hangs on which side of the pole
     if "lines" in y["paths"]:
         y["paths"]["lines"] = [[pt(p) for p in L] for L in y["paths"]["lines"]]
     if "rails" in y:
@@ -171,6 +184,8 @@ def mirrored(params, lengths):
         turn(y["rails"], "side")
     if "straw" in y:
         move(y["straw"], "lies_at")
+        if "points" in y["straw"]:
+            y["straw"]["points"] = pts(y["straw"]["points"])
 
     h = c["home"]
     for g in h["pegs"]:

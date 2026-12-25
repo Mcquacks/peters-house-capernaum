@@ -21,6 +21,7 @@ params.json -> fittings. Distances along a wall are 's', across it 'd'
 
 import math
 import random
+from dataclasses import replace
 
 import bmesh
 import bpy
@@ -252,12 +253,17 @@ def _plank_door(m, F, op, wall, cfg, wood, rng, bar=None):
     x_free = wl - r
     L = b["length"] * wl
     end = x_free + (b["socket"] if th == 0 else -b["retract"])
+    catch = cfg.get("catch")                  # the second of two leaves: only a keeper, for the first one's bar
+    if "strip" in cfg:                        # and a lath down its outside, closing the gap between the two
+        w, t = cfg["strip"]
+        _box(m, o, X, Y, Z, x_free - w * 0.45, x_free + w * 0.55, -cfg["thickness"] / 2 - t, -cfg["thickness"] / 2 + 0.002, 0.02, z1 - z0 - 0.02, _shade(wood, 0.2, rng))
     zb = b["z"] - z0
     yb0 = front + b["clear"]
     bar_rgb = _shade(wood, 0.25, rng)
-    _box(bar or m, o, X, Y, Z, end - L, end, yb0, yb0 + b["size"], zb - b["size"] / 2, zb + b["size"] / 2, bar_rgb)
+    if catch is None:
+        _box(bar or m, o, X, Y, Z, end - L, end, yb0, yb0 + b["size"], zb - b["size"] / 2, zb + b["size"] / 2, bar_rgb)
     kw, kd, kh = b["keeper"]
-    for xk in (x_free - b["retract"] - kw, x_free + b["socket"] - L + kw * 0.5):
+    for xk in (x_free - b["retract"] - kw, x_free + b["socket"] - L + kw * 0.5) if catch is None else (x_free - catch,):
         _box(m, o, X, Y, Z, xk - kw / 2, xk + kw / 2, cfg["thickness"] / 2, yb0 + b["size"] + kd,
              zb - kh / 2, zb - b["size"] / 2 - 0.002, bar_rgb)
         _box(m, o, X, Y, Z, xk - kw / 2, xk + kw / 2, yb0 + b["size"] + 0.002, yb0 + b["size"] + kd,
@@ -557,7 +563,23 @@ def build_openings(params, walls, collection, rng, seed=0):
                 counts["threshold"] += _threshold(stone_bm, F, op, w, sill, rng)
                 if kind not in ("none", "hurdle") and not sign:
                     raise ValueError(f"{op.id}: a {kind} needs a room or courtyard on one side only")
-                if kind == "plank" and op.closure.get("own_object"):
+                if kind == "plank" and op.closure.get("leaves", 1) == 2:
+                    # A wide door in two leaves: the first carries the bar, the second a keeper for it.
+                    q = fc["plank_door"]
+                    two = q["two_leaves"]
+                    for k, (hinge, more) in enumerate((("lo", {"bar": {**q["bar"], **two["bar"]}}), ("hi", {"catch": two["catch"], "strip": two["strip"]}))):
+                        half = replace(op, s=op.s + (k - 0.5) * op.width / 2, width=op.width / 2)
+                        half.closure = {**op.closure, "hinge": hinge}
+                        leaf, bar = _Mesh(), _Mesh()
+                        leaf.mat = bar.mat = "wood"
+                        foot, turn = _plank_door(leaf, F, half, w, {**q, **more}, wood, rng, bar)
+                        name = op.id + ("_2" if k else "")
+                        hung[name] = _hung_object(leaf, f"door_{name}", foot, collection, opens_deg=turn)
+                        if not k:
+                            hung[f"{op.id}_bar"] = _hung_object(bar, f"door_{op.id}_bar", foot, collection, opens_deg=turn,
+                                                                slides=more["bar"]["socket"] + more["bar"]["retract"])
+                    _door_chinking(m_chink, chink_bm, F, op, w, q, fc["door_chinking"], rng)
+                elif kind == "plank" and op.closure.get("own_object"):
                     leaf, bar = _Mesh(), _Mesh()
                     leaf.mat = bar.mat = "wood"
                     foot, turn = _plank_door(leaf, F, op, w, fc["plank_door"], wood, rng, bar)

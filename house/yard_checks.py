@@ -56,15 +56,17 @@ def swing(leaf, bar, others, step):
     what it met). The bar rides with it, slid back out of its socket."""
     full = leaf["opens_deg"]
     trees = [(o.name, tree_of([o])) for o in others]
-    V, F = mesh_of(bar)
-    along = V - V.mean(0)
-    u = np.linalg.svd(along[:, :2], full_matrices=False)[2][0]
-    d = np.array(leaf.location)[:2] - V.mean(0)[:2]
-    back = np.array([*(u * np.sign(u @ d)), 0.0]) * bar["slides"]
+    parts = [mesh_of(leaf)]
+    if bar is not None:
+        V, F = mesh_of(bar)
+        along = V - V.mean(0)
+        u = np.linalg.svd(along[:, :2], full_matrices=False)[2][0]
+        d = np.array(leaf.location)[:2] - V.mean(0)[:2]
+        parts.append((V + np.array([*(u * np.sign(u @ d)), 0.0]) * bar["slides"], F))
     for a in np.arange(step, abs(full) + step / 2, step):
         a = math.copysign(min(a, abs(full)), full)
         c, s, o = math.cos(math.radians(a)), math.sin(math.radians(a)), np.array(leaf.location)
-        for W, G in (mesh_of(leaf), (V + back, F)):
+        for W, G in parts:
             q = W - o
             q = np.column_stack([q[:, 0] * c - q[:, 1] * s, q[:, 0] * s + q[:, 1] * c, q[:, 2]]) + o
             t = BVHTree.FromPolygons(q.tolist(), G)
@@ -85,6 +87,9 @@ def openings_report(params, segs, objs, stones, extra=()):
     leaf, bar = objs["street_door"], objs["street_door_bar"]
     deg, what, at = swing(leaf, bar, [*stones, objs["thresholds"], objs["door_chinking"], objs["chinks"], *extra], c["swing_step"])
     say("street door", deg >= c["min_swing"], f"opens {deg:.0f} degrees" + (f", then meets {what} at {at}" if what else ", all the way"))
+    if "street_door_2" in objs:
+        deg, what, at = swing(objs["street_door_2"], None, [*stones, objs["thresholds"], objs["door_chinking"], objs["chinks"], *extra], c["swing_step"])
+        say("street door, second leaf", deg >= c["min_swing"], f"opens {deg:.0f} degrees" + (f", then meets {what} at {at}" if what else ", all the way"))
     solid = tree_of([*stones, objs["thresholds"]])
     tops = {}
     for w in segs:
@@ -150,12 +155,18 @@ def report(params, segs, facts, doors, rooms, seed, more=()):
     deg, what, at = swing(leaf, bar, things, c["swing_step"])
     say("street door", deg >= c["min_swing"], f"opens {deg:.0f} degrees past everything in the yard" + (f", then meets {what} at {at}" if what else ""))
 
+    leaves = [leaf]
+    if "street_door_2" in doors:
+        leaves.append(doors["street_door_2"])
+        deg, what, at = swing(leaves[1], None, things, c["swing_step"])
+        say("street door, second leaf", deg >= c["min_swing"], f"opens {deg:.0f} degrees past everything in the yard" + (f", then meets {what} at {at}" if what else ""))
+
     # Real clear widths, from shin height up to over a head: past the stones,
     # the furnishings, the tree and the open street door.
     solid = [o for o in things if o.name not in ("yard_earth", "pen_straw")]
     solid += [doors[k] for k in ("doors",) if k in doors]        # a hurdle in an inner doorway
     P = np.concatenate([_points([*solid, *stones, *cols["stairs"].objects, *cols["shade"].objects], c["shin"], c["head"]),
-                        _points([leaf], c["shin"], c["head"], turn=leaf["opens_deg"])])
+                        *(_points([q], c["shin"], c["head"], turn=q["opens_deg"]) for q in leaves)])
     w = checks.path_widths(params, segs, extra=_nearest(P))
     say("paths", min(w.values()) >= c["path_min"], ", ".join(f"{k} {v:.2f} m" for k, v in w.items()) + " (past the real things, street door open)")
 

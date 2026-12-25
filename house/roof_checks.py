@@ -62,6 +62,7 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
 
     # From above, the first thing met inside the parapets is mud.
     beams_t = _tree(roof_objs, {"mat_timber", "mat_reed"})
+    steps_t = _tree(stair_objs) if stair_objs else None
     poke, n = [], 0
     for r in R.values():
         for g in _poly(r.outer, 0.04):
@@ -69,8 +70,11 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
             b = beams_t.ray_cast(Vector((*g, 6.0)), DOWN)
             w = walls_t.ray_cast(Vector((*g, 6.0)), DOWN)
             n += 1
-            if not (a[0] or b[0] or w[0]) and np.linalg.norm(np.array(r.outer) - g, axis=1).min() < 0.2:
+            if not (a[0] or b[0] or (w[0] and w[0].z > z["wall_top"] - 0.05)) and np.linalg.norm(np.array(r.outer) - g, axis=1).min() < 0.26:
                 continue                             # open air beside a rounded corner
+            s = steps_t.ray_cast(Vector((*g, 6.0)), DOWN) if steps_t else (None,)
+            if a[0] is None and s[0] is not None and s[0].z > mt - 0.08:
+                continue                             # the landing, bedded into the wall
             if a[0] is None or (b[0] is not None and b[0].z > a[0].z - 0.02) or (w[0] is not None and w[0].z > a[0].z):
                 poke.append((*g.round(2).tolist(), *[None if x[0] is None else round(x[0].z, 2) for x in (a, b, w)]))
     say("poking through", not poke, f"{len(poke)} of {n} spots show wood, reeds or stone from above {poke[:4]}")
@@ -93,19 +97,15 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
         f"{sum(len(r.beam_ends) for r in R.values())} logs, {min(spans):.1f} to {max(spans):.1f} m long; not resting on a wall: {off}; "
         f"undersides {z['wall_top']:.2f} m or higher, highest lintel top {top:.2f} m")
 
-    # The parapet's height above the roof beside it, all the way round.
+    # The parapet's height above the mud one stands on beside it, all the way
+    # round (in a corner that is another parapet: then above the roof's level).
     hs = []
-    for V, own in cfg["_par_loops"]:
-        Q = roofs._inner_loop(V, cfg["parapet_thickness"])
-        for j in range(len(V)):
-            a, b = (V[j] + Q[j]) / 2, (V[(j + 1) % len(V)] + Q[(j + 1) % len(V)]) / 2
-            for t in np.arange(0, 1, 0.05 / np.linalg.norm(b - a)):
-                p = a + (b - a) * t
-                if any(np.linalg.norm(p - (g0 + (g1 - g0) * np.clip((p - g0) @ (g1 - g0) / ((g1 - g0) @ (g1 - g0)), 0, 1)))
-                       < cfg["parapet_thickness"] / 2 + 0.16 for g0, g1 in cfg["_parapet_gaps"]):
-                    continue
-                h = roof_t.ray_cast(Vector((*p, 6.0)), DOWN)[0]
-                hs.append(h.z - mt)
+    for q in (q for loop in roofs._stations(cfg) for q in loop):
+        if q["kind"] != "full" or q["dlt"] > 0 or q["seg"] is None:
+            continue
+        n = (q["pi"] - q["po"]) / np.linalg.norm(q["pi"] - q["po"])
+        h, g = (roof_t.ray_cast(Vector((*p, 6.0)), DOWN)[0] for p in ((q["po"] + q["pi"]) / 2, q["pi"] + n * 0.15))
+        hs.append(h.z - (g.z if g is not None and abs(g.z - mt) < 0.15 else mt))
     say("parapet", min(hs) >= c["parapet_min"], f"{min(hs):.2f} to {max(hs):.2f} m high, median {np.median(hs):.2f}")
 
     st = params["stairs"][0] if params["stairs"] else None
@@ -196,6 +196,21 @@ def _climb(params, c, cfg, st, stair_objs, roof_objs, col_walls, shade, solid, m
             p = Vector((*(e + on * k), mt + h))
             a, b = (solid.ray_cast(p, Vector((*(across * s), 0)), 3.0)[3] for s in (1, -1))
             gap_w.append((a or 9) + (b or 9))
+    if "guard" in st:
+        # From the middle of the landing, every way but back down and onto
+        # the roof must meet the guard; and nothing on it may be too low.
+        g, T = stairs.guard(st, cfg["parapet_thickness"]), cfg["parapet_thickness"]
+        at = foot + d * (L - last / 2) + o * W / 2
+        open_at = [round(math.degrees(a)) for a in np.arange(0, math.pi * 0.6, math.radians(4)) for h in (0.1, 0.25, 0.36)
+                   if solid.ray_cast(Vector((*at, mt + h)), Vector((*(d * math.cos(a) + o * math.sin(a)), 0)), 1.3)[0] is None]
+        mid = [(s, g["w1"] + T / 2) for s in np.arange(g["s0"] + 0.15, g["s1"] + T / 2, 0.05)] + \
+              [(g["s1"] + T / 2, w) for w in np.arange(0.0, g["w1"] + T / 2, 0.05)]
+        hs = [st_t.ray_cast(Vector((*(foot + d * s + o * w), 6.0)), DOWN)[0].z - mt for s, w in mid]
+        room = [(st_t.ray_cast(Vector((*(foot + d * s + o * W / 2), mt + h)), Vector((*o, 0)), 2.0)[3] or 9) + W / 2
+                for s in np.arange(g["s0"] + 0.1, g["s1"] - 0.05, 0.05) for h in (0.1, 0.25, 0.36)]
+        say("landing guard", not open_at and min(hs) >= c["parapet_min"], f"{min(hs):.2f} to {max(hs):.2f} m high, median {np.median(hs):.2f}; "
+            f"open where it should be shut: {sorted(set(open_at)) or 'nowhere'}")
+        say("room on the landing", min(room) >= st["width"] - 0.05, f"{min(room):.2f} m from the wall to the guard at the tightest")
     say("parapet opening", min(gap_w) >= c["min_gap"], f"{min(gap_w):.2f} m wide at the tightest")
     return route, levels, n
 
@@ -213,7 +228,9 @@ def _shade_checks(params, c, segs, R, shade, facts, col_walls, walls_t, st, mt, 
         if h is not None:
             low.append((h.z, g))
     low.sort(key=lambda x: x[0])
-    front = [h for h, g in low if g[1] > shed[:, 1].max() - 0.35]
+    P = [np.array(p) for p in facts["poles"]]
+    front = [h for h, g in low if g[1] > shed[:, 1].max() - 0.35] if not isinstance(params["shade"]["walls"]["back"], dict) else \
+        [h for h, g in low if roofs._seg_dist([(P[0], P[1])], np.array(g)[None])[0] < 0.35]
     say("headroom", low[0][0] >= c["headroom"], f"{low[0][0]:.2f} m at the lowest, {np.median(front):.2f} m at the front")
     G = _poly(shed, 0.02, 0.27)
     cover = np.mean([sh.ray_cast(Vector((*g, 0.05)), UP)[0] is not None for g in G])

@@ -1019,3 +1019,99 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 **D200. The old house's pen.** A fallen beam lay across the way in. Its foot was moved 30 cm in the mirrored house so that a player can get through; in the original there was room.
 
 **D201. How the village houses are exported.** All in one folder that works alone (`export/village`), with the few maps it shares with the other two exports copied in unchanged. Building and furniture are separate; the furniture of the five families is the default set. Ladders and steps: a script walks a player 1.80 m tall and 0.60 m wide from the street through every door, room and yard and up to the roof of every house. Two things are eased for the player and not seen: collision over doors starts 14 cm above the 1.80 m opening, and the roof's collision laps 12 cm over the top step, where a narrow slit was left.
+
+### Type D: four small houses with a yard, floor plans (stage 1)
+
+**D202. What these plans are.** Four designs of our own, about 14 x 16 m each on a plot of 15 x 17 m: one storey, one row of rooms along the back of a yard, for poorer families. The type comes from the project's house list. None copies an excavated house. What was said about room sizes, stone, doors, windows and roofs for the smallest houses (D177) holds here too.
+
+*Found or written down:*
+- *Rooms round a yard.* Houses at Gamla, Yodfat, Capernaum, Khirbet Qana and Sepphoris in this period were rooms grouped round a yard or work area, well suited to a family with its relatives. [Article summary](https://cris.iucc.ac.il/en/publications/na%E1%B9%A3r-ed-din-bet-maon-near-tiberias-village-and-city-in-roman-peri/).
+- *Capernaum.* Blocks of houses with streets between, one entrance from the street, many ovens and basalt grinding stones in the yards, steps along the walls to the roof. [Overview](https://www.jewishvirtuallibrary.org/capernaum); some animal pens, [Grey](https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village).
+- *Work and trade at home.* Mishnah Bava Batra 2:3, about AD 200: someone who shares a yard may object to a shop opened in it, because of the customers, but not to the noise of a craftsman's hammer or a millstone. [Text](https://www.jewishvirtuallibrary.org/tractate-bava-batra-chapter-2). So the craftsman's workshop faces the yard and his shop faces the street.
+- *Brothers.* Several households could share one yard (same summary; Mark 1:29 names the house "of Simon and Andrew").
+
+*Guessed:* every outline, angle and position; the families; the fold, the reed-roofed shed, the net poles and the open net shed; the counter as the shop's only opening to the street; the low wall between the brothers.
+
+**D203. The four houses.** Areas include walls and yard.
+
+| | House | Over all | Rooms inside | Way to the roof | A neighbor may stand |
+|---|---|---|---|---|---|
+| 1 | The farmer | 14.5 x 16.2 m, 211 m2 | store 3.3 x 3.8, room 3.3 x 3.9, room 3.2 x 3.9 m | 12 steps along the yard wall | east, west |
+| 2 | The fisherman | 13.3 x 16.4 m, 166 m2 | room 3.2 x 4.0, inner room 3.1 x 3.4, net shed 3.2 x 3.7 m | 12 steps along the inner room, foot by the net shed (changed, D208) | east |
+| 3 | The craftsman | 14.1 x 16.2 m, 193 m2 | store 3.0 x 3.3, room 3.2 x 4.0, workshop 4.3 x 5.1, shop 2.7 x 3.4 m | 12 steps in the angle by the workshop; a ladder to the shop's roof | west |
+| 4 | The two brothers | 14.8 x 16.6 m, 205 m2 | old rooms 3.0 x 3.2 and 3.0 x 3.3, new rooms 2.7 x 3.2 and 2.8 x 3.3 m | 12 steps beside the low wall | west |
+
+- The craftsman's shop is a small fourth room apart from the row, so that customers never enter the yard.
+- Each house has one street door that can be locked. The shop's counter opening is too high to walk through.
+- Silhouettes: a bow bent outward, a funnel, a deep block pushed forward with a corner shop, a row bent inward.
+- Yard and side walls bend, so against a straight neighbor a narrow wedge of ground stays open.
+
+**D204. Checks.** The same as D179, with a new one: steps may not run into a wall. It was added because the first draft of the brothers' steps ran into their new room.
+
+### Type D: walls, openings, roofs, steps (stages 2 and 3)
+
+**D205. What was looked up before building.**
+- *Reed roofs on posts.* Mishnah Maasrot 3:7 speaks of the shelters of the people of Ginosar, the plain beside Capernaum, with hand mills and fowl in them; the commentaries explain them as light shelters put up for shade in the hot season. [Text and commentary](https://www.mishnah.org/?p=3653). *Guessed:* that a farmer roofed his animals' corner the same way, and every size of it.
+- *A shop front with boards.* Mishnah Beitzah 1:5 speaks of taking down and putting back a shop's shutters (*terisin*), and a commentary there says the wares were spread out on them. [Text and commentary](https://www.mishnah.org/?p=3732). *Guessed:* a waist-high opening in a house wall, its width, and the timber over it.
+- *Nets.* Three kinds were used on the lake, and thousands of net weights have come out of it. [Article after Mendel Nun](https://www.christianitytoday.com/history/issues/issue-59/fishers-of-fish.html). *Guessed:* an open-fronted room in the yard to keep them in, and poles to dry them on.
+- *A joint between old and new rooms.* As at the new couple's house (D178 and after): the new wall only stands against the old one.
+- Roof timbers over the workshop span 4.3 m, the widest of these four. *Guessed:* that a carpenter could get logs that long.
+
+**D206. The stone of each house.** The farmer: rounded field stones of every size in yellowish mud, the foot of the street wall mended. The fisherman: rolled shore stones in grey-brown mud, a stretch smeared over by hand, a yard wall that leans out. The craftsman: stones picked and knocked square, reddish mud, part of the street wall laid again. The brothers: dark worn stones in the father's rooms, longer and better sorted ones in the younger brother's. All of it guessed, to keep them apart. Only the brothers keep a roof roller.
+
+**D207. New in the builder.**
+- *Walls that bend.* A wall bending by less than 45 degrees is no longer built as a corner. Its two halves meet on the bend and their courses interlock; a third wall that ends there stands against them. The first try treated the bends as corners and ran walls on over some windows.
+- *Roof edges* follow such a bend in a wide curve of 3 m, so no hard line shows.
+- *Open front.* The net shed's roof edge lies on two hewn beams from wall to wall.
+- *Wide window.* A shop front has a timber over it and several stones under it, and no slanted sides.
+- *Shed against a side wall.* A reed roof can lean on a wall that bends and be open at one side.
+- *Steps beside a low wall* get stones on both sides.
+- The brothers' low wall starts 13 cm farther east than on the plan, because the corner of the old house narrowed the steps to 61 cm. They are now 76 cm wide at the tightest.
+
+**D208. The fisherman's steps turned round.** Matt's change, 2026-12-24: "Let's change the fisherman house staircase to run the other direction". They stand against the same wall, the inner room's, but now start at the east end beside the net shed's open front and climb west, to a landing on the inner room's roof near the joint with the main room. The flight also moved about 30 cm west along the wall, so that its foot does not stick out in front of the net shed. The main room's door, 1.7 m from the landing's end, stays free, and the way to the first step is 86 cm wide at its narrowest. The steps themselves are 71 cm wide at the tightest. Their landing is bedded 2 cm into the wall, which closed a thin slit beside it.
+
+### Type D: yards, doors, colors and household things (stages 4 to 7)
+
+**D209. What was looked up for the trades.**
+- *Threshing sledge.* Heavy boards, bent up in front, with sharp stones set in rows underneath, pulled over the grain by animals. The type is ancient and stayed in use into the 20th century. [Overview](https://en.wikipedia.org/wiki/Threshing_board). Isaiah 41:15 speaks of a new sharp threshing sledge with teeth. *Guessed:* that this farmer owns one, its size (1.5 x 1.0 m, small, for a village farm), basalt for the teeth, and that he stands it against the yard wall between harvests.
+- *Fork and shovel.* Threshed grain was thrown up into the wind, with a fork and then a shovel (Isaiah 30:24; Matthew 3:12). *Guessed:* the shapes, a branch trained into five tines and a broad wooden blade, after farm tools of the recent Near East.
+- *Carpenter's tools.* Saw, axe or adze, chisel, hammer or mallet, drill and measuring line are named in the Bible and known from finds. [Bible encyclopedia, "Tools"](https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Tools). The boat found by the lake was built with such tools, from many kinds of reused and poor timber. [Overview](https://en.wikipedia.org/wiki/Sea_of_Galilee_Boat). *Guessed:* the frame saw's and bow drill's exact form, the bench (a split plank on four legs), the wares (bowls, ladles, stools, a kneading trough, a yoke).
+- *Shop front.* The boards that shut the shop by night serve as its counter by day (Beitzah 1:5, see D205). Here two loose shutters stand one over the other in the opening, held by a bar from inside; by day one lies on the sill with wares on it and the other leans under it. *Guessed:* two of them, and the bar.
+- *Nets.* After fishing, nets were washed (Luke 5:2) and mended (Mark 1:19), and linen nets had to be dried or they would rot. *Guessed:* forked posts with poles lashed across, in the yard.
+- *Two households in one yard.* The younger brother has an oven, hand mill, water jar and hearth of his own. *Guessed:* that each wife cooked for herself; and that the elder works the fields while the younger keeps sheep.
+
+**D210. New in the builder.**
+- `house/trades.py` holds the 21 new things of the trades. They are in the shared list, so any later house can use them.
+- *Door in two leaves* for the fisherman's 1.6 m doorway: the first leaf carries the bar, which slides into a keeper on the second; a lath on the second covers the gap between them. Both are objects of their own and swing.
+- *Second household:* a yard can hold a second oven, mill, water jar and brushwood, each with its own shape and stains.
+- *Net poles* with hung nets, floats along one edge and stone sinkers along the other.
+- *Mud repair.* The fisherman's patch of mud beside his door covered the stones only half and left slivers. The builder now asks of every stone whether at least half of it lies under the patch: then it is covered whole, otherwise it is left whole. The mud is smooth and its rim runs along the joints. No other house of this type has a patch like it.
+- *Soot stays in.* The craftsman's oven stands against the yard wall, and its soot showed on the street side of that wall. Soot and hearth stains now mark only the side of a wall the fire is on (`soot_stays_in`, type D only).
+- *Gate as high as its wall.* The farmer's fold gate had an invisible sliver of collision left over it, which shut the player out. Such slivers are left out now.
+- *Walk test* (`presets/exports/d.json`): it opens every hung door, both leaves of a double one, and climbs a ladder to a roof apart as well as the steps.
+
+**D211. How the four are furnished.** 1 farmer: 70 things, among them the threshing sledge, fork, winnowing shovel, sickle, mattock, yoke, straw and storage jars, a penned fold and a reed shed. 2 fisherman: 77 things, nets on poles in the yard, a net shed, oars, floats, sinkers, a gutting board. 3 craftsman: 90 things, a workshop open to the yard, a corner shop with its counter to the street, a ladder to the shop's roof. 4 two brothers: 90 things, two households with an oven, mill, hearth and water jar each, one low wall between them. Only house 4 has a roof roller. What each family owns is a guess, after the finds listed in D177 to D184 and D209.
+
+**D212. Roof parapets at least ten handbreadths high, on every house.** Matt's decision, 2026-12-25: "Probably raise them because that was likely verbal tradition before it was written". This replaces the heights in D99, D136 and D184.
+- *Deuteronomy 22:8* asks for a parapet on a new house's roof, so that nobody falls from it. It gives no height.
+- *Ten handbreadths* comes from later writing: [Sifre Devarim 229](https://jewishstudies.washington.edu/book/sifre-devarim/chapter/pisqa-229), and in the Middle Ages [Maimonides, Rotzeach 11:1-4](https://www.chabad.org/library/article_cdo/aid/1088927/jewish/Rotzeach-uShmirat-Nefesh-Chapter-11.htm), who adds that it must be strong enough to lean on. Both were read through summaries only. That the measure was already spoken tradition in AD 30 is likely, not proven.
+- *In metres:* a handbreadth is taken as 7.5 to 8 cm, an estimate, so ten are 75 to 80 cm.
+- *Built:* one setting for all houses (`parapet_height`, `parapet_limits` in `params.json`). The edge wanders by hand as before, and eases off towards its limits instead of being cut off level. `house/roof_checks.py` measures it all the way round, above the mud one stands on beside it, and fails under 75 cm. The thickness stays 35 cm.
+- *Ladders* reach about 0.9 m above the roof now, so that there is still something to hold beside the higher edge.
+- *What moved because of it:* in D-small 4 the higher parapets closed the narrow way between its two roofs, so the inner corner there is cut rounder (`roofs.necks`, 0.6 m); both roofs can be walked again. In D-small 5 the oven's mouth now faces 2 degrees instead of 32 and the brushwood lies at the yard's side, so that neither reaches the widened foot of the steps.
+
+**D213. A guard round an open stair landing.** Matt's decision, 2026-12-25: "I think the staircases that don't reach their top inside a parapit should have a parapit extended to the end so someone doesn't fall off the stairs at the top, keeping with Jewish law about parapits around roof tops".
+- *Evidence:* none for house stairs. Sifre Devarim 229 widens the duty to other dangers, such as pits and cisterns, and Maimonides to any deadly danger; neither names a house's stairs. The guard is in the spirit of the law, not a find.
+- *Which houses:* those where the climber turns sideways onto the roof from a landing outside its edge: Hanan's, type D 2 (fisherman) with its mirror, and D-small 5 (the old house) with its mirror. Everywhere else the top step runs straight in between the parapet's ends, and nothing was changed: Peter's, D-small 2 and 4 and type D 1, 3 and 4, all with their mirrors. D-small 1 and 3 have only ladders.
+- *Built:* the roof's own parapet runs on round the landing as one strip of mud, along its open side and across its far end. The stones under the landing are built out by the parapet's thickness to carry it, so the landing loses no width. At the old house it runs flush with the house's corner.
+- *The lower end* of the guard is a blunt, hand-smoothed half oval over its full height, uneven by about 2 cm, and settles onto the stones beside the last step (`guard_end` in `params.json`).
+- *Collision:* two boxes on the roof's part and the wider block on the steps' part; the way up and the way onto the roof stay open.
+
+**D214. Mirrors of the four type D houses.** `d_1m` to `d_4m`, made like the mirrors of D-small: left and right of the plan are changed over (`house/mirror.py`), then the house is built from its own seed. So each has other stones, another roof surface and other repairs, its own mud and wood color, and a few household things in other places.
+- *Neighbor sides change over too:* 1 east and west, 2 west, 3 east, 4 east. The street door stays on the south side.
+- *New in the mirror code:* the net poles and which way each net hangs, the net shed's front beam, the animal shed's roof lines, the second household's oven, mill, jar and brushwood, and the side a curtain is drawn to. The settings of the D-small mirrors come out the same as before.
+- *Roller:* house 4's mirror has one too, lying in another place; the other three mirrors have none.
+- *Steps of 2's mirror:* 0.83 m wide instead of 0.80, because its own stones left only 0.70 m to climb at the tightest; now 0.73 m.
+- *Checked:* every mirror from the same camera places as the first four (outside, above, roofs, steps, both sides of every door and window, yard corners at 1.65 and 0.5 m, wall feet, wall joints, ceilings, floors, each thing by itself) and walked with a player 0.60 m wide and 1.80 m tall. Found and put right: a stool in the way in the middle of 1, a cloak, a cup and a loose stone in 2, a cloak, a water skin and a bowl in 3, and curtain pegs, a bed, a cloak and firewood in 4 that touched a wall in the new stones.
+
+**D215. Second release for Unreal.** `export-2026-12-25` holds four packages: Peter's house, Hanan's house, the ten D-small houses and the eight type D houses. It replaces the packages of 2026-12-24, which stay in place but have the lower parapets. Peter's and both village packages work alone; Hanan's also needs Peter's, whose textures some of its models use. Peter's package no longer holds four old files (`SM_Roof_room1`, `SM_Roof_room1_dug`, `SM_Room_room1_Floor`, `SM_Door_door_w3_south`): they date from when the east courtyard was a roofed room, and its parts list has not named them since. Nothing in the packages has been tested in Unreal.

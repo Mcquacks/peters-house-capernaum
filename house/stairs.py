@@ -16,6 +16,11 @@ ahead of it is left open, so the climber walks on without turning
 (roofs.plan_roofs). A stair with a "landing" has a deeper top step instead:
 the climber turns there and steps over the wall it runs along, so the
 parapet is open on that side, and the flight's far end is a stone face too.
+"both_faces" is for a flight beside a wall lower than itself.
+A "guard" ({"margin": extra room beside the landing}) carries the roof's
+parapet on round an open landing, along its outer edge and across its far
+end (roofs._stations); the masonry is built out under it, so it takes
+nothing from the landing.
 """
 
 import math
@@ -57,6 +62,37 @@ def gap_segment(st, mud_top):
     return end - o * g_wall, end + o * (st["width"] + g_open)
 
 
+def guard(st, T):
+    """The guard round an open landing, in the stair's own frame: it stands
+    from s0 (where the way up comes in) to s1 along the flight and w1 out
+    from the wall, all at its inner face; T: how thick it is."""
+    if "guard" not in st:
+        return None
+    g_open, g_wall = st["parapet_gap"]
+    L = run(st)
+    return {"s0": L - st["landing"] - g_wall, "s1": L + g_open, "w1": st["width"] + st["guard"]["margin"], "T": T}
+
+
+def guard_poly(st, T, s=0.0, back=0.0):
+    """Plan outline (counter-clockwise) of the block a guarded landing stands on, grown by
+    s, and reaching `back` behind the wall's face."""
+    g = guard(st, T)
+    foot, d, o = (np.asarray(st[k], float) for k in ("foot", "dir", "out"))
+    a, b, w = g["s0"] - s, g["s1"] + T + s, g["w1"] + T + s
+    P = np.array([foot + d * x + o * y for x, y in ((a, -back), (b, -back), (b, w), (a, w))])
+    return P if d[0] * o[1] - d[1] * o[0] > 0 else P[::-1]
+
+
+def guard_boxes(st, T, z0, z1):
+    """The guard as two plain boxes (8 corners each), for collision."""
+    g = guard(st, T)
+    if g is None:
+        return []
+    foot, d, o = (np.asarray(st[k], float) for k in ("foot", "dir", "out"))
+    return [np.array([(*(foot + d * s + o * w), z) for s in ss for w in ww for z in (z0, z1)])
+            for ss, ww in (((g["s0"], g["s1"] + T), (g["w1"], g["w1"] + T)), ((g["s1"], g["s1"] + T), (0.0, g["w1"] + T)))]
+
+
 def _rot(roll, tilt, yaw):
     """Small rotation in a stone's own frame (x along, y out of the face, z up)."""
     cr, sr = math.cos(roll), math.sin(roll)
@@ -90,7 +126,7 @@ def build_stairs(params, collection, rng):
     mediums = _make_cut_prototypes(sw["prototypes"], f["medium_shape"], rng)
     pebbles = _make_prototypes(sw["pebble_prototypes"], sw["pebble_shape"], rng)
     fillers = _make_prototypes(sw["prototypes"] // 2, f["shape"], rng)
-    mud_top = roofs.heights(params)["mud_top"]
+    mud_top, wall_top = (roofs.heights(params)[k] for k in ("mud_top", "wall_top"))
     var = sw["colors"]["basalt_variation"]
     rad = math.radians
     up = np.array([0.0, 0.0, 1.0])
@@ -99,6 +135,7 @@ def build_stairs(params, collection, rng):
         foot, d, o, n, rise, tread = plan(st, mud_top)
         d3, o3 = np.array([*d, 0.0]), np.array([*o, 0.0])
         W, L, sink = st["width"], run(st), cfg["sink"]
+        G = guard(st, params["roofs"]["parapet_thickness"])
         sm = _StoneMesh()
 
         def pt(s, w, z):
@@ -135,9 +172,12 @@ def build_stairs(params, collection, rng):
             outer_bottom, bed = None, -1e9
             rows = [(s0, s1)]
             if j == n - 1 and "landing" in st:
-                s1 = L
+                s1 = G["s1"] + 0.05 if G else L          # bedded under the guard's foot
                 cuts = np.linspace(s0, s1, max(1, round((s1 - s0) / cfg["landing_row"])) + 1)
                 rows = list(zip(cuts, cuts[1:]))
+            wide = W
+            if G and j == n - 1:
+                W = G["w1"] + 0.05
             for r0, r1 in rows:
                 w = 0.0
                 while W - w > 1e-3:
@@ -169,6 +209,7 @@ def build_stairs(params, collection, rng):
                     if r0 == s0 and h < rise * 0.93 and j > 0 and rng.random() < sw["void_fill_chance"]:
                         ps = min(rng.uniform(*sw["pebble_size"]), (zt - h - j * rise) * 1.6 + 0.02)
                         tread_chink(s0, w - wd / 2, j * rise + (zt - h - j * rise) / 2, ps, "front")
+            W = wide
             body_top.append(outer_bottom)
             bed_top.append(bed)
 
@@ -345,6 +386,52 @@ def build_stairs(params, collection, rng):
         SF = np.column_stack([d3, o3, up])
         if "landing" not in st:
             face(pt, SF, W, L, n, tread, body_top, [], lambda z0, z1: (0.0, L))
+        elif G:
+            # The flight's open side up to the landing, and a block of masonry
+            # under the landing and its guard, standing out from it: large
+            # corner stones by turns at both free corners (the near ones are
+            # as deep as the block stands out), then the two long faces.
+            q, s0, T = sw["quoins"], G["s0"], G["T"]
+            Lb, Wb, deep = G["s1"] + T, G["w1"] + T, G["w1"] + T - W + 0.06
+            face(pt, SF, W, s0, n - 1, tread, body_top[:-1], [], lambda z0, z1: (0.0, s0))
+            stacks = []
+            for near in (False, True):
+                stack, z = [], -sink
+                while wall_top - z > 1e-3:
+                    left = wall_top - z
+                    h = rng.uniform(*q["height"])
+                    h = left if left < q["height"][1] else min(h, left - q["height"][0]) if left < 2 * q["height"][0] + 0.1 else h
+                    legs = rng.uniform(*q["long"]), rng.uniform(*q["short"])
+                    ls, lw = legs if len(stack) % 2 else legs[::-1]
+                    stack.append((z, z + h, *((ls * 0.7, deep) if near else (ls, lw))))
+                    z += h
+                for shape, (z0, z1, ls, lw) in zip(crooked.quoin_shapes(len(stack), q, rng), stack):
+                    ps, pw, gap = rng.uniform(*q["proud"]), rng.uniform(*q["proud"]), rng.uniform(*q["gap"])
+                    M = SF @ _rot(0, 0, rad(rng.uniform(-q["turn_deg"], q["turn_deg"]))) @ \
+                        np.diag([ls + ps, lw + pw, z1 - z0 - gap])
+                    sc = s0 + ls / 2 - ps / 2 if near else Lb - ls / 2 + ps / 2
+                    sm.add(shape, M, pt(sc, Wb - lw / 2 + pw / 2, (z0 + z1) / 2), shade())
+                stacks.append(stack)
+
+            # Beside the last step the guard's end stands on stones up to the
+            # landing, tucked in under its mud.
+            lip, k = mud_top - 0.03, max(1, round((mud_top - 0.03 - wall_top) / 0.2))
+            for shape, z0, z1 in zip(crooked.quoin_shapes(k, q, rng), np.linspace(wall_top, lip, k + 1), np.linspace(wall_top, lip, k + 1)[1:]):
+                ls, lw = rng.uniform(0.2, 0.3), G["w1"] + 0.14 - W + 0.05
+                sm.add(shape, SF @ _rot(0, 0, rad(rng.uniform(-q["turn_deg"], q["turn_deg"]))) @ np.diag([ls, lw, z1 - z0 - rng.uniform(*q["gap"])]),
+                       pt(s0 + ls / 2 - rng.uniform(0.0, 0.02), W - 0.05 + lw / 2, (z0 + z1) / 2), shade())
+
+            def reach(stack, k, z0, z1):
+                return max(s[k] for s in stack if min(s[1], z1) - max(s[0], z0) > 0.03 or s is stack[-1])
+            far, near = stacks
+            Lo = Lb - s0
+            face(lambda s, w, z: pt(s0 + s, w, z), SF, Wb, Lo, 1, Lo, [wall_top],
+                 [(Lo - ls / 2, (z0 + z1) / 2, ls / 2, (z1 - z0) / 2) for z0, z1, ls, _ in far] +
+                 [(ls / 2, (z0 + z1) / 2, ls / 2, (z1 - z0) / 2) for z0, z1, ls, _ in near],
+                 lambda z0, z1: (reach(near, 2, z0, z1), Lo - reach(far, 2, z0, z1)))
+            face(lambda s, w, z: pt(w, Wb - s, z), np.column_stack([-o3, d3, up]), Lb, Wb, 1, Wb, [wall_top],
+                 [(lw / 2, (z0 + z1) / 2, lw / 2, (z1 - z0) / 2) for z0, z1, _, lw in far],
+                 lambda z0, z1: (reach(far, 3, z0, z1), Wb))
         else:
             # Blocky stones up the free corner, long side by turns, then the
             # open side and the far end up to them.
@@ -372,6 +459,9 @@ def build_stairs(params, collection, rng):
                  [(lw / 2, (z0 + z1) / 2, lw / 2, (z1 - z0) / 2) for z0, z1, _, lw in stack],
                  lambda z0, z1: (reach(3, z0, z1), W))
 
+        if st.get("both_faces"):        # the wall beside it is low: stones on that side too
+            face(lambda s, w, z: pt(s, W - w, z), np.column_stack([-d3, -o3, up]), W, L, n, tread, body_top, [], lambda z0, z1: (0.0, L))
+
         # ------------------------------------------------------- mud core
         # One slab per step, from just behind the front of its tread
         # (riser_inset, so the stones' fronts make the riser) to the top of
@@ -381,6 +471,7 @@ def build_stairs(params, collection, rng):
         # pebbles sit in mud and none hangs in an open joint.
         core = roofs._Mesh()
         i = cfg["core_inset"]
+        w0 = i if st.get("both_faces") else 0.0
         bed = cfg["core_bed"]
         rgb = sw["colors"]["mud"]
         tops = [max((j + 1) * rise - cfg["joint_mud"], bed_top[j] + bed) for j in range(n)]
@@ -391,7 +482,7 @@ def build_stairs(params, collection, rng):
                 continue
             ring = []
             for zz in (z0, z1):
-                for ss, ww in ((a0, 0.0), (a1, 0.0), (a1, W - i), (a0, W - i)):
+                for ss, ww in ((a0, w0), (a1, w0), (a1, W - i), (a0, W - i)):
                     ring.append(core.vert(tuple(pt(ss, ww, zz)), rgb))
             b, t = ring[:4], ring[4:]
             core.face(b[::-1])
@@ -399,6 +490,19 @@ def build_stairs(params, collection, rng):
             for k in range(4):
                 k2 = (k + 1) % 4
                 core.face((b[k], b[k2], t[k2], t[k]))
+        if G:                            # the block's core, and the bed under the guard's foot
+            s0, s1, w1 = G["s0"], G["s1"], G["w1"]
+            for (a0, a1), (b0, b1), (z0, z1) in (((s0 + i, s1 + G["T"] - i), (0.0, w1 + G["T"] - i), (-sink, wall_top)),
+                                                 ((s0 + 0.12, s1 + 0.17), (0.0, w1 + 0.17), (wall_top - 0.02, tops[-1])),
+                                                 ((s0 + 0.06, s1 + 0.17), (w1 - 0.03, w1 + 0.17), (wall_top - 0.02, mud_top - 0.015)),
+                                                 ((s0 + 0.06, s0 + 0.2), (W - 0.1, w1 + 0.17), (wall_top - 0.02, mud_top - 0.05)),
+                                                 ((s1 - 0.03, s1 + 0.17), (0.0, w1 + 0.17), (wall_top - 0.02, mud_top - 0.015))):
+                v = [core.vert(tuple(pt(ss, ww, zz)), rgb) for zz in (z0, z1) for ss, ww in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))]
+                core.face(v[3::-1])
+                core.face(v[4:])
+                for k in range(4):
+                    k2 = (k + 1) % 4
+                    core.face((v[k], v[k2], v[4 + k2], v[4 + k]))
         if "landing" in st or cfg.get("drop_loose"):
             _drop_loose(sm, core)
         name = f"wall_stones_stair_{st['id']}"

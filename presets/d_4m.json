@@ -1,0 +1,52 @@
+{
+  "_comment": "Type D, version 4 mirrored: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "d_4",
+  "preset": {"title": "The two brothers, mirrored", "blend": "house_d_4m", "seed": 114},
+  "_tweak_comment": "What this house has otherwise than the first one, written in the first house's own places (they are mirrored afterwards).",
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "colors": {"mud": [0.336, 0.249, 0.166]}
+      },
+      "roofs": {
+        "roller": {"at": [5.0, 14.2], "angle_deg": 100},
+        "remud": {
+          "patches": [
+            {"roof": "new_1", "at": [9.2, 13.9], "size": [1.9, 1.7], "angle_deg": 8, "raise": 0.006, "tone": 1.18},
+            {"roof": "new_2", "at": [12.8, 14.6], "size": [1.9, 1.7], "angle_deg": 12, "raise": 0.006, "tone": 1.22},
+            {"roof": "old_1", "at": [2.5, 13.6], "size": [0.7, 0.5], "angle_deg": -30, "raise": 0.013, "tone": 1.22},
+            {"roof": "old_2", "at": [6.4, 13.2], "size": [0.8, 0.5], "angle_deg": 25, "raise": 0.012, "tone": 0.8}
+          ]
+        },
+        "colors": {"mud": [0.405, 0.297, 0.19], "parapet": [0.365, 0.268, 0.171]}
+      },
+      "materials": {
+        "recipes": {
+          "mud_joint": {"base": {"colors": [[0.282, 0.208, 0.139], [0.437, 0.324, 0.215]]}},
+          "mud_roof": {"base": {"colors": [[0.276, 0.202, 0.13], [0.413, 0.302, 0.194]]}}
+        }
+      },
+      "fittings": {"wood_color": [0.255, 0.2, 0.14]}
+    },
+    "pegs": {
+      "cover_old_1": {"z": 2.14, "search_z": 0.08}
+    },
+    "things": {
+      "bed_4": {"at": [12.75, 15.43]},
+      "firewood": {"at": [3.4, 12.74]},
+      "cloak_1": {"hook": "peg_row_old_3"},
+      "onions": {"hook": "peg_row_old_1"},
+      "stool": {"at": [1.85, 14.2], "turn": 70},
+      "blanket_1": {"turn": -20},
+      "blanket_4": {"at": [12.2, 15.33], "turn": 4},
+      "sandals_1": {"turn": 40},
+      "sandals_2": {"turn": 60},
+      "rag_ball": {"at": [5.0, 13.6]},
+      "spindle_1": {"turn": -40},
+      "cup_3": {"turn": 90},
+      "stone_mug": {"turn": 20},
+      "bucket": {"at": [1.15, 11.25], "turn": 110},
+      "bucket_2": {"turn": 80}
+    }
+  }
+}

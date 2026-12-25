@@ -240,6 +240,8 @@ def build_preset_stage3(params, scene, segs, seed):
     if "party_walls" in params:
         village.flatten_party(params, objs.values(), flush=True)
     st = stairs.build_stairs(params, access, random.Random(f"{seed}:stairs"))
+    for c in params.get("front_beams", []):
+        objs[f"front_{c['id']}"] = village.build_front(c, col, seed)
     shaded = new_collection(scene, "shade")
     cover, facts = (shade.build(params, segs, [o for o in stones if o.name in params["shade"]["rests_on"]], shaded, seed)
                     if "shade" in params else (None, {}))
@@ -398,7 +400,8 @@ def build_preset_stage7(params, scene, segs, seed, doors, facts):
         print(f"[model] {name}: {i['half'][0] * 2:.2f} x {i['half'][1] * 2:.2f} x {i['height']:.2f} m, {sum(len(f) - 2 for f in i['F']):,} triangles")
     if home.report(params, segs, h, doors, facts):
         print("[home] CHECKS FAILED")
-    return h, [o for o in h.things.values() if o["room"] in ("yard", "shed")]
+    floored = {r["id"] for r in params["roofs"]["rooms"]}        # a shed with a roof and floor of its own is a room
+    return h, [o for o in h.things.values() if o["room"] in ("yard", "shed") and o["room"] not in floored]
 
 
 def render_preset_sheet(params, scene, h, out):

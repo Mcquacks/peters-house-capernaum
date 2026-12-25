@@ -25,6 +25,7 @@ class Opening:
     label: str = ""
     late: bool = False # let into the wall after its stones were laid
     blocked: bool = False  # an old doorway, walled up again: jambs and lintel show
+    beam: bool = False     # a wide window with a timber beam over it, as doors have (a shop front)
 
     @property
     def lo(self):
@@ -306,7 +307,7 @@ def build_layout(params):
             raise ValueError(f"opening {op.id} runs past the end of {wall.id}")
         if op.sill + op.height > wall.height:
             raise ValueError(f"opening {op.id} is taller than {wall.id}")
-        op.blocked = o.get("blocked", False)
+        op.blocked, op.beam = o.get("blocked", False), o.get("beam", False)
         (wall.blocked if op.blocked else wall.openings).append(op)
 
     for wall in walls:
