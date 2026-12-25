@@ -145,7 +145,7 @@ def stone_trough(c, rng):
     n = 40
     A = np.arange(n) * 2 * math.pi / n
     e = (np.abs(np.cos(A)) ** 7 + np.abs(np.sin(A)) ** 7) ** (-1 / 7)
-    knock = 1 + 0.022 * np.array([math.sin(3 * a + 1) + math.sin(7 * a) for a in A]) + np.array([rng.uniform(-0.012, 0.012) for _ in A])
+    knock = 1 + c.get("knock", 1.0) * (0.022 * np.array([math.sin(3 * a + 1) + math.sin(7 * a) for a in A]) + np.array([rng.uniform(-0.012, 0.012) for _ in A]))
     U = np.column_stack([np.cos(A) * e, np.sin(A) * e]) * knock[:, None]
     o, i_ = np.array([L / 2, W / 2]), np.array([L / 2 - w, W / 2 - w])
     rings = [(o * 0.9, 0.0), (o * 0.985, H * 0.12), (o, H * 0.55), (o * 0.985, H * 0.93), (o * 0.95, H), (i_ * 1.03, H * 0.995),

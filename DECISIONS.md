@@ -1115,3 +1115,62 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 - *Checked:* every mirror from the same camera places as the first four (outside, above, roofs, steps, both sides of every door and window, yard corners at 1.65 and 0.5 m, wall feet, wall joints, ceilings, floors, each thing by itself) and walked with a player 0.60 m wide and 1.80 m tall. Found and put right: a stool in the way in the middle of 1, a cloak, a cup and a loose stone in 2, a cloak, a water skin and a bowl in 3, and curtain pegs, a bed, a cloak and firewood in 4 that touched a wall in the new stones.
 
 **D215. Second release for Unreal.** `export-2026-12-25` holds four packages: Peter's house, Hanan's house, the ten D-small houses and the eight type D houses. It replaces the packages of 2026-12-24, which stay in place but have the lower parapets. Peter's and both village packages work alone; Hanan's also needs Peter's, whose textures some of its models use. Peter's package no longer holds four old files (`SM_Roof_room1`, `SM_Roof_room1_dug`, `SM_Room_room1_Floor`, `SM_Door_door_w3_south`): they date from when the east courtyard was a roofed room, and its parts list has not named them since. Nothing in the packages has been tested in Unreal.
+
+### Type A: four L-shaped houses, floor plans (stage 1)
+
+**D216. What these plans are.** Four designs of our own on plots of 20 x 22 m: one storey, rooms along two sides of one yard, for families better off than those of type D. The type comes from the project's house list. None copies an excavated house, and **no page we read describes a house with rooms on exactly two adjoining sides of its yard.** The L is our reading of houses that grew room by room round a yard.
+
+*Found or written down:*
+- *Rooms round a yard.* Houses in Capernaum had three or four rooms round a yard, one locked street door, mats or curtains in most inner doorways and high windows. In the yards were ovens, hand mills, loom weights, places for animals and stone steps to the roofs, and some had a small shop to the street. Peter's house had four or five rooms round an L-shaped yard. There it is the yard that is L-shaped, not the rooms. [Grey](https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village).
+- *Houses with the yard at one side* are one of three kinds at Khirbet Qana. The page doesn't say how their rooms lay. [Overview](https://en.wikipedia.org/wiki/Khirbet_Qana).
+- *Growth.* A small house becomes a yard house as sons marry and build round the same yard. [Article](https://thewaterfieldsjournal.substack.com/p/nazareths-houses-village-layout-and), a secondary source about Nazareth.
+- *Craft and trade in a yard.* Mishnah Bava Batra 2:3, see D202.
+- *Salted fish* was the trade of Magdala, down the shore. [Article](https://www.worldhistory.org/article/1219/the-archaeological-excavations-at-magdala/). *Hired men* in a fishing family's boat: Mark 1:20.
+
+*Guessed:* every outline, angle and position; the families; that a farmer kept his oxen in a room of the house; that a boat owner salted fish at home; the loom room, the dye jars and the cloth shop; the mason's open workshop; the reed roofs. Room sizes, heights, doors and windows follow D177.
+
+**D217. The four houses.** Areas include walls and yard.
+
+| | House | Over all | Rooms inside | Way to the roof | A neighbor may stand |
+|---|---|---|---|---|---|
+| 1 | The farmer with oxen | 19.3 x 21.2 m, 359 m2 | grain store 3.2 x 3.6, rooms 3.8 x 4.7 and 3.7 x 4.2, fodder room 4.0 x 4.2, ox stable 3.9 x 4.7 m | 12 steps in the angle | east |
+| 2 | The boat owner | 17.0 x 19.6 m, 282 m2 | rooms 3.6 x 4.0 and 3.8 x 3.9, inner room 3.7 x 4.5, salting room 3.6 x 4.0, net store 3.8 x 5.1 m | 12 steps in the angle | west |
+| 3 | The cloth trader | 18.3 x 19.3 m, 303 m2 | cloth store 2.9 x 3.7, shop 3.6 x 4.3, loom room 3.8 x 4.6, room 3.7 x 4.0, inner room 3.5 x 4.1 m | 12 steps in the angle | west, east |
+| 4 | The stonemason's family | 18.7 x 20.2 m, 337 m2 | old rooms 3.8 x 3.9 and 3.9 x 4.2, sons' rooms 3.6 x 3.8 and 3.4 x 3.5, workshop 4.3 x 4.6 m | 12 steps along the yard wall; a ladder to the sons' roofs | west |
+
+- The L lies differently in each: back and west; back and east, swinging outward; street and west; back and east with the corner still open.
+- They pass the checks of D179 and D204. Mirrors follow once the houses are built.
+
+**D218. Stone and roofs of the four L-shaped houses** (stages 2 and 3; Matt approved the plans on 2026-12-25). All guessed, to keep them apart, with the parapets of D212.
+- *The farmer with oxen:* field stones in ochre mud, the later ox wing in longer ones, the foot of the street wall mended.
+- *The boat owner:* shore stones in grey mud, the wing squarer, mud smeared over a stretch between two doors.
+- *The cloth trader:* stones knocked square, the street rooms best of all, the top of the north yard wall laid again. The roof beams stop inside the west wall, where a neighbor may stand.
+- *The stonemason's family:* dark worn stones in the old rooms, better sorted ones in the sons' rooms, the squarest in the workshop. The only one of the four with a roof roller.
+- *The plough shed* leans on the west yard wall and is open to the east and south. On the plan it leaned on the ox wing, but there its rafters would have run into the roof's edge. One post moved 4 m for this; the covered ground is the same.
+
+**D219. What was looked up for the new trades.**
+- *Loom:* loom weights are still found across Roman Palestine in the second and third centuries, so a loom with hanging weights fits. [Article](https://muse.jhu.edu/article/728869). We found nothing on which looms Galilee's own weavers used, so its shape is Peter's loom again (params `court.loom`).
+- *Dyes:* the wool from the Judean Desert caves is mostly dyed with plants, red from madder and blue from woad. [Article](https://arkeonews.net/a-2000-year-old-fashion-fraud-roman-textiles-imitated-royal-murex-purple/), [article](https://www.livescience.com/42265-ancient-israeli-fabrics-regal-dye.html). The yellow, and dyeing in jars at a trader's house, are guesses.
+- *Plough:* wood throughout but for an iron point, with one or two handles. [Page](https://womeninthebible.net/?p=19461) (a popular one); iron points in a museum, though older: [Jewish Museum](https://collections.thejewishmuseum.org/collection/617-plow-point). The bent beam is a guess.
+- *Mason's tools:* stone was worked with struck tools. [Essay](https://web.archive.org/web/20241207063250/https://artofmaking.ac.uk/content/essays/2-stoneworking-tools-and-toolmarks-w-wootton-b-russell-p-rockwell/). We found no source on the tools of Galilee's basalt masons: the hammer, the points and the wooden square are general Roman ones.
+
+**D220. New in the builder.**
+- `house/crafts.py`: plough, upright loom, cloth roll, dye jar, salting trough, cut and half-cut stone, stone chips, mason's hammer, pointed iron, square. They are listed among the household models as those of `trades.py` are.
+- `"aligned": true` on a thing that lies on another turns it as that one is turned (cloth on a shelf along a slanting wall).
+- `knock` in `stone_trough`: how uneven the block is (1 as before).
+
+**D221. How the four are furnished.** 1 farmer: 81 things, among them the plough, two mangers, a threshing sledge, straw, a yoke, jars and sacks. 2 boat owner: 103 things, nets on poles, a gutting board, a salting trough and six fish jars, oars, a spare sail, net heaps. 3 cloth trader: 93 things, a counter to the street, shelves of cloth, two looms, three dye jars. 4 stonemason: 116 things, three hearths, two ovens and mills for two kitchens in the yard, a workshop with stones and tools. Only house 4 has a roof roller. What each family owns is a guess.
+
+**D222. Mirrors of the four L-shaped houses, and what the camera check changed.** `a_1m` to `a_4m`, made like the mirrors of D214: left and right of the plan are changed over, then the house is built from its own seed, so its stones, roof, repairs, mud and wood color are its own, and a few household things stand elsewhere.
+- *Neighbor sides change over too:* 1 west, 2 east, 3 east and west, 4 east. The street door stays on the south side.
+- *Roller:* only house 4's mirror has one, lying in another place.
+- *Checked:* build checks, walk tests and photos from every side, as in D214.
+- *Put right in the mirrors:* straw, a sickle and an ox goad in 1, a bucket and a sitting stone in 2, two cloth rolls, the yard loom and a stirring stick in 3, curtain pegs and a row of pegs in 4.
+- *Put right in the first four:* a bowl hanging in the air in 4, a mud patch too bright and lumpy in 2, dye showing outside a jar in 3.
+- *The ladle:* it lay with its bowl on the rim of the cooking pot and its handle in the air. Now the bowl is inside the pot and the handle rests on the rim. The earlier houses (Hanan's, D-small, D) still have the old placing.
+- *New setting:* `"to_ground": true` on a leaning thing makes it go down to the floor when it would otherwise stop on a stone that sticks out.
+
+**D223. Unreal export of the eight L-shaped houses.** To `export/village_a/`, made as in D201 and working alone: 705 FBX files, 204 textures, 922 MB. Settings: `presets/exports/a.json`.
+- *Checked:* each house's own checks, some files read back into Blender and compared, the walk from the street through every door and up to the roofs, the free sides measured on the built house, and the whole folder for missing, left over or differing files. No failures. Not tested in Unreal.
+- *The cloth trader's shop* opens onto the street, so the ground in front of its counter must stay free.
+- *Published* on 2026-12-25 with Matt's go-ahead, as a fifth package (`village-houses-a.zip`) in the release of D215. The other four packages did not change and still have the ladle as it was before D222.

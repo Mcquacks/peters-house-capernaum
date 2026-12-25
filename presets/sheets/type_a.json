@@ -1,0 +1,186 @@
+{
+  "_comment": "The three pictures that show all versions of type A together (build_house.py --sheet type_a). Metres on the sheet.",
+  "renders": "type_a",
+  "houses": ["a_1", "a_2", "a_3", "a_4"],
+  "floor_color": [0.9, 0.86, 0.78],
+  "scale_bar": {"length": 1.8, "height": 0.16, "color": [0.1, 0.1, 0.1]},
+  "plans": {
+    "file": "plans.png",
+    "cut": 1.2,
+    "resolution": [2400, 2900],
+    "ortho_scale": 67.0,
+    "center": [22.9, -20.4],
+    "at": [[0.5, -16.0], [25.3, -16.0], [0.5, -44.3], [25.3, -44.3]],
+    "title_at": [9.8, 24.0],
+    "title_size": 1.2,
+    "size_line_at": [9.8, 22.9],
+    "size_line_size": 0.8,
+    "label_size": 0.56,
+    "heading": {"text": "Type A, L-shaped: four floor plans, all at one scale", "at": [22.9, 10.4], "size": 1.35},
+    "legend": {"at": [1.5, -46.4], "step": 0.98, "size": 0.62, "swatch": [1.0, 0.58]},
+    "north_at": [44.0, -51.5],
+    "scale_at": [31.0, -51.0]
+  },
+  "iso": {
+    "file": "iso.png",
+    "resolution": [2400, 2400],
+    "tilt_deg": 48.0,
+    "heading_deg": 38.0,
+    "distance": 120.0,
+    "ortho_scale": 64.0,
+    "target": [0.0, 0.0, 0.0],
+    "center": [9.8, 10.6],
+    "at": [[-15.6, 14.6], [15.6, 14.6], [-15.6, -14.2], [15.6, -14.2]],
+    "title_drop": 12.4,
+    "exposure": 1.0,
+    "title_size": 1.35,
+    "heading": {"text": "The same four as simple blocks, without roofs", "at": [0.0, 29.4], "size": 1.5},
+    "ground": 90.0
+  },
+  "compare": {
+    "file": "size_compare.png",
+    "cut": 1.2,
+    "resolution": [2400, 1860],
+    "ortho_scale": 104.0,
+    "center": [45.5, 9.5],
+    "others": [
+      {"preset": "peters_house", "at": [1.0, 16.0], "title": "Peter's house", "title_at": [10.5, 30.4]},
+      {"preset": "hanan_house", "at": [31.0, 22.0], "title": "Hanan's house", "title_at": [5.5, 14.6]},
+      {"preset": "d_2", "at": [52.0, 20.0], "title": "The fisherman (D)", "title_at": [7.4, 19.2]},
+      {"preset": "dsmall_2", "at": [78.0, 22.0], "title": "The new couple (D-small)", "title_at": [3.6, 11.2]}
+    ],
+    "at": [[-1.0, -20.0], [23.0, -20.0], [47.0, -20.0], [71.0, -20.0]],
+    "title_at": [9.8, 24.3],
+    "title_size": 1.35,
+    "scale_at": [74.0, -26.0]
+  },
+  "tiles": {
+    "_comment": "Pictures of the built houses: each house alone from the same camera, set side by side. 'target' is from the middle of its plot.",
+    "columns": 2,
+    "gap": 12,
+    "label_size": 0.042,
+    "heading_size": 0.036
+  },
+  "stage3": {
+    "walls": {
+      "kind": "iso",
+      "tilt_deg": 52.0,
+      "heading_deg": 34.0,
+      "distance": 60.0,
+      "ortho_scale": 29.0,
+      "target": [0, 0, 0.6],
+      "resolution": [1300, 1080],
+      "hide": ["roof", "front_beam", "shed_shade", "ladder"]
+    },
+    "roofs": {"kind": "iso", "tilt_deg": 50.0, "heading_deg": 34.0, "distance": 60.0, "ortho_scale": 29.0, "target": [0, 0, 1.0], "resolution": [1300, 1080]},
+    "yard_side": {
+      "kind": "look",
+      "lens": 17,
+      "resolution": [1300, 900],
+      "target": [0, 0, 0],
+      "exposure": 0.4,
+      "each": {
+        "a_1": {"location": [12.5, 2.2, 1.7], "target": [6.6, 13.5, 1.3]},
+        "a_2": {"location": [4.2, 3.6, 1.7], "target": [9.8, 13.5, 1.3]},
+        "a_3": {"location": [14.6, 7.6, 1.7], "target": [5.0, 9.6, 1.3]},
+        "a_4": {"location": [5.0, 3.2, 1.7], "target": [12.2, 13.5, 1.3]}
+      }
+    },
+    "street": {
+      "kind": "look",
+      "lens": 20,
+      "resolution": [1300, 900],
+      "target": [0, 0, 0],
+      "each": {
+        "a_1": {"location": [3.0, -8.5, 1.7], "target": [9.0, 3.0, 1.6]},
+        "a_2": {"location": [3.0, -7.5, 1.7], "target": [8.8, 3.0, 1.6]},
+        "a_3": {"location": [1.0, -6.5, 1.7], "target": [7.6, 3.0, 1.5]},
+        "a_4": {"location": [3.0, -8.5, 1.7], "target": [9.0, 3.0, 1.6]}
+      }
+    }
+  },
+  "stage7": {
+    "finished": {
+      "kind": "iso",
+      "distance": 60.0,
+      "ortho_scale": 29.0,
+      "resolution": [1300, 1080],
+      "tilt_deg": 50.0,
+      "heading_deg": 34.0,
+      "target": [0, 0, 1.0],
+      "heading": "The four L-shaped houses, finished",
+      "exposure": 0.2
+    },
+    "rooms": {
+      "kind": "iso",
+      "distance": 60.0,
+      "ortho_scale": 29.0,
+      "resolution": [1300, 1080],
+      "tilt_deg": 36.0,
+      "heading_deg": 20.0,
+      "target": [0, 0, 0.8],
+      "heading": "Inside the four houses (roofs taken off)",
+      "hide": ["roof", "ladder", "parapet", "front_beam", "shed_shade"],
+      "exposure": 0.6
+    },
+    "yards": {
+      "kind": "look",
+      "lens": 17,
+      "resolution": [1300, 900],
+      "target": [0, 0, 0],
+      "exposure": 0.5,
+      "heading": "The four yards at eye height",
+      "each": {
+        "a_1": {"location": [12.5, 2.2, 1.75], "target": [6.6, 13.5, 1.0]},
+        "a_2": {"location": [7.6, 2.6, 1.75], "target": [5.4, 13.5, 1.0]},
+        "a_3": {"location": [10.6, 2.8, 1.75], "target": [13.2, 12.5, 0.9]},
+        "a_4": {"location": [5.2, 3.0, 1.75], "target": [12.2, 11.0, 0.9]}
+      }
+    },
+    "trades": {
+      "kind": "look",
+      "lens": 20,
+      "resolution": [1300, 900],
+      "target": [0, 0, 0],
+      "exposure": 0.6,
+      "heading": "What each family lives by",
+      "each": {
+        "a_1": {"location": [5.0, 7.3, 1.65], "target": [1.6, 9.6, 0.5]},
+        "a_2": {"location": [14.2, 11.5, 1.65], "target": [12.6, 14.6, 0.35]},
+        "a_3": {"location": [4.0, 9.3, 1.6], "target": [1.0, 7.4, 0.85]},
+        "a_4": {"location": [14.0, 9.4, 1.65], "target": [17.6, 7.0, 0.4]}
+      }
+    },
+    "new_props": {
+      "kind": "new_props",
+      "columns": 4,
+      "cell": 1.0,
+      "row": 1.3,
+      "fit": 0.62,
+      "max_scale": 7.0,
+      "yaw_deg": 25.0,
+      "label_size": 0.088,
+      "ground_color": [0.55, 0.53, 0.5],
+      "camera_tilt_deg": 35.0,
+      "resolution": [1700, 1700],
+      "exposure": 0.3,
+      "stands_at": [-500, -500, 50],
+      "models": {
+        "a_1": ["plough"],
+        "a_2": ["salt_trough"],
+        "a_3": ["upright_loom", "roll_blue", "dye_red"],
+        "a_4": ["block_a", "rough_block", "stone_chips", "mason_hammer", "iron_point", "mason_square", "quern_new"]
+      },
+      "names": {
+        "upright_loom": "weaver's loom",
+        "roll_blue": "roll of cloth",
+        "dye_red": "dye jar",
+        "salt_trough": "salting trough",
+        "block_a": "cut stone",
+        "rough_block": "stone half cut",
+        "iron_point": "pointed iron",
+        "quern_new": "new hand mill"
+      }
+    }
+  }
+}

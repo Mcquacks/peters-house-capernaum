@@ -19,12 +19,14 @@ Full addresses, so that a person or an AI tool that is only given this page can 
 | Hanan's house, FBX and textures (240 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/hanan-house-export.zip |
 | Ten tiny village houses (type D-small), FBX and textures (623 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-dsmall.zip |
 | Eight small village houses with a yard (type D), FBX and textures (650 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-d.zip |
+| Eight L-shaped village houses (type A), FBX and textures (896 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-a.zip |
 | Peter's house: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/README.md |
 | Peter's house: list of parts | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/manifest.json |
 | Hanan's house: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/hanan/README.md |
 | Hanan's house: list of parts | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/hanan/manifest.json |
 | Ten tiny houses: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/village/README.md |
 | Eight houses with a yard: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/village_d/README.md |
+| Eight L-shaped houses: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/village_a/README.md |
 | Spec | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/PETERSHOUSE.md |
 | Decisions and guesses | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/DECISIONS.md |
 
@@ -57,7 +59,7 @@ Stages: 1 plan, 2 stone walls, 3 roofs and steps, 4 doors and windows, 5 yard, 6
 
 ## Village houses
 
-Ordinary houses for the rest of the village, built from the same parts. So far there are eighteen, all built, furnished and exported. The five smallest (type D-small) each have a mirror, ten in all. Pictures: [renders/dsmall/](renders/dsmall/), each mirror beside its original: [mirrors.png](renders/dsmall/mirrors.png). Their evidence and guesses are in DECISIONS.md from D177 on. Type D is four small houses with a real yard, and a mirror of each: a farmer, a fisherman, a craftsman with a corner shop, and two brothers. Pictures: [renders/type_d/](renders/type_d/), all four together: [finished.png](renders/type_d/finished.png), each beside its mirror: [mirrors.png](renders/type_d/mirrors.png).
+Ordinary houses for the rest of the village, built from the same parts. So far there are twenty-six, all built, furnished and exported. The five smallest (type D-small) each have a mirror, ten in all. Pictures: [renders/dsmall/](renders/dsmall/), each mirror beside its original: [mirrors.png](renders/dsmall/mirrors.png). Their evidence and guesses are in DECISIONS.md from D177 on. Type D is four small houses with a real yard, and a mirror of each: a farmer, a fisherman, a craftsman with a corner shop, and two brothers. Pictures: [renders/type_d/](renders/type_d/), all four together: [finished.png](renders/type_d/finished.png), each beside its mirror: [mirrors.png](renders/type_d/mirrors.png). Type A is four larger L-shaped houses, rooms on two sides of a yard, and a mirror of each: a farmer with oxen, a boat owner, a cloth trader with a shop, and a stonemason's family. Pictures: [renders/type_a/](renders/type_a/), all four together: [finished.png](renders/type_a/finished.png), each beside its mirror: [mirrors.png](renders/type_a/mirrors.png). What is known and what is guessed about them: DECISIONS.md from D216 on.
 
 On every house the roof's mud parapet is at least 75 cm high, and it runs on round a stair landing that would otherwise lie open (D212 and D213 in DECISIONS.md). The export zips have them too. The two older releases, of 2026-12-24, still have the lower ones. **Nothing here has been tested in Unreal yet**, only in Blender.
 
@@ -77,7 +79,7 @@ blender --background --python build_house.py -- --village-export dsmall --preset
 blender --background --python build_house.py -- --village-export dsmall
 ```
 
-The first line exports one house from its saved stage 7 (repeat it for each house), the second joins the lists, checks the whole folder and writes the README. Settings: `presets/exports/dsmall.json`. Type D works the same way: `--village-export d --preset d_1`, folder `export/village_d/`, settings `presets/exports/d.json`; its pictures come from `--sheet type_d` and `--sheet type_d_mirrors`.
+The first line exports one house from its saved stage 7 (repeat it for each house), the second joins the lists, checks the whole folder and writes the README. Settings: `presets/exports/dsmall.json`. Type D works the same way: `--village-export d --preset d_1`, folder `export/village_d/`, settings `presets/exports/d.json`; its pictures come from `--sheet type_d` and `--sheet type_d_mirrors`. Type A too: `--village-export a --preset a_1`, folder `export/village_a/`, settings `presets/exports/a.json`, pictures from `--sheet type_a` and `--sheet type_a_mirrors`. For types D and A bake the recolored materials once before the first house: `--village-export a --bake textures`.
 
 Before a house counts as finished it is photographed from every side, about 200 places, and the pictures are looked at:
 
