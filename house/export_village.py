@@ -48,7 +48,7 @@ SIDES = ("east", "north", "west", "south")
 
 def settings(root, name):
     with open(os.path.join(root, "presets", "exports", f"{name}.json"), encoding="utf-8") as f:
-        return json.load(f)
+        return {**json.load(f), "name": name}
 
 
 def _tag(preset):

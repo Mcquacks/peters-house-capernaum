@@ -1,0 +1,47 @@
+{
+  "_comment": "Type D, version 1 mirrored: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "d_1",
+  "preset": {"title": "The farmer, mirrored", "blend": "house_d_1m", "seed": 111},
+  "_tweak_comment": "What this house has otherwise than the first one, written in the first house's own places (they are mirrored afterwards).",
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "patch": {"outline": [[4.6, -0.1], [4.55, 0.3], [4.85, 0.66], [5.3, 0.5], [5.7, 0.74], [6.2, 0.6], [6.5, 0.34], [6.7, 0.12], [6.66, -0.1]]},
+        "colors": {"mud": [0.326, 0.26, 0.165]}
+      },
+      "roofs": {
+        "remud": {
+          "patches": [
+            {"roof": "store", "at": [3.4, 14.3], "size": [0.7, 0.5], "angle_deg": -20, "raise": 0.012, "tone": 0.82},
+            {"roof": "main", "at": [7.6, 14.2], "size": [0.9, 0.6], "angle_deg": 20, "raise": 0.012, "tone": 1.25},
+            {"roof": "east", "at": [11.2, 15.0], "size": [0.6, 0.45], "angle_deg": 35, "raise": 0.011, "tone": 1.2}
+          ]
+        },
+        "colors": {"mud": [0.378, 0.305, 0.194], "parapet": [0.341, 0.275, 0.175]}
+      },
+      "materials": {
+        "recipes": {
+          "mud_joint": {"base": {"colors": [[0.274, 0.219, 0.139], [0.423, 0.339, 0.214]]}},
+          "mud_roof": {"base": {"colors": [[0.257, 0.208, 0.132], [0.386, 0.312, 0.198]]}}
+        }
+      },
+      "fittings": {"wood_color": [0.31, 0.24, 0.165]}
+    },
+    "things": {
+      "cloak_1": {"hook": "peg_row_3"},
+      "onions": {"hook": "peg_row_2"},
+      "stool": {"turn": 75},
+      "blanket_1": {"turn": -6},
+      "blanket_4": {"turn": 80},
+      "sandals_1": {"turn": 35},
+      "clay_doll": {"at": [11.95, 13.45], "turn": 50},
+      "spindle": {"turn": -50},
+      "stone_mug": {"turn": 30},
+      "bucket": {"at": [5.45, 11.6], "turn": 110},
+      "water_cup": {"at": [6.4, 11.5]},
+      "tether": {"at": [11.8, 6.5], "turn": 100},
+      "small_basket": {"at": [12.7, 12.55]},
+      "straw_heap": {"at": [12.75, 2.0], "turn": 40}
+    }
+  }
+}

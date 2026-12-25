@@ -947,9 +947,21 @@ def _stations(cfg):
     return out
 
 
+def _blunt(cfg, th):
+    """A guard's end seen from above, a blunt half oval: at the angle th
+    (0 the side, 90 degrees the tip), how far on and how far in it is."""
+    e = 2 / cfg["guard_end"]["blunt"]
+    return cfg["guard_end"]["depth"] * math.sin(th) ** e, cfg["guard_end"]["half"] * (1 - math.cos(th) ** e)
+
+
+_TURN = math.radians(45)        # the parapet's own sections go this far round a guard's end; rings do the rest
+
+
 def _loop_stations(cfg, loops, gaps, ways):
-    """See _stations. gaps: where stairs arrive; ways: (p, q), whole edges
-    left out, with the parapet cut off square on both sides of them."""
+    """See _stations. gaps: where stairs arrive; ways: (p, q, c), whole edges
+    left out, with the parapet cut off square on both sides of them. c is
+    the end at the guard's corner: it is rounded off over its full height
+    ('soft': how far round) and closed by a bulge ('dome': which way)."""
     T, sp, Kc = cfg["parapet_thickness"], cfg["spout"], cfg["parapet_corner_steps"]
     rc_o, rc_i = cfg["parapet_corner_round"]       # outer, inner face
     re_, K = cfg["parapet_end_round"], cfg["parapet_round_steps"]
@@ -958,7 +970,7 @@ def _loop_stations(cfg, loops, gaps, ways):
         Q = _inner_loop(V, T)
         k = len(V)
         E = []
-        skip = [any(np.linalg.norm(V[j] - p) < 0.05 and np.linalg.norm(V[(j + 1) % k] - q) < 0.05 for w in ways for p, q in (w, w[::-1]))
+        skip = [any(np.linalg.norm(V[j] - p) < 0.05 and np.linalg.norm(V[(j + 1) % k] - q) < 0.05 for w in ways for p, q in (w[:2], w[1::-1]))
                 for j in range(k)]
         for j in range(k):
             oa = V[j]
@@ -994,6 +1006,9 @@ def _loop_stations(cfg, loops, gaps, ways):
             if wide:                                # as wide a curve as a stair's gap beside it leaves room for
                 free = min([(1 - g1) * A[2] for _, g1 in A[5]] + [g0 * B[2] for g0, _ in B[5]] + [1e9]) - re_ - 0.05
                 ro = ri = max(rc_o, min(cfg["parapet_bend_round"], free / math.tan(abs(th) / 2)))
+            neck = cfg.get("necks")                 # where two roofs meet in a narrow place: more room to walk through
+            if neck and sg < 0 and any(np.linalg.norm(V[j] - np.array(p)) < 0.6 for p in neck["at"]):
+                ri = neck["round"]
             for d, rc in ((0.0, ro), (T, ri)):
                 C = V[j] + mv * (d + sg * rc)
                 arcs.append([C - sg * rc * np.array([na[0] * math.cos(th * i / Kc) - na[1] * math.sin(th * i / Kc),
@@ -1013,6 +1028,7 @@ def _loop_stations(cfg, loops, gaps, ways):
             if skip[j]:
                 continue
             sq_lo, sq_hi = skip[real[n_ - 1]], skip[real[(n_ + 1) % len(real)]]
+            soft_lo, soft_hi = (sq and any(np.linalg.norm(x - w[2]) < 0.05 for w in ways) for sq, x in ((sq_lo, oa), (sq_hi, oa + e)))
             t_lo = corners[j][2] if j in corners else 0.0
             t_hi = corners[j1][1] if j1 in corners else 1.0
             i_lo = corners[j][0][1][-1] if j in corners else Q[j]
@@ -1054,15 +1070,24 @@ def _loop_stations(cfg, loops, gaps, ways):
             # last one ended) with the stair's gap?
             open_hi = any(g0 < 1e-6 for g0, _ in nxt[5])
             open_lo = any(g1 > 1 - 1e-6 for _, g1 in prv[5])
+            tip = cfg["guard_end"]["depth"] - _blunt(cfg, _TURN)[0] if soft_lo or soft_hi else 0.0
             for s0, s1, kind in sorted(runs):
+                at_lo, at_hi = soft_lo and s0 < 1e-9, soft_hi and s1 > 1 - 1e-9
+                s0, s1 = s0 + at_lo * tip / L, s1 - at_hi * tip / L
                 last = abs(s1 - t_hi) < 1e-9
                 ends = [(s0, 1, s0 > t_lo + 1e-9 or open_lo), (s1, -1, not last or open_hi)]
                 ts = {s0, s1, *np.arange(math.ceil(s0 / step) * step, s1, step)}
-                fixed, shrink = {s0, s1}, {}
+                fixed, shrink, soft = {s0, s1}, {}, {}
                 if kind == "full":
                     for g0, g1 in here:
                         fixed |= {g0, g1}
                     for end_t, inward, is_open in ends:
+                        if (at_lo and end_t == s0) or (at_hi and end_t == s1):
+                            for kk in range(K + 1):
+                                on, dlt = _blunt(cfg, _TURN * kk / K)
+                                tt = end_t + inward * (_blunt(cfg, _TURN)[0] - on) / L if kk < K else end_t
+                                shrink[tt], soft[tt] = dlt, kk / K
+                            continue
                         for kk in range(K + 1) if is_open else ():
                             # Ends left open at a stair are rounded off by hand.
                             ph = math.pi / 2 * kk / K
@@ -1079,6 +1104,10 @@ def _loop_stations(cfg, loops, gaps, ways):
                     if seg == "full" and any(g0 - 1e-9 <= t < g1 - 1e-9 for g0, g1 in here):
                         seg = "spout"
                     add(t, shrink.get(t, 0.0), kind, seg)
+                    if t in soft:
+                        st[-1]["soft"] = soft[t]
+                        if soft[t] == 1:
+                            st[-1]["dome"] = u if t == s1 else -u
         out.append(st)
     return out
 
@@ -1113,7 +1142,7 @@ def _parapet(m, R, cfg, z, seed, clip=None):
     q_cove = q_in + 3                              # the cove's end, sunk in the roof mud
     q_foot = q_cove + 1
 
-    def section(po, dlt, kind):
+    def section(po, dlt, kind, soft=0.0):
         """The closed section at po as (a, z, hidden): a = 0 at the wall
         face, T at the inner face, from the outer hem up, over and down."""
         g, sunk = skin.slump(po)
@@ -1121,9 +1150,15 @@ def _parapet(m, R, cfg, z, seed, clip=None):
         r = min(cfg["parapet_round"] + cfg["slumps"]["round"] * g, (T - 2 * bt - 2 * dlt) / 2 - 1e-3)
 
         def lean(zz):
-            return bt * max(0.0, (zz - mt) / (top - mt)) + dlt * min(1.0, max(0.0, (zz - mt) / 0.05))
+            return bt * max(0.0, (zz - mt) / (top - mt)) + dlt * (1.0 if soft else min(1.0, max(0.0, (zz - mt) / 0.05)))
         zb = z["wall_top"] - skin.hem(po)
-        pts = [(hem["tuck"], zb, False), (hem["tuck"] * 0.3, zb + hem["feather"] * 0.35, False)]
+        # A guard's end is rounded all the way down, and comes to lie on the
+        # stones beside the last step.
+        low, foot = dlt if soft else 0.0, hem["foot"]
+        if soft:
+            zb += soft * cfg["guard_end"]["lift"]
+            foot += soft * (T - low - foot)
+        pts = [(hem["tuck"] + low, zb, False), (hem["tuck"] * 0.3 + low, zb + hem["feather"] * 0.35, False)]
         if kind == "sill":
             zt = mt + cfg["sill_lift"]
             pts += [(0.0, zz, False) for zz in np.linspace(zb + hem["feather"], zt, rows[0] + 2)]
@@ -1142,8 +1177,8 @@ def _parapet(m, R, cfg, z, seed, clip=None):
         cw, ch = cfg["parapet_cove"]
         s = 1.0 if dlt == 0 else 0.3                # hardly any cove round an open end
         pts += [(T - lean(zz), zz, False) for zz in np.linspace(top - r, sp_top, rows[2] + 1)[1:]]
-        return pts + [(T - lean(mt + ch), mt + ch, False), (T + cw * 0.3 * s, mt + ch * 0.35, False),
-                      (T + cw * s, mt - sink, False), (hem["foot"], mt - 0.06, True), (hem["foot"], zb, True)]
+        return pts + [(T - lean(mt + ch), mt + ch, False), (T + cw * 0.3 * s - low, mt + ch * 0.35, False),
+                      (T + cw * s - low, mt - sink, False), (foot, mt - 0.06, True), (foot, zb, True)]
 
     def ring(li, i):
         """(points, tones, flat section) of station i of loop li."""
@@ -1155,7 +1190,7 @@ def _parapet(m, R, cfg, z, seed, clip=None):
         dl = st["n"]
         thick = skin.thick(st["pi"])
         P, C, flat = [], [], []
-        for a, zz, hidden in section(po, st["dlt"], st["kind"]):
+        for a, zz, hidden in section(po, st["dlt"], st["kind"], st.get("soft", 0.0)):
             f = a / T
             p = po + across * f
             tone = 1.0
@@ -1174,14 +1209,37 @@ def _parapet(m, R, cfg, z, seed, clip=None):
         rings[key] = (np.array(P), C, flat)
         return rings[key]
 
-    def fill(idx, flat, st, ahead):
+    def fill(idx, flat, st, ahead, smooth=False):
         """A flat face through points of the section at st, cut into
         triangles (it is not convex), facing on along the parapet or back."""
         across = st["pi"] - st["po"]
         along = np.array([across[1], -across[0], 0.0]) * (1 if ahead else -1)
         for t in tessellate_polygon([flat]):
             a, b, c = (np.array(m.v[idx[q]]) for q in t)
-            m.face([idx[q] for q in (t if np.cross(b - a, c - a) @ along > 0 else t[::-1])])
+            m.face([idx[q] for q in (t if np.cross(b - a, c - a) @ along > 0 else t[::-1])], smooth)
+
+    def dome(idx, flat, st, ahead):
+        """Close a guard's end with a hand-smoothed bulge instead of a flat
+        face: rings that draw in towards the section's middle."""
+        P, F = np.array([m.v[i] for i in idx]), np.array([tuple(f) for f in flat])
+        mid = (F[:, 0].min() + F[:, 0].max()) / 2
+        half = (F[:, 0].max() - F[:, 0].min()) / 2
+        G = np.column_stack([np.full(len(F), mid), np.clip(F[:, 1], F[:, 1].min() + half, F[:, 1].max() - half), np.zeros(len(F))])
+        ac = (st["pi"] - st["po"]) / T
+        out, n = np.array([*st["dome"], 0.0]), cfg["guard_end"]["rings"]
+        prev = idx
+        for i in range(1, n + 1):
+            on, dlt = _blunt(cfg, _TURN + (math.pi / 2 - _TURN) * i / (n + 0.1))
+            D = (G - F) * (dlt - _blunt(cfg, _TURN)[1]) / (cfg["guard_end"]["half"] - _blunt(cfg, _TURN)[1])
+            Q = P + np.column_stack([D[:, :1] * ac, D[:, 1]]) + out * (on - _blunt(cfg, _TURN)[0])
+            for q in Q:
+                q += out * cfg["guard_end"]["uneven"] * skin.n_f((q[0], q[1], q[2] + 9.0), 0.22) * i / n
+            cur = [m.vert(tuple(q), m.c[j][:3]) for q, j in zip(Q, idx)]
+            for q in range(len(cur)):
+                q2, (a, b) = (q + 1) % len(cur), (prev, cur) if ahead else (cur, prev)
+                m.face((a[q], b[q], b[q2], a[q2]), smooth=True)
+            prev = cur
+        fill(prev, [Vector(f) for f in F + D], st, ahead, True)
 
     # An open strip (the next room carries on from its end) has no inside to
     # tell its outside by, so every face here is wound to face out.
@@ -1238,7 +1296,7 @@ def _parapet(m, R, cfg, z, seed, clip=None):
                 # next room carries on there is nothing to close.
                 joins = (st[at % n] if at > i else st[i - 1])["seg"] and keep[(at + 1) % n if at > i else i - 1]
                 if other is None and not joins:
-                    fill(idx, flat, st[at % n], at != i)
+                    (dome if "dome" in st[at % n] else fill)(idx, flat, st[at % n], at != i)
     m.wound = False
     if clip is None:
         sp_rng = random.Random(f"{seed}:{R.id}:spouts")
@@ -1417,6 +1475,7 @@ def plan_roofs(params):
             g["way"] = max(((V[j], V[(j + 1) % len(V)]) for V, own in L for j in range(len(V)) if own[j] in G and G[own[j]] is g
                             and max(abs((x - foot) @ d - s0) for x in (V[j], V[(j + 1) % len(V)])) < 1e-3),
                            key=lambda w: np.linalg.norm(w[1] - w[0]))
+            g["way"] = (*g["way"], max(g["way"], key=lambda x: (x - foot) @ o))
         cfg["_guard_loops"] = [(V, [G[x]["st"]["roof"] if x in G else x for x in own]) for V, own in L]
     for ld in params.get("ladders", []):         # a way through the parapet beside each ladder's head
         if "gap" in cfg.get("ladder", {}):

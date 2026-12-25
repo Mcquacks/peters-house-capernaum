@@ -494,8 +494,8 @@ def build_stairs(params, collection, rng):
             s0, s1, w1 = G["s0"], G["s1"], G["w1"]
             for (a0, a1), (b0, b1), (z0, z1) in (((s0 + i, s1 + G["T"] - i), (0.0, w1 + G["T"] - i), (-sink, wall_top)),
                                                  ((s0 + 0.12, s1 + 0.17), (0.0, w1 + 0.17), (wall_top - 0.02, tops[-1])),
-                                                 ((s0 + 0.03, s1 + 0.17), (w1 - 0.03, w1 + 0.17), (wall_top - 0.02, mud_top - 0.015)),
-                                                 ((s0 + 0.03, s0 + 0.2), (W - 0.1, w1 + 0.17), (wall_top - 0.02, mud_top - 0.05)),
+                                                 ((s0 + 0.06, s1 + 0.17), (w1 - 0.03, w1 + 0.17), (wall_top - 0.02, mud_top - 0.015)),
+                                                 ((s0 + 0.06, s0 + 0.2), (W - 0.1, w1 + 0.17), (wall_top - 0.02, mud_top - 0.05)),
                                                  ((s1 - 0.03, s1 + 0.17), (0.0, w1 + 0.17), (wall_top - 0.02, mud_top - 0.015))):
                 v = [core.vert(tuple(pt(ss, ww, zz)), rgb) for zz in (z0, z1) for ss, ww in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))]
                 core.face(v[3::-1])

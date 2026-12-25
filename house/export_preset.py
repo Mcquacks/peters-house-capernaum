@@ -286,7 +286,7 @@ class House:
             me = self.join([obj.name])
             guards = [_shift(b, self.o) for st in self.params["stairs"] if st["roof"] == r["id"]
                       for b in stairs.guard_boxes(st, rc["parapet_thickness"], h["mud_top"] - 0.05, h["mud_top"] + rc["parapet_height"])]
-            ucx = export._roof_ucx(me, _shift(r["outline"], self.o), rc, ex, h["bed"], None, gaps, guards)
+            ucx = export._roof_ucx(me, _shift(r["outline"], self.o), rc, ex, h["bed"], None, gaps, guards, self.o)
             stone = _mat_faces(obj, "basalt")
             tm = obj.data.copy()
             tm.transform(obj.matrix_world)

@@ -2,6 +2,8 @@
 
 Ten tiny houses for the poorest families of Capernaum, about 7.5 x 8.5 m each: five floor plans, and each of them mirrored. Made by the scripts in <https://github.com/Mcquacks/peters-house-capernaum> (`build_house.py --village-export dsmall`). Do not edit by hand: rebuild instead.
 
+The finished files are here: <https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-25>
+
 **Not yet tested in Unreal.** Some files were read back into Blender and compared, and a player-sized shape was walked through the collision by script, but nobody has opened them in Unreal. Check one house first.
 
 **This folder works alone.** You do not need Peter's or Hanan's files for it.
@@ -10,16 +12,16 @@ Ten tiny houses for the poorest families of Capernaum, about 7.5 x 8.5 m each: f
 
 | Manifest | House | Household | To the roof | Street door faces | Sides that may touch a neighbour | Triangles: building / things |
 |---|---|---|---|---|---|---:|
-| `dsmall_1.json` | The widow's house | a widow living alone; spins wool | ladder | south | east, west | 90,250 / 44,073 |
-| `dsmall_1m.json` | The widow's house, mirrored | a widow living alone; spins wool | ladder | south | east, west | 89,920 / 44,035 |
-| `dsmall_2.json` | The new couple's house | a young couple with a baby, one room old and one new | stone steps | south | none | 104,110 / 58,611 |
-| `dsmall_2m.json` | The new couple's house, mirrored | a young couple with a baby, one room old and one new | stone steps | south | none | 101,024 / 58,559 |
-| `dsmall_3.json` | The laborer's house | a day laborer with wife, two children and a goat pen | ladder | south | east, west | 77,382 / 82,803 |
-| `dsmall_3m.json` | The laborer's house, mirrored | a day laborer with wife, two children and a goat pen | ladder | south | east, west | 76,737 / 82,921 |
-| `dsmall_4.json` | The corner house | a family of spinners; spindles, yarn, loom weights and a store | stone steps | south-east | none | 101,103 / 77,431 |
-| `dsmall_4m.json` | The corner house, mirrored | a family of spinners; spindles, yarn, loom weights and a store | stone steps | south-west | none | 98,991 / 77,547 |
-| `dsmall_5.json` | The old house | an old couple in a house past its best | stone steps | east | south | 112,173 / 53,655 |
-| `dsmall_5m.json` | The old house, mirrored | an old couple in a house past its best | stone steps | west | south | 111,593 / 53,695 |
+| `dsmall_1.json` | The widow's house | a widow living alone; spins wool | ladder | south | east, west | 93,178 / 44,635 |
+| `dsmall_1m.json` | The widow's house, mirrored | a widow living alone; spins wool | ladder | south | east, west | 92,848 / 44,597 |
+| `dsmall_2.json` | The new couple's house | a young couple with a baby, one room old and one new | stone steps | south | none | 108,062 / 58,611 |
+| `dsmall_2m.json` | The new couple's house, mirrored | a young couple with a baby, one room old and one new | stone steps | south | none | 104,934 / 58,559 |
+| `dsmall_3.json` | The laborer's house | a day laborer with wife, two children and a goat pen | ladder | south | east, west | 80,838 / 83,347 |
+| `dsmall_3m.json` | The laborer's house, mirrored | a day laborer with wife, two children and a goat pen | ladder | south | east, west | 80,209 / 83,483 |
+| `dsmall_4.json` | The corner house | a family of spinners; spindles, yarn, loom weights and a store | stone steps | south-east | none | 106,923 / 77,431 |
+| `dsmall_4m.json` | The corner house, mirrored | a family of spinners; spindles, yarn, loom weights and a store | stone steps | south-west | none | 104,891 / 77,547 |
+| `dsmall_5.json` | The old house | an old couple in a house past its best | stone steps | east | south | 129,249 / 53,655 |
+| `dsmall_5m.json` | The old house, mirrored | an old couple in a house past its best | stone steps | west | south | 127,405 / 53,695 |
 
 A mirrored house has the same plan with left and right changed over, but its own stones, roof, repairs, mud tone and places for things.
 
@@ -57,6 +59,7 @@ Building and furniture are separate files. In `placements`, `kind` is `fitting` 
 
 - **Stone steps:** steep and real, as the old ones were: each 23.7 cm high and 25 cm deep. Keep the character's *Max Step Height* at Unreal's default of 45 cm. If he judders on them, lay a hidden ramp over the steps.
 - **Ladder:** a mesh cannot be climbed by itself. **Make a climbing volume** from `way_to_the_roof.climb` in the manifest: from `foot_ue_cm` to `top_ue_cm` (the player's middle, in front of the ladder), `width_cm` and `depth_cm` wide; at the top put the player on the roof at `step_off_ue_cm`. The ladder's collision stops at the roof's edge, so its ends do not block him.
+- **Roof edges** stand 75 to 87 cm high and block the player; where a stair turns onto the roof from the side, a mud guard closes the landing's open sides.
 - **Doorways** are 180 cm high; the collision over them starts 14 cm higher so a 180 cm player gets through. A small ducking animation would help.
 
 ## Materials
@@ -281,12 +284,12 @@ A letter at the end (a, b, c) is another shape of the same thing.
 | `PenRails` | penrails (in 3, 3m) | 3 UCX |
 | `PenStraw` | flat stalks; two-sided material (in 3, 3m, 5, 5m) | none |
 | `RoofPost` | props the sagging roof beam (in 5, 5m) | 1 UCX |
-| `Roof_main` | roof main (in 1, 1m, 3, 3m, 4, 4m, 5, 5m) | 8 to 10 UCX |
+| `Roof_main` | roof main (in 1, 1m, 3, 3m, 4, 4m, 5, 5m) | 9 to 12 UCX |
 | `Roof_new` | roof new (in 2, 2m) | 8 UCX |
 | `Roof_old` | roof old (in 2, 2m) | 9 to 10 UCX |
 | `Roof_store` | roof store (in 4, 4m) | 10 UCX |
 | `Shade` | poles and reeds over the yard's corner (in 1, 1m) | 13 UCX |
-| `Steps` | steps (in 2, 2m, 4, 4m, 5, 5m) | 12 UCX |
+| `Steps` | steps (in 2, 2m, 4, 4m, 5, 5m) | 12 to 17 UCX |
 | `Tabun` | tabun (in all) | 1 UCX |
 | `Thresholds` | thresholds (in all) | 2 to 3 UCX |
 | `Walls_new_room` | low-poly, own baked maps; soot, salt, damp and mud wash are in the maps (in 2, 2m) | 8 UCX |
@@ -301,4 +304,4 @@ The big static meshes (roofs, steps, yards) suit Nanite. The low-poly walls need
 
 ## Totals
 
-438 FBX files, 1,436,476 triangles with each file counted once, 195 textures.
+438 FBX files, 1,503,960 triangles with each file counted once, 195 textures.

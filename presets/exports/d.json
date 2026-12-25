@@ -1,11 +1,25 @@
 {
-  "_comment": "Settings for walking through the small houses with a yard (type D) and, once approved, for their Unreal export. So far only the walk test uses them: --village-export d --preset d_1 --no-bake writes nothing.",
+  "_comment": "Settings for walking through the small houses with a yard (type D) and, once approved, for their Unreal export. Walk test only, writing nothing: --village-export d --preset d_1 --no-bake.",
   "type": "D",
   "base": "village_base",
   "dir": "export/village_d",
   "work": "textures/work_village_d",
   "zip": "village-houses-d.zip",
-  "houses": ["d_1", "d_2", "d_3", "d_4"],
+  "readme": {
+    "title": "Village houses, type D",
+    "release": "export-2026-12-25",
+    "intro": "Eight small houses with a yard, each on a plot of about 15 x 17 m: four floor plans (a farmer, a fisherman, a carpenter with a corner shop, two brothers), and each of them mirrored.",
+    "beside": [
+      "The craftsman's shop opens onto the street through a wide window with a counter: keep the ground in front of it free."
+    ],
+    "ladder": " Only the craftsman's shop has a ladder, for its own low roof; his other roofs have stone steps. It stands in the manifest under `way_to_the_roof.ladder`.",
+    "moves": [
+      "**Two-leaf street door** (fisherman) `SM_<house>_StreetDoor_leaf_2`: its own pivot and `hinge`; open the first leaf, then this one.",
+      "**Shop front** (craftsman): the counter board (open) and `shop_shut` (closed) are two states of one thing, as with the window cloths.",
+      "**Fold gate** (farmer) `SM_<house>_Gate_gate_fold`: a wattle hurdle, pivot at its hinge, built standing open."
+    ]
+  },
+  "houses": ["d_1", "d_1m", "d_2", "d_2m", "d_3", "d_3m", "d_4", "d_4m"],
   "households": {
     "d_1": "a farmer's family with animals, a threshing sledge and stores",
     "d_2": "a fisherman's family; nets, oars, a net shed",
