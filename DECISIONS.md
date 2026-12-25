@@ -1174,3 +1174,26 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 - *Checked:* each house's own checks, some files read back into Blender and compared, the walk from the street through every door and up to the roofs, the free sides measured on the built house, and the whole folder for missing, left over or differing files. No failures. Not tested in Unreal.
 - *The cloth trader's shop* opens onto the street, so the ground in front of its counter must stay free.
 - *Published* on 2026-12-25 with Matt's go-ahead, as a fifth package (`village-houses-a.zip`) in the release of D215. The other four packages did not change and still have the ladle as it was before D222.
+
+### Type B, U-shaped houses: floor plans (stage 1)
+
+**D224. What these plans are.** Three designs of our own on plots of 20 x 24 m: one storey, rooms along three sides of one yard, for large or working households. The type comes from the project's house list. None copies an excavated house, and **no page we found describes a Galilean house of this period with rooms on exactly three sides.** The U is our reading, as the L was (D216).
+
+*Found or written down:*
+- *Rooms round a yard.* Early Roman houses at Gamla, Yodfat, Capernaum, Khirbet Qana and Sepphoris were clusters of rooms round a yard or work area, most of the rooms for sleeping or storage. [Bible Odyssey](https://www.bibleodyssey.org/articles/iron-age-houses/). Khirbet Qana had houses with a large central yard on its flattest ground. [Overview](https://en.wikipedia.org/wiki/Khirbet_Qana).
+- *Growth* as sons marry: see D216.
+- *Donkey drivers for hire:* the Mishnah has rules for hiring one (Bava Metzia 6), and the Jerusalem Talmud on it speaks of donkey caravans. [Text](https://www.sefaria.org.il/Jerusalem_Talmud_Bava_Metzia.6.4). Both are later than AD 30.
+- *Linen:* the Mishnah speaks of women in Galilee selling linen goods (Bava Kamma 10:9). [Mentioned here](https://en.wikipedia.org/wiki/Linum_strictum).
+
+*Guessed:* every outline, angle and position; the families; that a carrier kept his donkeys in a room of the house and lodged drivers; that nets were made at home as a trade, and of flax (we found no source on what Galilee's nets were made of); the treading trough in the yard; the reed roofs. Room sizes, heights, doors and windows follow D177.
+
+**D225. The three houses.** Areas include walls and yard.
+
+| | House | Over all | Rooms inside | Way to the roof | A neighbor may stand |
+|---|---|---|---|---|---|
+| 1 | Three generations | 19.1 x 23.1 m, 404 m2 | store 3.8 x 4.4, old rooms 3.3 x 3.9 and 3.2 x 4.0, eldest son 3.5 x 4.6 and 3.7 x 4.1, younger son 3.7 x 4.9 and 4.0 x 5.1 m | 12 steps in the angle | west, east |
+| 2 | The carrier with donkeys | 19.1 x 21.4 m, 353 m2 | goods 3.8 x 4.0, stable 4.1 x 6.7, packs 3.5 x 4.6, drivers 3.4 x 5.0, inner room 3.9 x 4.3, room 4.3 x 4.4, food store 4.2 x 4.3 m | 12 steps in the angle | west, east |
+| 3 | The net maker | 18.9 x 23.1 m, 400 m2 | net room 3.8 x 6.3, flax store 3.3 x 3.5, rooms 3.6 x 5.1 and 3.4 x 4.5, daughter 3.2 x 5.0 and 3.4 x 4.0 m | 12 steps in the angle; a ladder to the east roofs | west |
+
+- The U opens another way in each: to the street, to the east side, to the back. At the net maker's the way in lies between two street rooms.
+- They pass the checks of D179 and D204. Mirrors follow once the houses are built.

@@ -1,0 +1,109 @@
+{
+  "_comment": "Type B, version 3: the net maker. Two rooms and a store face the street with the way in between them; the family lives down the west side, a married daughter down the east side. The U is open to the back, where a long yard gives room to twist cords and hang nets.",
+  "base": "village_base",
+  "preset": {"title": "The net maker", "blend": "house_b_3", "renders": "type_b", "plot": [20.0, 24.0], "seed": 303},
+  "plot_sides": {"street_door": "south", "may_touch": ["west"]},
+  "ground": {"x": [-4.0, 24.0], "y": [-4.0, 28.0]},
+  "walls": [
+    {"id": "a_s", "group": "street_west", "kind": "room", "a": [1.14, 1.03], "b": [7.42, 0.6]},
+    {"id": "a_w", "group": "street_west", "kind": "room", "a": [0.62, 5.28], "b": [1.14, 1.03]},
+    {"id": "a_e", "group": "street_west", "kind": "room", "a": [7.42, 0.6], "b": [7.91, 4.87]},
+    {"id": "a_n", "group": "street_west", "kind": "room", "a": [0.62, 5.28], "b": [7.91, 4.87]},
+    {"id": "b_s1", "group": "street_east", "kind": "room", "a": [10.76, 0.87], "b": [14.2, 1.215]},
+    {"id": "b_s2", "group": "street_east", "kind": "room", "a": [14.2, 1.215], "b": [18.63, 1.66]},
+    {"id": "b_w", "group": "street_east", "kind": "room", "a": [10.76, 0.87], "b": [10.27, 4.87]},
+    {"id": "b_p", "group": "street_east", "kind": "room", "a": [14.2, 1.215], "b": [14.4, 5.181]},
+    {"id": "b_e", "group": "street_east", "kind": "room", "a": [18.63, 1.66], "b": [19.04, 5.53]},
+    {"id": "b_n1", "group": "street_east", "kind": "room", "a": [10.27, 4.87], "b": [14.4, 5.181]},
+    {"id": "b_n2", "group": "street_east", "kind": "room", "a": [14.4, 5.181], "b": [19.04, 5.53]},
+    {"id": "w_w1", "group": "west_wing", "kind": "room", "a": [0.62, 5.28], "b": [1.18, 11.07]},
+    {"id": "w_w2", "group": "west_wing", "kind": "room", "a": [1.18, 11.07], "b": [0.73, 15.52]},
+    {"id": "w_e1", "group": "west_wing", "kind": "room", "a": [4.9, 5.039], "b": [5.09, 10.53]},
+    {"id": "w_e2", "group": "west_wing", "kind": "room", "a": [5.09, 10.53], "b": [4.7, 16.01]},
+    {"id": "w_p", "group": "west_wing", "kind": "room", "a": [1.18, 11.07], "b": [5.09, 10.53]},
+    {"id": "w_n", "group": "west_wing", "kind": "room", "a": [0.73, 15.52], "b": [4.7, 16.01]},
+    {"id": "e_w", "group": "east_wing", "kind": "room", "a": [15.0, 5.226], "b": [14.87, 10.64]},
+    {"id": "e_e", "group": "east_wing", "kind": "room", "a": [19.04, 5.53], "b": [18.24, 10.97]},
+    {"id": "e_n", "group": "east_wing", "kind": "room", "a": [14.87, 10.64], "b": [18.24, 10.97]},
+    {"id": "y_s", "group": "yard_walls", "kind": "court", "a": [7.42, 0.6], "b": [10.76, 0.87], "thickness": 0.45},
+    {"id": "y_w1", "group": "yard_walls", "kind": "court", "a": [0.73, 15.52], "b": [0.72, 19.9], "thickness": 0.45},
+    {"id": "y_w2", "group": "yard_walls", "kind": "court", "a": [0.72, 19.9], "b": [3.44, 23.06], "thickness": 0.45},
+    {"id": "y_n1", "group": "yard_walls", "kind": "court", "a": [3.44, 23.06], "b": [11.38, 23.27], "thickness": 0.45},
+    {"id": "y_n2", "group": "yard_walls", "kind": "court", "a": [11.38, 23.27], "b": [17.34, 21.73], "thickness": 0.45},
+    {"id": "y_e1", "group": "yard_walls", "kind": "court", "a": [17.34, 21.73], "b": [19.01, 16.15], "thickness": 0.45},
+    {"id": "y_e2", "group": "yard_walls", "kind": "court", "a": [19.01, 16.15], "b": [18.24, 10.97], "thickness": 0.45}
+  ],
+  "openings": [
+    {"id": "street_door", "wall": "y_s", "kind": "door", "at": [9.1, 0.736], "width": 1.2},
+    {"id": "door_nets", "wall": "a_n", "kind": "door", "at": [6.95, 4.924], "width": 0.9},
+    {"id": "door_flax", "wall": "b_n1", "kind": "door", "at": [12.4, 5.03]},
+    {"id": "door_corner", "wall": "b_n2", "kind": "door", "at": [17.2, 5.392], "width": 0.8},
+    {"id": "door_main", "wall": "w_e1", "kind": "door", "at": [5.051, 9.4]},
+    {"id": "door_inner", "wall": "w_p", "kind": "door", "at": [3.4, 10.763], "width": 0.8},
+    {"id": "door_daughter", "wall": "e_w", "kind": "door", "at": [14.905, 9.2]},
+    {"id": "win_nets", "wall": "a_s", "kind": "window", "at": [4.3, 0.814]},
+    {"id": "win_flax", "wall": "b_s1", "kind": "window", "at": [12.4, 1.034]},
+    {"id": "win_corner", "wall": "b_e", "kind": "window", "at": [18.836, 3.6]},
+    {"id": "win_inner", "wall": "w_n", "kind": "window", "at": [2.7, 15.763]},
+    {"id": "win_inner_2", "wall": "w_e2", "kind": "window", "at": [4.872, 13.6]},
+    {"id": "win_daughter", "wall": "e_n", "kind": "window", "at": [16.6, 10.809]}
+  ],
+  "labels": [
+    {"text": "NET ROOM\n{nets}", "at": [4.0, 3.1]},
+    {"text": "FLAX STORE\n{flax}", "at": [12.4, 3.35], "size": 0.5},
+    {"text": "INNER\nROOM\n{corner}", "at": [16.5, 3.4], "size": 0.5},
+    {"text": "ROOM\n{main}", "at": [2.9, 7.8]},
+    {"text": "INNER ROOM\n{inner}", "at": [2.9, 13.2], "size": 0.5},
+    {"text": "MARRIED\nDAUGHTER\n{daughter}", "at": [16.7, 8.0], "size": 0.5},
+    {"text": "street door", "at": [9.1, -0.2]},
+    {"text": "WORK SHED\n(reed roof)", "at": [17.0, 14.6], "size": 0.46},
+    {"text": "nets drying", "at": [8.8, 17.9], "size": 0.46},
+    {"text": "a neighbor may stand here", "at": [-0.4, 9], "rot": 90, "size": 0.5}
+  ],
+  "courtyards": [
+    {"id": "yard", "label": "YARD", "label_at": [9.9, 12.4], "outline": [[4.9, 5.039], [7.91, 4.87], [7.42, 0.6], [10.76, 0.87], [10.27, 4.87], [14.4, 5.181], [15.0, 5.226], [14.87, 10.64], [18.24, 10.97], [19.01, 16.15], [17.34, 21.73], [11.38, 23.27], [3.44, 23.06], [0.72, 19.9], [0.73, 15.52], [4.7, 16.01], [5.09, 10.53]]}
+  ],
+  "sheds": [[[15.0, 12.6], [18.482, 12.6], [19.01, 16.15], [18.456, 18.0], [15.4, 17.8]]],
+  "stairs": [
+    {"id": "steps", "label": "12 steps", "label_at": [7.4, 7.6], "roof": "nets", "wall": "w_e1", "at": [5.364999999999999, 8.35], "toward": -1, "width": 0.8, "gap": 0.03, "risers": 12, "tread": 0.25, "parapet_gap": [0.06, 0.06]}
+  ],
+  "ladders": [
+    {"id": "ladder", "label": "ladder", "label_at": [13.0, 7.2], "roof": "daughter", "wall": "e_w", "at": [14.1, 7.0], "lean": 0.75, "width": 0.42, "past": 0.95, "rungs": 9}
+  ],
+  "roofs": {
+    "rooms": [
+      {"id": "nets", "label": "Net room", "outline": [[1.14, 1.03], [7.42, 0.6], [7.91, 4.87], [4.9, 5.039], [0.62, 5.28]]},
+      {"id": "flax", "label": "Flax store", "outline": [[10.76, 0.87], [14.2, 1.215], [14.4, 5.181], [10.27, 4.87]]},
+      {"id": "corner", "label": "Inner room", "outline": [[14.2, 1.215], [18.63, 1.66], [19.04, 5.53], [15.0, 5.226], [14.4, 5.181]]},
+      {"id": "main", "label": "Room", "outline": [[0.62, 5.28], [4.9, 5.039], [5.09, 10.53], [1.18, 11.07]]},
+      {"id": "inner", "label": "Inner room", "outline": [[1.18, 11.07], [5.09, 10.53], [4.7, 16.01], [0.73, 15.52]]},
+      {"id": "daughter", "label": "Married daughter", "outline": [[15.0, 5.226], [19.04, 5.53], [18.24, 10.97], [14.87, 10.64]]}
+    ]
+  },
+  "marks": [
+    {"id": "net_pile", "shape": "rect", "at": [2.0, 2.0], "size": [1.1, 0.9], "rot": -5, "h": 0.5, "color": "straw", "block": true},
+    {"id": "net_pile_2", "shape": "rect", "at": [6.6, 1.55], "size": [1.0, 0.8], "rot": 4, "h": 0.5, "color": "straw", "block": true},
+    {"id": "flax_1", "shape": "rect", "at": [13.55, 1.75], "size": [0.7, 0.9], "rot": -4, "h": 0.9, "color": "straw", "block": true},
+    {"id": "flax_2", "shape": "rect", "at": [11.35, 1.7], "size": [0.7, 0.9], "rot": 0, "h": 0.8, "color": "straw", "block": true},
+    {"id": "mat_1", "shape": "rect", "at": [2.2, 10.4], "size": [1.75, 0.65], "rot": -4, "h": 0.05, "color": "mat"},
+    {"id": "mat_2", "shape": "rect", "at": [1.9, 15.0], "size": [1.75, 0.65], "rot": 5, "h": 0.05, "color": "mat"},
+    {"id": "mat_3", "shape": "rect", "at": [3.8, 15.25], "size": [1.75, 0.65], "rot": 5, "h": 0.05, "color": "mat"},
+    {"id": "mat_4", "shape": "rect", "at": [17.3, 10.0], "size": [1.75, 0.65], "rot": 5, "h": 0.05, "color": "mat"},
+    {"id": "mat_5", "shape": "rect", "at": [17.4, 2.15], "size": [1.75, 0.65], "rot": 4, "h": 0.05, "color": "mat"},
+    {"id": "jar_1", "shape": "circle", "at": [1.35, 6.1], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "jar_2", "shape": "circle", "at": [1.4, 6.6], "r": 0.18, "h": 0.6, "color": "clay", "block": true},
+    {"id": "water_jar", "shape": "circle", "at": [5.8, 10.6], "r": 0.18, "h": 0.6, "color": "water", "block": true},
+    {"id": "water_jar_2", "shape": "circle", "at": [14.1, 10.0], "r": 0.18, "h": 0.6, "color": "water", "block": true},
+    {"id": "tabun", "shape": "circle", "at": [3.4, 21.4], "r": 0.36, "h": 0.5, "color": "fire", "block": true, "label": "oven", "label_at": [4.6, 21.3]},
+    {"id": "mill", "shape": "circle", "at": [1.7, 19.4], "r": 0.22, "h": 0.22, "color": "stone", "block": true},
+    {"id": "pole_1", "shape": "circle", "at": [6.6, 17.0], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "pole_2", "shape": "circle", "at": [6.9, 20.4], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "pole_3", "shape": "circle", "at": [11.0, 16.8], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "pole_4", "shape": "circle", "at": [11.2, 20.6], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "cord_frame", "shape": "rect", "at": [16.8, 16.6], "size": [1.6, 0.4], "rot": 80, "h": 0.9, "color": "wood", "block": true},
+    {"id": "post_1", "shape": "circle", "at": [15.15, 12.75], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "post_2", "shape": "circle", "at": [15.5, 17.5], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "shed_roof", "shape": "poly", "points": [[15.0, 12.6], [18.482, 12.6], [19.01, 16.15], [18.456, 18.0], [15.4, 17.8]], "z": 1.95, "h": 0.1, "color": "reed", "view": "iso"}
+  ],
+  "checks": {"from": [9.1, 0.736], "to": {"net room": [5.0, 3.0], "flax store": [12.4, 3.4], "inner room east": [16.6, 3.6], "room": [3.4, 8.8], "inner room": [3.2, 13.0], "married daughter": [16.4, 8.4], "work shed": [16.2, 14.2], "net poles": [9.0, 19.0], "roof steps": [5.7, 8.9], "ladder": [13.3, 7.6]}}
+}
