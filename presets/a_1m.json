@@ -1,0 +1,43 @@
+{
+  "_comment": "Type A, version 1 mirrored: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "a_1",
+  "preset": {"title": "The farmer with oxen, mirrored", "blend": "house_a_1m", "seed": 211},
+  "_tweak_comment": "What this house has otherwise than the first one, written in the first house's own places (they are mirrored afterwards).",
+  "tweak": {
+    "set": {
+      "stone_walls": {"colors": {"mud": [0.367, 0.281, 0.171]}},
+      "roofs": {
+        "remud": {
+          "patches": [
+            {"roof": "main", "at": [6.0, 18.6], "size": [0.9, 0.6], "angle_deg": -25, "raise": 0.012, "tone": 0.82},
+            {"roof": "east", "at": [11.8, 18.8], "size": [0.9, 0.6], "angle_deg": 30, "raise": 0.012, "tone": 1.22},
+            {"roof": "stable", "at": [3.3, 8.6], "size": [0.7, 0.5], "angle_deg": 20, "raise": 0.012, "tone": 0.84},
+            {"roof": "fodder", "at": [3.1, 14.2], "size": [0.9, 0.6], "angle_deg": -40, "raise": 0.012, "tone": 1.2}
+          ]
+        },
+        "colors": {"mud": [0.423, 0.323, 0.196], "parapet": [0.38, 0.291, 0.177]}
+      },
+      "materials": {
+        "recipes": {"mud_joint": {"base": {"colors": [[0.308, 0.236, 0.144], [0.477, 0.365, 0.222]]}}, "mud_roof": {"base": {"colors": [[0.288, 0.22, 0.133], [0.431, 0.329, 0.2]]}}}
+      },
+      "fittings": {"wood_color": [0.255, 0.198, 0.138]}
+    },
+    "things": {
+      "cloak_1": {"hook": "peg_row_3"},
+      "onions": {"hook": "peg_row_2"},
+      "stool": {"turn": 75},
+      "blanket_1": {"turn": 22},
+      "blanket_4": {"turn": -20},
+      "sandals_1": {"turn": 35},
+      "clay_doll": {"turn": 50},
+      "spindle": {"turn": -50},
+      "stone_mug": {"turn": 30},
+      "bucket": {"at": [9.75, 16.2], "turn": 110},
+      "tether_1": {"turn": 100},
+      "straw_heap": {"turn": 100},
+      "ox_straw_1": {"turn": 20},
+      "rubbing_stone": {"at": [17.2, 6.4], "turn": 20},
+      "barley_heap": {"turn": 80}
+    }
+  }
+}

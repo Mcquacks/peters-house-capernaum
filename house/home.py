@@ -15,7 +15,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import delaunay_2d_cdt
 
-from . import checks, floors, hollows, household, objects, trades  # noqa: F401 (trades adds its models to household.MODELS)
+from . import checks, floors, hollows, household, objects, crafts, trades  # noqa: F401 (crafts and trades add their models to household.MODELS)
 from .layout import _merge
 from .roofs import _Mesh, _ccw, _inside, _shade, _wave, heights, tube
 from .yard_checks import _Say, _nearest, _points, mesh_of, tree_of
@@ -178,6 +178,8 @@ class Home:
             o = self.things[it["over"]]
             at = np.array(o.location)[:2] + (np.array(o.rotation_euler.to_matrix())[:2, :2] @ at)
             high = max(high, mesh_of(o)[0][:, 2].max() + 0.12)
+            if it.get("aligned"):                    # turned as the thing it lies on is turned
+                turn += math.degrees(o.rotation_euler.z)
         if "rack" in it:                             # across a pair of pegs
             g = next(p for p in self.c["pegs"] if p["id"] == it["rack"])
             fr = hollows._Frame(self.walls[g["wall"]], g["at"])

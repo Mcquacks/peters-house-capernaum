@@ -1,0 +1,47 @@
+{
+  "_comment": "Type A, version 4 mirrored: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "a_4",
+  "preset": {"title": "The stonemason's family, mirrored", "blend": "house_a_4m", "seed": 214},
+  "_tweak_comment": "What this house has otherwise than the first one, written in the first house's own places (they are mirrored afterwards).",
+  "tweak": {
+    "set": {
+      "stone_walls": {"colors": {"mud": [0.338, 0.25, 0.162]}},
+      "roofs": {
+        "roller": {"at": [7.3, 17.8], "angle_deg": 100},
+        "remud": {
+          "patches": [
+            {"roof": "son_1", "at": [16.2, 16.4], "size": [1.7, 1.5], "angle_deg": -8, "raise": 0.006, "tone": 1.2},
+            {"roof": "old_1", "at": [3.0, 18.2], "size": [0.7, 0.5], "angle_deg": -30, "raise": 0.012, "tone": 1.22},
+            {"roof": "work", "at": [15.8, 8.4], "size": [0.8, 0.5], "angle_deg": 25, "raise": 0.012, "tone": 0.82}
+          ]
+        },
+        "colors": {"mud": [0.404, 0.3, 0.193], "parapet": [0.364, 0.27, 0.174]}
+      },
+      "materials": {
+        "recipes": {
+          "mud_joint": {"base": {"colors": [[0.284, 0.21, 0.136], [0.439, 0.325, 0.211]]}},
+          "mud_roof": {"base": {"colors": [[0.275, 0.204, 0.131], [0.412, 0.306, 0.197]]}}
+        }
+      },
+      "fittings": {"wood_color": [0.26, 0.205, 0.145]}
+    },
+    "things": {
+      "cloak_1": {"hook": "peg_row_old_3"},
+      "onions": {"hook": "peg_row_old_1"},
+      "stool": {"turn": 70},
+      "stool_2": {"turn": 85},
+      "blanket_1": {"turn": -12},
+      "blanket_4": {"turn": 12},
+      "sandals_1": {"turn": 30},
+      "rag_ball": {"at": [7.7, 18.0]},
+      "spindle": {"turn": -40},
+      "stone_mug": {"turn": 20},
+      "block_1": {"turn": -10},
+      "block_2": {"turn": 20},
+      "rough_small_2": {"turn": 15},
+      "mallet": {"turn": 100},
+      "bucket_2": {"turn": 80},
+      "bucket": {"turn": 110}
+    }
+  }
+}

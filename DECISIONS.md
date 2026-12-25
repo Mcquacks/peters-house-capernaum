@@ -1147,3 +1147,16 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 - *The cloth trader:* stones knocked square, the street rooms best of all, the top of the north yard wall laid again. The roof beams stop inside the west wall, where a neighbor may stand.
 - *The stonemason's family:* dark worn stones in the old rooms, better sorted ones in the sons' rooms, the squarest in the workshop. The only one of the four with a roof roller.
 - *The plough shed* leans on the west yard wall and is open to the east and south. On the plan it leaned on the ox wing, but there its rafters would have run into the roof's edge. One post moved 4 m for this; the covered ground is the same.
+
+**D219. What was looked up for the new trades.**
+- *Loom:* loom weights are still found across Roman Palestine in the second and third centuries, so a loom with hanging weights fits. [Article](https://muse.jhu.edu/article/728869). We found nothing on which looms Galilee's own weavers used, so its shape is Peter's loom again (params `court.loom`).
+- *Dyes:* the wool from the Judean Desert caves is mostly dyed with plants, red from madder and blue from woad. [Article](https://arkeonews.net/a-2000-year-old-fashion-fraud-roman-textiles-imitated-royal-murex-purple/), [article](https://www.livescience.com/42265-ancient-israeli-fabrics-regal-dye.html). The yellow, and dyeing in jars at a trader's house, are guesses.
+- *Plough:* wood throughout but for an iron point, with one or two handles. [Page](https://womeninthebible.net/?p=19461) (a popular one); iron points in a museum, though older: [Jewish Museum](https://collections.thejewishmuseum.org/collection/617-plow-point). The bent beam is a guess.
+- *Mason's tools:* stone was worked with struck tools. [Essay](https://aofm-os.kdl.kcl.ac.uk/content/essays/2-stoneworking-tools-and-toolmarks-w-wootton-b-russell-p-rockwell). We found no source on the tools of Galilee's basalt masons: the hammer, the points and the wooden square are general Roman ones.
+
+**D220. New in the builder.**
+- `house/crafts.py`: plough, upright loom, cloth roll, dye jar, salting trough, cut and half-cut stone, stone chips, mason's hammer, pointed iron, square. They are listed among the household models as those of `trades.py` are.
+- `"aligned": true` on a thing that lies on another turns it as that one is turned (cloth on a shelf along a slanting wall).
+- `knock` in `stone_trough`: how uneven the block is (1 as before).
+
+**D221. How the four are furnished.** 1 farmer: 81 things, among them the plough, two mangers, a threshing sledge, straw, a yoke, jars and sacks. 2 boat owner: 103 things, nets on poles, a gutting board, a salting trough and six fish jars, oars, a spare sail, net heaps. 3 cloth trader: 93 things, a counter to the street, shelves of cloth, two looms, three dye jars. 4 stonemason: 116 things, three hearths, two ovens and mills for two kitchens in the yard, a workshop with stones and tools. Only house 4 has a roof roller. What each family owns is a guess.
