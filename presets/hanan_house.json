@@ -112,7 +112,7 @@
   "_stairs_comment": "Climbs west along the main room's south wall, at that wall's angle ('toward' -1 = toward the wall's start). 'landing' is the depth of the top step: the climber turns north there onto the roof, so the parapet must open on the wall side of the landing, not straight ahead as at Peter's. 'parapet_gap': extra width [beyond the landing, before it].",
   "stair_stones": { "tread_uneven": [-0.018, 0.018], "core_inset": 0.09, "joint_mud": 0.04, "riser_inset": 0.05, "landing_row": 0.28, "tread_large": [0.34, 0.55], "large_share": 0.45, "nosing": [0.0, 0.03] },
   "stairs": [
-    { "id": "main_south", "roof": "main", "wall": "m_south", "at": [5.65, 6.9], "toward": -1, "width": 0.88, "risers": 15, "tread": 0.26, "landing": 0.8, "parapet_gap": [0.06, 0.06] }
+    { "id": "main_south", "roof": "main", "wall": "m_south", "at": [5.65, 6.9], "toward": -1, "width": 0.88, "risers": 15, "tread": 0.26, "landing": 0.8, "guard": {"margin": 0.05}, "parapet_gap": [0.06, 0.06] }
   ],
 
   "_roofs_comment": "Stage 3 (DECISIONS D135-D137): Peter's layers, poorer. 'bearing': the two walls that carry the beams, as corner numbers of the outline, so the beams fan between walls that are not parallel. 'spouts': [edge, share of the way along it]. beam_bow: how far a log curves sideways; beam_sag: how far beams, reeds and the mud's underside hang in mid-room; beam_flush: how far beam ends stop short of the wall face over the steps. remud: places mudded again (at, half sizes, angle, how proud, how light), 'ragged' = how uneven the outline is, 'feather' = how far it is smeared out, as a share of its size.",
@@ -133,7 +133,7 @@
         { "roof": "brothers", "at": [9.2, 7.6], "size": [0.6, 0.85], "angle_deg": 12.0, "raise": 0.01, "tone": 1.18 }
       ]
     },
-    "parapet_height": 0.52, "parapet_limits": [0.475, 0.62], "parapet_waves": [[0.06, 2.6], [0.035, 0.9], [0.012, 0.3]],
+    "parapet_waves": [[0.06, 2.6], [0.035, 0.9], [0.012, 0.3]],
     "face_proud": 0.05, "face_lumps": [[0.028, 0.7], [0.013, 0.24]], "thick_wave": [0.035, 1.5], "parapet_round": 0.055, "parapet_corner_round": [0.12, 0.18],
     "hem": { "hang": [0.05, 0.19] },
     "slumps": { "spacing": [1.4, 3.6], "depth": [0.04, 0.09], "width": [0.35, 0.8] },
@@ -523,7 +523,7 @@
     "to": { "main room door": [6.5, 7.15], "brothers' room door": [7.796, 6.1], "roof steps": [6.03, 6.5], "salting shed": [2.3, 2.75] },
     "hiding": { "body": [[0.85, 2.0], [0.87, 1.42], [0.0, 0.9]], "eyes": { "x": [0.7, 3.3], "y": 3.5, "z": [1.4, 1.75] }, "samples": 9 },
     "roof_mat": { "roof": "main", "size": [2.0, 1.2] },
-    "roof": { "rays": 60, "bearing": 0.2, "parapet_min": 0.45, "max_step": 0.25, "min_climb": 0.8, "min_gap": 0.8, "spout_clear": 0.6, "headroom": 1.8, "eye": 1.65, "sight_samples": 150, "seen_max": 0.05 },
+    "roof": { "rays": 60, "bearing": 0.2, "parapet_min": 0.75, "max_step": 0.25, "min_climb": 0.8, "min_gap": 0.8, "spout_clear": 0.6, "headroom": 1.8, "eye": 1.65, "sight_samples": 150, "seen_max": 0.05 },
     "yard": { "swing_step": 3.0, "min_swing": 85.0, "threshold_max": 0.06,
       "shin": 0.13, "head": 1.78, "tree_low": 1.9, "path_min": 0.8, "max_gap": 0.015, "tree_low_reach": 0.45, "sight_samples": 160, "seen_max": 0.05,
       "touching": [["yard_earth", ""], ["wall_stones_yard", ""], ["basin_", "walls"], ["basin_1", "basin_2"], ["jar_", "jar_sacking"], ["jar_", "walls"], ["mill_", "mill_"],

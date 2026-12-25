@@ -185,6 +185,70 @@ def build_front(c, collection, seed):
 
 # ------------------------------------------------------------- mud smear
 
+def _evened(D, c, step):
+    """The face as a hand of mud leaves it, and the lowest spots round each
+    point, where the rim ends."""
+    A = D.copy()
+    Q = np.pad(D, 1, mode="edge")
+    low = np.min([Q[1 + a:Q.shape[0] - 1 + a, 1 + b:Q.shape[1] - 1 + b] for a in (-1, 0, 1) for b in (-1, 0, 1)], axis=0)
+    for _ in range(round(c.get("cover", 0.0) / step)):      # "cover": laid on thick enough to hide the stones whole
+        Q = np.pad(A, 1, mode="edge")
+        A = np.max([Q[1:-1, 1:-1], Q[:-2, 1:-1], Q[2:, 1:-1], Q[1:-1, :-2], Q[1:-1, 2:]], axis=0)
+    for _ in range(c["smooth"]):
+        Q = np.pad(A, 1, mode="edge")
+        A = (Q[:-2, 1:-1] + Q[2:, 1:-1] + Q[1:-1, :-2] + Q[1:-1, 2:] + 2 * A) / 6
+    return A, low
+
+
+def _whose(objects):
+    """A ray tree of the wall that also knows whose each face is: a stone's
+    own number, or -1 for mud."""
+    V, F, who, n = [], [], [], 0
+    for o in objects:
+        if o.type != "MESH":
+            continue
+        me, k = o.data, len(V)
+        V += [o.matrix_world @ v.co for v in me.vertices]
+        up = list(range(len(me.vertices)))
+
+        def root(i):
+            while up[i] != i:
+                up[i] = up[up[i]]
+                i = up[i]
+            return i
+        for e in me.edges:
+            a, b = (root(i) for i in e.vertices)
+            up[a] = b
+        stone = "stones" in o.name
+        for f in me.polygons:
+            F.append([i + k for i in f.vertices])
+            who.append(n + root(f.vertices[0]) if stone else -1)
+        n += len(up)
+    return BVHTree.FromPolygons(V, F), who
+
+
+def _whole_stones(D, K, W, step):
+    """The patch's edge led along the joints: a stone that lies mostly under
+    the mud is covered whole, any other is left whole. Returns the depths
+    without the stones left out, and the distance in from the new edge."""
+    M, out = K > 0, np.zeros(K.shape, bool)
+    for i in set(W[W >= 0].ravel()):
+        mine = W == i
+        if (K[mine] > 0).mean() >= 0.5:
+            M |= mine
+            for _ in range(2):                          # and over its rim into the joint
+                q = np.pad(mine, 1)
+                mine = mine | q[:-2, 1:-1] | q[2:, 1:-1] | q[1:-1, :-2] | q[1:-1, 2:]
+            M |= mine
+        else:
+            out |= mine
+    M &= ~out
+    D = np.where(out, np.median(D[W < 0]), D)
+    G = np.argwhere(np.ones(K.shape, bool)).astype(float)
+    far = lambda T: np.min([np.linalg.norm(G - p, axis=1) for p in np.argwhere(T)], axis=0).reshape(K.shape) * step
+    return D, np.where(M, far(~M), -far(M))
+
+
 def build_smear(c, walls, collection, seed):
     """Mud smeared by hand over a weathered stretch of wall: thick over the
     joints, thin over the stones, whose noses still show through."""
@@ -201,22 +265,35 @@ def build_smear(c, walls, collection, seed):
             h = solid.ray_cast(o, Vector(-n), 1.0)
             D[i, j] = 0.5 - h[3] if h[0] is not None else 0.0
     # The hand evens out what lies under it: a smoothed copy of the face.
-    A = D.copy()
-    for _ in range(c["smooth"]):
-        Q = np.pad(A, 1, mode="edge")
-        A = (Q[:-2, 1:-1] + Q[2:, 1:-1] + Q[1:-1, :-2] + Q[1:-1, 2:] + 2 * A) / 6
+    A, low = _evened(D, c, step)
     wave, ragged = roofs._wave(rng, n=4, lo=0.12, hi=0.6), roofs._wave(rng, n=4, lo=0.15, hi=0.7)
     m = _Mesh()
     m.mat, m.wound = "mud", True
     idx = {}
     G = np.array([(s, z) for s in S for z in Z])
+    if c.get("whole"):
+        K = (np.where(roofs._inside(P, G), 1, -1) * roofs._dist(P, G) + c["ragged"] * np.array([ragged(p) for p in G])).reshape(D.shape)
+        faces, who = _whose(collection.objects)
+        W = np.full(D.shape, -1)
+        for i, s in enumerate(S):
+            for j, z in enumerate(Z):
+                h = faces.ray_cast(Vector((*w.point(s, side * (w.thickness / 2 + 0.5)), z)), Vector(-n), 1.0)
+                W[i, j] = who[h[2]] if h[0] is not None else -1
+        D, K = _whole_stones(D, K, W, step)
+        A, low = _evened(D, c, step)
     inside = np.where(roofs._inside(P, G), 1, -1) * roofs._dist(P, G) + c["ragged"] * np.array([ragged(p) for p in G])
-    K = inside.reshape(len(S), len(Z))
+    if not c.get("whole"):
+        K = inside.reshape(len(S), len(Z))
     for i, s in enumerate(S):
         for j, z in enumerate(Z):
             if K[i, j] > -step * 1.5:
                 k = min(1.0, max(0.0, K[i, j] / c["feather"]))
-                d = A[i, j] + c["thick"] * (k * (1 + 0.5 * wave((s, z))) - 1.2 * (1 - k)) - (c["thick"] if K[i, j] < 0 else 0.0)
+                if "cover" in c:                 # a real repair: its rim rounds off and dives in between the stones
+                    e = min(1.0, max(0.0, (K[i, j] + step) / c["feather"]))
+                    e = math.sin(e * math.pi / 2)
+                    d = (1 - e) * (low[i, j] - 0.012) + e * (A[i, j] + c["thick"] * (1 + 0.5 * wave((s, z))))
+                else:
+                    d = A[i, j] + c["thick"] * (k * (1 + 0.5 * wave((s, z))) - 1.2 * (1 - k)) - (c["thick"] if K[i, j] < 0 else 0.0)
                 p = np.array([*w.point(s, side * w.thickness / 2), z]) + n * d
                 idx[i, j] = m.vert(tuple(p), _shade(c["color"], 0.05, rng))
     for (i, j) in idx:

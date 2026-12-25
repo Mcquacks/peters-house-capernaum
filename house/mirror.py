@@ -71,7 +71,7 @@ def mirrored(params, lengths):
     for d in c["stairs"]:
         move(d, "at", "label_at")
         turn(d, "toward")
-        if "parapet_gap" in d:
+        if "parapet_gap" in d and "landing" not in d:      # beside a landing it is counted along the flight, which turns with it
             d["parapet_gap"] = d["parapet_gap"][::-1]
     for d in c.get("ladders", []):
         move(d, "at", "label_at")

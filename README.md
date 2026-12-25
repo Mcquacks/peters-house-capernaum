@@ -55,7 +55,9 @@ Stages: 1 plan, 2 stone walls, 3 roofs and steps, 4 doors and windows, 5 yard, 6
 
 ## Village houses
 
-Ordinary houses for the rest of the village, built from the same parts. So far: the five smallest (type D-small) and a mirror of each, ten in all, built, furnished and exported. Pictures: [renders/dsmall/](renders/dsmall/), each mirror beside its original: [mirrors.png](renders/dsmall/mirrors.png). Their evidence and guesses are in DECISIONS.md from D177 on. Next comes type D, four small houses with a real yard: floor plans only so far, in [renders/type_d/](renders/type_d/).
+Ordinary houses for the rest of the village, built from the same parts. So far: the five smallest (type D-small) and a mirror of each, ten in all, built, furnished and exported. Pictures: [renders/dsmall/](renders/dsmall/), each mirror beside its original: [mirrors.png](renders/dsmall/mirrors.png). Their evidence and guesses are in DECISIONS.md from D177 on. Next comes type D, four small houses with a real yard: a farmer, a fisherman, a craftsman with a corner shop, and two brothers. They are built and furnished, but not mirrored or exported yet. Pictures: [renders/type_d/](renders/type_d/), all four together: [finished.png](renders/type_d/finished.png).
+
+On every house the roof's mud parapet is at least 75 cm high, and it runs on round a stair landing that would otherwise lie open (D212 and D213 in DECISIONS.md). The export zips under [Links and downloads](#links-and-downloads) still have the lower parapets.
 
 ```
 blender --background --python build_house.py -- --sheet dsmall

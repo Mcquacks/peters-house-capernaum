@@ -399,10 +399,11 @@ def build_rooms(parts, params):
                   note=f"low fieldstone shelf in {sh['room']}")
 
 
-def _roof_ucx(me, outline, rc, ex, z_bot, hole=None, gaps=()):
+def _roof_ucx(me, outline, rc, ex, z_bot, hole=None, gaps=(), guards=()):
     """A slab from the wall top to the walking surface over the room's
     outline (prisms, open at the hatch), plus a box along each edge that has a parapet, left open where a stair
-    arrives (gaps: pairs of plan points)."""
+    arrives (gaps: pairs of plan points). guards: boxes round a stair's
+    landing, added as they are."""
     co = _co(me)
     P = np.array(outline, float)
     inside = _inside(P, co[:, :2])
@@ -437,7 +438,7 @@ def _roof_ucx(me, outline, rc, ex, z_bot, hole=None, gaps=()):
         for t0, t1 in _subtract([(0.0, 1.0)], sorted(cuts)):
             out.append(np.array([(*(a + (b - a) * t + n * (off + s * h)), z) for t in (t0, t1) for s in (-1, 1)
                                  for z in (z_top - 0.05, z1)]))
-    return out
+    return out + list(guards)
 
 
 def build_roofs(parts, params, seed):

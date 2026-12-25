@@ -882,7 +882,10 @@ class _Skin:
         cfg = self.cfg
         h = cfg["parapet_height"] + sum(a * self.n_h((p[0], p[1], 7.0 * i), wl)
                                         for i, (a, wl) in enumerate(cfg["parapet_waves"])) - sunk
-        return min(max(h, cfg["parapet_limits"][0]), cfg["parapet_limits"][1])
+        # Hand-made, but never below what the law asks: high and low spots
+        # ease off towards the limits, so none ends in a dead level stretch.
+        lo, hi = cfg["parapet_limits"]
+        return (lo + hi) / 2 + (hi - lo) / 2 * math.tanh((h - (lo + hi) / 2) / ((hi - lo) / 2))
 
     def hem(self, p):
         """How far the mud hangs below the wall top, over the top stones."""
@@ -923,14 +926,40 @@ def _stations(cfg):
     follow an arc of their own radius, sections fanning round between."""
     if "_par_stations" in cfg:
         return cfg["_par_stations"]
+    out = _loop_stations(cfg, cfg["_par_loops"], cfg.get("_parapet_gaps", []), [])
+    if cfg.get("_guards"):
+        # A guard round a stair's landing: the parapet runs on round it, as
+        # if the landing were part of the roof, and only the climber's side
+        # is left open. The roof mud over the wall stays as it was.
+        sills = []
+        for st in out:
+            for i, s in enumerate(st):
+                if s["seg"] == "sill":
+                    if st[i - 1]["seg"] != "sill":
+                        sills.append([])
+                    sills[-1].append(s)
+                    if st[(i + 1) % len(st)]["seg"] != "sill":
+                        sills[-1].append({**st[(i + 1) % len(st)], "kind": "sill", "seg": None, "dlt": 0.0})
+        shut = [g["gap"] for g in cfg["_guards"]]
+        out = _loop_stations(cfg, cfg["_guard_loops"], [g for g in cfg["_parapet_gaps"] if not any(g is x for x in shut)],
+                             [g["way"] for g in cfg["_guards"]]) + sills
+    cfg["_par_stations"] = out
+    return out
+
+
+def _loop_stations(cfg, loops, gaps, ways):
+    """See _stations. gaps: where stairs arrive; ways: (p, q), whole edges
+    left out, with the parapet cut off square on both sides of them."""
     T, sp, Kc = cfg["parapet_thickness"], cfg["spout"], cfg["parapet_corner_steps"]
     rc_o, rc_i = cfg["parapet_corner_round"]       # outer, inner face
     re_, K = cfg["parapet_end_round"], cfg["parapet_round_steps"]
     out = []
-    for V, own in cfg["_par_loops"]:
+    for V, own in loops:
         Q = _inner_loop(V, T)
         k = len(V)
         E = []
+        skip = [any(np.linalg.norm(V[j] - p) < 0.05 and np.linalg.norm(V[(j + 1) % k] - q) < 0.05 for w in ways for p, q in (w, w[::-1]))
+                for j in range(k)]
         for j in range(k):
             oa = V[j]
             e = V[(j + 1) % k] - oa
@@ -941,13 +970,13 @@ def _stations(cfg):
             u = e / L
             nin = np.array([-u[1], u[0]])
             stair = []
-            for p, q in cfg.get("_parapet_gaps", []):
+            for p, q in gaps:
                 tp, tq = ((p - oa) @ u) / L, ((q - oa) @ u) / L
                 off = max(abs((r - oa) @ nin) for r in (p, q))
                 g0, g1 = max(0.0, min(tp, tq)), min(1.0, max(tp, tq))
                 if off < cfg["_t"] and (g1 - g0) * L > re_:
                     stair.append((g0, g1))
-            E.append((oa, e, L, u, nin, sorted(stair)))
+            E.append((oa, e, L, u, nin, [(0.0, 1.0)] if skip[j] else sorted(stair)))
         corners = {}
         for j in range(k):
             A, B = E[j - 1], E[j]
@@ -981,10 +1010,14 @@ def _stations(cfg):
         for n_, j in enumerate(real):
             oa, e, L, u, nin, stair = E[j]
             j1, nxt, prv = (j + 1) % k, E[real[(n_ + 1) % len(real)]], E[real[n_ - 1]]
+            if skip[j]:
+                continue
+            sq_lo, sq_hi = skip[real[n_ - 1]], skip[real[(n_ + 1) % len(real)]]
             t_lo = corners[j][2] if j in corners else 0.0
             t_hi = corners[j1][1] if j1 in corners else 1.0
             i_lo = corners[j][0][1][-1] if j in corners else Q[j]
             i_hi = corners[j1][0][1][0] if j1 in corners else Q[j1]
+            i_lo, i_hi = oa + nin * T if sq_lo else i_lo, oa + e + nin * T if sq_hi else i_hi
             # The inner face is shorter or longer than the outer at a corner:
             # the sections slant to make that up over a short reach, spread
             # evenly so none bunch up, and stand square to the wall beyond.
@@ -1001,7 +1034,7 @@ def _stations(cfg):
                     pi = po + nin * T + u * (sk_lo * max(0.0, 1 - (t - t_lo) * L / reach)
                                              + sk_hi * max(0.0, 1 - (t_hi - t) * L / reach))
                 nn = nin
-                if t < 1e-9:                       # a joint left square: between the two walls
+                if t < 1e-9 and not sq_lo:         # a joint left square: between the two walls
                     nn = (nin + prv[4]) / np.linalg.norm(nin + prv[4])
                 st.append({"po": po, "pi": pi, "n": nn, "dlt": dlt, "kind": kind, "own": own[j], "seg": seg})
             if j in corners:
@@ -1047,7 +1080,6 @@ def _stations(cfg):
                         seg = "spout"
                     add(t, shrink.get(t, 0.0), kind, seg)
         out.append(st)
-    cfg["_par_stations"] = out
     return out
 
 
@@ -1373,6 +1405,19 @@ def plan_roofs(params):
         cfg["_doors"].append((foot + d * n * tread / 2, n * tread))
         cfg["_flights"].append((foot, d, o, stairs.run(st)))
         cfg["_doors"].append(((g0 + g1) / 2, float(np.linalg.norm(g1 - g0))))
+        if "guard" in st:
+            cfg.setdefault("_guards", []).append({"st": st, "gap": cfg["_parapet_gaps"][-1],
+                                                  "poly": stairs.guard_poly(st, cfg["parapet_thickness"], back=0.15)})
+    if "_guards" in cfg:
+        G = {f"guard:{i}": g for i, g in enumerate(cfg["_guards"])}
+        L = _union_loops({**{rid: R.outer for rid, R in roofs.items()}, **{k: g["poly"] for k, g in G.items()}}, cfg["outline_min_edge"])
+        for g in cfg["_guards"]:                 # the side the climber comes in by: the edge across the flight, nearest its foot
+            foot, d, o, *_ = stairs.plan(g["st"], mud_top)
+            s0 = stairs.guard(g["st"], cfg["parapet_thickness"])["s0"]
+            g["way"] = max(((V[j], V[(j + 1) % len(V)]) for V, own in L for j in range(len(V)) if own[j] in G and G[own[j]] is g
+                            and max(abs((x - foot) @ d - s0) for x in (V[j], V[(j + 1) % len(V)])) < 1e-3),
+                           key=lambda w: np.linalg.norm(w[1] - w[0]))
+        cfg["_guard_loops"] = [(V, [G[x]["st"]["roof"] if x in G else x for x in own]) for V, own in L]
     for ld in params.get("ladders", []):         # a way through the parapet beside each ladder's head
         if "gap" in cfg.get("ladder", {}):
             top, u = np.array(ld["top"], float), np.array([-ld["out"][1], ld["out"][0]])

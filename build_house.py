@@ -400,7 +400,8 @@ def build_preset_stage7(params, scene, segs, seed, doors, facts):
         print(f"[model] {name}: {i['half'][0] * 2:.2f} x {i['half'][1] * 2:.2f} x {i['height']:.2f} m, {sum(len(f) - 2 for f in i['F']):,} triangles")
     if home.report(params, segs, h, doors, facts):
         print("[home] CHECKS FAILED")
-    return h, [o for o in h.things.values() if o["room"] in ("yard", "shed")]
+    floored = {r["id"] for r in params["roofs"]["rooms"]}        # a shed with a roof and floor of its own is a room
+    return h, [o for o in h.things.values() if o["room"] in ("yard", "shed") and o["room"] not in floored]
 
 
 def render_preset_sheet(params, scene, h, out):
