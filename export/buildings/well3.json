@@ -1,0 +1,474 @@
+{
+ "building": "well3",
+ "title": "Village well",
+ "about": "one great ring stone, 1.9 m across, its lid beside it. Magdala, Bethsaida, Hammath",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   239.7,
+   -900.4,
+   -301.5
+  ],
+  "max": [
+   849.5,
+   -257.7,
+   55.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   150.0,
+   -120.0,
+   0.0
+  ],
+  "well": [
+   530.0,
+   -340.0,
+   0.0
+  ],
+  "well, north": [
+   540.0,
+   -620.0,
+   0.0
+  ],
+  "trough": [
+   740.0,
+   -400.0,
+   0.0
+  ],
+  "bench": [
+   560.0,
+   -800.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [
+  [
+   [
+    595.24,
+    -481.97
+   ],
+   [
+    591.13,
+    -459.45
+   ],
+   [
+    579.2,
+    -441.6
+   ],
+   [
+    561.36,
+    -429.68
+   ],
+   [
+    540.31,
+    -425.49
+   ],
+   [
+    519.27,
+    -429.68
+   ],
+   [
+    501.42,
+    -441.6
+   ],
+   [
+    489.5,
+    -459.45
+   ],
+   [
+    485.31,
+    -480.49
+   ],
+   [
+    489.5,
+    -501.54
+   ],
+   [
+    501.42,
+    -519.39
+   ],
+   [
+    519.27,
+    -531.31
+   ],
+   [
+    540.31,
+    -535.49
+   ],
+   [
+    561.36,
+    -531.31
+   ],
+   [
+    579.2,
+    -519.39
+   ],
+   [
+    591.13,
+    -501.54
+   ]
+  ]
+ ],
+ "triangles": {
+  "building": 35966,
+  "things": 3004
+ },
+ "parts": [
+  {
+   "name": "SM_Well3_Stone",
+   "file": "SM_Well3_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 35264,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "7eac8bf0594f"
+  },
+  {
+   "name": "SM_Well3_Liquid",
+   "file": "SM_Well3_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 382,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "a3a4c04c847d"
+  },
+  {
+   "name": "SM_Well3_Lid_1",
+   "file": "SM_Well3_Lid_1.fbx",
+   "category": "lid",
+   "physics": "movable",
+   "triangles": 320,
+   "materials": [
+    "M_basalt_worn"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    300.14,
+    -689.41,
+    0.0
+   ],
+   "note": "stone lid of the well",
+   "digest": "e345f3f20c23"
+  },
+  {
+   "name": "SM_T_trough_b222",
+   "file": "SM_T_trough_b222.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "1e561c1558a2"
+  },
+  {
+   "name": "SM_T_bucket",
+   "file": "SM_T_bucket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1004,
+   "materials": [
+    "M_palm_rope",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "67423356d47f"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_jar_b",
+   "file": "SM_T_jar_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b8cb9b066307"
+  }
+ ],
+ "placements": [
+  {
+   "name": "lid_1",
+   "mesh": "SM_Well3_Lid_1",
+   "kind": "lid",
+   "physics": "movable",
+   "location_ue_cm": [
+    300.14,
+    -689.41,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lid": {
+    "default_state": "open",
+    "closed_location_ue_cm": [
+     540.0,
+     -480.0,
+     55.0
+    ]
+   }
+  },
+  {
+   "name": "trough_well3_8_0_000",
+   "mesh": "SM_T_trough_b222",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    820.0,
+    -400.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -100.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.17364999651908875,
+     -0.9848099946975708,
+     0.0,
+     8.199999809265137
+    ],
+    [
+     0.9848099946975708,
+     -0.17364999651908875,
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bucket_001",
+   "mesh": "SM_T_bucket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    595.0,
+    -435.0,
+    56.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 97.075,
+    "roll": 0.0
+   },
+   "scale": [
+    1.15,
+    1.15,
+    1.15
+   ],
+   "matrix_world_m": [
+    [
+     -0.1416500061750412,
+     1.1412400007247925,
+     0.0,
+     5.949999809265137
+    ],
+    [
+     -1.1412400007247925,
+     -0.1416500061750412,
+     0.0,
+     4.349999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.149999976158142,
+     0.5600000023841858
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_002",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    720.0,
+    -760.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     7.199999809265137
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     7.599999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_b_003",
+   "mesh": "SM_T_jar_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    420.0,
+    -868.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     4.199999809265137
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     8.680000305175781
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ]
+}

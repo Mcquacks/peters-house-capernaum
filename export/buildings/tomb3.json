@@ -1,0 +1,221 @@
+{
+ "building": "tomb3",
+ "title": "Older tomb, two rooms",
+ "about": "a shelf room first, slots added later",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   37.3,
+   -899.9,
+   -20.1
+  ],
+  "max": [
+   883.4,
+   -51.5,
+   320.5
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   700.0,
+   -100.0,
+   0.0
+  ],
+  "door": [
+   430.0,
+   -150.0,
+   0.0
+  ],
+  "first room": [
+   380.0,
+   -380.0,
+   0.0
+  ],
+  "inner room": [
+   490.0,
+   -620.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 13388,
+  "things": 690
+ },
+ "parts": [
+  {
+   "name": "SM_Tomb3_Stone",
+   "file": "SM_Tomb3_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 8396,
+   "materials": [
+    "M_chalkstone",
+    "M_Town_limestone"
+   ],
+   "collision": 67,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "c9d1dc306d73"
+  },
+  {
+   "name": "SM_Tomb3_Fittings",
+   "file": "SM_Tomb3_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 4992,
+   "materials": [
+    "M_Town_straw"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "c67b48f11cc2"
+  },
+  {
+   "name": "SM_T_jug",
+   "file": "SM_T_jug.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 418,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "eb296426b759"
+  },
+  {
+   "name": "SM_T_bowl_a",
+   "file": "SM_T_bowl_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "e9bdf651fbc6"
+  }
+ ],
+ "placements": [
+  {
+   "name": "jug_000",
+   "mesh": "SM_T_jug",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    340.0,
+    -435.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.4000000953674316
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.349999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bowl_a_001",
+   "mesh": "SM_T_bowl_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    536.0,
+    -410.0,
+    40.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     5.360000133514404
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.099999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.4000000059604645
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ]
+}

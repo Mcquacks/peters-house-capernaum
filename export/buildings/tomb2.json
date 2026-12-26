@@ -1,0 +1,221 @@
+{
+ "building": "tomb2",
+ "title": "Tomb with a court",
+ "about": "a bench round the chamber, four slots",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   21.3,
+   -925.0,
+   -20.0
+  ],
+  "max": [
+   896.8,
+   -57.3,
+   324.3
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   460.0,
+   -50.0,
+   0.0
+  ],
+  "court": [
+   440.0,
+   -190.0,
+   0.0
+  ],
+  "door": [
+   455.0,
+   -340.0,
+   0.0
+  ],
+  "chamber": [
+   460.0,
+   -580.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 13964,
+  "things": 690
+ },
+ "parts": [
+  {
+   "name": "SM_Tomb2_Stone",
+   "file": "SM_Tomb2_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 8972,
+   "materials": [
+    "M_chalkstone",
+    "M_Town_limestone"
+   ],
+   "collision": 68,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "68fc4385d1b5"
+  },
+  {
+   "name": "SM_Tomb2_Fittings",
+   "file": "SM_Tomb2_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 4992,
+   "materials": [
+    "M_Town_straw"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "16c7ee8c310b"
+  },
+  {
+   "name": "SM_T_juglet",
+   "file": "SM_T_juglet.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 418,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "e813abe93b6c"
+  },
+  {
+   "name": "SM_T_bowl_a",
+   "file": "SM_T_bowl_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "e9bdf651fbc6"
+  }
+ ],
+ "placements": [
+  {
+   "name": "juglet_000",
+   "mesh": "SM_T_juglet",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    585.0,
+    -590.0,
+    40.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     5.849999904632568
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     5.900000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.4000000059604645
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bowl_a_001",
+   "mesh": "SM_T_bowl_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    336.0,
+    -470.0,
+    40.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.359999895095825
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.699999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.4000000059604645
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ]
+}

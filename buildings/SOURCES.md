@@ -13,13 +13,17 @@ Plans for the first four entries of "Build these first" (plan doc, Buildings tab
 
 ## Well
 - No source we read mentions a well at Capernaum; the lake was next to the houses. The town well is a story choice.
-- Stone-lined shafts and mouths worn by more than a hundred rope grooves: Beersheba, where the masonry is much later than our story. <https://en.wikipedia.org/wiki/Abraham%27s_Well>
-- A stone over a well's mouth: Genesis 29:2-3. A wheel at a cistern: Ecclesiastes 12:6. (From the Bible text, not looked up again for this.)
+- **Ring stones with lids:** "The openings of ancient cisterns were often mounted with a ring-like stone covered by a lid", called a collar stone or puteal. Found over five cisterns at Bet She'arim in Lower Galilee, most of them cut in the late 1st or early 2nd century; shafts 0.5 to 0.9 m wide, six round and three square ('Atiqot 119, 2025). <https://publications.iaa.org.il/cgi/viewcontent.cgi?article=2360&context=atiqot> These are cisterns, not wells; that wells had the same mouths is our conclusion.
+- **Covers were expected:** an owner who left a pit uncovered paid for the animal that fell in (Mishnah Bava Kamma 5). <https://jewishvirtuallibrary.org/jsource/Talmud/bavakama5.html> A stone over a well's mouth: Genesis 29:2-3; a cover spread over one: 2 Samuel 17:19.
+- **Low rims:** a cistern in a public place with a rim ten handbreadths high, about 75 to 80 cm (Mishnah Eruvin 10:7). <https://www.mishnah.org/learn/eruvin/10/7> Ours are 55 to 70 cm. Older handbooks also describe a low stone wall, a stone cover and rope grooves. <https://biblehub.com/encyclopedia/w/well.htm>
+- Narrow mouths: Jacob's Well was entered through a neck just wide enough for a man (survey of 1866). <https://en.wikipedia.org/wiki/Jacob%27s_Well>
+- The first versions had a wide open curb of small stones and, at the inn, a roller on two posts. Both were taken away on 2026-12-26: no find of our date in Galilee was seen for either. A wheel at a cistern is named in Ecclesiastes 12:6, so a roller is not impossible.
+- Guess: the exact shapes, the low wall under two of the ring stones, and the lids' thickness.
 
 ## Synagogue site
 - Gamla: 25.5 x 17 m, dressed stone, rows of stone benches, columns. <https://en.wikipedia.org/wiki/Gamla_Synagogue> The middle of its floor was dirt. <https://bibleinterp.arizona.edu/node/4010>
 - Under Capernaum's later synagogue are basalt foundations. Some take them for a 1st-century hall of about 24 x 18.5 m, others do not (first source above). The plan doc's size, about 15 x 18 m, is kept.
-- Corner columns: heart-shaped, as in the 1st-century synagogue at Gamla ("a surrounding Doric colonnade with heart-shaped corner columns", first link above). Asked for by Matt on 2026-12-25. Heart-shaped here means a square pier with a half column on each of the two faces that look along its rows.
+- Corner columns: heart-shaped, as in the 1st-century synagogue at Gamla ("a surrounding Doric colonnade with heart-shaped corner columns", first link above). Heart-shaped here means a square pier with a half column on each of the two faces that look along its rows.
 - Guess: wall thickness (0.9 m), ten columns, how far each wall has got, the ramp, the sledge and the yard.
 
 ## Shared oven
@@ -70,5 +74,5 @@ Plans for entries 12 to 15 of "Build these first". Drawing and checks come from 
 - **Tombs.** Common chambers about 2.5 x 3 m, slots about 2 m long, closed with a rectangular stone. <https://en.wikipedia.org/wiki/Rock-cut_tombs_in_Israel> Slots in three walls, a narrow square opening, an earlier type with a shelf. <https://bibleinterp.arizona.edu/articles/burial357907> The doors are low, so the player has to crouch.
 - **Lepers' camp.** No source for its look; a guess from the plan doc (six to eight huts of branches and cloth among rocks).
 - **Threshing floors.** Usually round, with a raised edge, of beaten earth, stones or cut rock, on high windy ground. <https://worldhistory.org/article/2050/threshing-floors-of-the-bible>
-- **Field towers.** Mostly square, about 3 x 5 m on average, up to about 5 x 5 m; round ones 3 to 7 m across; walls 0.7 to 0.8 m thick; doors often only 0.5 to 0.55 m wide. <https://lisa.biu.ac.il/sites/lisa/files/shared/%D7%9E%D7%92%D7%93%D7%9C%D7%99%20%D7%94%D7%A9%D7%93%D7%94.pdf> Store below, living floor above. <https://en.wikipedia.org/wiki/Watchtower_(agricultural)> Our doors are 0.75 m so the player fits. Roof parapets follow Matt's rule for houses.
+- **Field towers.** Mostly square, about 3 x 5 m on average, up to about 5 x 5 m; round ones 3 to 7 m across; walls 0.7 to 0.8 m thick; doors often only 0.5 to 0.55 m wide. <https://lisa.biu.ac.il/sites/lisa/files/shared/%D7%9E%D7%92%D7%93%D7%9C%D7%99%20%D7%94%D7%A9%D7%93%D7%94.pdf> Store below, living floor above. <https://en.wikipedia.org/wiki/Watchtower_(agricultural)> Our doors are 0.75 m so the player fits. Roof parapets follow the houses' rule.
 - **Sheepfolds.** No source with sizes was found; the plan doc's ring of rough stones with thorns on top is kept.

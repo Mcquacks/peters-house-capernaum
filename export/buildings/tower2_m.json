@@ -1,0 +1,508 @@
+{
+ "building": "tower2_m",
+ "title": "Round field tower, mirrored",
+ "about": "4.8 m across, a ladder to the top",
+ "mirror_of": "tower2",
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   206.7,
+   -667.7,
+   -16.9
+  ],
+  "max": [
+   775.4,
+   -171.3,
+   405.4
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   140.0,
+   -90.0,
+   0.0
+  ],
+  "store": [
+   460.0,
+   -400.0,
+   0.0
+  ],
+  "ladder": [
+   820.0,
+   -420.0,
+   0.0
+  ],
+  "behind": [
+   460.0,
+   -720.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 106251,
+  "things": 6130
+ },
+ "parts": [
+  {
+   "name": "SM_Tower2M_Stone",
+   "file": "SM_Tower2M_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 101838,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 152,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "945e79b5e7c9"
+  },
+  {
+   "name": "SM_Tower2M_Wood",
+   "file": "SM_Tower2M_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 768,
+   "materials": [
+    "M_D3_timber_grey",
+    "M_D3_wood_grey"
+   ],
+   "collision": 9,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "fa8035d63861"
+  },
+  {
+   "name": "SM_Tower2M_Roof",
+   "file": "SM_Tower2M_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 3645,
+   "materials": [
+    "M_D3_mud_joint",
+    "M_D3_mud_roof",
+    "M_reed",
+    "M_D3_timber_grey"
+   ],
+   "collision": 2,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "f8b1c818c7e1"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_jar_b",
+   "file": "SM_T_jar_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b8cb9b066307"
+  },
+  {
+   "name": "SM_T_jar_c",
+   "file": "SM_T_jar_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "6db918899c66"
+  },
+  {
+   "name": "SM_T_carry_basket",
+   "file": "SM_T_carry_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2554,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5247ec99eac4"
+  },
+  {
+   "name": "SM_T_sitting_stone",
+   "file": "SM_T_sitting_stone.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 106,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "fafc63480694"
+  },
+  {
+   "name": "SM_T_water_skin",
+   "file": "SM_T_water_skin.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1544,
+   "materials": [
+    "M_leather",
+    "M_twine"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "84a29252fc9f"
+  }
+ ],
+ "placements": [
+  {
+   "name": "jar_a_000",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    500.0,
+    -530.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 156.905,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9341,
+    0.9341,
+    0.9341
+   ],
+   "matrix_world_m": [
+    [
+     -0.8592600226402283,
+     0.3664200007915497,
+     0.0,
+     5.0
+    ],
+    [
+     -0.3664200007915497,
+     -0.8592600226402283,
+     0.0,
+     5.300000190734863
+    ],
+    [
+     0.0,
+     0.0,
+     0.9341199994087219,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_b_001",
+   "mesh": "SM_T_jar_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    440.0,
+    -550.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 128.354,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0289,
+    1.0289,
+    1.0289
+   ],
+   "matrix_world_m": [
+    [
+     -0.6384299993515015,
+     0.8068199753761292,
+     0.0,
+     4.400000095367432
+    ],
+    [
+     -0.8068199753761292,
+     -0.6384299993515015,
+     0.0,
+     5.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0288599729537964,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_c_002",
+   "mesh": "SM_T_jar_c",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    380.0,
+    -520.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 3.892,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0043,
+    1.0043,
+    1.0043
+   ],
+   "matrix_world_m": [
+    [
+     1.0019700527191162,
+     0.06817000359296799,
+     0.0,
+     3.799999952316284
+    ],
+    [
+     -0.06817000359296799,
+     1.0019700527191162,
+     0.0,
+     5.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.004289984703064,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "carry_basket_003",
+   "mesh": "SM_T_carry_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    360.0,
+    -350.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.5999999046325684
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "sitting_stone_004",
+   "mesh": "SM_T_sitting_stone",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    440.0,
+    -510.0,
+    317.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     4.400000095367432
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     5.099999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     3.1700000762939453
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "water_skin_005",
+   "mesh": "SM_T_water_skin",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    500.0,
+    -520.0,
+    317.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     5.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     5.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     3.1700000762939453
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ]
+}

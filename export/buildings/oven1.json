@@ -1,0 +1,443 @@
+{
+ "building": "oven1",
+ "title": "Shared oven",
+ "about": "one large oven behind a wind wall. Capernaum",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   52.1,
+   -468.1,
+   -16.0
+  ],
+  "max": [
+   459.0,
+   -157.2,
+   117.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   460.0,
+   -70.0,
+   0.0
+  ],
+  "oven": [
+   240.0,
+   -210.0,
+   0.0
+  ],
+  "slab": [
+   235.0,
+   -130.0,
+   0.0
+  ],
+  "wood": [
+   390.0,
+   -270.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 27786,
+  "things": 6016
+ },
+ "parts": [
+  {
+   "name": "SM_Oven1_Stone",
+   "file": "SM_Oven1_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 21509,
+   "materials": [
+    "M_basalt",
+    "M_D3_mud_joint"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "d88c7d5ef054"
+  },
+  {
+   "name": "SM_Oven1_Wood",
+   "file": "SM_Oven1_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 3840,
+   "materials": [
+    "M_bark"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "2038c1ea9549"
+  },
+  {
+   "name": "SM_Oven1_Fittings",
+   "file": "SM_Oven1_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2437,
+   "materials": [
+    "M_ash",
+    "M_bark",
+    "M_clay_tabun",
+    "M_linen_undyed"
+   ],
+   "collision": 2,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "f252d12ea872"
+  },
+  {
+   "name": "SM_T_slab_af5a",
+   "file": "SM_T_slab_af5a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1356,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b06dbc20af23"
+  },
+  {
+   "name": "SM_T_kneading_trough",
+   "file": "SM_T_kneading_trough.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 436,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "e79b2197f03f"
+  },
+  {
+   "name": "SM_T_broom",
+   "file": "SM_T_broom.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1028,
+   "materials": [
+    "M_reed",
+    "M_twine",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "fe540782812e"
+  },
+  {
+   "name": "SM_T_jar_b",
+   "file": "SM_T_jar_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b8cb9b066307"
+  },
+  {
+   "name": "SM_T_carry_basket",
+   "file": "SM_T_carry_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2554,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5247ec99eac4"
+  }
+ ],
+ "placements": [
+  {
+   "name": "slab_oven1_1.5_1.7_000",
+   "mesh": "SM_T_slab_af5a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    155.0,
+    -175.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -10.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9848099946975708,
+     -0.17364999651908875,
+     0.0,
+     1.5499999523162842
+    ],
+    [
+     0.17364999651908875,
+     0.9848099946975708,
+     0.0,
+     1.75
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "kneading_trough_001",
+   "mesh": "SM_T_kneading_trough",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    235.0,
+    -100.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -15.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9659299850463867,
+     -0.2588199973106384,
+     0.0,
+     2.3499999046325684
+    ],
+    [
+     0.2588199973106384,
+     0.9659299850463867,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "broom_002",
+   "mesh": "SM_T_broom",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    295.0,
+    -396.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": -9.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.950000047683716
+    ],
+    [
+     0.0,
+     0.9876899719238281,
+     0.15643000602722168,
+     3.9600000381469727
+    ],
+    [
+     0.0,
+     -0.15643000602722168,
+     0.9876899719238281,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_b_003",
+   "mesh": "SM_T_jar_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    75.0,
+    -115.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.75
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.149999976158142
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "carry_basket_004",
+   "mesh": "SM_T_carry_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    470.0,
+    -250.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     4.699999809265137
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ]
+}

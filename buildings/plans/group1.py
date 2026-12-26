@@ -139,11 +139,11 @@ def base(p, pts):
 
 
 def well_town():
-    p = Plan("well1", "2a. Town well", "round curb, 1.5 m across. Capernaum", (0, 0, 10, 10))
+    p = Plan("well1", "2a. Town well", "a ring stone on a low round wall, 1.5 m across, with a stone lid. Capernaum", (0, 0, 10, 10))
     g = base(p, [(0.3, 0.5), (5, 0.1), (9.8, 0.6), (9.6, 5), (9.9, 9.6), (5, 9.9), (0.2, 9.5), (0.5, 5)])
     p.ring(5.1, 5.3, 1.9, 0, 0.05, "pave", False, 18, 0.07, 3)
     p.ring(5.1, 5.3, 0.76, 0, 0.62, "stone", True, 20, 0.02, 4)
-    p.ring(5.1, 5.3, 0.42, 0.3, 0.63, "hole", False, 20, 0.02, 5)
+    p.ring(5.1, 5.3, 0.32, 0.3, 0.63, "hole", False, 20, 0.02, 5)
     p.rect(6.9, 6.7, 1.7, 0.55, 0, 0.42, "trough", -38)
     p.rect(1.5, 7.2, 0.5, 2.3, 0, 0.42, "bench", 6)
     p.rect(3.3, 8.8, 1.9, 0.5, 0, 0.42, "bench", -4)
@@ -154,25 +154,21 @@ def well_town():
 
 
 def well_inn():
-    p = Plan("well2", "2b. Road well", "square curb with a rope roller. The inn", (0, 0, 10, 10))
+    p = Plan("well2", "2b. Road well", "a square cap stone on a low wall, closed with a lid. The inn", (0, 0, 10, 10))
     g = base(p, [(0.4, 0.3), (5, 0.6), (9.6, 0.2), (9.9, 5), (9.5, 9.8), (5, 9.6), (0.3, 9.9), (0.1, 5)])
     p.rect(4.8, 5.2, 3.6, 3.3, 0, 0.05, "pave", 9, False)
     p.rect(4.8, 5.2, 1.75, 1.65, 0, 0.7, "stone", 9)
-    p.rect(4.8, 5.2, 0.95, 0.9, 0.3, 0.71, "hole", 9, False)
-    for sx in (-1.05, 1.05):
-        q = rot([(4.8 + sx, 5.2)], 9, (4.8, 5.2))[0]
-        p.ring(*q, 0.08, 0, 1.75, "wood", n=8)
-    p.rect(4.8, 5.2, 2.3, 0.16, 1.62, 1.78, "wood", 9, False)
+    p.ring(4.8, 5.2, 0.28, 0.3, 0.71, "hole", False, 16, 0, 5)
     p.rect(8.3, 6.6, 0.6, 2.8, 0, 0.5, "trough", -5)
     p.rect(3.2, 8.7, 2.6, 0.6, 0, 0.5, "trough", 4)
     p.rect(1.3, 3, 0.55, 1.6, 0, 0.45, "bench", -8)
-    p.label("rope roller", 4.8, 3.2); p.label("trough for\nanimals", 7.1, 8.3); p.label("trough", 3.2, 7.95)
+    p.label("lid on", 4.8, 3.2); p.label("trough for\nanimals", 7.1, 8.3); p.label("trough", 3.2, 7.95)
     p.walk = ((9, 1.2), {"well": (4.9, 3.9), "east trough": (7.4, 6.5), "north trough": (3.3, 7.8), "bench": (2, 3)}, [g])
     return p
 
 
 def well_village():
-    p = Plan("well3", "2c. Village well", "one great ring stone, 1.9 m across. Magdala, Bethsaida, Hammath", (0, 0, 10, 10))
+    p = Plan("well3", "2c. Village well", "one great ring stone, 1.9 m across, its lid beside it. Magdala, Bethsaida, Hammath", (0, 0, 10, 10))
     g = base(p, [(0.2, 0.2), (5, 0.5), (9.9, 0.3), (9.5, 5), (9.8, 9.9), (5, 9.5), (0.4, 9.7), (0.3, 5)])
     p.ring(5.4, 4.8, 2.3, 0, 0.18, "pave", False, 16, 0.08, 9)
     p.ring(5.4, 4.8, 0.96, 0.1, 0.55, "block", True, 14, 0.04, 6)

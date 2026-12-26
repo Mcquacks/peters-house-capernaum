@@ -1,0 +1,330 @@
+{
+ "building": "oven3",
+ "title": "Oven hut",
+ "about": "a sunk oven in a small stone hut. Bethsaida, Chorazin",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   12.5,
+   -487.6,
+   -15.5
+  ],
+  "max": [
+   512.4,
+   -54.6,
+   247.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   220.0,
+   -40.0,
+   0.0
+  ],
+  "oven": [
+   250.0,
+   -240.0,
+   0.0
+  ],
+  "bench": [
+   170.0,
+   -300.0,
+   0.0
+  ],
+  "fuel": [
+   350.0,
+   -190.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 111643,
+  "things": 3210
+ },
+ "parts": [
+  {
+   "name": "SM_Oven3_Stone",
+   "file": "SM_Oven3_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 104636,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 47,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "6221e593c787"
+  },
+  {
+   "name": "SM_Oven3_Wood",
+   "file": "SM_Oven3_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2456,
+   "materials": [
+    "M_bark",
+    "M_D3_timber_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "9613d59d7708"
+  },
+  {
+   "name": "SM_Oven3_Roof",
+   "file": "SM_Oven3_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 3338,
+   "materials": [
+    "M_D3_mud_joint",
+    "M_D3_mud_roof",
+    "M_reed",
+    "M_D3_timber_grey"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "919a89d3f5cf"
+  },
+  {
+   "name": "SM_Oven3_Fittings",
+   "file": "SM_Oven3_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1213,
+   "materials": [
+    "M_ash",
+    "M_clay_tabun"
+   ],
+   "collision": 2,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "b42c1c80a6e0"
+  },
+  {
+   "name": "SM_T_carry_basket",
+   "file": "SM_T_carry_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2554,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5247ec99eac4"
+  },
+  {
+   "name": "SM_T_bowl_wide",
+   "file": "SM_T_bowl_wide.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "bf2de809930e"
+  },
+  {
+   "name": "SM_T_firewood",
+   "file": "SM_T_firewood.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 384,
+   "materials": [
+    "M_Village_stick"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "ca7e55109093"
+  }
+ ],
+ "placements": [
+  {
+   "name": "carry_basket_000",
+   "mesh": "SM_T_carry_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    105.0,
+    -255.0,
+    40.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     1.0499999523162842
+    ],
+    [
+     0.0,
+     0.8999999761581421,
+     0.0,
+     2.549999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.4000000059604645
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bowl_wide_001",
+   "mesh": "SM_T_bowl_wide",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    105.0,
+    -340.0,
+    40.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.0499999523162842
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.4000000953674316
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.4000000059604645
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "firewood_002",
+   "mesh": "SM_T_firewood",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    410.0,
+    -260.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -80.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.17364999651908875,
+     -0.9848099946975708,
+     0.0,
+     4.099999904632568
+    ],
+    [
+     0.9848099946975708,
+     0.17364999651908875,
+     0.0,
+     2.5999999046325684
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ]
+}

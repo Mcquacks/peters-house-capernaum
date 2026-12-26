@@ -5,6 +5,7 @@ names single shapes by where they lie, "more" adds roofs, windows, tools and
 goods, "land" is the ground it stands on (for pictures and checks)."""
 
 import math
+from types import SimpleNamespace
 
 import numpy as np
 from shapely.geometry import LineString, Point, Polygon, box
@@ -13,6 +14,7 @@ from shapely.ops import unary_union
 from . import parts as P
 from .masonry import orient, polys, prism
 from .build import Warp
+from .mesh import Mesh
 
 
 def sub(b, *names):
@@ -125,11 +127,12 @@ def k_pile(b, s):
 
 
 def k_pave(b, s, size=0.45, rise=None):
-    q = s.q
+    shafts = unary_union([Polygon(h["pts"]).buffer(0.05) for h in b.p.shapes if h["col"] == "hole"])
+    q = s.q.difference(shafts)                                             # a well's shaft goes down through its paving
     b.mason.pave(b.m["stone"], q, s.z1 + (rise or 0.02), size, "basalt_worn", 0.14, 0.012, 0.014, bed="mud_joint")
     if s.z1 > 0.06:
         prism(b.m["stone"], q.buffer(-0.05), 0, s.z1 - 0.08, "mud_joint")
-    b.hit(q, 0, s.z1 + 0.02, "paving")
+    b.hit(s.q, 0, s.z1 + 0.02, "paving")
 
 
 def k_goods(b, s, kind=None):
@@ -397,7 +400,8 @@ def bucket_on(b, x, y, z, rope_to=None):
 
 
 def well1_more(b):
-    bucket_on(b, 5.1, 4.66, 0.625)
+    k_lid(b, SimpleNamespace(x=5.4, y=5.62, r=0.42), 0.62, 0.08, (5.1, 5.3, 0.62), "half open")
+    b.prop("bucket", 4.63, 4.95, 0.62, 40, 1.0, solid=True)
     b.prop("rope_coil", 6.35, 5.15, 0.06, 0, 0.9)
     for x, y, z in ((3.05, 3.74, 0.5), (3.55, 3.95, 0.5)):
         b.prop("jar_a", x, y, z, 30, 0.82, solid=True)
@@ -405,36 +409,28 @@ def well1_more(b):
 
 
 def well2_more(b):
-    f = P.frame((4.8, 5.2), 9)
-    P.bar(b.m["wood"], [f(-1.18, 0, 1.55), f(1.18, 0, 1.55)], 0.05, b.rng, P.WOOD, "timber", 10)
-    T = np.linspace(0, 8 * math.pi, 66)
-    P.bar(b.m["fittings"], [f(-0.2 + 0.4 * t / T[-1], 0.066 * math.cos(t), 1.55 + 0.066 * math.sin(t)) for t in T], 0.014, b.rng, (0.4, 0.3, 0.17), "palm_rope", 5)
-    P.bar(b.m["fittings"], [f(0.2, 0.066, 1.55), f(0.2, 0.07, 0.98)], 0.013, b.rng, (0.4, 0.3, 0.17), "palm_rope", 6)
-    q = f(0.2, 0.07)
-    b.prop("bucket", q[0], q[1], 0.72, 20, 1.15, solid=False)
-    for s in (-1, 1):                                                      # forked tops hold the roller
-        for k in (-1, 1):
-            P.bar(b.m["wood"], [f(1.05 * s, 0.02 * k, 1.36), f(1.05 * s, 0.1 * k, 1.7)], [0.04, 0.03], b.rng, P.WOOD, "wood", 7)
+    k_lid(b, SimpleNamespace(x=4.8, y=5.2, r=0.37), 0.7, 0.09, (4.8, 5.2, 0.7), "closed")
+    b.prop("bucket", 5.75, 4.15, 0.05, 20, 1.15, solid=False)
+    b.prop("rope_coil", 5.35, 4.05, 0.05, 0, 0.9)
     b.prop("jar_a", 2.7, 4.0, 0, 0, 1.0)
 
 
-def k_forked(b, s):
-    P.bar(b.m["wood"], [(s.x, s.y, -0.3), (s.x, s.y, 1.42)], [0.085, 0.07], b.rng, P.WOOD, "timber", 10, 0.01)
-    b.hit(Point(s.x, s.y).buffer(0.09, 3), 0, 1.7, "post")
-
-
-def k_ringstone(b, s, hole=0.4):
-    """One great stone with a hole through it, its rim grooved by ropes."""
+def k_ringstone(b, s, hole=0.4, foot=0.0):
+    """One great stone with a hole through it, its rim grooved by ropes: the
+    collar stone of a well. foot: height of the low wall it lies on."""
     n = 96
     r = b.rng
-    R = np.array(s.q.exterior.coords)[:-1] - s.c
+    edge = s.q.exterior
+    R = np.array([edge.interpolate(t, True).coords[0] for t in np.linspace(0, 1, 480, endpoint=False)]) - s.c
+    if foot:
+        b.lay([(s.q.buffer(-0.03).difference(Point(s.x, s.y).buffer(hole + 0.03, 8)), 0, foot)], style="field", name="well wall")
     A = np.linspace(0, 2 * math.pi, n, endpoint=False)
     out = np.interp(A, np.sort(np.arctan2(R[:, 1], R[:, 0]) % (2 * math.pi)), np.linalg.norm(R, axis=1)[np.argsort(np.arctan2(R[:, 1], R[:, 0]) % (2 * math.pi))], period=2 * math.pi)
     out = (out + np.roll(out, 1) + np.roll(out, -1)) / 3
     grooves = [r.uniform(0, 6.3) for _ in range(9)]
     g = sum(np.exp(-((((A - q + math.pi) % (2 * math.pi)) - math.pi) / 0.035) ** 2) for q in grooves)
     top = s.z1
-    rows = [(out, 0.0, 0), (out * 1.01, 0.2, 0), (out * 0.99, top - 0.06, 0), (out - 0.05, top, 0), (np.full(n, hole + 0.09), top - 0.005, 0.25), (np.full(n, hole + 0.02) + 0.045 * g, top - 0.05, 1.0), (np.full(n, hole) + 0.03 * g, top - 0.16, 0), (np.full(n, hole), -0.2, 0)]
+    rows = [(out - 0.02, foot, 0), (out * 1.01, foot + (0.05 if foot else 0.2), 0), (out * 0.99, top - 0.06, 0), (out - 0.05, top, 0), (np.full(n, hole + 0.09), top - 0.005, 0.25), (np.full(n, hole + 0.02) + 0.045 * g, top - 0.05, 1.0), (np.full(n, hole) + 0.03 * g, top - 0.16, 0), (np.full(n, hole), foot - 0.02 if foot else -0.2, 0)]
     V = np.concatenate([np.column_stack([s.x + np.cos(A) * q, s.y + np.sin(A) * q, np.full(n, z) - 0.03 * k * g]) for q, z, k in rows])
     F = [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(len(rows) - 1) for i in range(n)]
     b.m["stone"].add(V, F, "basalt_worn", (0.5,) * 3, True)
@@ -445,9 +441,12 @@ def k_ringstone(b, s, hole=0.4):
     b.hit(s.q, 0, top, "well stone")
 
 
-def k_lid(b, s):
-    P.drum(b.m["stone"], (s.x, s.y), s.r, 0, s.z1, b.rng, "basalt_worn", seg=40, lump=0.03)
-    b.hit(s.q, 0, s.z1, "stone lid")
+def k_lid(b, s, z=0.0, thick=0.0, over=None, state="open"):
+    """A well's stone lid, a thing of its own. over: the middle of the mouth it closes."""
+    m = Mesh()
+    P.drum(m, (s.x, s.y), s.r, z, z + (thick or s.z1), b.rng, "basalt_worn", seg=40, lump=0.03)
+    b.lids.append((m, (s.x, s.y, z), over, state))
+    b.hit(Point(s.x, s.y).buffer(s.r, 6), z, z + (thick or s.z1), "stone lid")
 
 
 def well3_more(b):
@@ -456,10 +455,10 @@ def well3_more(b):
     b.prop("jar_b", 4.2, 8.68, 0.42 * 0, 0, 1.0)
 
 
-CATALOG["well1"] = dict(what=[(5.1, 5.3, "curb@stone"), (3.3, 3.8, "block")], more=well1_more, views=[((9.6, 1.0, 1.9), (4.6, 5.6, 0.3), 26), ((3.4, 6.6, 1.65), (5.2, 5.2, 0.3), 24)])
-CATALOG["well2"] = dict(what=[(4.8, 5.2, "curb@stone", dict(hole=(0.95, 0.9), square=True)), (3.763, 5.036, "forked"), (5.837, 5.364, "forked"), (4.8, 5.2, "skip@wood")], more=well2_more,
+CATALOG["well1"] = dict(what=[(5.1, 5.3, "ringstone@stone", dict(hole=0.32, foot=0.32)), (3.3, 3.8, "block")], more=well1_more, views=[((9.6, 1.0, 1.9), (4.6, 5.6, 0.3), 26), ((3.4, 6.6, 1.65), (5.2, 5.2, 0.3), 24)])
+CATALOG["well2"] = dict(what=[(4.8, 5.2, "ringstone@stone", dict(hole=0.28, foot=0.44))], more=well2_more,
                         views=[((9.4, 0.6, 1.9), (4.8, 5.6, 0.6), 26), ((3.0, 3.4, 1.65), (5, 5.3, 0.7), 24)])
-CATALOG["well3"] = dict(what=[(5.4, 4.8, "ringstone@block"), (3.0, 6.9, "lid")], more=well3_more, views=[((9.6, 0.8, 1.9), (4.8, 5.4, 0.2), 26), ((4.2, 3.7, 1.6), (5.4, 4.8, 0.4), 28)])
+CATALOG["well3"] = dict(what=[(5.4, 4.8, "ringstone@block"), (3.0, 6.9, "lid", dict(over=(5.4, 4.8, 0.55)))], more=well3_more, views=[((9.6, 0.8, 1.9), (4.8, 5.4, 0.2), 26), ((4.2, 3.7, 1.6), (5.4, 4.8, 0.4), 28)])
 
 
 # --------------------------------------------------------------- 4. ovens

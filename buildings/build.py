@@ -15,6 +15,7 @@ from types import SimpleNamespace
 import bpy
 import numpy as np
 from mathutils import Matrix
+from shapely import affinity
 from shapely.geometry import LineString, MultiPoint, Point, Polygon
 from shapely.ops import nearest_points, unary_union
 
@@ -84,11 +85,16 @@ class Build:
         self.mason = Mason(params, f"{seed}:{plan.key}")
         self.m = {k: Mesh() for k in ("stone", "wood", "roof", "fittings", "ground", "water")}
         self.solid = []                                                    # collision: (outline, z0, z1, name)
+        self.of_things = set()                                             # which of them belong to the houses' things
         self.walls, self.openings = [], []                                 # mud-built walls, laid together at the end
         self.dry = []                                                      # dry-built stonework, laid together too
         self.holes = []                                                    # cut through the ground
         self.things, self.inst, self.extra = [], [], []                    # extra: (name, mesh) made by the houses' own code
-        self.lib = SimpleNamespace(params=params, c=params["home"], models={}, info={}, shape={}, seed=seed, col=None)
+        self.lib = SimpleNamespace(params=params, c=params["home"], models={}, info={}, shape={}, seed=7, col=None)
+        self.leaves = []                                                   # doors: (mesh, hinge, degrees it stands open)
+        self.lids = []                                                     # lids of wells: (mesh, its place, the mouth's, state)
+        self.mirrored = False
+        self.rings = []                                                    # parapets: (outer line, height of the top, thickness)
         self.shades = []                                                   # reed roofs: (outline, top)
         self.base = Polygon()
         self.done = set()
@@ -194,7 +200,9 @@ class Build:
             v = hinge[1]
             v = np.array([v[0] * math.cos(r) - v[1] * math.sin(r), v[0] * math.sin(r) + v[1] * math.cos(r)])
             q = hinge[0] + v * (w - 0.08)
-            P.lattice_door(self.m["wood"], hinge[0], q, head - 0.03, self.rng)
+            m = Mesh()                                                     # a thing of its own, so that it can swing
+            P.lattice_door(m, hinge[0], q, head - 0.03, self.rng)
+            self.leaves.append((m, hinge[0], deg if side == 0 else -deg))
             self.hit(LineString([hinge[0], q]).buffer(0.05, cap_style="flat"), 0, head - 0.03, "door leaf")
         return a, b, c, d
 
@@ -283,6 +291,7 @@ class Build:
                 c["_par_stations"] = R._loop_stations(c, c["_par_loops"], [], [(p, q, np.array([99.0, 99.0]))])
                 open_ = LineString([p, q]).buffer(T, cap_style="flat").difference(unary_union([Point(p).buffer(T), Point(q).buffer(T)]))
             R._parapet(hm, SimpleNamespace(id="r"), c, {"wall_top": z, "bed": z - cfg["mud_bed_drop"], "mud_top": top}, f"{self.key}:{n}")
+            self.rings.append((np.array(g.exterior.coords), top + cfg["parapet_height"], cfg["parapet_thickness"]))
             wall = g.difference(g.buffer(-cfg["parapet_thickness"], join_style="mitre"))
             if open_ is not None:
                 wall = wall.difference(open_)
@@ -376,7 +385,6 @@ class Build:
             o["model"] = name
             col.objects.link(o)
             self.things.append(o)
-            V = self.lib.info[name]["V"] * s
             V = np.array([o.matrix_world @ Matrix.Translation((0, 0, 0)).translation]) + (np.c_[self.lib.info[name]["V"] * s] @ np.array((M.to_3x3()).transposed()))
             lo, hi = V[:, 2].min(), V[:, 2].max()
             if tilt and len(tilt) > 2:                                     # "rest": lying on its place, whatever its own origin
@@ -384,7 +392,10 @@ class Build:
                 o.matrix_world = Matrix.Translation(d) @ o.matrix_world
                 V, lo, hi = V + d, lo + d[2], hi + d[2]
             if solid or (solid is None and hi > 0.3 and hi - lo > (0.22 if lo < 0.3 else 0.08)):
+                n = len(self.solid)
                 self.hit(MultiPoint(V[:, :2]).convex_hull.simplify(0.01), lo, hi, name)
+                self.of_things.update(range(n, len(self.solid)))
+                o["solid"] = True
 
     def objects(self, scene):
         col = bpy.data.collections.new(self.key)
@@ -394,8 +405,45 @@ class Build:
                 self.things.append(m.object(f"{self.key}_{k}", col))
         for k, m in self.extra:
             self.things.append(m.to_object(f"{self.key}_{k}", col))
+        for n, (m, hinge, deg) in enumerate(self.leaves, 1):
+            o = m.object(f"{self.key}_door_{n}", col)
+            o["hinge"], o["open_deg"] = [float(v) for v in hinge], float(deg)
+            self.things.append(o)
+        for n, (m, at, over, state) in enumerate(self.lids, 1):
+            o = m.object(f"{self.key}_lid_{n}", col)
+            o["pivot"], o["closed_at"], o["state"] = [float(v) for v in at], [float(v) for v in over], state
+            self.things.append(o)
         self.place_things(col)
         return col
+
+    def mirror(self):
+        """Change left and right over in the finished building. It was laid with
+        its own seed, so its stones are not a reflection of the first one's.
+        The houses' things are not reflected, only their places and turns."""
+        W = self.p.box[0] + self.p.box[2]
+        S, T = Matrix.Scale(-1, 4, (1, 0, 0)), Matrix.Translation((W, 0, 0))
+        for o in self.things:
+            if "model" in o:
+                o.matrix_world = T @ S @ o.matrix_world @ S
+            else:
+                o.data.transform(T @ S)
+                o.data.flip_normals()
+            if "hinge" in o:
+                o["hinge"], o["open_deg"] = [W - o["hinge"][0], o["hinge"][1]], -o["open_deg"]
+        flip = lambda q: affinity.affine_transform(q, [-1, 0, 0, 1, W, 0])
+        self.solid = [(flip(q), *more) for q, *more in self.solid]
+        self.holes = [flip(q) for q in self.holes]
+        self.rings = [(np.column_stack([W - P[:, 0], P[:, 1]])[::-1], *more) for P, *more in self.rings]
+        self.mirrored = True
+
+    def place(self, p):
+        """A point of the plan as this building has it."""
+        return (self.p.box[0] + self.p.box[2] - p[0], *p[1:]) if self.mirrored else tuple(p)
+
+    def land_height(self, spec):
+        f = spec.get("height")
+        W = self.p.box[0] + self.p.box[2]
+        return (lambda x, y: f(W - x, y)) if f and self.mirrored else f
 
 
 def ground(b, scene, spec):
@@ -404,7 +452,7 @@ def ground(b, scene, spec):
     x0, y0, x1, y1 = b.p.box
     c, R = ((x0 + x1) / 2, (y0 + y1) / 2), 60
     m = Mesh()
-    f = spec.get("height", lambda x, y: 0.0 * x)
+    f = b.land_height(spec) or (lambda x, y: 0.0 * x)
     xs = np.unique(np.concatenate([np.arange(x0 - 6, x1 + 6, 0.3), np.linspace(x0 - R, x1 + R, 40)]))
     ys = np.unique(np.concatenate([np.arange(y0 - 6, y1 + 6, 0.3), np.linspace(y0 - R, y1 + R, 40)]))
     for h in b.holes:                                                      # a fine edge round pits and shafts
@@ -426,14 +474,16 @@ def ground(b, scene, spec):
     return m.object("land", scene.collection)
 
 
-def make(plan, params, seed=7, with_land=True):
+def make(plan, params, seed=7, with_land=True, mirror=False):
     """Build one plan into an empty scene. Returns the Build."""
     from .catalog import CATALOG
     from . import catalog_farm, catalog_town, catalog_trade  # noqa: F401
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
-    b = Build(plan, params, seed).run()
+    b = Build(plan, params, seed + 1 if mirror else seed).run()
     b.objects(scene)
+    if mirror:
+        b.mirror()
     spec = CATALOG.get(plan.key, {})
     if with_land:
         b.land = ground(b, scene, spec.get("land", {}))

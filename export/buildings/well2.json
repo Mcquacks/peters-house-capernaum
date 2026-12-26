@@ -1,0 +1,672 @@
+{
+ "building": "well2",
+ "title": "Road well",
+ "about": "a square cap stone on a low wall, closed with a lid. The inn",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   93.0,
+   -899.3,
+   -301.5
+  ],
+  "max": [
+   862.3,
+   -217.3,
+   79.7
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   900.0,
+   -120.0,
+   0.0
+  ],
+  "well": [
+   490.0,
+   -390.0,
+   0.0
+  ],
+  "east trough": [
+   740.0,
+   -650.0,
+   0.0
+  ],
+  "north trough": [
+   330.0,
+   -780.0,
+   0.0
+  ],
+  "bench": [
+   200.0,
+   -300.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [
+  [
+   [
+    522.93,
+    -521.47
+   ],
+   [
+    519.73,
+    -503.54
+   ],
+   [
+    510.41,
+    -489.59
+   ],
+   [
+    496.46,
+    -480.27
+   ],
+   [
+    480.0,
+    -477.0
+   ],
+   [
+    463.54,
+    -480.27
+   ],
+   [
+    449.59,
+    -489.59
+   ],
+   [
+    440.27,
+    -503.54
+   ],
+   [
+    437.0,
+    -520.0
+   ],
+   [
+    440.27,
+    -536.46
+   ],
+   [
+    449.59,
+    -550.41
+   ],
+   [
+    463.54,
+    -559.73
+   ],
+   [
+    480.0,
+    -563.0
+   ],
+   [
+    496.46,
+    -559.73
+   ],
+   [
+    510.41,
+    -550.41
+   ],
+   [
+    519.73,
+    -536.46
+   ]
+  ]
+ ],
+ "triangles": {
+  "building": 32655,
+  "things": 6274
+ },
+ "parts": [
+  {
+   "name": "SM_Well2_Stone",
+   "file": "SM_Well2_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 31947,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 14,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "85f930a76e35"
+  },
+  {
+   "name": "SM_Well2_Liquid",
+   "file": "SM_Well2_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 388,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "aff3c143aa06"
+  },
+  {
+   "name": "SM_Well2_Lid_1",
+   "file": "SM_Well2_Lid_1.fbx",
+   "category": "lid",
+   "physics": "movable",
+   "triangles": 320,
+   "materials": [
+    "M_basalt_worn"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    480.0,
+    -520.0,
+    70.0
+   ],
+   "note": "stone lid of the well",
+   "digest": "3086c81f58f2"
+  },
+  {
+   "name": "SM_T_trough_6943",
+   "file": "SM_T_trough_6943.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "55e2a6d789b8"
+  },
+  {
+   "name": "SM_T_trough_92d3",
+   "file": "SM_T_trough_92d3.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "efda5351da32"
+  },
+  {
+   "name": "SM_T_trough_2491",
+   "file": "SM_T_trough_2491.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "02dc0ab05bc0"
+  },
+  {
+   "name": "SM_T_trough_0fee",
+   "file": "SM_T_trough_0fee.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b3afdd843083"
+  },
+  {
+   "name": "SM_T_bucket",
+   "file": "SM_T_bucket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1004,
+   "materials": [
+    "M_palm_rope",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "67423356d47f"
+  },
+  {
+   "name": "SM_T_rope_coil",
+   "file": "SM_T_rope_coil.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1764,
+   "materials": [
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "03d856e611e8"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  }
+ ],
+ "placements": [
+  {
+   "name": "lid_1",
+   "mesh": "SM_Well2_Lid_1",
+   "kind": "lid",
+   "physics": "movable",
+   "location_ue_cm": [
+    480.0,
+    -520.0,
+    70.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lid": {
+    "default_state": "closed",
+    "closed_location_ue_cm": [
+     480.0,
+     -520.0,
+     70.0
+    ]
+   }
+  },
+  {
+   "name": "trough_well2_8_0_000",
+   "mesh": "SM_T_trough_6943",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    823.9,
+    -590.27,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -85.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.08715999871492386,
+     -0.9961900115013123,
+     0.0,
+     8.23898983001709
+    ],
+    [
+     0.9961900115013123,
+     0.08715999871492386,
+     0.0,
+     5.902659893035889
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "trough_well2_8_1_001",
+   "mesh": "SM_T_trough_92d3",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    836.1,
+    -729.73,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -85.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.08715999871492386,
+     -0.9961900115013123,
+     0.0,
+     8.36100959777832
+    ],
+    [
+     0.9961900115013123,
+     0.08715999871492386,
+     0.0,
+     7.297339916229248
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "trough_well2_3_0_002",
+   "mesh": "SM_T_trough_2491",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    255.16,
+    -865.47,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -4.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9975600242614746,
+     -0.06976000219583511,
+     0.0,
+     2.5515799522399902
+    ],
+    [
+     0.06976000219583511,
+     0.9975600242614746,
+     0.0,
+     8.65466022491455
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "trough_well2_3_1_003",
+   "mesh": "SM_T_trough_0fee",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    384.84,
+    -874.53,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -4.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9975600242614746,
+     -0.06976000219583511,
+     0.0,
+     3.8484199047088623
+    ],
+    [
+     0.06976000219583511,
+     0.9975600242614746,
+     0.0,
+     8.745340347290039
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bucket_004",
+   "mesh": "SM_T_bucket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    575.0,
+    -415.0,
+    5.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -20.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.15,
+    1.15,
+    1.15
+   ],
+   "matrix_world_m": [
+    [
+     1.080649971961975,
+     -0.3933199942111969,
+     0.0,
+     5.75
+    ],
+    [
+     0.3933199942111969,
+     1.080649971961975,
+     0.0,
+     4.150000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.149999976158142,
+     0.05000000074505806
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "rope_coil_005",
+   "mesh": "SM_T_rope_coil",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    535.0,
+    -405.0,
+    5.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     5.349999904632568
+    ],
+    [
+     0.0,
+     0.8999999761581421,
+     0.0,
+     4.050000190734863
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.05000000074505806
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_006",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    270.0,
+    -400.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.700000047683716
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ]
+}

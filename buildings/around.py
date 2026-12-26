@@ -19,7 +19,8 @@ from .plans import find
 
 
 def main(key, out, width=300):
-    b, scene = make(find(key), settings())
+    key, whole = key.removesuffix("_m"), key
+    b, scene = make(find(key), settings(), mirror=whole != key)
     dress(b, scene)
     U = unary_union([q for q, z0, z1, _ in b.solid if z1 > 0.3])
     x0, y0, x1, y1 = U.bounds
@@ -46,7 +47,7 @@ def main(key, out, width=300):
     d = tempfile.mkdtemp()
     P = []
     for i, (at, to, lens, lamp) in enumerate(V):
-        z = CATALOG[key].get("land", {}).get("height")
+        z = b.land_height(CATALOG[key].get("land", {}))
         f = f"{d}/{i:02d}.jpg"
         if z:
             at = (at[0], at[1], at[2] + max(-0.9, float(z(at[0], at[1]))))
@@ -58,7 +59,7 @@ def main(key, out, width=300):
         o.paste(p, (i % n * width, i // n * (width * 2 // 3)))
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     o.save(out, quality=88)
-    print(key, len(P), "views")
+    print(whole, len(P), "views")
 
 
 if __name__ == "__main__":

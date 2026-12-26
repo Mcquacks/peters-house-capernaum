@@ -144,20 +144,23 @@ def check(key, params, verbose=True):
     from .build import make
     from .catalog import CATALOG
     from .plans import find
-    b, scene = make(find(key), params, with_land=False)
+    label, key = key, key.removesuffix("_m")                               # "_m": the mirrored one
+    b, scene = make(find(key), params, with_land=False, mirror=label != key)
     spec = CATALOG[key]
-    w = Walk(b, spec.get("land", {}).get("height"), spec.get("tall", TALL))
+    w = Walk(b, b.land_height(spec.get("land", {})), spec.get("tall", TALL))
     start, goals, _ = b.p.walk
+    start = b.place(start)
     seen = w.flood(start)
     cells = {}
     for i, j, z in seen:
         cells.setdefault((i, j), []).append(z)
     miss = []
-    for name, p in {**goals, **spec.get("goals", {})}.items():
+    for goal, p in {**goals, **spec.get("goals", {})}.items():
+        p = b.place(p)
         i, j = w.cell(p)
         lo = p[2] if len(p) > 2 else None
         if not any((lo is None or abs(z - lo) < 0.35) for a in range(-3, 4) for c in range(-3, 4) for z in cells.get((i + a, j + c), ())):
-            miss.append(name)
+            miss.append(goal)
     n = len(goals) + len(spec.get("goals", {}))
     # what is seen inside the player's body
     occ = np.full((w.nx, w.ny, 2), np.nan)
@@ -212,7 +215,7 @@ def check(key, params, verbose=True):
     for (i, j), d in w.falls.items():
         falls.setdefault((round(w.x0 + i * G), round(w.y0 + j * G)), []).append(d)
     fine = not miss and not bump and not ghost and not falls
-    print(f"{key:10s} {'OK ' if fine else '   '} reached {n - len(miss)} of {n}" + (f" | MISSED {', '.join(miss)}" if miss else ""), flush=True)
+    print(f"{label:10s} {'OK ' if fine else '   '} reached {n - len(miss)} of {n}" + (f" | MISSED {', '.join(miss)}" if miss else ""), flush=True)
     if verbose:
         big = sorted(((v[1], k, v[0], round(float(v[2]), 2)) for k, v in bump.items() if v[1] >= 3), reverse=True)
         if big:

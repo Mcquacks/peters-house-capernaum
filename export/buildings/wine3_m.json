@@ -1,0 +1,908 @@
+{
+ "building": "wine3_m",
+ "title": "Village wine shop, mirrored",
+ "about": "a small room with a vine shade in front. Bethsaida, Chorazin",
+ "mirror_of": "wine3",
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   144.6,
+   -876.2,
+   -25.1
+  ],
+  "max": [
+   698.1,
+   -103.2,
+   372.5
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   800.0,
+   -150.0,
+   0.0
+  ],
+  "vine shade": [
+   540.0,
+   -260.0,
+   0.0
+  ],
+  "table outside": [
+   245.0,
+   -327.0,
+   0.0
+  ],
+  "inside": [
+   520.0,
+   -560.0,
+   0.0
+  ],
+  "at the counter": [
+   435.0,
+   -630.0,
+   0.0
+  ],
+  "behind the counter": [
+   310.0,
+   -560.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 162036,
+  "things": 2182
+ },
+ "parts": [
+  {
+   "name": "SM_Wine3M_Stone",
+   "file": "SM_Wine3M_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 129618,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 37,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "b4236dd331a5"
+  },
+  {
+   "name": "SM_Wine3M_Wood",
+   "file": "SM_Wine3M_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 3568,
+   "materials": [
+    "M_bark",
+    "M_D3_timber_grey",
+    "M_D3_wood_grey"
+   ],
+   "collision": 18,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "00728409e2fa"
+  },
+  {
+   "name": "SM_Wine3M_Roof",
+   "file": "SM_Wine3M_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 3230,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_D3_mud_joint",
+    "M_reed",
+    "M_D3_timber_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "e74f871f6eab"
+  },
+  {
+   "name": "SM_Wine3M_Fittings",
+   "file": "SM_Wine3M_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 7836,
+   "materials": [
+    "M_clay_tabun",
+    "M_leaf",
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "ab20fc22c491"
+  },
+  {
+   "name": "SM_Wine3M_Parapet",
+   "file": "SM_Wine3M_Parapet.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 17524,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_terracotta"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "mud parapet round the roof",
+   "digest": "99f83bc19ceb"
+  },
+  {
+   "name": "SM_Wine3M_Door_1",
+   "file": "SM_Wine3M_Door_1.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 260,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    558.37,
+    -481.33,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "6517ffc15b4f"
+  },
+  {
+   "name": "SM_T_cup_a",
+   "file": "SM_T_cup_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 156,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "f420e67021bf"
+  },
+  {
+   "name": "SM_T_cup_b",
+   "file": "SM_T_cup_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 156,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "fd054ecd5ff9"
+  },
+  {
+   "name": "SM_T_jug",
+   "file": "SM_T_jug.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 418,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "eb296426b759"
+  },
+  {
+   "name": "SM_T_bowl_a",
+   "file": "SM_T_bowl_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "e9bdf651fbc6"
+  },
+  {
+   "name": "SM_T_juglet",
+   "file": "SM_T_juglet.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 418,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "e813abe93b6c"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_stool",
+   "file": "SM_T_stool.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 120,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "e43f3f778337"
+  }
+ ],
+ "placements": [
+  {
+   "name": "door_1",
+   "mesh": "SM_Wine3M_Door_1",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    558.37,
+    -481.33,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": -100.0
+   }
+  },
+  {
+   "name": "cup_a_000",
+   "mesh": "SM_T_cup_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    368.65,
+    -602.51,
+    90.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -179.7,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.9999899864196777,
+     -0.005229999776929617,
+     0.0,
+     3.6865200996398926
+    ],
+    [
+     0.005229999776929617,
+     -0.9999899864196777,
+     0.0,
+     6.02508020401001
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8999999761581421
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cup_b_001",
+   "mesh": "SM_T_cup_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    385.25,
+    -622.67,
+    90.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 96.362,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.11082000285387039,
+     0.9938399791717529,
+     0.0,
+     3.8524999618530273
+    ],
+    [
+     -0.9938399791717529,
+     -0.11082000285387039,
+     0.0,
+     6.226669788360596
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8999999761581421
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jug_002",
+   "mesh": "SM_T_jug",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    387.72,
+    -643.57,
+    90.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 123.286,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.5488100051879883,
+     0.8359400033950806,
+     0.0,
+     3.8772199153900146
+    ],
+    [
+     -0.8359400033950806,
+     -0.5488100051879883,
+     0.0,
+     6.435659885406494
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8999999761581421
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cup_a_003",
+   "mesh": "SM_T_cup_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    372.27,
+    -665.41,
+    90.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -176.088,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.9976699948310852,
+     -0.06823000311851501,
+     0.0,
+     3.7226901054382324
+    ],
+    [
+     0.06823000311851501,
+     -0.9976699948310852,
+     0.0,
+     6.654049873352051
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8999999761581421
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bowl_a_004",
+   "mesh": "SM_T_bowl_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    389.83,
+    -685.51,
+    90.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 56.131,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.5572999715805054,
+     0.8303099870681763,
+     0.0,
+     3.898250102996826
+    ],
+    [
+     -0.8303099870681763,
+     0.5572999715805054,
+     0.0,
+     6.855140209197998
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8999999761581421
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "juglet_005",
+   "mesh": "SM_T_juglet",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    376.37,
+    -707.25,
+    90.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -5.137,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9959800243377686,
+     -0.08955000340938568,
+     0.0,
+     3.763740062713623
+    ],
+    [
+     0.08955000340938568,
+     0.9959800243377686,
+     0.0,
+     7.072480201721191
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8999999761581421
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cup_b_006",
+   "mesh": "SM_T_cup_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    391.55,
+    -727.48,
+    90.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -173.357,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.9932900071144104,
+     -0.11568000167608261,
+     0.0,
+     3.9154601097106934
+    ],
+    [
+     0.11568000167608261,
+     -0.9932900071144104,
+     0.0,
+     7.274809837341309
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8999999761581421
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cup_a_007",
+   "mesh": "SM_T_cup_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    350.17,
+    -302.0,
+    55.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.5017199516296387
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.0199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.550000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cup_b_008",
+   "mesh": "SM_T_cup_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    346.09,
+    -327.0,
+    55.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 60.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.5,
+     0.8660299777984619,
+     0.0,
+     3.460890054702759
+    ],
+    [
+     -0.8660299777984619,
+     0.5,
+     0.0,
+     3.2699999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.550000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jug_009",
+   "mesh": "SM_T_jug",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    339.98,
+    -352.0,
+    55.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 120.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.5,
+     0.8660299777984619,
+     0.0,
+     3.399780035018921
+    ],
+    [
+     -0.8660299777984619,
+     -0.5,
+     0.0,
+     3.5199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.550000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_010",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    595.0,
+    -775.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     5.949999809265137
+    ],
+    [
+     0.0,
+     0.8999999761581421,
+     0.0,
+     7.75
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "stool_011",
+   "mesh": "SM_T_stool",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    495.0,
+    -750.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     4.949999809265137
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     7.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ]
+}
