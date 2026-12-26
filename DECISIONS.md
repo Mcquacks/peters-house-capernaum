@@ -1233,3 +1233,30 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 - *Checked:* each house's own checks, some files read back into Blender and compared, the walk from the street through every door and up to the roofs, the free sides measured on the built house, and the whole folder for missing, left over or differing files. No failures, after the sides written in the plans were corrected (D229). Not tested in Unreal.
 - *The carrier's street gate* has two leaves; the ground in front of it must stay free for a loaded donkey.
 - *Published* on 2026-12-25 with Matt's go-ahead, as a sixth package (`village-houses-b.zip`) in the release of D215. The other five packages did not change.
+
+### Type C, houses with two courtyards: floor plans (stage 1)
+
+**D231. What these plans are.** Three designs of our own on plots of 20 x 25 m: one storey, rooms round an inner court, and a second, outer court. The type comes from the project's house list, which describes it as "like Simon and Andrew's house". None copies an excavated house.
+
+*Found or written down:*
+- *Two courts at Capernaum.* Peter's house is described as a few small rooms clustered around two open courtyards. [Madain Project](https://madainproject.com/octagonal_church_(capernaum)), [Bible Reading Archeology](https://biblereadingarcheology.com/2018/07/26/is-this-the-home-of-the-apostle-peter/), which adds that related families may have lived there. Others see only one, L-shaped or irregular. [Eller](https://ellerbible.com/evidence/peters-house-at-capernaum/), [BAS](https://library.biblicalarchaeology.org/sidebar/peter-in-capernaum/). So even there the number of courts is argued over.
+- *One court behind another.* Mishnah Eruvin 6:9-10 has rules for two courtyards, one inside the other, where the people of the inner one walk out through the outer one. [Text](https://www.sefaria.org/Mishnah_Eruvin.6.9).
+- *A gatehouse and a door.* The people of a shared courtyard can make each other pay for them, though one rabbi says not every courtyard needs a gatehouse (Bava Batra 1:5). [Text](https://www.sefaria.org/Mishnah_Bava_Batra.1.5).
+- *Working at home.* A neighbor may stop a shop in a shared courtyard, but not someone who makes vessels at home and sells them in the market (Bava Batra 2:3). [Text](https://www.sefaria.org/Mishnah_Bava_Batra.2.3).
+- *A potter's kiln at his house.* At Shikhin in Galilee the kiln of a lamp maker was dug up in what was probably the courtyard of his house and workshop. It had a central pillar and was less than 3 feet (0.9 m) across; the house was simple, with packed earth floors. [Report](https://paleojudaica.blogspot.com/2017/07/the-shikhin-excavation-2017.html). Lamps were made in that village from about AD 70 to 135, later than our date. [Biblical Archaeology Society](https://www.biblicalarchaeology.org/daily/news/an-ancient-jewish-lamp-workshop-in-the-galilee/).
+
+The Mishnah was written down about AD 200, so its rules are later than our date.
+
+*Guessed:* every outline, angle and position; the families; that hired fishermen lodged in the house; that the outer court of house 1 is open, as at our Peter's house (D20); the whole house of the tax farmer (guard room, guest hall, office, store for tolls paid in goods); the potter's rooms, clay basin and drying shed, and that he dried pots on the roof; the reed roofs. Room sizes, heights, doors and windows follow D177.
+
+**D232. The three houses.** Areas include walls and courts.
+
+| | House | Over all | Rooms inside | Way to the roof | The two courts |
+|---|---|---|---|---|---|
+| 1 | Fishermen with hired men | 19.0 x 23.8 m, 404 m2 | gear 3.8 x 4.1, hired men 3.8 x 4.5, second son 3.8 x 4.1, food store 3.7 x 4.0, inner room 3.6 x 4.0, parents 3.6 x 4.2, elder son 3.8 x 4.0, household room 4.0 x 4.4 m | 12 steps; a ladder to the household room's roof | outer one open to the street and the shore; the street door leads into the inner one |
+| 2 | The tax farmer | 19.1 x 24.1 m, 408 m2 | guard 3.3 x 3.6, gatehouse 3.1 x 3.8, office 3.9 x 5.2, guest hall 4.2 x 6.8, goods 3.8 x 4.0, dining room 3.9 x 4.3, passage 1.9 x 3.9, servant women 3.8 x 4.2, son 3.6 x 4.5, inner room 3.5 x 4.0, master 3.7 x 4.4, housekeeper 3.5 x 4.0 m | 12 steps; a ladder to the front roofs | outer one for business behind the gatehouse, inner one for the family behind a passage |
+| 3 | The potter | 19.1 x 24.0 m, 417 m2 | inner room 3.6 x 4.0, room 3.6 x 4.1, finished pots 3.7 x 4.1, son 3.5 x 4.7, drying room 3.9 x 6.0, food store 3.7 x 4.2, wheel room 3.8 x 4.0 m | 12 steps in the work court; a ladder to the street rooms | side by side: work court on the street, family court behind a wall with its own door |
+
+- They fit households of the town plan: 1 Zebedee's or a house like it, 2 Avtalion's ("the biggest house in town"), 3 Shemaiah's.
+- The potter's kiln is 1.3 m across outside, a little larger than the lamp maker's because he fires pots. It stands in the open, about 6 m from the reed roof of the drying shed.
+- They pass the checks of D179 and D204. Mirrors follow once the houses are built.
