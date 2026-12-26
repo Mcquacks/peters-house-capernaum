@@ -12,14 +12,14 @@ The finished files are here: <https://github.com/Mcquacks/peters-house-capernaum
 
 | Manifest | House | Household | To the roof | Street door faces | Sides that may touch a neighbour | Triangles: building / things |
 |---|---|---|---|---|---|---:|
-| `d_1.json` | The farmer | a farmer's family with animals, a threshing sledge and stores | stone steps | south | east, west | 235,631 / 111,021 |
-| `d_1m.json` | The farmer, mirrored | a farmer's family with animals, a threshing sledge and stores | stone steps | south | east, west | 241,461 / 111,413 |
-| `d_2.json` | The fisherman | a fisherman's family; nets, oars, a net shed | stone steps | south | east | 198,113 / 171,151 |
-| `d_2m.json` | The fisherman, mirrored | a fisherman's family; nets, oars, a net shed | stone steps | south | west | 195,732 / 171,107 |
-| `d_3.json` | The craftsman | a carpenter's family with a workshop and a corner shop | stone steps | south | west | 241,514 / 76,231 |
-| `d_3m.json` | The craftsman, mirrored | a carpenter's family with a workshop and a corner shop | stone steps | south | east | 234,084 / 76,283 |
-| `d_4.json` | The two brothers | two brothers and their families round one yard: the elder works the fields, the younger keeps sheep | stone steps | south | west | 227,749 / 152,087 |
-| `d_4m.json` | The two brothers, mirrored | two brothers and their families round one yard: the elder works the fields, the younger keeps sheep | stone steps | south | east | 230,373 / 152,099 |
+| `d_1.json` | The farmer | a farmer's family with animals, a threshing sledge and stores | stone steps | south | east, west | 239,245 / 111,021 |
+| `d_1m.json` | The farmer, mirrored | a farmer's family with animals, a threshing sledge and stores | stone steps | south | east, west | 245,894 / 111,413 |
+| `d_2.json` | The fisherman | a fisherman's family; nets, oars, a net shed | stone steps | south | east | 200,420 / 171,151 |
+| `d_2m.json` | The fisherman, mirrored | a fisherman's family; nets, oars, a net shed | stone steps | south | west | 197,769 / 171,107 |
+| `d_3.json` | The craftsman | a carpenter's family with a workshop and a corner shop | stone steps | south | west | 246,172 / 76,231 |
+| `d_3m.json` | The craftsman, mirrored | a carpenter's family with a workshop and a corner shop | stone steps | south | east | 238,696 / 76,283 |
+| `d_4.json` | The two brothers | two brothers and their families round one yard: the elder works the fields, the younger keeps sheep | stone steps | south | west | 231,955 / 152,087 |
+| `d_4m.json` | The two brothers, mirrored | two brothers and their families round one yard: the elder works the fields, the younger keeps sheep | stone steps | south | east | 234,697 / 152,099 |
 
 A mirrored house has the same plan with left and right changed over, but its own stones, roof, repairs, mud tone and places for things.
 
@@ -353,7 +353,7 @@ A letter at the end (a, b, c) is another shape of the same thing.
 | `FrontBeams` | carries the open net shed's roof (in 2, 2m) | 1 UCX |
 | `NetPoles` | netpoles (in 2, 2m) | 2 UCX |
 | `NetPosts` | netposts (in 2, 2m) | 3 UCX |
-| `Niche` | the lamp's niche; the wall's collision is open here (in 1, 1m, 2, 2m, 3, 3m) | none |
+| `Niche` | the lamp's niche; the wall's collision is open here (in all) | none |
 | `PenStraw` | flat stalks; two-sided material (in 1, 1m) | none |
 | `Roof_east` | roof east (in 1, 1m) | 6 UCX |
 | `Roof_inner` | roof inner (in 2, 2m) | 10 UCX |
@@ -386,4 +386,4 @@ The big static meshes (roofs, steps, yards) suit Nanite. The low-poly walls need
 
 ## Totals
 
-576 FBX files, 2,462,174 triangles with each file counted once, 189 textures.
+578 FBX files, 2,492,365 triangles with each file counted once, 189 textures.
