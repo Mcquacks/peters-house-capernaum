@@ -142,7 +142,7 @@ class Build:
         pts, h, w = min(self.p.gaps, key=lambda g: math.dist(np.mean(g[0], 0), near))
         a, b, c, d = map(np.array, pts)
         u = (b - a) / np.linalg.norm(b - a)
-        grown = Polygon([a - u * 0.005, b + u * 0.005, c + u * 0.005, d - u * 0.005])
+        grown = Polygon([a - u * 0.03, b + u * 0.03, c + u * 0.03, d - u * 0.03])
         self.walls.append((grown, head, h))
         e = 0.24
         self.openings.append((Polygon([a - u * e, b + u * e, c + u * e, d - u * e]), head, head + beam))
@@ -291,6 +291,10 @@ class Build:
             V = self.lib.info[name]["V"] * s
             V = np.array([o.matrix_world @ Matrix.Translation((0, 0, 0)).translation]) + (np.c_[self.lib.info[name]["V"] * s] @ np.array((M.to_3x3()).transposed()))
             lo, hi = V[:, 2].min(), V[:, 2].max()
+            if tilt and len(tilt) > 2:                                     # "rest": lying on its place, whatever its own origin
+                d = np.array([x, y, z]) - [*(V[:, :2].min(0) + V[:, :2].max(0)) / 2, lo]
+                o.matrix_world = Matrix.Translation(d) @ o.matrix_world
+                V, lo, hi = V + d, lo + d[2], hi + d[2]
             if solid or (solid is None and hi > 0.3 and hi - lo > (0.22 if lo < 0.3 else 0.08)):
                 self.hit(MultiPoint(V[:, :2]).convex_hull.simplify(0.01), lo, hi, name)
 

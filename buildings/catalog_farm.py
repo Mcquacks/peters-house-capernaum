@@ -8,7 +8,7 @@ from shapely.ops import unary_union
 
 from . import parts as P
 from .catalog import CATALOG, DEFAULT, k_heap, k_rock
-from .masonry import polys, prism
+from .masonry import orient, polys, prism
 
 
 # --------------------------------------------------------- 12a. Roman post
@@ -90,13 +90,13 @@ def k_furnace(b, s):
         P.bar(b.m["fittings"], [(11.75, 2.88 + 0.055 * i, 0.06), (12.45 + 0.1 * (i % 3), 2.9 + 0.05 * i, 0.06 + 0.03 * (i % 2))], 0.022, b.rng, (0.06, 0.045, 0.035), "bark", 6)
 
 
-def k_pool(b, s):
+def k_bathpool(b, s):
     """A plastered pool of squared stone with a step inside."""
-    H = Polygon(b._rect(s.x, s.y, min(s.w, s.d) - 0.35, max(s.w, s.d) - 0.4, 0))
+    H = s.q.buffer(-0.13, join_style="mitre")
     ring = s.q.difference(H)
     b.lay([(ring, 0, s.z1 - 0.05)], style="squared", cap="none", name="pool wall")
-    prism(b.m["fittings"], s.q.buffer(0.02, join_style="mitre").difference(H.buffer(-0.02, join_style="mitre")), s.z1 - 0.07, s.z1, "plaster", (0.55, 0.52, 0.46), ease=0.02)
-    prism(b.m["fittings"], H.buffer(0.03, join_style="mitre").difference(H.buffer(-0.03, join_style="mitre")), 0.0, s.z1 - 0.05, "plaster", (0.55, 0.52, 0.46))
+    prism(b.m["fittings"], s.q.buffer(0.02, join_style="mitre").difference(H.buffer(-0.11, join_style="mitre")), s.z1 - 0.07, s.z1, "plaster", (0.55, 0.52, 0.46), ease=0.02)
+    prism(b.m["fittings"], H.buffer(0.03, join_style="mitre").difference(H.buffer(-0.1, join_style="mitre")), 0.0, s.z1 - 0.05, "plaster", (0.55, 0.52, 0.46))
     prism(b.m["water"], H.buffer(-0.02, join_style="mitre"), 0.0, s.z1 - 0.16, "liquid", (0.1, 0.15, 0.14))
     b.hit(ring, 0, s.z1, "pool wall")
     b.hit(H, 0, s.z1 - 0.16, "water")
@@ -129,10 +129,11 @@ def bath_more(b):
     # plaster on the walls of the warm and the hot room
     for r in (box(4.36, 0.71, 7.04, 5.23), box(7.56, 0.71, 10.54, 5.18)):
         ring = r.buffer(0.02, join_style="mitre").difference(r.buffer(-0.045, join_style="mitre"))
-        cut = unary_union([box(3.6, 3.6, 4.6, 4.62), box(6.9, 1.88, 7.8, 2.82)])
-        prism(b.m["stone"], ring.difference(cut), 0.05, 1.42, "plaster", (0.52, 0.46, 0.38))
-        prism(b.m["stone"], ring.difference(cut), 1.42, 1.5, "plaster", (0.36, 0.1, 0.06))
-        prism(b.m["stone"], ring.difference(cut.union(box(5.4, 0, 6.0, 1)).union(box(8.8, 0, 9.4, 1))), 1.5, 2.88, "plaster", (0.58, 0.53, 0.45))
+        holes = [(box(3.6, 3.6, 4.6, 4.62), 0, 2.1), (box(6.9, 1.88, 7.8, 2.82), 0, 2.1), (box(5.36, 0, 6.04, 1), 1.36, 2.04), (box(8.76, 0, 9.44, 1), 1.81, 2.49)]
+        zs = [0.05, 1.36, 1.42, 1.5, 1.81, 2.04, 2.1, 2.49, 2.88]
+        for z0, z1 in zip(zs, zs[1:]):
+            q = ring.difference(unary_union([h for h, a, c in holes if a < (z0 + z1) / 2 < c]))
+            prism(b.m["stone"], q, z0, z1, "plaster", (0.36, 0.1, 0.06) if z0 == 1.42 else (0.52, 0.46, 0.38) if z0 < 1.42 else (0.58, 0.53, 0.45))
     for i, z in enumerate((0, 0, 0)):                                      # pegs and towels in the changing room
         y = 3.0 + 0.7 * i
         P.bar(b.m["wood"], [(0.68, y, 1.62), (0.86, y, 1.66)], 0.014, b.rng, P.WOOD, "wood", 6)
@@ -146,7 +147,7 @@ def bath_more(b):
 
 CATALOG["bath"] = dict(
     default=dict(plaster=k_plaster, water=lambda b, s: None), more=bath_more, masonry=dict(style="squared", name="wall"),
-    what=[(5.7, 1.1, "pool"), (9.95, 3.0, "pool"), (11.75, 3.05, "furnace"), (13.4, 5.6, "firewood")],
+    what=[(5.7, 1.1, "bathpool"), (9.95, 3.0, "bathpool@stone"), (11.75, 3.05, "furnace"), (13.4, 5.6, "firewood")],
     views=[((-3.0, -6.0, 3.4), (6, 2.5, 1.2), 24), ((16.6, -2.4, 3.0), (11, 3, 0.8), 24), ((4.7, 4.9, 1.7), (6.2, 1.2, 0.7), 16, 70), ((7.8, 1.2, 1.7), (10, 3.6, 0.6), 16, 70), ((3.5, 5.0, 1.7), (1.2, 2.2, 0.9), 16, 70)])
 
 
@@ -156,18 +157,28 @@ def tomb(b, outer, chamber, slots, door, court=(), benches=(), blocker=None, whi
     """Rooms cut in living rock. The hill is solid; its inside is dressed with
     tool marks; the door is low, so one goes in bent double."""
     m, r = b.m["stone"], b.rng
+    from .masonry import _tight
     O = Polygon(outer)
     rooms = [Polygon(c).buffer(0) for c in chamber]
     slots, D = [Polygon(s) for s in slots], [Polygon(d).buffer(0) for d in door]
     court = unary_union([Polygon(c) for c in court]) if court else Polygon()
     H, RH, SH, DH = 2.75, 1.95, 0.95, 1.12                                 # hill, room, slot and door heights (slots start 0.35 up)
-    out = O.difference(court)
+    # One finely divided outline for every slab and the hilltop, so that their
+    # craggy sides run on into each other without a seam.
+    out = polys(O.difference(court))[0]
+    cut = [Point(p) for g in polys(out.exterior.intersection(D[0].buffer(0)).buffer(1e-6)) for p in g.exterior.coords] if D else []
+    if cut:                                                                # the door's two edges are corners of the outline
+        s0, s1 = min(out.exterior.project(p) for p in cut), max(out.exterior.project(p) for p in cut)
+        ring = sorted([(out.exterior.project(Point(p)), p) for p in out.exterior.coords[:-1]] + [(t, out.exterior.interpolate(t).coords[0]) for t in (s0, s1)])
+        out = Polygon([p for _, p in ring])
+    out = orient(Polygon(_tight(orient(out).exterior, b.fine)))
+    b.edge = list(out.exterior.coords[:-1])
     # The hill in level slabs: each is the rock less what is cut at that height.
     low = 0.35
     bands = [(-0.2, 0.0, out), (0.0, low, out.difference(unary_union(rooms + D))), (low, DH, out.difference(unary_union(rooms + slots + D))),
              (DH, low + SH, out.difference(unary_union(rooms + slots))), (low + SH, RH, out.difference(unary_union(rooms)))]
-    for z0, z1, q in bands:
-        b.rockface(m, q, z0, z1)
+    for i, (z0, z1, q) in enumerate(bands):
+        b.rockface(m, q, z0, z1, bands[i - 1][2] if i else q, bands[i + 1][2] if i + 1 < len(bands) else out)
         if z0 >= 0:
             b.hit(q, z0, z1, "rock")
     b.crown(m, out, RH, H)
@@ -189,33 +200,40 @@ def rockface(b):
     W = [(np.append(k.normal(0, 1, 2), k.normal(0, 0.8)) * f, k.uniform(0, 6.3), 1 / f ** 0.9) for f in (0.7, 1.6, 3.4, 7.0) for _ in range(3)]
     noise = lambda V: sum(np.sin(V @ a + p) * s for a, p, s in W) / 2.6
 
-    def face(m, q, z0, z1):
+    def face(m, q, z0, z1, below, above):
         """Outer edges are craggy, but true where a door or a court cuts them; room walls nearly smooth."""
         from .masonry import orient, fill
         for g in polys(q):
             g = orient(g)
             for ring in (g.exterior, *g.interiors):
                 shell_ring(m, ring, z0, z1)
-            V, F = fill(g)                                                 # what shows from below or above: ledges over doors and slots
-            n = len(V)
-            m.add(np.column_stack([V, np.full(n, z1)]), F, "limestone", (0.45,) * 3)
-            m.add(np.column_stack([V, np.full(n, z0)]), [f[::-1] for f in F], "limestone", (0.45,) * 3)
+        # what shows from below or above: ledges over doors and slots, never the
+        # rim, whose crags would leave it standing out as a fin
+        for ledge, z, up in ((q.difference(above.buffer(1e-4)), z1, True), (q.difference(below.buffer(1e-4)), z0, False)):
+            for g in polys(ledge):
+                if g.area > 1e-3:
+                    V, F = fill(orient(g))
+                    m.add(np.column_stack([V, np.full(len(V), z)]), F if up else [f[::-1] for f in F], "limestone", (0.45,) * 3)
 
     def shell_ring(m, ring, z0, z1):
         from .masonry import _tight
-        R = _tight(ring, 0.16)
+        near = [(ring.project(Point(p)), p) for p in b.edge if ring.distance(Point(p)) < 1e-5] + [(ring.project(Point(p)), p) for p in ring.coords[:-1]]
+        near.sort(key=lambda v: v[0])                                      # the same points in every slab
+        near = [v for k, v in enumerate(near) if k == 0 or v[0] - near[k - 1][0] > 1e-4]
+        R = _tight(Polygon([p for _, p in near]).exterior, 0.16)
         n = len(R)
-        rows = max(1, round((z1 - z0) / 0.16))
+        rows = max(1, round((z1 - z0) / b.fine))
         e = np.roll(R, -1, 0) - np.roll(R, 1, 0)
         e /= np.maximum(np.linalg.norm(e, axis=1), 1e-9)[:, None]
         N = np.column_stack([e[:, 1], -e[:, 0], np.zeros(n)])
-        edge = np.array([b.hill.exterior.distance(Point(p)) for p in R])
+        rim = Polygon(b.edge).exterior
+        edge = np.array([rim.distance(Point(p)) for p in R])
         cut = np.array([b.mouth.distance(Point(p)) if not b.mouth.is_empty else 9.0 for p in R])
         amp = np.where(edge < 0.02, 0.15 * np.clip((cut - 0.12) / 0.6, 0.06, 1), 0.012)
         V = []
         for i in range(rows + 1):
             P0 = np.column_stack([R, np.full(n, z0 + (z1 - z0) * i / rows)])
-            V.append(P0 + N * ((noise(P0) + 0.25) * amp)[:, None])
+            V.append(P0 + N * ((noise(P0) + 0.25) * np.where(edge < 0.02, amp, amp if 0 < i < rows else 0.0))[:, None])
         V = np.concatenate(V)
         F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(rows) for j in range(n)]
         t = 0.5 * (1 + 0.3 * noise(V * 1.6))
@@ -284,6 +302,7 @@ def tomb_build(key):
 
 def tomb_more(b):
     spec = tomb_build(b.key)
+    b.fine = 0.035 if b.key == "tomb1" else 0.07                          # the whitewash needs a fine edge
     b.hill = Polygon(spec["outer"])
     b.mouth = unary_union([Polygon(q) for q in spec["door"][:1]] + [Polygon(q) for q in spec.get("court", ())])
     if spec.get("court"):
@@ -341,7 +360,7 @@ def tomb1_after(b):
         if m.M[i] != "limestone":
             continue
         c = V[list(f)].mean(0)
-        if 1.9 < c[1] < 2.78 and any(x0 - 0.02 < c[0] < x1 + 0.02 and z0 <= c[2] < z1 - 0.1 * abs(math.sin(5 * c[0])) for x0, x1, z0, z1 in b.washes):
+        if 1.9 < c[1] < 2.78 and any(x0 - 0.02 < c[0] < x1 + 0.02 and z0 <= c[2] < z1 - 0.09 + 0.05 * math.sin(4.3 * c[0]) + 0.02 * math.sin(11 * c[0]) for x0, x1, z0, z1 in b.washes):
             m.M[i] = "whitewash"
 
 
@@ -485,8 +504,8 @@ def k_grain(b, s):
 
 
 def k_threshsledge(b, s):
-    b.prop("threshing_sledge", s.x, s.y, s.z0 + 0.005, s.turn, (s.w / 1.62, s.d / 0.98, 1), solid=True)
-    b.hit(s.q, 0, 0.17, "sledge")
+    b.prop("threshing_sledge", s.x, s.y, s.z0 + 0.003, s.turn, (s.w / 1.62, 1, s.d / 0.98), solid=False, tilt=(-90, "X", "rest"))   # the model stands on its long edge: laid flat
+    b.hit(s.q, 0, s.z0 + 0.13, "sledge")
 
 
 def tools(b, *what):

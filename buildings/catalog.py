@@ -242,8 +242,15 @@ def k_chest(b, s):
 
 
 def k_rock(b, s, rough=0.2, mat="basalt"):
-    b.mason.rock(b.m["stone"], s.q, -0.15, s.z1 * 0.92, mat, rough, seed=s.x * 31 + s.y, top=0.18, step=0.22)
-    b.hit(s.q, 0, s.z1, "rock")
+    k = min(s.w, s.d) * 0.28
+    q = s.q.buffer(-k).buffer(k * 1.12, quad_segs=5)                       # weathered: no sharp corners
+    big = s.z1 > 0.6
+    k = min(1.0, min(s.w, s.d, 1.6 * s.z1) / 0.9)                          # small stones have small crags
+    b.mason.rock(b.m["stone"], q, -0.15, s.z1 * (0.82 if big else 0.92), mat, rough * k * (1.4 if big else 1), seed=s.x * 31 + s.y, top=0.18 * k + 0.2 * big, step=0.2 * k, taper=0.3 if big else 0.14)
+    b.hit(q, 0, s.z1 * (0.6 if big else 1.0), "rock")
+    if big:
+        c = np.array(q.centroid.coords[0])
+        b.hit(Polygon([c + (np.array(p) - c) * 0.84 for p in q.exterior.coords]), s.z1 * 0.6, s.z1, "rock")
 
 
 def k_crate(b, s, z=0.0):

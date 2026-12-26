@@ -14,8 +14,9 @@ import random
 
 import numpy as np
 from mathutils import Vector
-from mathutils.geometry import tessellate_polygon
+from mathutils.geometry import delaunay_2d_cdt, tessellate_polygon
 from shapely import affinity
+from shapely.prepared import prep
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union, voronoi_diagram
@@ -49,7 +50,31 @@ def fill(poly):
         s = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
         if abs(s) > 1e-10:
             out.append((a, b, c) if s > 0 else (a, c, b))
+    if len(rings) == 1 and abs(poly.convex_hull.area - poly.area) < 1e-4 * poly.area:
+        turn = 1 if poly.exterior.is_ccw else -1
+        return P, [(0, i, i + 1)[::turn] for i in range(1, len(P) - 1)]
+    if abs(_area(P, out) - poly.area) > 1e-3 * poly.area:                  # the quick way left a slit: do it the careful way
+        E, k = [], 0
+        for r in rings:
+            E += [(k + i, k + (i + 1) % len(r)) for i in range(len(r))]
+            k += len(r)
+        _, _, T, near, *_ = delaunay_2d_cdt([Vector(p) for p in P], E, [], 0, 1e-7)
+        T = [tuple(near[i][0] if near[i] else -1 for i in t) for t in T]
+        inside = prep(poly.buffer(1e-6))
+        T = [t for t in T if min(t) >= 0 and inside.contains(Point(P[list(t)].mean(0)))]
+        T = [t if _area(P, [t], True) > 0 else t[::-1] for t in T if abs(_area(P, [t])) > 1e-10]
+        if abs(_area(P, T) - poly.area) < abs(_area(P, out) - poly.area):
+            out = T
     return P, out
+
+
+def _area(P, F, signed=False):
+    if not F:
+        return 0.0
+    A = np.array([P[list(f)] for f in F])
+    u, v = A[:, 1] - A[:, 0], A[:, 2] - A[:, 0]
+    s = (u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]) / 2
+    return float((s if signed else np.abs(s)).sum())
 
 
 def _merged(P, tol):
@@ -310,7 +335,7 @@ class Mason:
                     prism(m, e.simplify(0.006), z - thick, z + r.uniform(-uneven, uneven), mat, (0.5 * t,) * 3, ease=min(0.014, size * 0.04), bottom=False)
                     self.count += 1
 
-    def rock(self, m, poly, z0, z1, mat, rough=0.12, seed=0, top=0.35, step=0.35, holes=()):
+    def rock(self, m, poly, z0, z1, mat, rough=0.12, seed=0, top=0.35, step=0.35, holes=(), taper=0.10):
         """Living rock or a boulder over an outline: craggy sides that lean in, an uneven top.
         rough 0 keeps the sides true. holes: (polygon) shafts left open from above."""
         r = random.Random(f"rock:{seed}")
@@ -321,7 +346,7 @@ class Mason:
         n, H = len(R), z1 - z0
         c = np.array(q.representative_point().coords[0])
         rows = max(3, int(H / step * 1.4))
-        lv = [(i / rows, 1.0 - 0.10 * (i / rows) ** 2 * min(1, rough * 8)) for i in range(rows + 1)]
+        lv = [(i / rows, 1.0 - taper * (i / rows) ** 2 * min(1, rough * 8)) for i in range(rows + 1)]
         V = np.concatenate([np.column_stack([c + (R - c) * s, np.full(n, z0 + H * t)]) for t, s in lv])
         d = np.column_stack([R - c, np.zeros(n)])
         d /= np.maximum(np.linalg.norm(d, axis=1), 1e-6)[:, None]
@@ -340,7 +365,8 @@ class Mason:
             F += [(idx + i, idx + (i + 1) % n, b + (i + 1) % n, b + i) for i in range(n)]
             idx = b
         b = sum(len(x) for x in shell)
-        shell.append(np.array([[*c, z1 + top * 0.55]]))
+        p = np.array([[*c, z1 + top * 0.42]])
+        shell.append(p + [[0, 0, float(noise(p)[0]) * rough * 0.7]])
         F += [(idx + i, idx + (i + 1) % n, b) for i in range(n)]
         V = np.concatenate(shell)
         tone = 0.5 * (1 + 0.35 * noise(V * 1.7))

@@ -113,7 +113,7 @@ CATALOG["press2"] = dict(more=press2_more, what=[(2.2, -1.9, "olives")],
 def k_claypit(b, s):
     """A shallow pit where clay is trodden with water."""
     q = s.q
-    b.holes.append(q.buffer(-0.12))
+    b.holes.append(q.buffer(-0.02))
     R = np.array(q.exterior.coords)[:-1]
     c = R.mean(0)
     n = len(R) * 5
@@ -344,7 +344,8 @@ def tannery_more(b):
                           (15.9, 13.8, "jar_a", 0, 1), (16.0, 1.2, "jar_a", 0, 1), (15.5, 1.1, "jar_c", 0, 1), (8.6, 1.0, "carry_basket", 0, 1.2)):
         if n == "staff":
             P.bar(b.m["wood"], [(x, y - 0.6, 0.35), (x + 0.1, y + 1.1, 1.5)], 0.018, b.rng, P.WOOD, "wood", 7)
-            b.hit(LineString([(x, y - 0.6), (x + 0.1, y + 1.1)]).buffer(0.05), 0, 1.5, "staff")
+            for k in range(4):
+                b.hit(LineString([(x + 0.025 * k, y - 0.6 + 0.425 * k), (x + 0.025 * k + 0.025, y - 0.175 + 0.425 * k)]).buffer(0.05), 0.35 + 0.2875 * k - 0.03, 0.67 + 0.2875 * k, "staff")
             continue
         b.prop(n, x, y, 0, t, k)
 
@@ -361,3 +362,4 @@ def k_mortar(b, s):
     P.drum(b.m["fittings"], (s.x, s.y), s.r * 0.85, 0, s.z1, b.rng, hollow=0.2, lip=0.09, seg=28, lump=0.02)
     P.bar(b.m["wood"], [(s.x - 0.05, s.y, 0.34), (s.x + 0.2, s.y + 0.1, 1.25)], [0.05, 0.032], b.rng, P.WOOD, "wood", 9)
     b.hit(s.q, 0, s.z1, "mortar")
+    b.hit(Point(s.x + 0.12, s.y + 0.06).buffer(0.13, 3), s.z1, 1.26, "pestle")
