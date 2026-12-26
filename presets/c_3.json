@@ -1,5 +1,5 @@
 {
-  "_comment": "Type C, version 3: the potter. Two courts side by side: the work court with kiln, clay basin and drying shed behind the street door, and the family's quiet court behind a wall with its own door. The steps stand in the work court, because pots also dry on the roof.",
+  "_comment": "Type C, version 3: the potter. Two courts side by side: the work court with clay basin and drying shed behind the street door, and the family's quiet court behind a wall with its own door. The steps stand in the work court, because pots also dry on the roof.",
   "base": "village_base",
   "preset": {"title": "The potter", "blend": "house_c_3", "renders": "type_c", "plot": [20.0, 25.0], "seed": 403},
   "plot_sides": {"street_door": "south", "may_touch": ["east", "west"]},
@@ -104,8 +104,8 @@
     {"id": "clay", "shape": "rect", "at": [6.3, 4.4], "size": [0.8, 0.8], "rot": 0, "h": 0.5, "color": "clay", "block": true},
     {"id": "pots_1", "shape": "rect", "at": [12.3, 23.35], "size": [3.2, 0.5], "rot": -5, "h": 0.7, "color": "clay", "block": true},
     {"id": "shelf_1", "shape": "rect", "at": [18.3, 18.2], "size": [0.5, 4.0], "rot": 3, "h": 0.7, "color": "clay", "block": true},
-    {"id": "kiln", "shape": "circle", "at": [16.3, 4.0], "r": 0.65, "h": 1.2, "color": "fire", "block": true, "label": "kiln", "label_at": [16.3, 5.2]},
-    {"id": "fuel", "shape": "rect", "at": [18.0, 6.4], "size": [0.7, 1.6], "rot": -8, "h": 0.6, "color": "straw", "block": true},
+    {"id": "pots_out_1", "shape": "rect", "at": [16.4, 4.6], "size": [2.0, 0.7], "rot": 8, "h": 0.3, "color": "clay", "block": true, "label": "pots drying in the sun", "label_at": [15.6, 6.3]},
+    {"id": "pots_out_2", "shape": "rect", "at": [16.35, 5.25], "size": [2.0, 0.5], "rot": 8, "h": 0.3, "color": "clay", "block": true},
     {"id": "basin", "shape": "rect", "at": [12.0, 7.2], "size": [1.6, 1.2], "rot": 5, "h": 0.35, "color": "stone", "block": true, "label": "clay basin", "label_at": [12.6, 8.3]},
     {"id": "water_jar", "shape": "circle", "at": [5.6, 19.3], "r": 0.18, "h": 0.6, "color": "water", "block": true},
     {"id": "water_jar_2", "shape": "circle", "at": [10.8, 19.5], "r": 0.18, "h": 0.6, "color": "water", "block": true},

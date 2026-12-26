@@ -36,6 +36,20 @@
     {"id": "y_e", "group": "yard_walls", "kind": "court", "a": [19.15, 15.6], "b": [17.95, 19.45], "thickness": 0.45},
     {"id": "y_n", "group": "yard_walls", "kind": "court", "a": [14.35, 19.2], "b": [17.95, 19.45], "thickness": 0.45}
   ],
+  "stone_walls": {
+    "_comment": "Black stones from the shore, many of them rolled round, in brown-grey mud; the household room across the court is later and of squarer stones from the fields.",
+    "quoins": {"height": [0.17, 0.38], "long": [0.42, 0.6], "knock": [0.07, 0.4], "round": 4.6, "bumps": 6, "turn_deg": 4.2, "gap": [0.007, 0.022]},
+    "stone_length": [0.14, 0.54],
+    "course_height": [0.16, 0.35],
+    "joint_gap": [0.012, 0.027],
+    "roll_deg": 9.5,
+    "skip_chance": 0.26,
+    "cut_shape": {"kinds": {"rect": 1, "trapezoid": 2, "polygon": 5}, "smooth": 0.26},
+    "colors": {"mud": [0.335, 0.262, 0.183], "basalt_variation": 0.46},
+    "waver": {"top": 0.06, "course": 0.045},
+    "styles": {"back_rooms": {"stone_length": [0.17, 0.58], "skip_chance": 0.22, "roll_deg": 7.5, "cut_shape": {"kinds": {"rect": 2, "trapezoid": 3, "polygon": 4}}}, "east_room": {"stone_length": [0.2, 0.58], "course_height": [0.19, 0.33], "joint_gap": [0.01, 0.02], "skip_chance": 0.17, "roll_deg": 4.5, "waver": {"course": 0.022}, "cut_shape": {"kinds": {"rect": 3, "trapezoid": 4, "polygon": 2}}, "colors": {"basalt_variation": 0.34}}, "yard_walls": {"waver": {"top": 0.13}}},
+    "bulge_out": {"wall": "y_e", "at": [2.0, 1.0], "reach": [1.5, 0.95], "depth": -0.1, "fullness": 1.5, "low_poly_step": 0.25}
+  },
   "openings": [
     {"id": "street_door", "wall": "y_s2", "kind": "door", "at": [11.6, 10.095288], "width": 1.2},
     {"id": "door_gear", "wall": "w_e1", "kind": "door", "at": [5.429032, 3.1], "width": 1.0},
@@ -64,7 +78,7 @@
     {"text": "ELDER SON\n{son}", "at": [12.4, 21.6], "size": 0.5},
     {"text": "HOUSEHOLD\nROOM\n{east}", "at": [16.7, 13.0], "size": 0.5},
     {"text": "street door", "at": [11.6, 9.0]},
-    {"text": "SHADE\n(reed roof)", "at": [16.8, 8.7], "size": 0.46},
+    {"text": "SHADE\n(reed roof)", "at": [8.0, 8.9], "size": 0.46},
     {"text": "open to the street and the shore", "at": [12.0, 0.3]},
     {"text": "a neighbor may stand here", "at": [-0.4, 12], "rot": 90, "size": 0.5}
   ],
@@ -72,7 +86,7 @@
     {"id": "outer", "label": "OUTER COURT", "label_at": [9.6, 6.6], "outline": [[5.55, 0.85], [5.3, 5.5], [4.95, 10.5], [10.0, 10.01], [14.69, 10.26], [18.77, 10.82], [18.7, 6.0], [17.6, 1.2], [11.5, 0.75]]},
     {"id": "inner", "label": "INNER COURT", "label_at": [10.0, 14.6], "outline": [[4.9, 20.014085], [5.17, 20.04], [9.93, 19.84], [14.35, 19.2], [17.95, 19.45], [19.15, 15.6], [14.23, 15.33], [14.69, 10.26], [10.0, 10.01], [4.95, 10.5], [5.13, 15.12]]}
   ],
-  "sheds": [[[14.7, 7.0], [18.75, 7.2], [18.77, 10.82], [14.69, 10.26]]],
+  "sheds": [[[6.15, 7.75], [9.65, 7.6], [9.6, 10.048812], [6.2, 10.378713]]],
   "stairs": [
     {"id": "steps", "label": "12 steps", "label_at": [7.3, 17.7], "roof": "main", "wall": "w_e4", "at": [5.3986979999999996, 16.85], "toward": 1, "width": 0.8, "gap": 0.03, "risers": 12, "tread": 0.25, "parapet_gap": [0.06, 0.06]}
   ],
@@ -81,15 +95,35 @@
   ],
   "roofs": {
     "rooms": [
-      {"id": "gear", "label": "Boat gear", "outline": [[1.35, 1.25], [5.55, 0.85], [5.3, 5.5], [0.85, 5.85]]},
-      {"id": "men", "label": "Hired men", "outline": [[0.85, 5.85], [5.3, 5.5], [4.95, 10.5], [0.65, 10.86]]},
-      {"id": "second", "label": "Second son", "outline": [[0.65, 10.86], [4.95, 10.5], [5.13, 15.12], [0.86, 15.52]]},
-      {"id": "store", "label": "Food store", "outline": [[0.86, 15.52], [5.13, 15.12], [4.9, 20.014085], [0.69, 19.61]]},
-      {"id": "inner", "label": "Inner room", "outline": [[0.69, 19.61], [4.9, 20.014085], [5.17, 20.04], [5.57, 24.06], [1.0, 23.9]]},
-      {"id": "main", "label": "Parents' room", "outline": [[5.17, 20.04], [9.93, 19.84], [10.25, 24.09], [5.57, 24.06]]},
-      {"id": "son", "label": "Elder son", "outline": [[9.93, 19.84], [14.35, 19.2], [14.7, 23.45], [10.25, 24.09]]},
-      {"id": "east", "label": "Household room", "outline": [[14.69, 10.26], [18.77, 10.82], [19.15, 15.6], [14.23, 15.33]]}
-    ]
+      {"id": "gear", "label": "Boat gear", "outline": [[1.35, 1.25], [5.55, 0.85], [5.3, 5.5], [0.85, 5.85]], "bearing": [[0, 3], [1, 2]], "spouts": [[0, 0.3]], "blind": [3]},
+      {"id": "men", "label": "Hired men", "outline": [[0.85, 5.85], [5.3, 5.5], [4.95, 10.5], [0.65, 10.86]], "bearing": [[0, 3], [1, 2]], "spouts": [[1, 0.9]], "blind": [3]},
+      {"id": "second", "label": "Second son", "outline": [[0.65, 10.86], [4.95, 10.5], [5.13, 15.12], [0.86, 15.52]], "bearing": [[0, 3], [1, 2]], "spouts": [[1, 0.2]], "blind": [3]},
+      {"id": "store", "label": "Food store", "outline": [[0.86, 15.52], [5.13, 15.12], [4.9, 20.014085], [0.69, 19.61]], "bearing": [[0, 3], [1, 2]], "spouts": [[1, 0.16]], "blind": [3]},
+      {"id": "inner", "label": "Inner room", "outline": [[0.69, 19.61], [4.9, 20.014085], [5.17, 20.04], [5.57, 24.06], [1.0, 23.9]], "bearing": [[0, 1, 2], [4, 3]], "spouts": [[3, 0.8]]},
+      {"id": "main", "label": "Parents' room", "outline": [[5.17, 20.04], [9.93, 19.84], [10.25, 24.09], [5.57, 24.06]], "bearing": [[0, 1], [3, 2]], "spouts": [[2, 0.22]]},
+      {"id": "son", "label": "Elder son", "outline": [[9.93, 19.84], [14.35, 19.2], [14.7, 23.45], [10.25, 24.09]], "bearing": [[0, 1], [3, 2]], "spouts": [[2, 0.2]]},
+      {"id": "east", "label": "Household room", "outline": [[14.69, 10.26], [18.77, 10.82], [19.15, 15.6], [14.23, 15.33]], "bearing": [[0, 1], [3, 2]], "spouts": [[1, 0.18]]}
+    ],
+    "parapet_bend_round": 3.0,
+    "colors": {"mud": [0.395, 0.31, 0.22], "parapet": [0.356, 0.279, 0.198]},
+    "outline_min_edge": 0.12,
+    "roller": null,
+    "slumps": {"spacing": [1.6, 3.7], "depth": [0.035, 0.085]},
+    "remud": {"patches": [{"roof": "men", "at": [2.8, 8.4], "size": [0.9, 0.7], "angle_deg": 70, "raise": 0.011, "tone": 1.2}, {"roof": "main", "at": [7.6, 21.9], "size": [1.0, 0.7], "angle_deg": -8, "raise": 0.011, "tone": 0.84}, {"roof": "east", "at": [16.8, 13.2], "size": [0.8, 0.6], "angle_deg": 15, "raise": 0.011, "tone": 1.18}]}
+  },
+  "shade": {
+    "walls": {"left": {"line": [[6.2, 10.378713], [6.15, 7.65]]}, "right": {"line": [[9.6, 10.048812], [9.65, 7.5]]}, "back": {"path": [[6.2, 10.358713], [9.6, 10.028812]]}},
+    "rests_on": ["wall_stones_yard_walls"],
+    "front_clear": 1.93,
+    "side_gap": 0.06,
+    "bearing": 0.34,
+    "poles": {"at": [[6.3500000000000005, 7.85], [9.45, 7.699999999999999]], "radius": [0.075, 0.06], "sides": 10, "planted": 0.4, "bend": 0.045, "fork": 0.24},
+    "cross": {"radius": 0.058, "bend": 0.06},
+    "rafters": {"count": 7, "radius": [0.036, 0.05], "sides": 8, "inset": 0.13, "jitter": 0.16, "overhang": [0.2, 0.45], "bite": 0.008, "sag": 0.07, "bend": 0.07, "taper": 0.75},
+    "reeds": {"radius": [0.008, 0.014], "sides": 5, "sag": 0.008, "skew": 0.07, "short_share": 0.3, "end_jitter": 0.22, "variation": 0.28, "hole": [0.03, 0.075], "layers": [{"from": 0.0, "to": 1.0, "gap": [0.0, 0.009], "hole_chance": 0.09, "lift": 0.0}, {"from": 0.0, "to": 0.93, "gap": [0.0, 0.012], "hole_chance": 0.05, "lift": 0.021}]},
+    "canes": {"over": [0, 2, 4, 6], "radius": 0.014, "lift": 0.03, "tie_every": 2},
+    "cord": {"radius": 0.004, "turns": 3, "color": [0.45, 0.36, 0.22]},
+    "_comment": "The hired men's shade leans on the wall between the courts, beside their door."
   },
   "marks": [
     {"id": "nets_1", "shape": "rect", "at": [2.1, 1.9], "size": [1.1, 0.9], "rot": -6, "h": 0.5, "color": "straw", "block": true},
@@ -113,9 +147,9 @@
     {"id": "fish_bench", "shape": "rect", "at": [8.0, 4.0], "size": [1.9, 0.7], "rot": 10, "h": 0.7, "color": "wood", "block": true, "label": "sorting bench", "label_at": [8.3, 5.0]},
     {"id": "pole_1", "shape": "circle", "at": [11.4, 3.0], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
     {"id": "pole_2", "shape": "circle", "at": [15.0, 3.3], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
-    {"id": "post_1", "shape": "circle", "at": [14.95, 7.2], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
-    {"id": "post_2", "shape": "circle", "at": [18.4, 7.4], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
-    {"id": "shed_roof", "shape": "poly", "points": [[14.7, 7.0], [18.75, 7.2], [18.77, 10.82], [14.69, 10.26]], "z": 1.95, "h": 0.1, "color": "reed", "view": "iso"}
+    {"id": "post_1", "shape": "circle", "at": [6.3500000000000005, 7.85], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "post_2", "shape": "circle", "at": [9.45, 7.699999999999999], "r": 0.07, "h": 1.9, "color": "wood", "block": true},
+    {"id": "shed_roof", "shape": "poly", "points": [[6.15, 7.75], [9.65, 7.6], [9.6, 10.048812], [6.2, 10.378713]], "z": 1.95, "h": 0.1, "color": "reed", "view": "iso"}
   ],
-  "checks": {"from": [11.6, 8.6], "to": {"gear store": [3.6, 3.2], "hired men": [3.4, 8.4], "inner court": [10.0, 15.0], "second son": [3.4, 13.0], "food store": [3.3, 17.0], "parents": [7.8, 21.6], "inner room": [3.6, 21.8], "elder son": [12.2, 21.0], "household room": [16.2, 13.4], "shade": [16.6, 8.4], "roof steps": [5.9, 16.3], "ladder": [12.9, 12.1]}}
+  "checks": {"from": [11.6, 8.6], "to": {"gear store": [3.6, 3.2], "hired men": [3.4, 8.4], "inner court": [10.0, 15.0], "second son": [3.4, 13.0], "food store": [3.3, 17.0], "parents": [7.8, 21.6], "inner room": [3.6, 21.8], "elder son": [12.2, 21.0], "household room": [16.2, 13.4], "shade": [7.9, 9.0], "roof steps": [5.9, 16.3], "ladder": [12.9, 12.1]}}
 }
