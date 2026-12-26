@@ -285,7 +285,7 @@ def boat_ground(shoreline):
 
 
 def boat1_more(b):
-    b.door((3.25, 9.85), head=1.75, leaf=(0, 105))
+    b.door((3.25, 9.85), head=1.86, leaf=(0, 105))
     b.roof(2.3, parapet=0, spare=0.14)
     b.window(5.22, 11.4, 90, 0.3, 1.35, 0.36)
     for x, y, n, z, t in ((1.85, 10.5, "rope_coil", 0, 0), (4.7, 10.6, "bucket", 0, 0), (4.6, 11.5, "frame_saw", 0, 90), (6.0, 9.2, "shavings", 0, 0), (12.3, 10.6, "firewood", 0, 20), (12.7, 11.0, "jar_a", 0, 0), (6.1, 5.4, "roller_wedge", 0, 0), (10.6, 9.0, "carry_basket", 0, 0)):
@@ -362,17 +362,17 @@ def cups(b, x, y, z, n=3):
 
 
 def wine1_more(b):
-    b.door((5.3, 2.2), head=1.9, leaf=(0, 100))
+    b.door((5.3, 2.2), head=1.9, leaf=(1, 100))
     b.roof(2.8, parapet=0.8, spouts=[((7.0, 6.2), (7.45, 6.2))])
     for x, y, t in ((2.08, 5.2, 90), (6.67, 5.6, 90), (4.4, 7.97, 0)):
         b.window(x, y, t, 0.34, 1.75, 0.42)
     cups(b, 3.7, 3.55, 0.62, 4)
-    for x, y, n in ((6.05, 7.3, "jar_a"), (5.75, 6.75, "carry_basket"), (4.35, 3.0, "stool")):
+    for x, y, n in ((6.05, 7.3, "jar_a"), (5.75, 6.75, "carry_basket"), (2.9, 3.6, "stool")):
         b.prop(n, x, y, 0, 0, 1)
-    P.bar(b.m["wood"], [(5.45, 1.72, 2.12), (5.45, 1.2, 2.12)], 0.022, b.rng, P.WOOD, "wood", 7)      # the bush that marks a wine seller
+    P.bar(b.m["wood"], [(5.45, 1.72, 2.22), (5.45, 1.2, 2.22)], 0.022, b.rng, P.WOOD, "wood", 7)      # the bush that marks a wine seller
     for i in range(46):
         a, l = b.rng.uniform(0, 6.3), b.rng.uniform(0.1, 0.24)
-        c = np.array([5.45, 1.28, 2.04])
+        c = np.array([5.45, 1.28, 2.14])
         e = c + [math.cos(a) * l * 0.7, math.sin(a) * l * 0.7, -b.rng.uniform(0.0, 0.32)]
         P.bar(b.m["fittings"], [c, (c + e) / 2 + [0, 0, 0.03], e], 0.0035, b.rng, P.WOOD, "stick", 4)
         for k in (0.5, 0.75, 1.0):
@@ -411,6 +411,7 @@ def k_vine(b, s):
     root = np.array([7.25, 1.9])
     trunk = [(*root, -0.05), (7.32, 1.86, 0.5), (7.2, 1.95, 1.1), (7.24, 1.9, 1.7), (7.05, 2.0, 2.26)]
     P.bar(b.m["wood"], trunk, [0.055, 0.045, 0.04, 0.034, 0.03], r, (0.24, 0.18, 0.13), "bark", 8)
+    b.hit(Point(7.25, 1.9).buffer(0.1, 3), 0, 2.2, "vine")
     arms = []
     for k in range(9):
         t = np.array([7.05, 2.0, 2.27])

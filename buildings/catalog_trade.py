@@ -3,7 +3,7 @@
 import math
 
 import numpy as np
-from shapely.geometry import Point, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 
 from . import parts as P
 from .catalog import CATALOG, DEFAULT, k_firewood
@@ -86,7 +86,7 @@ def press1_more(b):
     r = b.rng
     for x, y, n, z, t, k in ((4.6, 9.2, "carry_basket", 0, 0, 1.2), (1.3, 9.2, "carry_basket", 0, 30, 1.2), (2.05, 11.95 - 0.02, "ladle", 0.02, 0, 1.2), (10.6, 9.0, "jug", 0.45, 0, 1), (10.6, 9.6, "bowl_wide", 0.45, 0, 1), (10.9, 10.9, "jar_a", 0, 0, 1), (10.85, 11.5, "jar_c", 0, 0, 1), (10.6, 14.1, "jar_a", 0, 0, 1), (10.0, 14.2, "jar_b", 0, 0, 1),
                              (8.4, 4.4, "carry_basket", 0, 0, 1.2), (9.0, 6.9, "carry_basket", 0, 60, 1.2), (13.9, 1.4, "tether", 0, 0, 1), (3.0, 7.4, "broom", 0, 0, 1), (13.4, 13.2, "sack_b", 0, 0, 1), (13.0, 12.7, "sack", 0, 0, 1), (13.2, 9.2, "pannier", 0, 0, 1), (12.95, 14.0, "pannier", 0, 0, 1)):
-        b.prop(n, x, y, z, t, k, solid=False if n in ("ladle", "broom", "tether") else None, tilt=(9, "X") if n == "broom" else None)
+        b.prop(n, x, y, z, t, k, solid=False if n in ("ladle", "tether") else None, tilt=(9, "X") if n == "broom" else None)
 
 
 CATALOG["press1"] = dict(
@@ -344,10 +344,9 @@ def tannery_more(b):
                           (15.9, 13.8, "jar_a", 0, 1), (16.0, 1.2, "jar_a", 0, 1), (15.5, 1.1, "jar_c", 0, 1), (8.6, 1.0, "carry_basket", 0, 1.2)):
         if n == "staff":
             P.bar(b.m["wood"], [(x, y - 0.6, 0.35), (x + 0.1, y + 1.1, 1.5)], 0.018, b.rng, P.WOOD, "wood", 7)
+            b.hit(LineString([(x, y - 0.6), (x + 0.1, y + 1.1)]).buffer(0.05), 0, 1.5, "staff")
             continue
         b.prop(n, x, y, 0, t, k)
-    for x, y, t in ((5.75, 14.35, 0),):
-        pass
 
 
 CATALOG["tannery"] = dict(

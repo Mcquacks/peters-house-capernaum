@@ -52,6 +52,22 @@ def fill(poly):
     return P, out
 
 
+def _merged(P, tol):
+    """An outline without its very short edges: where two walls meet a little
+    out of line there is a small jog, and no mason would lay a corner there."""
+    P = list(P)
+    i = 0
+    while len(P) > 4 and i < len(P):
+        a, b = P[i], P[(i + 1) % len(P)]
+        if math.dist(a, b) < tol:
+            P[i] = (a + b) / 2
+            P.pop((i + 1) % len(P))
+            i = 0
+        else:
+            i += 1
+    return np.array(P)
+
+
 def _tight(ring, step):
     """A ring's points with long edges split."""
     P, out = np.array(ring.coords)[:-1], []
@@ -171,7 +187,11 @@ class Mason:
                     self._ring(m, ring, i, zat, st, mat, tone, skip, levels[0], levels[-1])
             above = feet[i + 1] if i + 1 < len(feet) else Polygon()
             core = F.buffer(-st["inset"], join_style="mitre")
-            prism(m, core, z0, z1 - (0.03 if cap != "none" else 0.0), st["core"], (0.5, 0.5, 0.5) if st["core"] != "basalt" else (0.25,) * 3, bottom=False)
+            shade = (0.5, 0.5, 0.5) if st["core"] != "basalt" else (0.25,) * 3
+            under = core.intersection(above)                               # right up to the next course: no light through the wall
+            for q, top in ((under, z1 + 0.005), (core.difference(under), z1 - (0.03 if cap != "none" else 0.0))):
+                if not q.is_empty:
+                    prism(m, q, z0, top, st["core"], shade, bottom=False)
             bare = F.difference(above.buffer(0.02)) if not above.is_empty else F
             for q in polys(bare.buffer(-0.02).buffer(0.02)):
                 if q.area < 0.02 or cap == "none":
@@ -182,7 +202,7 @@ class Mason:
                     self.pave(m, q, z1, 0.30 if cap == "stones" else cap, mat=mat, thick=0.09, uneven=0.008, tone=tone)
 
     def _ring(self, m, ring, k, zat, st, mat, tone, skip, levels_lo, levels_hi):
-        P = np.array(ring.coords)[:-1]
+        P = _merged(np.array(ring.coords)[:-1], 0.07)
         n = len(P)
         if n < 3:
             return

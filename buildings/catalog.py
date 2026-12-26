@@ -144,7 +144,7 @@ def wares(b, s, kind=None):
         x = (-0.5 + (i + 0.5) / 4) * s.w
         q = f(x, r.uniform(-0.12, 0.12))
         n = r.choice(kind or ("basket_figs", "basket_lentils", "grape_basket", "fish_basket_a", "jar_b", "onions", "small_basket"))
-        b.prop(n, q[0], q[1], 0.02, r.uniform(0, 360), 1.0 if n in ("jar_b", "onions", "fish_basket_a") else 1.25, solid=False)
+        b.prop(n, q[0], q[1], 0.02, r.uniform(0, 360), 1.0 if n in ("jar_b", "onions", "fish_basket_a") else 1.25)
     b.hit(s.q, 0, 0.35, "wares")
 
 
@@ -391,7 +391,7 @@ def well1_more(b):
     bucket_on(b, 5.1, 4.66, 0.625)
     b.prop("rope_coil", 6.35, 5.15, 0.06, 0, 0.9)
     for x, y, z in ((3.05, 3.74, 0.5), (3.55, 3.95, 0.5)):
-        b.prop("jar_a", x, y, z, 30, 0.82, solid=False)
+        b.prop("jar_a", x, y, z, 30, 0.82, solid=True)
     b.prop("jar_c", 2.55, 3.4, 0.0, 0, 1.0)
 
 
@@ -485,11 +485,11 @@ def k_sunkoven(b, s):
 
 def oven3_more(b):
     b.p.gaps.append(([(1.72, 0.84), (2.72, 0.87), (2.72, 1.29), (1.72, 1.26)], 2.2, 1.0))
-    b.door((2.22, 1.07), head=1.8)
+    b.door((2.22, 1.07), head=1.86)
     b.roof(2.2, parapet=0, spare=0.16)
     b.window(4.68, 2.6, 90, 0.3, 1.5, 0.36)
-    b.prop("carry_basket", 1.05, 2.55, 0.4, 0, 0.9, solid=False)
-    b.prop("bowl_wide", 1.05, 3.4, 0.4, 0, 1, solid=False)
+    b.prop("carry_basket", 1.05, 2.55, 0.4, 0, 0.9)
+    b.prop("bowl_wide", 1.05, 3.4, 0.4, 0, 1)
     b.prop("firewood", 4.1, 2.6, 0, 80, 1.0, solid=False)
 
 
@@ -601,6 +601,8 @@ def syn_more(b):
         P.bar(b.m["wood"], [(x, 22.45, 1.28), (x, 21.25, 1.28)], 0.04, r, P.GREYWOOD, "wood", 8)
         b.hit(Point(x, 22.35).buffer(0.06, 3), 0, 3.0, "scaffold pole")
     P.bar(b.m["wood"], [(12.1, 22.28, 1.22), (18.7, 22.28, 1.22)], 0.04, r, P.GREYWOOD, "wood", 8, 0.01)
+    b.hit(box(12.1, 22.2, 18.7, 22.5), 1.16, 1.34, "scaffold")
+    b.hit(box(12.1, 22.22, 18.7, 22.34), 2.24, 2.35, "scaffold")
     P.bar(b.m["wood"], [(12.1, 22.28, 2.3), (18.7, 22.28, 2.3)], 0.035, r, P.GREYWOOD, "wood", 8, 0.01)
     for y in (21.45, 21.68, 21.91, 22.14):
         P.plank(b.m["wood"], (12.15, y, 1.34), (18.65, y + 0.02, 1.34), 0.21, 0.045, r, P.GREYWOOD)

@@ -2,7 +2,7 @@
 
 # Group 1: harbor, well, synagogue site, shared oven
 
-Plans for the first four entries of "Build these first" (plan doc, Buildings tab). `plans.py` holds the shapes, the walk check and the pictures. Every exact shape and position here is our own design. What follows is what the sources give.
+Plans for the first four entries of "Build these first" (plan doc, Buildings tab). The files in `plans/` hold the shapes, the walk check and the pictures. Every exact shape and position here is our own design. What follows is what the sources give.
 
 ## Harbor
 - Capernaum had piers of unworked basalt in curved, triangular and straight shapes, some reaching about 100 feet into the lake, with a walkway along the shore and storage pools that probably kept fish alive. The writer of this survey thinks the large harbor is more likely 2nd or 3rd century, with only small stacked-basalt jetties before that; others date it to the 1st century. <https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village>
@@ -30,7 +30,7 @@ Plans for the first four entries of "Build these first" (plan doc, Buildings tab
 
 # Group 2: storehouse, customs booth, boatyard, wine shop
 
-Plans for entries 5, 6, 9 and 10 of "Build these first" (plan doc, Buildings tab). `plans.py` holds the shapes; drawing, walk check and block models come from `../group1/plans.py`. Every exact shape and position is our own design.
+Plans for entries 5, 6, 9 and 10 of "Build these first" (plan doc, Buildings tab). The files in `plans/` hold the shapes; drawing, walk check and block models come from `plans/group1.py`. Every exact shape and position is our own design.
 
 ## Avtalion's storehouse
 - From the plan doc: walled yard with a storeroom, about 12 x 15 m, the booth's records kept overnight in a records room next to the room where his men sleep, a creaking floor.
@@ -53,7 +53,7 @@ Plans for entries 5, 6, 9 and 10 of "Build these first" (plan doc, Buildings tab
 
 # Group 3: olive press, pottery yard, tannery
 
-Plans for entries 7, 8 and 11 of "Build these first". Drawing and checks come from `../group1/plans.py`. Every exact shape and position is our own design; overall sizes are the plan doc's.
+Plans for entries 7, 8 and 11 of "Build these first". Drawing and checks come from `plans/group1.py`. Every exact shape and position is our own design; overall sizes are the plan doc's.
 
 - **Olive press.** Gamla had a large Early Roman press room with a crushing basin and two lever presses, and an earlier press with six stone weights. A lever press has a wooden beam, stone weights, a pressing stone and a collecting vat. <https://www.biblewalks.com/?p=140> Guess: basin size, room sizes, yard. A press stone from Capernaum itself is dated only between the 4th century BC and the 7th century AD (plan doc).
 - **Kilns.** A 1st-2nd century lamp kiln at Shikhin was about 0.8 m across and 1.5 m high, a fieldstone ring lined with clay. <https://www.levantineceramics.org/kilns/shikhin-lamp-kiln> Guess: the 2 m pot kiln, the wheel, pit, shelves and shade roofs.
@@ -63,7 +63,7 @@ Plans for entries 7, 8 and 11 of "Build these first". Drawing and checks come fr
 
 # Group 4: Roman post, bathhouse, tombs, lepers' camp, farm buildings
 
-Plans for entries 12 to 15 of "Build these first". Drawing and checks come from `../group1/plans.py`. Every exact shape and position is our own design.
+Plans for entries 12 to 15 of "Build these first". Drawing and checks come from `plans/group1.py`. Every exact shape and position is our own design.
 
 - **Roman post.** A story choice (plan doc). Its plan is a guess.
 - **Bathhouse.** Capernaum's excavated one is 2nd or 3rd century, a single row of rooms about 19.5 x 6 m, with a 1st-century building of similar outline under it. <https://library.biblicalarchaeology.org/?p=100925> Ours is a smaller row of three rooms; a bath here in our period is a story choice.

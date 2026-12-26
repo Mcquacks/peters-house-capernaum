@@ -218,6 +218,7 @@ def mud_roof(m, room, over, z, rng, d=0.17, crown=0.05, gap=0.75):
 
 def mud_wall(m, poly, z0, z1, rng, mat="mud_wall"):
     """A thick mud parapet with a rounded top."""
+    poly = poly.buffer(-0.07).buffer(0.14, quad_segs=4).buffer(-0.07, quad_segs=4)     # no sharp corners in mud
     prism(m, poly, z0, z1, mat, ease=0.09, wob=0.014, rng=rng, step=0.13, smooth=True)
 
 
@@ -459,7 +460,7 @@ def hull(m, at, turn, z, L, W, rng, state="whole", rgb=(0.36, 0.27, 0.18)):
                 S = np.linspace(a + 0.0012, b - 0.0012, max(3, int((b - a) * ns / 2) + 1))
                 V, F, n = [], [], len(S)
                 for s in S:
-                    V += [g(skin(s, k0)), g(skin(s, k1)), g(skin(s, k1, 0.035)), g(skin(s, k0, 0.035))]
+                    V += [g(skin(s, k0)), g(skin(s, k1)), g(skin(s, min(1.0, k1 + 0.014), 0.035)), g(skin(s, k0, 0.035))]
                 for q in range(n - 1):
                     F += [(4 * q + j, 4 * q + (j + 1) % 4, 4 * q + 4 + (j + 1) % 4, 4 * q + 4 + j) for j in range(4)]
                 F += [(3, 2, 1, 0), tuple(4 * (n - 1) + j for j in range(4))]

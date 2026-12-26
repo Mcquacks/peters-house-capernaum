@@ -67,7 +67,7 @@ def post_more(b):
         b.prop(n, x, y, z, 30 * x if n not in ("chest",) else 0, 1.0, solid=False if n in ("sandals", "straw_heap_low") else None)
     for i in range(3):                                                     # practice posts and spears in the yard
         P.spear(b.m["fittings"], (6.3 + 0.13 * i, 6.12, 0.02), (6.32 + 0.13 * i, 6.28, 1.9), b.rng)
-    P.bar(b.m["wood"], [(5.6, 1.3, -0.3) if False else (3.4, 4.9, -0.3), (3.4, 4.9, 1.7)], 0.085, b.rng, P.GREYWOOD, "timber", 10)
+    P.bar(b.m["wood"], [(3.4, 4.9, -0.3), (3.4, 4.9, 1.7)], 0.085, b.rng, P.GREYWOOD, "timber", 10)
     b.hit(Point(3.4, 4.9).buffer(0.09, 3), 0, 1.7, "practice post")
 
 
@@ -139,13 +139,13 @@ def bath_more(b):
         if i != 1:
             b.prop("cloak" if i else "cloak_red", 0.81, y, 0.64, 90, (0.7, 0.8, 0.94), solid=False)
     for x, y, n, z in ((0.95, 4.6, "blanket_a", 0.45), (0.95, 3.2, "blanket_c", 0.45), (1.2, 2.3, "sandals", 0), (3.5, 1.3, "jar_a", 0), (3.55, 1.85, "jar_c", 0), (6.8, 4.9, "jar_a", 0.06), (4.8, 1.7, "bowl_wide", 0.06), (8.0, 4.8, "stone_jug_b", 0.06), (13.1, 4.0, "mattock", 0), (12.7, 2.1, "carry_basket", 0)):
-        b.prop(n, x, y, z, 0, 1, solid=False if n in ("mattock", "sandals") else None, model={"as": "stone_jug"} if n == "stone_jug_b" else None)
+        b.prop(n, x, y, z, 0, 1, solid=False if n == "sandals" else None, model={"as": "stone_jug"} if n == "stone_jug_b" else None)
     P.table(b.m["wood"], (5.5, 4.85), 1.5, 0.4, 0.44, 0, b.rng, P.WOOD)
     b.hit(Polygon(b._rect(5.5, 4.85, 1.5, 0.4)), 0, 0.44, "bench")
 
 
 CATALOG["bath"] = dict(
-    default=dict(plaster=k_plaster), more=bath_more, masonry=dict(style="squared", name="wall"),
+    default=dict(plaster=k_plaster, water=lambda b, s: None), more=bath_more, masonry=dict(style="squared", name="wall"),
     what=[(5.7, 1.1, "pool"), (9.95, 3.0, "pool"), (11.75, 3.05, "furnace"), (13.4, 5.6, "firewood")],
     views=[((-3.0, -6.0, 3.4), (6, 2.5, 1.2), 24), ((16.6, -2.4, 3.0), (11, 3, 0.8), 24), ((4.7, 4.9, 1.7), (6.2, 1.2, 0.7), 16, 70), ((7.8, 1.2, 1.7), (10, 3.6, 0.6), 16, 70), ((3.5, 5.0, 1.7), (1.2, 2.2, 0.9), 16, 70)])
 
@@ -172,6 +172,7 @@ def tomb(b, outer, chamber, slots, door, court=(), benches=(), blocker=None, whi
             b.hit(q, z0, z1, "rock")
     b.crown(m, out, RH, H)
     b.hit(out, RH, H, "rock")
+    b.hit(O.exterior.buffer(0.17).difference(b.mouth.buffer(0.4)), 0, H, "rock")
     for q in rooms:                                                        # floors
         prism(m, q.buffer(0.02), -0.1, 0.004, "limestone", (0.42,) * 3)
     for q in D:
@@ -187,24 +188,6 @@ def rockface(b):
     k = np.random.default_rng(int(sum(map(ord, b.key))))
     W = [(np.append(k.normal(0, 1, 2), k.normal(0, 0.8)) * f, k.uniform(0, 6.3), 1 / f ** 0.9) for f in (0.7, 1.6, 3.4, 7.0) for _ in range(3)]
     noise = lambda V: sum(np.sin(V @ a + p) * s for a, p, s in W) / 2.6
-    shell = {}
-
-    def side(m, ring, z0, z1, rough, flat):
-        from .masonry import _tight
-        R = _tight(ring, 0.16)
-        n = len(R)
-        rows = max(1, round((z1 - z0) / 0.16))
-        e = np.roll(R, -1, 0) - np.roll(R, 1, 0)
-        e /= np.maximum(np.linalg.norm(e, axis=1), 1e-9)[:, None]
-        N = np.column_stack([e[:, 1], -e[:, 0], np.zeros(n)])
-        V = []
-        for i in range(rows + 1):
-            P0 = np.column_stack([R, np.full(n, z0 + (z1 - z0) * i / rows)])
-            V.append(P0 + N * (noise(P0) * rough)[:, None])
-        V = np.concatenate(V)
-        F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(rows) for j in range(n)]
-        t = 0.5 * (1 + 0.3 * noise(V * (1.6 if not flat else 3.1)))
-        m.add(V, F, "limestone", np.repeat(t[:, None], 3, 1), not flat)
 
     def face(m, q, z0, z1):
         """Outer edges are craggy, but true where a door or a court cuts them; room walls nearly smooth."""
@@ -308,7 +291,6 @@ def tomb_more(b):
     rockface(b)
     tomb(b, **spec)
     r = b.rng
-    ossuary = lambda x, y, z, t: b.prop("ossuary", x, y, z, t, 1, solid=True, model={"as": "ossuary"})
     # The square stone that closes the door, pulled aside.
     x, y, t = {"tomb1": (3.45, 1.72, 6), "tomb2": (5.72, 2.42, 0), "tomb3": (3.05, 1.35, 8)}[b.key]
     f = P.frame((x, y), t)
@@ -318,7 +300,6 @@ def tomb_more(b):
     b.hit(q, 0, 1.03, "tomb stone")
     if b.key == "tomb1":                                                   # whitewash round the door, renewed each spring
         d = Polygon(spec["door"][0])
-        pts = []
         for x0, x1 in ((3.3, 4.195), (4.945, 6.1)):
             wash(b, x0, x1, 0.0, 1.62)
         wash(b, 4.195, 4.945, 1.14, 1.62)
@@ -347,7 +328,6 @@ def limebox(b, x, y, z, t):
 
 def wash(b, x0, x1, z0, z1):
     """Whitewash brushed on the rock face either side of the door."""
-    nx, nz = max(2, int((x1 - x0) / 0.06)), max(2, int((z1 - z0) / 0.06))
     b.washes = getattr(b, "washes", [])
     b.washes.append((x0, x1, z0, z1))
 
@@ -368,7 +348,7 @@ def tomb1_after(b):
 for _k, _v in (("tomb1", [((8.4, -2.6, 1.8), (4.4, 2.8, 0.9), 24), ((4.6, 3.7, 1.35), (4.5, 6.4, 0.7), 14, 40), ((-1.5, -3.5, 5.5), (4.5, 5, 1), 26)]),
                ("tomb2", [((5.4, -3.2, 1.8), (4.4, 3, 0.8), 24), ((4.6, 4.35, 1.5), (4.6, 6.8, 0.5), 14, 40), ((-1.5, -3.5, 6.0), (4.5, 4, 0.6), 26)]),
                ("tomb3", [((8.0, -2.6, 1.8), (4.2, 2.6, 0.9), 24), ((3.5, 3.0, 1.45), (4.9, 4.7, 0.6), 14, 40), ((4.9, 5.7, 1.5), (4.8, 7.8, 0.4), 14, 40)])):
-    CATALOG[_k] = dict(default=dict(rock=lambda b, s: None, bench=lambda b, s: None, stone=lambda b, s: None), more=tomb_more, views=_v)
+    CATALOG[_k] = dict(default=dict(rock=lambda b, s: None, bench=lambda b, s: None, stone=lambda b, s: None), more=tomb_more, views=_v, tall=1.05)          # bent double: that is how one went in
 CATALOG["tomb1"]["after"] = tomb1_after
 
 
@@ -441,7 +421,7 @@ def camp_more(b):
         P.bar(b.m["wood"], [(x, y, -0.2), (x, y, 1.75)], 0.03, b.rng, P.GREYWOOD, "wood", 7, 0.012)
         P.bar(b.m["wood"], [(x2, y2, -0.2), (x2, y2, 1.75)], 0.03, b.rng, P.GREYWOOD, "wood", 7, 0.012)
         P.bar(b.m["fittings"], [(x, y, 1.68), ((x + x2) / 2, (y + y2) / 2, 1.6), (x2, y2, 1.68)], 0.006, b.rng, (0.4, 0.3, 0.17), "twine", 5)
-        b.prop("cloak", 7.3, 13.3, 0.72, 8, (0.9, 0.7, 0.84), solid=False)
+        b.prop("cloak", 7.3, 13.3, 0.72, 8, (0.9, 0.7, 0.84), solid=True)
         for q in ((x, y), (x2, y2)):
             b.hit(Point(*q).buffer(0.04, 2), 0, 1.75, "pole")
 
@@ -505,13 +485,13 @@ def k_grain(b, s):
 
 
 def k_threshsledge(b, s):
-    b.prop("threshing_sledge", s.x, s.y, s.z0 + 0.005, s.turn, (s.w / 1.62, s.d / 0.98, 1), solid=False)
+    b.prop("threshing_sledge", s.x, s.y, s.z0 + 0.005, s.turn, (s.w / 1.62, s.d / 0.98, 1), solid=True)
     b.hit(s.q, 0, 0.17, "sledge")
 
 
 def tools(b, *what):
     for n, x, y, z, t, tilt in what:
-        b.prop(n, x, y, z, t, 1, solid=False, tilt=tilt)
+        b.prop(n, x, y, z, t, 1, tilt=tilt)
 
 
 def floor1_more(b):
@@ -542,7 +522,7 @@ def tower1_more(b):
     r = b.rng
     b.p.gaps.append(([(3.7, 1.49), (4.45, 1.47), (4.45, 2.24), (3.7, 2.26)], 2.6, 0.75))
     b.p.gaps = b.p.gaps[-1:]
-    b.door((4.07, 1.87), head=1.6, beam=0.2)
+    b.door((4.07, 1.87), head=1.86, beam=0.2)
     b.window(6.15, 3.4, 90, 0.26, 1.45, 0.34, 1.2)
     b.roof(2.6, parapet=0, spare=0.06)
     P.reed_roof(b.m["roof"], Polygon([(2.2, 2.9), (5.3, 2.9), (5.3, 5.7), (2.2, 5.7)]), 4.68, [(2.5, 3.2), (5.0, 3.2), (2.5, 5.4), (5.0, 5.4)], r)
@@ -554,7 +534,7 @@ def tower1_more(b):
     b.prop("blanket_b", 2.95, 4.9, 2.9, 90, 0.9, solid=False)
     b.prop("jar_b", 4.6, 5.1, 2.87, 0, 1, solid=True)
     b.prop("carry_basket", 3.2, 3.2, 0, 0, 1)
-    b.prop("mattock", 5.4, 3.0, 0, 40, 1, solid=False)
+    b.prop("mattock", 5.4, 3.0, 0, 40, 1)
 
 
 def tower2_more(b):
@@ -565,7 +545,7 @@ def tower2_more(b):
     pt = lambda a, k: tuple(c + np.array([math.cos(a), math.sin(a)]) * k)
     gap = [pt(a0 + 0.02, 2.05 + 0.4), pt(a1 - 0.02, 2.05 + 0.4), pt(a1 - 0.02, 2.05 - 0.4), pt(a0 + 0.02, 2.05 - 0.4)]
     b.p.gaps = [(gap, 2.9, 0.95)]
-    b.door(np.mean(gap, 0), head=1.55, beam=0.2)
+    b.door(np.mean(gap, 0), head=1.86, beam=0.2)
     b.window(2.95, 5.65, -45, 0.26, 1.5, 0.34, 1.3)
     b.roof(2.9, parapet=0, spare=0.06)
     P.ladder(b.m["wood"], (1.28, 4.2, 0), (1.93, 4.2, 4.05), 0.46, (0, 1), r)
@@ -583,7 +563,7 @@ def parapet1(b, s):
 CATALOG["tower1"] = dict(more=tower1_more, default=dict(stone=parapet1, earth=lambda b, s: None), masonry=dict(style="dry", name="wall"), drystone=dict(style="dry", cap=0.4, foot=0.12, name="steps"),
                          what=[*[(x, y, "skip@wood") for x, y in ((2.5, 3.2), (5.0, 3.2), (2.5, 5.4), (5.0, 5.4))], (3.75, 4.3, "skip@reed")],
                          views=[((-1.5, -4.5, 2.4), (4.6, 3.6, 1.8), 24), ((11.6, -1.4, 5.6), (4.8, 3.8, 2.4), 26), ((4.1, 2.7, 1.5), (4.3, 5.0, 0.6), 16, 50), ((6.0, 2.0, 4.5), (3.4, 5.0, 3.0), 18)])
-CATALOG["tower2"] = dict(more=tower2_more, default=dict(stone=parapet1, earth=lambda b, s: None), masonry=dict(style="dry", name="wall"), drystone=dict(style="dry", cap=0.4, foot=0.12, name="parapet"),
+CATALOG["tower2"] = dict(goals={"ladder": (0.8, 4.2)}, more=tower2_more, default=dict(stone=parapet1, earth=lambda b, s: None), masonry=dict(style="dry", name="wall"), drystone=dict(style="dry", cap=0.4, foot=0.12, name="parapet"),
                          what=[(1.85, 3.95, "skip@wood"), (1.85, 4.45, "skip@wood"), *[(1.85, 4.2, "skip@wood") for _ in range(11)]],
                          views=[((-2.0, -3.6, 2.4), (4.2, 4, 1.9), 24), ((10.6, -2.4, 6.0), (4.4, 4.2, 2.4), 26), ((4.2, 2.9, 1.5), (4.6, 5.3, 0.5), 15, 50)])
 
@@ -594,7 +574,8 @@ def k_thornwall(b, s):
     A, B = np.array(s.pts[:n]), np.array(s.pts[::-1][:n])
     line = [tuple(q) for q in (A + B) / 2]
     P.thorn(b.m["fittings"], line, list(np.linalg.norm(A - B, axis=1) * 0.95), s.z0 - 0.04, s.z1, b.rng, density=420)
-    b.hit(s.q, s.z0, s.z1, "thorns")
+    w = float(np.median(np.linalg.norm(A - B, axis=1)))
+    b.hit(LineString(line).buffer(w / 2 + 0.18, cap_style="flat"), max(s.z0 - 0.1, 0), s.z1 + 0.1, "thorns")
 
 
 def k_thorngate(b, s):
@@ -620,7 +601,7 @@ def fold2_more(b):
 
 def k_cliff(b, s):
     b.mason.rock(b.m["stone"], s.q, -0.2, s.z1, "limestone", 0.3, 11, top=0.5, step=0.3)
-    b.hit(s.q, 0, s.z1, "rock face")
+    b.hit(s.q.buffer(-0.12), 0, s.z1, "rock face")
 
 
 CATALOG["fold1"] = dict(more=fold1_more, default=dict(thorn=k_thornwall), what=[(8.9, 1.05, "thorngate")], masonry=dict(style="dry", name="wall"),

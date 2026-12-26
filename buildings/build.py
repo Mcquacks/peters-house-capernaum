@@ -176,10 +176,18 @@ class Build:
         self.walls.append((q, z0, z1))
 
     def window(self, x, y, turn, w=0.34, sill=1.55, h=0.46, deep=1.0):
-        q = Polygon(self._rect(x, y, w, deep, turn))
-        self.openings.append((q, sill, sill + h))
-        self.openings.append((Polygon(self._rect(x, y, w + 0.36, deep, turn)), sill + h, sill + h + 0.13))
-        t = unary_union([k[0] for k in self.walls if k[2] > sill + h]).intersection(Polygon(self._rect(x, y, w + 0.34, deep, turn)))
+        """A small window with squared stones for its sides, sill and head."""
+        e = 0.13
+        wall = unary_union([k[0] for k in self.walls if k[2] > sill + h])
+        q = Polygon(self._rect(x, y, w + 2 * e, deep, turn))
+        self.openings.append((q, sill - 0.09, sill + h))
+        f = P.frame((x, y), turn)
+        for u0, u1, z0, z1 in ((-w / 2 - e, -w / 2, sill, sill + h), (w / 2, w / 2 + e, sill, sill + h), (-w / 2 - e, w / 2 + e, sill - 0.09, sill)):
+            for g in polys(Polygon([f(u, v)[:2] for u, v in ((u0, -deep), (u1, -deep), (u1, deep), (u0, deep))]).intersection(wall)):
+                prism(self.m["stone"], g.buffer(-0.002), z0, z1, "basalt", (0.5 * self.rng.uniform(0.85, 1.2),) * 3, ease=0.012)
+                self.hit(g, z0, z1, "window stone")
+        self.openings.append((Polygon(self._rect(x, y, w + 0.46, deep, turn)), sill + h, sill + h + 0.13))
+        t = wall.intersection(Polygon(self._rect(x, y, w + 0.44, deep, turn)))
         for g in polys(t):
             prism(self.m["stone"], g.buffer(0.004), sill + h, sill + h + 0.125, "basalt", (0.55,) * 3, ease=0.014)
 
@@ -199,6 +207,7 @@ class Build:
         rooms = [Polygon(r) for q in polys(F) for r in q.interiors if Polygon(r).area > 1.2]
         m = self.m["roof"]
         cover = Polygon(over) if over is not None else outer.buffer(spare, join_style="mitre")
+        cover = cover.buffer(-0.12).buffer(0.12, quad_segs=4)
         for r in rooms:
             r = r.buffer(0.2, join_style="mitre")
             P.beams(m, r, z + 0.1, self.rng, 0.7, 0.17)
@@ -207,7 +216,7 @@ class Build:
         prism(m, outer.buffer(-0.03), z - 0.03, z + 0.13, "mud_joint")
         top = z + 0.27
         prism(m, cover, z + 0.11, top, "mud_roof", ease=0.05, wob=0.02, rng=self.rng, step=0.22, smooth=True)
-        self.hit(cover, z, top, "roof")
+        self.hit(cover, z - 0.07, top, "roof")
         if parapet:
             ring = cover.buffer(-0.02).difference(cover.buffer(-0.31, join_style="mitre"))
             if gap is not None:
@@ -282,7 +291,7 @@ class Build:
             V = self.lib.info[name]["V"] * s
             V = np.array([o.matrix_world @ Matrix.Translation((0, 0, 0)).translation]) + (np.c_[self.lib.info[name]["V"] * s] @ np.array((M.to_3x3()).transposed()))
             lo, hi = V[:, 2].min(), V[:, 2].max()
-            if solid or (solid is None and hi > 0.3 and hi - lo > 0.22):
+            if solid or (solid is None and hi > 0.3 and hi - lo > (0.22 if lo < 0.3 else 0.08)):
                 self.hit(MultiPoint(V[:, :2]).convex_hull.simplify(0.01), lo, hi, name)
 
     def objects(self, scene):
@@ -304,6 +313,9 @@ def ground(b, scene, spec):
     f = spec.get("height", lambda x, y: 0.0 * x)
     xs = np.unique(np.concatenate([np.arange(x0 - 6, x1 + 6, 0.3), np.linspace(x0 - R, x1 + R, 40)]))
     ys = np.unique(np.concatenate([np.arange(y0 - 6, y1 + 6, 0.3), np.linspace(y0 - R, y1 + R, 40)]))
+    for h in b.holes:                                                      # a fine edge round pits and shafts
+        u0, v0, u1, v1 = h.bounds
+        xs, ys = np.unique(np.concatenate([xs, np.arange(u0 - 0.1, u1 + 0.1, 0.05)])), np.unique(np.concatenate([ys, np.arange(v0 - 0.1, v1 + 0.1, 0.05)]))
     X, Y = np.meshgrid(xs, ys, indexing="ij")
     k = np.random.default_rng(3).uniform(0, 6.3, 8)
     bump = 0.012 * (np.sin(1.3 * X + k[0]) + np.sin(1.1 * Y + k[1]) + np.sin(2.9 * X + 1.7 * Y + k[2]) + np.sin(3.7 * Y - 2.3 * X + k[3])) - 0.022
