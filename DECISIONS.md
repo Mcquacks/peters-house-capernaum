@@ -1232,3 +1232,4 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 **D230. Unreal export of the six U-shaped houses.** To `export/village_b/`, made as in D201 and working alone: 583 FBX files, 180 textures, 880 MB. Settings: `presets/exports/b.json`.
 - *Checked:* each house's own checks, some files read back into Blender and compared, the walk from the street through every door and up to the roofs, the free sides measured on the built house, and the whole folder for missing, left over or differing files. No failures, after the sides written in the plans were corrected (D229). Not tested in Unreal.
 - *The carrier's street gate* has two leaves; the ground in front of it must stay free for a loaded donkey.
+- *Published* on 2026-12-25 with Matt's go-ahead, as a sixth package (`village-houses-b.zip`) in the release of D215. The other five packages did not change.
