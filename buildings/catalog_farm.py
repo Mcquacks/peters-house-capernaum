@@ -91,11 +91,11 @@ def k_furnace(b, s):
 
 
 def k_bathpool(b, s):
-    """A plastered pool of squared stone with a step inside."""
+    """A pool of squared stone with a thick plaster rim, so no stone shows inside."""
     H = s.q.buffer(-0.13, join_style="mitre")
     ring = s.q.difference(H)
-    b.lay([(ring, 0, s.z1 - 0.05)], style="squared", cap="none", name="pool wall")
-    prism(b.m["fittings"], s.q.buffer(0.02, join_style="mitre").difference(H.buffer(-0.11, join_style="mitre")), s.z1 - 0.07, s.z1, "plaster", (0.55, 0.52, 0.46), ease=0.02)
+    b.lay([(ring, 0, s.z1 - 0.2)], style="squared", cap="none", name="pool wall")
+    prism(b.m["fittings"], s.q.buffer(0.02, join_style="mitre").difference(H.buffer(-0.11, join_style="mitre")), s.z1 - 0.22, s.z1, "plaster", (0.55, 0.52, 0.46), ease=0.02)
     prism(b.m["fittings"], H.buffer(0.03, join_style="mitre").difference(H.buffer(-0.1, join_style="mitre")), 0.0, s.z1 - 0.05, "plaster", (0.55, 0.52, 0.46))
     prism(b.m["water"], H.buffer(-0.02, join_style="mitre"), 0.0, s.z1 - 0.16, "liquid", (0.1, 0.15, 0.14))
     b.hit(ring, 0, s.z1, "pool wall")
