@@ -9,7 +9,7 @@ from buildings.parts import GREYWOOD, NEWWOOD, bar, plank, turned
 from house.props import rope
 from house.roofs import _shade
 
-from .kit import Craft, at
+from .kit import Craft, at, lean, lowest, settle
 
 HULL = "hull_wood"
 
@@ -109,12 +109,12 @@ class Lines:
         """The skin moved inward by t."""
         k = np.asarray(k, float)
         ds, dk = 0.004, 0.01
-        s = max(-0.99, min(0.99, s))
+        true, s = s, max(-0.985, min(0.985, s))
         a = self.skin(s + ds, k) - self.skin(s - ds, k)
         b = self.skin(s, np.minimum(1, k + dk)) - self.skin(s, np.maximum(0, k - dk))
         N = np.cross(b, a)
         N /= np.maximum(np.linalg.norm(N, axis=-1), 1e-9)[..., None]
-        P = self.skin(s, k) + N * np.where(N[..., 1:2] > 0, -1, 1) * t
+        P = self.skin(true, k) + N * np.where(N[..., 1:2] > 0, -1, 1) * t
         P[..., 1] = np.maximum(P[..., 1], 0.0)
         return P
 
@@ -127,7 +127,7 @@ class Lines:
             p = self.skin(s, K)
             Q.append((np.interp(z, p[:, 2], p[:, 0]), np.interp(z, p[:, 2], p[:, 1]) if z >= p[0, 2] else 0.0))
         Q = np.array(Q)
-        return max(0.0, float(np.interp(x, Q[:, 0], Q[:, 1])) - t)
+        return max(0.0, float(np.interp(x, Q[:, 0], Q[:, 1], 0, 0)) - t)
 
     def s_at(self, x):
         return x / (self.L / 2)
@@ -158,6 +158,7 @@ def shell(p, ln, strakes, look, frames, t=0.03, bands=(0, 0.3, 0.55, 0.78, 1.0),
                     c, q = _shade(look["top"], 0.05, rng), "painted"
                 d = rng.uniform(-0.002, 0.0015)
                 S = np.linspace(a + (0.0006 if a > -1 else 0), b - (0.0006 if b < 1 else 0), max(3, int((b - a) * ln.L / 0.36) + 1))
+                S = np.unique(np.concatenate([S, [q for q in (-0.995, -0.985, -0.965, -0.94, 0.94, 0.965, 0.985, 0.995) if a < q < b]]))
                 V, n = [], len(S)
                 for s in S:
                     o = ln.inner(s, [k0 + e, k1 - e], d)
@@ -205,7 +206,7 @@ def shell(p, ln, strakes, look, frames, t=0.03, bands=(0, 0.3, 0.55, 0.78, 1.0),
     h = np.r_[np.full(len(st) - len(curl), 0.12), np.linspace(0.11, 0.06, len(curl))] if curl else 0.12
     sweep(m, st, (0, 1.0, 0), 0.08, h, mat, c)
     # rails
-    S = np.linspace(-0.985, 0.985, 41)
+    S = np.concatenate([[-0.998, -0.99, -0.975, -0.955], np.linspace(-0.93, 0.93, 39), [0.955, 0.975, 0.99, 0.998]])
     for side in (1, -1):
         g = MIRROR if side < 0 else np.ones(3)
         c = _shade(look.get("rail", rgb), 0.1, rng)
@@ -215,8 +216,6 @@ def shell(p, ln, strakes, look, frames, t=0.03, bands=(0, 0.3, 0.55, 0.78, 1.0),
     E = np.linspace(-1, 1, max(8, round(ln.L * 1.6)) + 1)
     for a, b in zip(E, E[1:]):
         for k0, k1 in zip(bands, bands[1:]):
-            if gone and k0 > 0.5 and gone(1, int(k0 * strakes) + 1, (a + b) / 2, rng):
-                continue
             Q = np.concatenate([np.concatenate([ln.skin(s, [k0, k1]), ln.inner(s, [k0, k1], 0.07)]) for s in (a, b)])
             p.lump(Q, "hull")
             p.lump(Q * MIRROR, "hull")
@@ -604,7 +603,7 @@ def fishing_boat(key):
         "sail_up": hull_ + up + gear + stow + [steer(), ("sail_set", at(x + 0.1, 0, zy)), ("sheets",)],
         "rowing": hull_ + up + gear + row + [steer(), ("sail_rolled", at(x + 0.12, 0, zy, rx=3))],
         "beached": hull_ + up + gear + stow + [("sail_rolled", at(x + 0.12, 0, zy, rx=3)), ("steering_oar", at(-0.9, -0.42, 0.83) @ at(rz=180) @ at(ry=-90) @ at(rz=90))],
-        "mast_down": hull_ + gear + stow + [("mast", at(-2.3, 0.12, 1.0) @ at(ry=88.5)), ("sail_rolled", at(0.35, -0.12, 0.95, rz=88)), steer()],
+        "mast_down": hull_ + gear + stow + [("mast", at(-2.2, 0.72, 0.86) @ at(rz=-7) @ at(ry=88.5)), ("sail_rolled", at(0.3, 0.33, 0.87, rz=83)), steer()],
         "swamped": hull_ + [("water_inside",), ("mast", at(x, 0, zm))],
         "overturned": [("hull", at(rx=180, z=1.45))],
     }
@@ -739,7 +738,7 @@ def patrol(key):
     c.states = {
         "rowing": base + row + [("sail_rolled", at(x + 0.1, 0, zy, rx=2))],
         "sail_up": base + stow + [("sail_set", at(x + 0.09, 0, zy)), ("sheets",)],
-        "beached": [q for q in base if q[0] != "steering_oar"] + stow + [("sail_rolled", at(x + 0.1, 0, zy, rx=2)), ("steering_oar", at(-1.2, -0.05, 0.75) @ at(rz=180) @ at(ry=-90) @ at(rz=90))],
+        "beached": [q for q in base if q[0] != "steering_oar"] + stow + [("sail_rolled", at(x + 0.1, 0, zy, rx=2)), ("steering_oar", at(-0.9, -0.62, 0.8) @ at(rz=180) @ at(ry=-90) @ at(rz=90))],
     }
     c.draft = 0.38
     c.walk = dict(start=(0, -3, 0), goals={"floor": (-0.6, 0.0, 0.26), "bow deck": (3.3, 0, 0.98), "stern deck": (-3.2, 0, 1.02)})
@@ -790,8 +789,8 @@ def cargo(key):
     bottom_boards(p, ln, -2.6, 3.0, 0.34, rgb, 7)
     for x in (1.95, -2.1):                                                 # cross beams at the ends of the hold
         thwart(p, ln, x, 1.17, rgb, w=0.3, t=0.09)
-    thwart(p, ln, 1.95, 0.76, rgb, w=0.42, y0=0.45)                        # steps out of the hold
-    thwart(p, ln, -2.05, 0.76, rgb, w=0.42, y0=0.45)
+    thwart(p, ln, 1.6, 0.76, rgb, w=0.4, y0=0.4)                        # steps out of the hold
+    thwart(p, ln, -1.75, 0.76, rgb, w=0.4, y0=0.4)
     plank(p.m, (1.6, 0, 0.18), (2.35, 0, 0.18), 0.24, 0.2, p.rng, rgb, HULL)
     deck(p, ln, -4.85, -2.25, 1.55, rgb)
     deck(p, ln, 2.35, 4.75, 1.5, rgb)
@@ -802,9 +801,9 @@ def cargo(key):
             board(p.m, [(X[i] + 0.002, s * (O[i] - 0.42)), (X[i + 1] - 0.002, s * (O[i + 1] - 0.42)), (X[i + 1] - 0.002, s * O[i + 1]), (X[i] + 0.002, s * O[i])], 1.13, 1.17, HULL, _shade(rgb, 0.12, p.rng))
             p.lump([(X[i + a], s * (O[i + a] - b), z) for a in (0, 1) for b in (0, 0.42) for z in (1.1, 1.17)], "side bench")
             plank(p.m, (X[i] + 0.27, s * (O[i] - 0.4), 1.11), (X[i] + 0.27, s * ln.side(X[i] + 0.27, 0.85, 0.05), 0.85), 0.05, 0.05, p.rng, rgb, HULL)
-    b = ln.side(-3.2, 1.8) + 0.26
-    plank(p.m, (-3.2, -b, 2.02), (-3.2, b, 2.02), 0.12, 0.12, p.rng, rgb, HULL)
-    p.beam((-3.2, -b, 2.02), (-3.2, b, 2.02), 0.06, "beam")
+    b = ln.side(-3.2, 1.75) + 0.26
+    plank(p.m, (-3.2, -b, 1.9), (-3.2, b, 1.9), 0.12, 0.12, p.rng, rgb, HULL)
+    p.beam((-3.2, -b, 1.9), (-3.2, b, 1.9), 0.06, "beam")
     e = ln.skin(1, 1.0)
     bar(p.m, [(2.9, 0.12, 1.62), (e[0] - 0.2, 0.12, e[2] + 0.14), (e[0] + 1.1, 0.1, e[2] + 0.62)], [0.06, 0.055, 0.04], p.rng, rgb, HULL, 10)     # the spar over the bow
     p.beam((e[0], 0.12, e[2] + 0.2), (e[0] + 1.1, 0.1, e[2] + 0.62), 0.06, "spar")
@@ -854,11 +853,11 @@ def cargo(key):
     straw(j, -1.9, 1.5, -0.95, 0.95, z, 0.05)
     j.prop("goat_trough", -1.55, -0.3, z + 0.02, 90, 1.0)
     from buildings.parts import woven
-    woven(j.m, [(1.55, -0.9), (1.55, 0.4)], z + 0.95, j.rng, 0.22, (0.3, 0.23, 0.14))
-    j.box(1.52, 1.58, -0.9, 0.4, z, z + 0.95, "hurdle")
+    woven(j.m, [(1.3, -0.9), (1.3, 0.4)], z + 0.95, j.rng, 0.22, (0.3, 0.23, 0.14))
+    j.box(1.27, 1.33, -0.9, 0.4, z, z + 0.95, "hurdle")
     pins_, row, stow = everyday(c, ln, pins, [], [at(-0.5, s * 1.18 + o, 1.21, rz=-90 - s) for s in (1, -1) for o in (0, 0.13 * -s)])
     base = [("hull",)] + pins_ + [("mast", at(x, 0, zm)), ("rigging",), ("anchor", at(4.0, -0.35, 1.5, rz=70)), ("boat_hook", at(-3.4, 0.72, 1.55, rz=8)), ("bailer", at(-2.35 + 4.4, 0.75, 0.76, rz=30))]
-    steer = [("steering_oar", at(-3.3, -(b - 0.09), 2.02) @ at(ry=20) @ at(rx=-4))]
+    steer = [("steering_oar", at(-3.3, -(b - 0.09), 1.9) @ at(ry=20) @ at(rx=-4))]
     furl = [("sail_rolled", at(x + 0.14, 0, zy, rx=2))]
     c.states = {
         "sail_up": base + steer + stow + [("sail_set", at(x + 0.13, 0, zy)), ("sheets",), ("load_jars",)],
@@ -888,8 +887,16 @@ def straw(p, x0, x1, y0, y1, z, h):
         bar(p.m, [q - d, q + d], 0.0028, p.rng, (0.5, 0.4, 0.2), "straw", 3)
 
 
-BOATS = {**{k: fishing_boat for k in FISHERS}, "wreck": wreck, "skiff1": skiff, "skiff2": skiff, "patrol": patrol, "cargo": cargo, "smuggler": smugglers}
+BUILD = {**{k: fishing_boat for k in FISHERS}, "wreck": wreck, "skiff1": skiff, "skiff2": skiff, "patrol": patrol, "cargo": cargo, "smuggler": smugglers}
+BOATS = tuple(BUILD)
 
 
 def make(key):
-    return BOATS[key](key)
+    c = BUILD[key](key)
+    if "overturned" in c.states:
+        def roll(d):                                                       # on its two ends and one rail
+            lie = lambda a: [("hull", at(ry=a) @ at(rx=d))]
+            return lie(lean(lambda a: lowest(c, lie(a), where=lambda V: V[:, 0] < 0) - lowest(c, lie(a), where=lambda V: V[:, 0] > 0), 15, -15))
+        d = lean(lambda d: lowest(c, roll(d), where=lambda V: abs(V[:, 0]) < 0.8) - lowest(c, roll(d)) - 0.02, 175, 115)
+        c.states["overturned"] = settle(c, roll(d))
+    return c

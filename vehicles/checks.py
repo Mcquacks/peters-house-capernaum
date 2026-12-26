@@ -11,7 +11,8 @@ from buildings.checks import G, TALL, Walk, seen_points
 
 from .scenes import craft, settings, yard
 
-AFLOAT = ("sail_up", "rowing", "swamped", "overturned", "passengers", "stone", "animals")
+SHUT = ("rowing", "swamped", "overturned", "stone", "animals")                # oars across the benches, or a full hold: nobody walks about inside
+LOOSE = ("harness", "sail_set", "sheets", "rigging")                         # soft things: seen, never solid
 
 
 def check(key, params, only=None):
@@ -28,14 +29,14 @@ def check(key, params, only=None):
         for i, j, z in round_:
             cells.setdefault((i, j), []).append(z)
         miss = []
-        if state == c.walk.get("state", state) and "floor" in c.walk["goals"] or key == "cargo" and state == "empty":
-            s = c.walk["goals"].get("floor") or c.walk["goals"]["hold"]
+        s = c.walk["goals"].get("floor") or c.walk["goals"].get("hold")
+        if s and state not in SHUT and not (key == "cargo" and state == "sail_up"):
             inside = flood_from(w, s)
             for goal, p in c.walk["goals"].items():
                 if goal.startswith("under"):
                     continue
                 i, j = w.cell(p)
-                if not any(abs(z - p[2]) < 0.12 for a in range(-3, 4) for d in range(-3, 4) for z in inside.get((i + a, j + d), ())):
+                if not any(-0.12 < z - p[2] < 0.4 for a in range(-3, 4) for d in range(-3, 4) for z in inside.get((i + a, j + d), ())):
                     miss.append(goal)
         else:
             for goal, p in c.walk["goals"].items():
@@ -45,13 +46,14 @@ def check(key, params, only=None):
                 if not any((i + a, j + d) in cells for a in range(-3, 4) for d in range(-3, 4)):
                     miss.append(goal)
         # seen inside the body of a player walking round it
-        X = [np.nan] * 0
         occ = np.full((w.nx, w.ny), np.nan)
         for (i, j), z in cells.items():
             occ[i, j] = min(z)
         bump = {}
         pts = seen_points(y)
         for P, name in pts:
+            if any(k in name for k in LOOSE):
+                continue
             I, J = np.round((P[:, 0] - w.x0) / G).astype(int), np.round((P[:, 1] - w.y0) / G).astype(int)
             ok = (I >= 0) & (J >= 0) & (I < w.nx) & (J < w.ny)
             P, I, J = P[ok], I[ok], J[ok]

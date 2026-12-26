@@ -80,6 +80,34 @@ class Craft:
         return self.parts.setdefault(name, Part(name, seed=self.key, **k))
 
 
+def lowest(craft, entries, only=None, where=None):
+    """The lowest point of parts standing as `entries` say. where: which of their own points count."""
+    z = []
+    for name, *more in entries:
+        if only and not name.startswith(only):
+            continue
+        q, W = craft.parts[name], np.array(more[0] if more else Matrix())
+        if q.m.V:
+            V = np.concatenate(q.m.V)
+            V = V[where(V)] if where else V
+            z.append((V @ W[2, :3]).min() + W[2, 3])
+    return min(z)
+
+
+def settle(craft, entries):
+    """The same parts let down (or up) until they rest on the ground."""
+    d = lowest(craft, entries)
+    return [(n, Matrix.Translation((0, 0, -d)) @ (more[0] if more else Matrix())) for n, *more in entries]
+
+
+def lean(f, lo, hi):
+    """The turn at which f, which falls from positive to negative, is nought."""
+    for _ in range(24):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if f(mid) > 0 else (lo, mid)
+    return (lo + hi) / 2
+
+
 def slices(P, name, band=0.12):
     """A convex lump as upright solids for the walk test: (outline, z0, z1, name)."""
     z0, z1 = P[:, 2].min(), P[:, 2].max()
