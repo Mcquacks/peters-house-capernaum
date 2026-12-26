@@ -277,10 +277,27 @@ class VillageHouse(House):
             return [hull_points(P, self.ex["ucx_max_points"]) for P in out]
         return super()._collide(how, names, me)
 
+    def _named(self, names):
+        """The objects of these names; a name that ends in * stands for all that begin so."""
+        have = sorted(o.name for o in bpy.data.objects)
+        return [m for n in names for m in have if m == n or n.endswith("*") and m.startswith(n[:-1])]
+
+    def forgotten(self):
+        """What the pictures show and no part of the export is made from."""
+        ex = self.ex
+        used = {*self._named([n for s in ex["structure"] for n in s["from"]]), *ex["in_walls"], "room_floors", "door_cloths", "doors",
+                *(f"roof_{r['id']}" for r in self.params["roofs"]["rooms"])}
+        out = []
+        for c in ("walls_stone", "roofs", "stairs", "shade", "openings", "rooms", "yard", "home", "home_other"):
+            for o in bpy.data.collections[c].objects if c in bpy.data.collections else []:
+                baked = c == "walls_stone" and o.name.startswith(("wall_stones_", "wall_mud_", "wall_lintels_")) and not o.name.startswith("wall_mud_hollow")
+                if o.type == "MESH" and o.name not in used and not baked and c not in ex["things_from"]:
+                    out.append(o.name)
+        return sorted(out)
+
     def structure(self):
-        have = {o.name for o in bpy.data.objects}
         for s in self.ex["structure"]:
-            names = [n for n in s["from"] if n in have]
+            names = self._named(s["from"])
             if names:
                 me = self.join(names)
                 self.add(s["name"], me, s["group"], "static", self._collide(s["collision"], names, me), s.get("note", ""), s.get("paint"))
@@ -352,7 +369,7 @@ class VillageHouse(House):
     def things(self):
         ex = self.ex
         self.placements, made, self.shared_parts = [], {}, set()
-        used = {n for s in ex["structure"] for n in s["from"]} | set(ex["in_walls"]) | {"room_floors", "door_cloths", "doors"}
+        used = set(self._named([n for s in ex["structure"] for n in s["from"]])) | set(ex["in_walls"]) | {"room_floors", "door_cloths", "doors"}
         fixed, soft = tuple(ex["fixed_things"]), tuple(ex["no_collision"])
         fitted, furnished = tuple(ex["fittings"]), ("home", "home_other", "yard")
         tag = self.tag
@@ -556,12 +573,14 @@ def house(root, name, preset, tex, seed, only_walk=False):
     h.structure()
     h.things()
     h.gates()
+    lost = h.forgotten()
+    print(f"[village] {preset}: seen in the pictures but not exported: {lost or 'nothing'}{'   <-- FAILS' if lost else ''}")
     if only_walk:
         print(f"[sides] {preset}: {json.dumps({'street_door': door[0], 'may_touch': [s for s in SIDES if sides[s]['may_touch']]})} {({s: v['because'] for s, v in sides.items() if v['because']})}")
         return walk(h, params, ex, door, roof_way(h))
     sizes = export.bake_walls(scene, walls, params, outtex, f"{h.tag}_")
     swaps = _swap(h, root, ex, tex, plan, outtex)
-    rows, bad = [], []
+    rows, bad = [], [f"not exported: {n}" for n in lost]
     for p in h.parts.list:
         p["faces"], p["tris"] = _counts(p["obj"].data)
         mats = [re.sub(r"\.\d+$", "", m.name) for m in p["obj"].data.materials if m]
