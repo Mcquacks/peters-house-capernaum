@@ -1387,6 +1387,17 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 - *Bronze:* brown and gold, not green, since it is in daily use.
 - *Shutters in Unreal:* every leaf is a part of its own, placed as it hangs by default; the manifest gives the turns that shut it and open it wide.
 
+**D250. Terraced houses: floor plans (types E and T, not built yet).** Matt's request of 2026-12-26: terraced homes, some of them for Capernaum. Drawn by `presets/sheets/type_e_plans.py`; pictures in `renders/type_e/`.
+
+*Found:*
+- *Gamla's houses* stood close together on a slope so steep that the town seemed to hang; when Roman soldiers climbed on the low roofs, houses fell and pulled down those below them. [Josephus, War 4.5 to 4.26](https://lexundria.com/j_bj/4.1-4.30/wst)
+- *Yodefat's houses* stood on terraces with their backs cut into the rock; where it was steep the rooms went up like steps, each up to half a meter higher than the last. [Jewish Virtual Library](https://www.jewishvirtuallibrary.org/yodefat). Walls of fieldstone, probably with mud plaster, floors of leveled rock or beaten earth. [New Encyclopedia of Archaeological Excavations](https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/yodfat/)
+- *The roof below as the yard above:* given for Gamla, Yodefat and Khirbet Qana by a secondary article that follows Fiensy's house types. [Waterfields Journal](https://thewaterfieldsjournal.substack.com/p/nazareths-houses-village-layout-and). We did not see it in a dig report: the Gamla architecture volume could not be opened.
+
+*Guessed:* every plan; 3 m from a floor to the roof one walks on (it fits the rows in `gamla.json`, where one floor is about 3 m above the next); that Capernaum had such houses at all. The houses dug there stand on flat ground by the shore, and the slope is that of our map.
+
+*Slopes in Capernaum,* measured on the ground before it was cut level: ten of the family houses, besides Avtalion's, stand where the land rises 4 m or more across the lot. In all ten the street door is on the downhill side, so the plans put the street at the bottom.
+
 ## Buildings other than houses
 
 The harbor, wells, ovens, shops, workshops, tombs and field buildings are made by the package `buildings/`. What the sources give for each, and what is a guess, is in [buildings/SOURCES.md](buildings/SOURCES.md). Numbered B, apart from the houses' D.
