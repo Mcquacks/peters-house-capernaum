@@ -199,11 +199,13 @@ def bridle(c, rng):
 def horse_brush(c, rng):
     """A block of wood set with bristles."""
     parts = [_part(_oval([(0, 0.028), (0.075, 0.028), (0.08, 0.036), (0.074, 0.05), (0.03, 0.058), (0, 0.058)], 26, 0.48), "wood", tuple(c["color"]))]
-    for i in range(9):
-        for j in range(4):
-            x, y = (i - 4) * 0.0155, (j - 1.5) * 0.0145
-            if (x / 0.072) ** 2 + (y / 0.034) ** 2 < 1:
-                parts.append(_part(tube([(x, y, 0.03), (x * 1.06 + rng.uniform(-0.002, 0.002), y * 1.1, 0.0)], [0.0055, 0.0068], 6), "wool", _shade((0.12, 0.09, 0.06), 0.2, rng)))
+    tufts = []
+    for i in range(23):
+        for j in range(11):
+            x, y = (i - 11) * 0.0066 + 0.0033 * (j % 2), (j - 5) * 0.0064
+            if (x / 0.073) ** 2 + (y / 0.035) ** 2 < 1:
+                tufts.append(tube([(x, y, 0.03), (x * 1.08 + rng.uniform(-0.002, 0.002), y * 1.14 + rng.uniform(-0.002, 0.002), rng.uniform(0, 0.002))], [0.0021, 0.0025], 4))
+    parts.append(_part(merge(*tufts), "wool", (0.1, 0.07, 0.045)))
     return _down(parts)
 
 
@@ -218,6 +220,22 @@ def horse_hairs(c, rng):
             x, y, a = x + 0.017 * math.cos(a), y + 0.017 * math.sin(a), a + bend * 0.07
         parts.append(_part(tube(P, 0.0009, 4), "wool", (0.055, 0.035, 0.02)))
     return _down(parts)
+
+
+def plain_table(c, rng):
+    """A plain wooden table: three boards on four square legs with rails."""
+    L, W, H, t = *c["size"], c["top"]
+    rgb, parts = tuple(c["wood"]), []
+    for k in range(3):
+        parts.append(_part(_box(L + rng.uniform(-0.006, 0.006), W / 3 - 0.003, t, cy=(k - 1) * W / 3, z0=H - t), "wood", _shade(rgb, 0.12, rng)))
+    x, y, q = L / 2 - 0.07, W / 2 - 0.055, 0.055
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            parts.append(_part(_box(q, q, H - t, cx=sx * x, cy=sy * y), "wood", _shade(rgb, 0.1, rng)))
+        parts.append(_part(_box(0.026, 2 * y - q, 0.08, cx=sx * x, z0=H - t - 0.08), "wood", _shade(rgb, 0.1, rng)))
+        parts.append(_part(_box(2 * x - q, 0.026, 0.08, cy=sx * y, z0=H - t - 0.08), "wood", _shade(rgb, 0.1, rng)))
+    parts.append(_part(_box(2 * x - q, 0.03, 0.045, cy=-y, z0=0.14), "wood", _shade(rgb, 0.1, rng)))
+    return parts
 
 
 def coin_handful(c, rng):
@@ -311,4 +329,4 @@ def roster_board(c, rng):
 
 household.MODELS.update({f.__name__: f for f in (
     silver_cup, bronze_jug, folding_stool, vine_staff, armor_stand, horned_saddle, bridle, horse_brush, horse_hairs,
-    coin_handful, fish_sauce_jars, cupboard_shrine, incense_bowl, roster_board)})
+    coin_handful, fish_sauce_jars, cupboard_shrine, incense_bowl, roster_board, plain_table)})
