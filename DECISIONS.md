@@ -1350,7 +1350,7 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 - *In the builder:* `plaster` -> `bands`, `outside`, `reveal`; `roofs` -> `parapet_mat`.
 - *In the builder:* a squared block (`block` in `cut_shape`), corner stones cut the same way (`quoins` -> `cut`), corner heights in step with the courses when `quoins` -> `height` gives one number twice, and crisp edges (`sharp_deg`). Houses that don't ask for them are built as before.
 
-**D247. Roman household things.** Fourteen new models in `house/roman.py`, for this house and for later Greek and Roman buildings. No marble, statues, standards or emperor's image: a soldier's house, good but plain.
+**D247. Roman household things.** Fifteen new models in `house/roman.py`, for this house and for later Greek and Roman buildings. No marble, statues, standards or emperor's image: a soldier's house, good but plain.
 
 *Found:*
 - *Silver cup*, 11 cm high: the Warren Cup is 11 x 9.9 cm, AD 5-15, and is said to come from Bittir near Jerusalem. [TheCollector](https://www.thecollector.com/gallery/warren-cup/)
@@ -1378,6 +1378,14 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 *Ours:* 60 x 90 cm with the sill at 1.2 m on the outer walls, 45 x 60 cm at 1.5 m for the stable, kitchen, store and servants, 90 x 120 cm at 90 cm where the dining room and the office look into the court. All have iron bars, about 17 x 20 cm apart, and two-leaved board shutters; no glass. No measured windows of an officer's house in Galilee were found, so using the Italian sizes here is a guess.
 
 *In the builder:* `fit` -> `bars`, `leaves`; `fittings` -> `window_bars`; `home` -> `pegs` -> `iron`: iron pegs in drilled holes, since the joints of squared masonry are too fine for wooden ones (a guess).
+
+**D249. The centurion's house, finished.** What the photo round from every side changed:
+- *Plaster at the yard walls:* the outer coat felt the stones of the yard walls and swelled onto them. It now ignores what stands in front of its own wall, so it ends in a straight edge.
+- *Window reveals:* in openings that widen toward the room, the plaster follows the slope of the jambs to the back (`plaster` -> `reveal`).
+- *Under the ceilings:* village roofs bed their mud 12 cm down over rough wall tops (`mud_bed_drop`); these tops are level, so it is 1 cm here.
+- *Tables:* stone only in the dining room and the office; plain wooden ones for the kitchen, the steward and the tutor (a guess: the better tables stand where guests are received).
+- *Bronze:* brown and gold, not green, since it is in daily use.
+- *Shutters in Unreal:* every leaf is a part of its own, placed as it hangs by default; the manifest gives the turns that shut it and open it wide.
 
 ## Buildings other than houses
 
