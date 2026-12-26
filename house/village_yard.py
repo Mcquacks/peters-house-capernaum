@@ -55,6 +55,44 @@ def _other(y, k, spec):
     return q
 
 
+def _open_edge(y, poly, step=0.3):
+    """A court's outline with extra points where no wall stands on it (an
+    outer court open to the street); free[i]: the piece from point i is open."""
+    ring, free = [], []
+    for a, b in zip(poly, np.roll(poly, -1, axis=0)):
+        n = max(1, int(np.linalg.norm(b - a) / step))
+        Q = a + (b - a) * (np.arange(n)[:, None] / n)
+        clear = courtyard._wall_clear(y.segs, Q + (b - a) / (2 * n)) > 0.05
+        if clear.any():
+            ring += list(Q)
+            free += list(clear)
+        else:
+            ring.append(a)
+            free.append(False)
+    return np.array(ring), free
+
+
+def _run_out(m, P, free, cfg, ground, reach=0.16, deep=0.07):
+    """The trodden earth of an open court runs out under the street's ground
+    instead of ending in a cut edge."""
+    d = np.roll(P, -1, axis=0) - P
+    n = np.column_stack([d[:, 1], -d[:, 0]]) / np.linalg.norm(d, axis=1)[:, None]     # outward: the outline runs left round
+    out = n + np.roll(n, 1, axis=0)
+    out /= np.maximum(np.linalg.norm(out, axis=1), 0.3)[:, None]
+    k, ids = len(P), {}
+
+    def pair(i):
+        if i not in ids:
+            q = P[i] + out[i] * reach
+            shade = _shade(cfg["color"], cfg["variation"], cfg["_rng"])
+            ids[i] = m.vert((*P[i], ground(P[i])), shade), m.vert((*q, ground(P[i]) - deep), shade)
+        return ids[i]
+    for i in range(k):
+        if free[i]:
+            (a, a2), (b, b2) = pair(i), pair((i + 1) % k)
+            m.face([a, a2, b2, b], smooth=True)
+
+
 def _earth(y):
     """Trodden earth over the yard and the outhouse, with a few flat stones
     pressed in where it is walked on most."""
@@ -64,7 +102,9 @@ def _earth(y):
     rng = y.rng("earth")
     yards = [_ccw(k["outline"]) for k in y.params["courtyards"]]
     for poly in yards:
-        courtyard._earth(m, poly, dict(c["ground"], z=0.0, noise=1.0, _rng=rng), y.ground)
+        ring, free = _open_edge(y, poly)
+        courtyard._earth(m, ring, dict(c["ground"], z=0.0, noise=1.0, _rng=rng), y.ground)
+        _run_out(m, ring, free, dict(c["ground"], _rng=rng), y.ground)
     m.to_object("yard_earth", y.col)
 
     q, rng = c["cobbles"], y.rng("cobbles")

@@ -1262,3 +1262,26 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 - *The potter has no kiln at home.* The town plan has the town's one kiln at Zakkai's yard on the edge of town, away from the houses, so Shemaiah's pots are only shaped and dried here.
 - In house 1 the reed roof moved to the hired men's door when the building began: there it can lean on the lower wall between the courts.
 - They pass the checks of D179 and D204. Mirrors of 1 and 3 follow once they are built.
+
+**D233. Stone, roofs and plaster of the three houses with two courts** (stages 2 and 3; Matt approved the plans on 2026-12-26). All guessed, to keep them apart, with the parapets of D212.
+- *Fishermen:* black stones from the shore, many of them rolled round, in brown-grey mud; the household room across the court is later and of squarer field stones.
+- *Avtalion:* the best masons in town, with large squared stones in even courses; the old west wing is rougher. The only one of the three with a roof roller.
+- *The potter:* clay-colored mud from his own pit, stones of every size; the drying room was added last.
+- *Lime plaster* (`house/plaster.py`) inside Avtalion's guest hall, dining room, business room and own room, because the town plan asks for plastered walls. It is plain and off-white: painted walls are known from rich houses in Jerusalem, and none are claimed here for Capernaum. Which rooms have it, its color and its thickness are guesses.
+- *Reed roofs moved since the plans:* Avtalion's stands against the west wall of the outer court beside the guard's room, the potter's against the east wall of the work court. Each now leans on a wall and has no spout dripping on it.
+- *Open court:* where the fishermen's outer court has no wall, the trodden earth now runs out under the street's ground. Before, its cut edge showed as a dark line.
+- *In the builder:* a door between two courts names the court it opens into (`inside`). The outline of a parapet used to break off where two rooms had worked out their shared corner less than a millimeter apart; it now joins them, and stops the build if the outline is not closed.
+
+**D234. New things for the houses with two courts** (`house/callings.py`).
+- *Potter's wheel, turned with the feet:* Sirach 38:29-30 describes the potter at his wheel, turning it with his feet and treading the clay ([text](https://bible.usccb.org/bible/sirach/38)). In a Jerusalem workshop a small stone wheel was dug up, with hollows in the floor for a row of them, but from the 2nd and 3rd centuries, later than our date ([report](https://jewishvirtuallibrary.org/politics-wing/peace-process/other-58/binyane-ha-uma-ceramics-workshop-in-jerusalem)). The wooden frame and seat are a guess.
+- *Clay basin:* settling pits of about 100 BC are known from the same site ([Levantine Ceramics Project](https://www.levantineceramics.org/kilns/jerusalem-international-convention-center-jicc)). A small one in the potter's court is a guess.
+- *Pots drying and fired:* pans, cooking pots, bowls, jugs and small jars, the kinds made at Kefar Hananya in Galilee ([Posen Library](https://www.posenlibrary.com/node/10907)).
+- *Stone tables:* after those of rich houses in Jerusalem: a high one on a single leg, 71 to 81 cm high with a top of about 46 x 86 cm, and a round one about 50 cm across that stood on three wooden legs ([Avigad](https://cojs.org/nahman-avigad-jerusalem-flourishing-a-craft-center-for-stone-pottery-and-glass-biblical-archaeology-review-9-6-1983/)). The round table's height is a guess.
+- *Couches:* reclining at table belonged mainly, perhaps only, to the Judean elite; most families did not ([Biblical Archaeology Society](https://www.biblicalarchaeology.org/daily/biblical-topics/laying-out-the-last-supper/)). So only the tax farmer has couches. That he had them in Capernaum is a guess.
+- *Scales, coin box, strongbox, wax tablets, scrolls, bales, lampstands:* guesses for what a man who collects tolls would keep.
+
+**D235. How the three houses are furnished.** What each family owns is a guess.
+- *Fishermen:* net heaps, floats and sinkers in the gear room, nets on poles, a salting trough and baskets in the open court, mats and one hearth for the hired men, three hearths for the family, a loom in the household room.
+- *Avtalion:* a guard at the gate, a street door with two leaves, stone benches for those who wait, a business room with table, scales and strongbox, couches in the guest hall and the dining room, tolls paid in goods (bales, salt, oil, fish) in the store, rooms for men and women servants and a housekeeper, a kitchen with a hearth and an oven inside and a second oven in the court behind it.
+- *The potter:* two wheels and a heap of clay, a clay basin in the work court, boards of pots drying in the shed, the court and the drying room, finished pots stacked in straw, and an ordinary household round the family court. No kiln (D232).
+- *In the builder:* an oven, a mill and a water jar may also stand in a room.

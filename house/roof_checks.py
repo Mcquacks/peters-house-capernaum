@@ -101,7 +101,7 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
 
     # The parapet's height above the mud one stands on beside it, all the way
     # round (in a corner that is another parapet: then above the roof's level).
-    hs = []
+    hs, low = [], []
     for q in (q for loop in roofs._stations(cfg) for q in loop):
         if q["kind"] != "full" or q["dlt"] > 0 or q["seg"] is None:
             continue
