@@ -1,0 +1,624 @@
+{
+ "craft": "barrow",
+ "title": "Hand barrow",
+ "units": "cm",
+ "up": "Z",
+ "origin": "on the ground, under the axle or the middle",
+ "forward": "Unreal +X",
+ "size_cm": [
+  230,
+  62,
+  25
+ ],
+ "size_is_for": "stone",
+ "places_ue_cm": {
+  "far side": [
+   0.0,
+   -120.0,
+   0.0
+  ]
+ },
+ "parts": {
+  "body": {
+   "note": "carried by two people; pivot on the ground below its middle",
+   "mesh": "SM_Barrow_Body",
+   "things": []
+  },
+  "load_stone": {
+   "note": "field stone",
+   "mesh": null,
+   "things": [
+    {
+     "mesh": "SM_T_rough_block",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      -27.0,
+      0.0,
+      0.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": -10.0,
+      "roll": 0.0
+     },
+     "scale": [
+      0.55,
+      0.55,
+      0.55
+     ],
+     "matrix_m": [
+      [
+       0.5416399836540222,
+       -0.09550999850034714,
+       0.0,
+       -0.27000001072883606
+      ],
+      [
+       0.09550999850034714,
+       0.5416399836540222,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.550000011920929,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "mesh": "SM_T_rough_small",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      20.0,
+      13.0,
+      0.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": -40.0,
+      "roll": 0.0
+     },
+     "scale": [
+      0.6,
+      0.6,
+      0.6
+     ],
+     "matrix_m": [
+      [
+       0.45963001251220703,
+       -0.385670006275177,
+       0.0,
+       0.20000000298023224
+      ],
+      [
+       0.385670006275177,
+       0.45963001251220703,
+       0.0,
+       -0.12999999523162842
+      ],
+      [
+       0.0,
+       0.0,
+       0.6000000238418579,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "mesh": "SM_T_rough_small",
+     "blocks_the_player": false,
+     "location_ue_cm": [
+      36.0,
+      -13.0,
+      0.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": -100.0,
+      "roll": 0.0
+     },
+     "scale": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "matrix_m": [
+      [
+       -0.08681999891996384,
+       -0.49239999055862427,
+       0.0,
+       0.36000001430511475
+      ],
+      [
+       0.49239999055862427,
+       -0.08681999891996384,
+       0.0,
+       0.12999999523162842
+      ],
+      [
+       0.0,
+       0.0,
+       0.5,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "load_fish": {
+   "note": "two baskets of fish off the boats",
+   "mesh": null,
+   "things": [
+    {
+     "mesh": "SM_T_fish_basket_a",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      -25.0,
+      0.0,
+      0.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": 0.0,
+      "roll": 0.0
+     },
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "matrix_m": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.25
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "mesh": "SM_T_fish_basket_b",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      26.0,
+      0.0,
+      0.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": -60.0,
+      "roll": 0.0
+     },
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "matrix_m": [
+      [
+       0.5,
+       -0.8660299777984619,
+       0.0,
+       0.25999999046325684
+      ],
+      [
+       0.8660299777984619,
+       0.5,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "unused_in_states": [],
+ "states": {
+  "stone": [
+   {
+    "part": "body",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "load_stone",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     24.5
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.24500000476837158
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ],
+  "fish": [
+   {
+    "part": "body",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "load_fish",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     24.5
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.24500000476837158
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ],
+  "empty": [
+   {
+    "part": "body",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ],
+  "carried": [
+   {
+    "part": "body",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     50.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "load_fish",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     74.5
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.7450000047683716
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "triangles": {
+  "stone": 3560,
+  "fish": 5836,
+  "empty": 672,
+  "carried": 5836
+ },
+ "files": [
+  {
+   "name": "SM_Barrow_Body",
+   "file": "SM_Barrow_Body.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 672,
+   "materials": [
+    "M_Town_hull_wood"
+   ],
+   "collision": 7,
+   "note": "carried by two people; pivot on the ground below its middle",
+   "digest": "2d90cc0c5356"
+  },
+  {
+   "name": "SM_T_rough_block",
+   "file": "SM_T_rough_block.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1240,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "note": "",
+   "digest": "36f257140914"
+  },
+  {
+   "name": "SM_T_rough_small",
+   "file": "SM_T_rough_small.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 824,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "note": "",
+   "digest": "50616257e78c"
+  },
+  {
+   "name": "SM_T_fish_basket_a",
+   "file": "SM_T_fish_basket_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2852,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "note": "",
+   "digest": "23dec3320dd1"
+  },
+  {
+   "name": "SM_T_fish_basket_b",
+   "file": "SM_T_fish_basket_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2312,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "note": "",
+   "digest": "05034faaa1cd"
+  }
+ ]
+}
