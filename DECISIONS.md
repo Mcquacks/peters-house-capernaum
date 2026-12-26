@@ -1193,7 +1193,7 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 |---|---|---|---|---|---|
 | 1 | Three generations | 19.1 x 23.1 m, 404 m2 | store 3.8 x 4.4, old rooms 3.3 x 3.9 and 3.2 x 4.0, eldest son 3.5 x 4.6 and 3.7 x 4.1, younger son 3.7 x 4.9 and 4.0 x 5.1 m | 12 steps in the angle | west, east |
 | 2 | The carrier with donkeys | 19.1 x 21.4 m, 353 m2 | goods 3.8 x 4.0, stable 4.1 x 6.7, packs 3.5 x 4.6, drivers 3.4 x 5.0, inner room 3.9 x 4.3, room 4.3 x 4.4, food store 4.2 x 4.3 m | 12 steps in the angle | west, east |
-| 3 | The net maker | 18.9 x 23.1 m, 400 m2 | net room 3.8 x 6.3, flax store 3.3 x 3.5, rooms 3.6 x 5.1 and 3.4 x 4.5, daughter 3.2 x 5.0 and 3.4 x 4.0 m | 12 steps in the angle; a ladder to the east roofs | west |
+| 3 | The net maker | 18.9 x 23.1 m, 400 m2 | net room 3.8 x 6.3, flax store 3.3 x 3.5, rooms 3.6 x 5.1 and 3.4 x 4.5, daughter 3.2 x 5.0 and 3.4 x 4.0 m | 12 steps in the angle; a ladder to the east roofs | west, north |
 
 - The U opens another way in each: to the street, to the east side, to the back. At the net maker's the way in lies between two street rooms.
 - They pass the checks of D179 and D204. Mirrors follow once the houses are built.
@@ -1222,9 +1222,13 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 - *In the builder:* a yard may have a kitchen without its own oven or mill.
 
 **D229. Mirrors of the three U-shaped houses, and what the camera check changed.** `b_1m` to `b_3m`, made like the mirrors of D214 and D222: left and right of the plan are changed over, then the house is built from its own seed.
-- *Neighbor sides change over too:* 1 and 2 keep both sides, 3 has its neighbor on the east. The street door stays on the south side.
+- *Neighbor sides change over too:* 1 and 2 keep both sides, 3 has its neighbors on the east and the north. The blank back wall of house 3 was missing from its plan as a side where a neighbor may stand; the export measured it on the built house. The street door stays on the south side.
 - *Roller:* the three generations and their mirror have one, so two of the six houses do.
 - *Checked:* build checks, walk tests and photos from every side, as in D214.
 - *Put right in the mirrors:* the pegs of four window cloths and one curtain rod in 1, a peg and the height of the parapet in 2, three net heaps in 3.
 - *Folded mud at the carrier's steps:* the parapet beside the stair opening doubled back on itself in house 2 and its mirror, and showed as a ragged edge. A sliver of roof edge 3 to 4 cm long was the cause; the setting `outline_min_edge` (0.12) now leaves such slivers out.
 - *New check, "parapet folds":* neighboring cross-sections of a parapet may not run back past each other by more than 2 cm. Tried on the houses already published, it finds `dsmall_2` and `dsmall_2m` (10 cm on the inner face where two roofs meet). In the pictures that reads as a step made by hand, so they stay as they are; the check will name them if they are built again.
+
+**D230. Unreal export of the six U-shaped houses.** To `export/village_b/`, made as in D201 and working alone: 583 FBX files, 180 textures, 880 MB. Settings: `presets/exports/b.json`.
+- *Checked:* each house's own checks, some files read back into Blender and compared, the walk from the street through every door and up to the roofs, the free sides measured on the built house, and the whole folder for missing, left over or differing files. No failures, after the sides written in the plans were corrected (D229). Not tested in Unreal.
+- *The carrier's street gate* has two leaves; the ground in front of it must stay free for a loaded donkey.
