@@ -629,12 +629,13 @@ def house(root, name, preset, tex, seed, only_walk=False):
 # ------------------------------------------------------------ up to the roof
 
 def roof_way(h, ladder=False):
-    """How one gets up. A house may have steps and, to a roof apart, a ladder."""
+    """How one gets up. A house may have steps and, to roofs apart, ladders."""
     p = h.params
     if p.get("ladders") and p["stairs"] and not ladder:
-        return {**roof_way_steps(h), "ladder": roof_way(h, True)}
+        more = [roof_way(h, ld) for ld in p["ladders"][1:]]
+        return {**roof_way_steps(h), "ladder": roof_way(h, True), **({"more_ladders": more} if more else {})}
     if p.get("ladders"):
-        ld = p["ladders"][0]
+        ld = ladder if isinstance(ladder, dict) else p["ladders"][0]
         o = bpy.data.objects[f"ladder_{ld['id']}"]
         P = np.array([tuple(o.matrix_world @ v.co) for v in o.data.vertices])
         out = np.array([*ld["out"], 0.0])
@@ -643,7 +644,8 @@ def roof_way(h, ladder=False):
         foot, top = at(0.0), at(h.mud_top)
         d = (top - foot) / np.linalg.norm(top - foot)
         step_off = np.array([*(np.array(ld["top"]) - out[:2] * 0.75), h.mud_top])
-        return {"kind": "ladder", "part": f"SM_{h.tag}_Ladder", "climb": {
+        part = h.ex["names"].get(f"ladder_{ld['id']}", "Ladder")
+        return {"kind": "ladder", "part": f"SM_{h.tag}_{part}", "climb": {
             "_": "make this a climbing volume: the player goes from 'foot' to 'top' in front of the ladder and steps off at 'step_off', on the roof",
             "foot_ue_cm": ue_point(foot + out * 0.38), "top_ue_cm": ue_point(top + out * 0.38), "step_off_ue_cm": ue_point(step_off),
             "faces_yaw_ue_deg": round(-math.degrees(math.atan2(-out[1], -out[0])), 1), "width_cm": 60.0, "depth_cm": 70.0,
@@ -688,10 +690,10 @@ def walk(h, params, ex, door, way):
     lad, R = way if way["kind"] == "ladder" else way.get("ladder"), np.empty((0, 3))
     if way["kind"] == "steps":
         R = up.reach(start, c["radius"], c["height"])
-    if lad:
+    for lad in [q for q in (lad, *way.get("more_ladders", [])) if q]:
         k = lad.pop("_m")
         d = near(P, k["foot"], 0.0)
-        say("foot of the ladder", d < 0.3, f"gets to within {d * 100:.0f} cm")
+        say(f"foot of the ladder {lad['part']}", d < 0.3, f"gets to within {d * 100:.0f} cm")
         hits = set()
         for t in np.linspace(0.05, 1, 40):                  # up in front of the ladder
             q = k["foot"] + (k["top"] - k["foot"]) * t

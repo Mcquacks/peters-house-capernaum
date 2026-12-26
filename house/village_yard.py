@@ -290,9 +290,13 @@ def _on_slabs(slabs, step=0.02):
 
 def clear_steps(c):
     """Beaten earth and room floor are pressed down under the doorsteps, so
-    neither shows through a slab. Returns how far each was lowered."""
+    neither shows through a slab. Close around a slab ("rim": how wide, how
+    far under its edge) they stay below its upper edge, which so reads as one
+    clean line. Returns how far each was lowered."""
     steps = tree([bpy.data.objects["wall_stones_thresholds"]])
     e, out = c["edge"], {}
+    wide, under = c.get("rim", (0.0, 0.0))
+    ring = [(wide * k * math.cos(a), wide * k * math.sin(a)) for k in (0.35, 0.7, 1.0) for a in np.arange(12) * math.pi / 6] if wide else []
     spots = _on_slabs(bpy.data.objects["wall_stones_thresholds"])
     for name in ("yard_earth", "room_floors"):
         o = bpy.data.objects[name]
@@ -302,12 +306,12 @@ def clear_steps(c):
         bm.faces.ensure_lookup_table()
         flat = BVHTree.FromBMesh(bm)
         for slab in spots:                           # a square grid of cuts through every face under this slab
-            hit = {flat.ray_cast(p, Vector((0, 0, -1)), 1.5)[2] for p in slab} - {None}
+            hit = {flat.ray_cast(p + Vector((dx, dy, 0)), Vector((0, 0, -1)), 1.5)[2] for p in slab for dx, dy in ((0, 0), *ring[-12:])} - {None}
             if not hit:
                 continue
             geom = {x for i in hit for x in (bm.faces[i], *bm.faces[i].edges, *bm.faces[i].verts)}
             for k in (0, 1):
-                lo, hi = min(p[k] for p in slab) - e, max(p[k] for p in slab) + e
+                lo, hi = min(p[k] for p in slab) - e - wide, max(p[k] for p in slab) + e + wide
                 for q in np.linspace(lo, hi, math.ceil((hi - lo) / c["fine"]) + 1):
                     at, n = Vector((0, 0, 0)), Vector((0, 0, 0))
                     at[k], n[k] = q, 1.0
@@ -320,9 +324,13 @@ def clear_steps(c):
         for v in o.data.vertices:
             p = o.matrix_world @ v.co
             tops = [steps.ray_cast(Vector((p.x + dx, p.y + dy, p.z + 0.5)), Vector((0, 0, -1)), 1.0)[0] for dx, dy in ((0, 0), (e, 0), (-e, 0), (0, e), (0, -e))]
-            if None in tops:
-                continue
-            low = min(q.z for q in tops) - c["below"]
+            if None in tops:                         # beside a slab, or on its very edge
+                near = [q.z for dx, dy in ring if (q := steps.ray_cast(Vector((p.x + dx, p.y + dy, p.z + 0.5)), Vector((0, 0, -1)), 1.0)[0]) is not None]
+                if not near:
+                    continue
+                low = max(near) - under
+            else:
+                low = min(q.z for q in tops) - c["below"]
             if p.z > low:
                 most = max(most, p.z - low)
                 v.co.z -= p.z - low

@@ -162,7 +162,7 @@ def places(p, segs, scene, rays, views=()):
             add("roof", f"{r['id']} edge {i + 1}", (*((a + b) / 2 + n / np.linalg.norm(n) * 2.2), 4.0), (*((a + b) / 2), 2.7), 24)
     groups = {}
     for o in scene.objects:
-        m = re.match(r"(wall_stones_stair_?\w*|ladder_[a-z]+)", o.name)
+        m = re.match(r"(wall_stones_stair_?\w*|ladder_[a-z_]+)", o.name)
         if m and o.type == "MESH" and not o.hide_render and "low" not in o.name:
             groups.setdefault(m[1], []).append(o)
     for g, objs in groups.items():
