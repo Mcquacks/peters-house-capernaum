@@ -56,7 +56,7 @@ def post_more(b):
     b.wall([(12.72, 6.2), (12.75, 11.1)], 0.6, 2.6, 3.0)
     b.door((3.28, 6.6), leaf=(0, 95))
     b.door((9.08, 6.5), leaf=(0, 95))
-    b.roof(3.0, parapet=0.8, spouts=[((3.0, 6.25), (3.0, 5.8)), ((10.6, 6.2), (10.6, 5.75))])
+    b.roof(3.0, spouts=[((3.0, 6.25), (3.0, 5.8)), ((10.6, 6.2), (10.6, 5.75))])
     for x, y, t in ((0.36, 9.6, 90), (4.4, 10.86, 0), (8.4, 10.83, 0), (12.74, 8.4, 90), (5.2, 6.56, 0), (11.6, 6.5, 0)):
         b.window(x, y, t, 0.32, 1.9, 0.42)
     from .catalog_town import tablet, coins
@@ -117,7 +117,7 @@ def bath_more(b):
     b.door((2.08, 0.4), leaf=(0, 95))
     b.door((4.1, 4.15), head=1.9)
     b.door((7.3, 2.35), head=1.9)
-    b.roof(2.9, parapet=0.5, spouts=[((5.7, 0.05), (5.7, -0.4)), ((9.2, 0.02), (9.2, -0.42))])
+    b.roof(2.9, spouts=[((5.7, 0.05), (5.7, -0.4)), ((9.2, 0.02), (9.2, -0.42))])
     for x, y, t in ((5.7, 0.38, 0), (9.1, 0.37, 0), (0.4, 3.0, 90)):
         b.window(x, y, t, 0.42, 1.45 if x == 5.7 else 1.9, 0.46)
     # the shutter over the low window, warped so that light and voices come through

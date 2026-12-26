@@ -105,18 +105,20 @@ def store_more(b):
     b.lift(2.8, 3.0)
     b.wall([(0.31, 9.3), (0.3, 15.0)], 0.6, 2.6, 3.0)                      # the outer walls rise to carry the roof
     b.wall([(7.1, 0.36), (11.9, 0.3)], 0.6, 2.4, 3.0)
-    b.wall([(0.33, 6.6), (0.32, 9.6)], 0.6, 2.6, 4.0)                      # beside the top of the steps
+    b.wall([(0.33, 6.6), (0.32, 8.1)], 0.6, 2.6, 3.4)
+    b.wall([(0.32, 8.1), (0.32, 9.6)], 0.6, 2.6, 3.0)                      # beside the top of the steps
     b.door((8.9 - 5.8, 14.65), leaf=(1, 0))                                # back door, shut
     b.door((4.3, 9.5), head=1.95, leaf=(0, 100))
     b.door((7.4, 3.4), leaf=(0, 95))
     b.door((7.47, 8.0))
-    top = b.roof(3.0, gap=box(0.4, 8.9, 1.72, 9.75), spouts=[((7.2, 5.6), (6.75, 5.6)), ((12.0, 11.5), (12.4, 11.5))])
+    top = b.roof(3.0, landing=(box(0.02, 8.1, 1.95, 9.4), ((0.02, 8.1), (1.95, 8.1))), spouts=[((7.2, 5.6), (6.75, 5.6)), ((12.0, 11.5), (12.4, 11.5))])
     assert abs(top - 3.27) < 0.05
     for x, y, t in ((11.62, 4.6, 90), (11.7, 11.7, 90), (0.3, 12.3, 90), (6.2, 14.6, 0), (11.68, 7.9, 90)):
         b.window(x, y, t, 0.32, 1.75, 0.42)
     b.roof_top = top
-    # a parapet beside the top steps, so that nobody walks off the open side
-    b.dry += [(box(1.6, 7.5, 1.88, 8.3), 0, 3.3), (box(1.6, 8.3, 1.88, 9.3), 0, 4.05)]
+    for q in (box(1.55, 8.07, 1.93, 9.4), box(0.05, 8.07, 0.42, 9.4)):     # mud packed under the parapet's inner foot, where there is no roof
+        prism(b.m["roof"], q, 2.93, top + 0.045, "mud", (0.367, 0.258, 0.16), ease=0.05, wob=0.008, rng=b.rng, step=0.15, smooth=True)
+    b.dry.append((box(1.6, 8.1, 1.95, 9.3), 0, 3.0))                       # carries the parapet beside the top steps, so that nobody walks off them
     # the weighing place, the records table, the men's things
     scales(b, 5.9, 7.2, 2.0, 15)
     for i, k in enumerate((0.1, 0.075, 0.06, 0.045)):
@@ -371,7 +373,7 @@ def cups(b, x, y, z, n=3):
 
 def wine1_more(b):
     b.door((5.3, 2.2), head=1.9, leaf=(1, 100))
-    b.roof(2.8, parapet=0.8, spouts=[((7.0, 6.2), (7.45, 6.2))])
+    b.roof(2.8, spouts=[((7.0, 6.2), (7.45, 6.2))])
     for x, y, t in ((2.08, 5.2, 90), (6.67, 5.6, 90), (4.4, 7.97, 0)):
         b.window(x, y, t, 0.34, 1.75, 0.42)
     cups(b, 3.7, 3.55, 0.62, 4)
@@ -392,7 +394,7 @@ def wine1_more(b):
 
 def wine2_more(b):
     b.door((4.0, 2.5), head=2.08, beam=0.27)
-    b.roof(2.8, parapet=0.8, spouts=[((1.2, 5.4), (0.75, 5.4))])
+    b.roof(2.8, spouts=[((1.2, 5.4), (0.75, 5.4))])
     for x, y, t in ((7.28, 5.2, 90), (2.6, 7.35, 0)):
         b.window(x, y, t, 0.34, 1.75, 0.42)
     cups(b, 3.7, 5.2, 0.6, 4)
@@ -454,7 +456,7 @@ def k_vine(b, s):
 
 def wine3_more(b):
     b.door((3.85, 4.55), head=1.82, leaf=(0, 100))
-    b.roof(2.6, parapet=0.78, spouts=[((7.05, 7.4), (7.5, 7.4))])
+    b.roof(2.6, spouts=[((7.05, 7.4), (7.5, 7.4))])
     b.window(5.9, 4.65, 0, 0.32, 1.6, 0.4)
     b.window(2.52, 6.0, 90, 0.3, 1.65, 0.38)
     cups(b, 5.5, 3.27, 0.55, 3)

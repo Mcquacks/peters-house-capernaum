@@ -26,7 +26,7 @@ from house.layout import _merge, load_params
 from house.setting import _water_material, setup_sky
 
 from . import parts as P
-from .masonry import Mason, polys, prism
+from .masonry import Mason, orient, polys, prism
 from .mesh import Mesh
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -87,7 +87,7 @@ class Build:
         self.walls, self.openings = [], []                                 # mud-built walls, laid together at the end
         self.dry = []                                                      # dry-built stonework, laid together too
         self.holes = []                                                    # cut through the ground
-        self.things, self.inst = [], []
+        self.things, self.inst, self.extra = [], [], []                    # extra: (name, mesh) made by the houses' own code
         self.lib = SimpleNamespace(params=params, c=params["home"], models={}, info={}, shape={}, seed=seed, col=None)
         self.shades = []                                                   # reed roofs: (outline, top)
         self.base = Polygon()
@@ -229,9 +229,9 @@ class Build:
         f = P.frame((cx, cy), turn)
         return [tuple(f(x, y)[:2]) for x, y in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))]
 
-    def roof(self, z, rooms_in=None, over=None, parapet=0.8, gap=None, spare=0.1, spouts=()):
+    def roof(self, z, rooms_in=None, over=None, parapet=True, landing=None, spare=0.1, spouts=()):
         """A flat mud roof over walled rooms. rooms_in: an outline holding the rooms
-        (else all the walls enclose); gap: where the parapet is left open."""
+        (else all the walls enclose); landing: see parapet()."""
         F = unary_union([Polygon(q).buffer(0.01, join_style="mitre") for q in [g[0] for g in self.p.gaps if g[1] > z - 0.05]] + [w[0].buffer(0.01, join_style="mitre") for w in self.walls if w[2] > z - 0.05])
         if rooms_in is not None:
             F = F.intersection(Polygon(rooms_in))
@@ -239,27 +239,55 @@ class Build:
         outer = unary_union([Polygon(q.exterior) for q in polys(F)])
         rooms = [Polygon(r) for q in polys(F) for r in q.interiors if Polygon(r).area > 1.2]
         m = self.m["roof"]
-        cover = Polygon(over) if over is not None else outer.buffer(spare, join_style="mitre")
-        cover = cover.buffer(-0.12).buffer(0.12, quad_segs=4)
+        cover = Polygon(over) if over is not None else outer.buffer(-0.07 if parapet else spare, join_style="mitre")
+        if not parapet:
+            cover = cover.buffer(-0.12).buffer(0.12, quad_segs=4)
         for r in rooms:
             r = r.buffer(0.2, join_style="mitre")
             P.beams(m, r, z + 0.1, self.rng, 0.7, 0.17)
             u, v, L, W = P._axes(r)
             P.reeds(m, r, z + 0.13, self.rng, along=u, gap=0.05, r=0.014)
-        prism(m, outer.buffer(-0.03), z - 0.03, z + 0.13, "mud_joint")
+        prism(m, outer.buffer(-0.08), z - 0.03, z + 0.13, "mud_joint")
         top = z + 0.27
-        prism(m, cover, z + 0.11, top, "mud_roof", ease=0.05, wob=0.02, rng=self.rng, step=0.22, smooth=True)
+        prism(m, cover, z + 0.11, top, "mud" if parapet else "mud_roof", (0.408, 0.287, 0.178) if parapet else (0.5,) * 3, ease=0.0 if parapet else 0.05, wob=0.0 if parapet else 0.02, rng=self.rng, step=0.22, smooth=True)
         self.hit(cover, z - 0.07, top, "roof")
         if parapet:
-            ring = cover.buffer(-0.02).difference(cover.buffer(-0.31, join_style="mitre"))
-            if gap is not None:
-                ring = ring.difference(Polygon(gap))
-            P.mud_wall(m, ring, top - 0.06, top + parapet, self.rng)
-            self.hit(ring, top, top + parapet, "parapet")
-        for a, b in spouts:
-            a, b = np.array([*a, top - 0.02]), np.array([*b, top - 0.06])
-            P.plank(self.m["wood"], a, b, 0.13, 0.04, self.rng)
+            self.parapet(outer, z, top, landing, spouts)
         return top
+
+    def parapet(self, outer, z, top, landing=None, spouts=()):
+        """The houses' own parapet (house/roofs.py), so that it has the same
+        hand: one piece of mud from a ragged hem over the top stones to a
+        wavy rounded top, with slumps, mended patches and spouts through it.
+        landing: (outline, an edge of it): the head of the steps; the parapet
+        runs on round it and leaves only that edge open."""
+        from house import roofs as R
+        cfg = json.loads(json.dumps(self.params["roofs"]))
+        around = unary_union([outer.buffer(0.01, join_style="mitre"), Polygon(landing[0])]).buffer(-0.01, join_style="mitre") if landing else outer
+        cfg["_t"], cfg["_parapet_gaps"], cfg["_guards"] = 0.6, [], []
+        hm = R._Mesh()
+        hm.mat = "mud"
+        for n, g in enumerate(polys(around)):
+            g = orient(g.simplify(0.06))
+            ring = np.array(g.exterior.coords)[:-1]
+            k = max(range(len(ring)), key=lambda i: math.dist(ring[i - 1], ring[i]))
+            ring = np.roll(ring, -k, 0)
+            c = dict(cfg, _par_loops=[(ring, ["r"] * len(ring))])
+            c["_spouts"] = {"r": [np.array(g.exterior.interpolate(g.exterior.project(Point((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))).coords[0]) for a, b in spouts if g.exterior.distance(Point(a)) < 1]}
+            open_ = None
+            if landing:
+                a, b = map(np.array, landing[1])
+                e = [(ring[i], ring[(i + 1) % len(ring)]) for i in range(len(ring))]
+                p, q = min(e, key=lambda e: np.linalg.norm((e[0] + e[1]) / 2 - (a + b) / 2))
+                T = cfg["parapet_thickness"]
+                c["_par_stations"] = R._loop_stations(c, c["_par_loops"], [], [(p, q, np.array([99.0, 99.0]))])
+                open_ = LineString([p, q]).buffer(T, cap_style="flat").difference(unary_union([Point(p).buffer(T), Point(q).buffer(T)]))
+            R._parapet(hm, SimpleNamespace(id="r"), c, {"wall_top": z, "bed": z - cfg["mud_bed_drop"], "mud_top": top}, f"{self.key}:{n}")
+            wall = g.difference(g.buffer(-cfg["parapet_thickness"], join_style="mitre"))
+            if open_ is not None:
+                wall = wall.difference(open_)
+            self.hit(wall, z, top + cfg["parapet_height"], "parapet")
+        self.extra.append(("parapet", hm))
 
     def carry_shades(self):
         """Reed roofs, each held up at every corner: by one of the plan's posts,
@@ -364,6 +392,8 @@ class Build:
         for k, m in self.m.items():
             if m.V:
                 self.things.append(m.object(f"{self.key}_{k}", col))
+        for k, m in self.extra:
+            self.things.append(m.to_object(f"{self.key}_{k}", col))
         self.place_things(col)
         return col
 
