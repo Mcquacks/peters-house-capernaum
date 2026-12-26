@@ -1312,7 +1312,7 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 
 ### The centurion's house (X6): floor plan (stage 1)
 
-**D243. What this plan is.** Our own design for Marcellus's house above the town, on a plot of 25 x 20 m with the street door in the middle of the south wall, where the town plan ends Centurion's lane. One storey of basalt, 24.1 x 19.2 m over all, 440 m2 with walls and courts. It copies no excavated house. It waits for Matt's go-ahead; nothing is built yet.
+**D243. What this plan is.** Our own design for Marcellus's house above the town, on a plot of 25 x 20 m with the street door in the middle of the south wall, where the town plan ends Centurion's lane. One storey of basalt, 24.4 x 18.8 m over all, 454 m2 with walls and courts. It copies no excavated house. Matt likes the layout and asked on 2026-12-26 for Roman walls after real finds; the plan was drawn again with straight walls (D245). Nothing is built yet.
 
 *Found or written down:*
 - *A centurion at Capernaum* comes from the Gospels (Matthew 8:5-13, Luke 7:1-10). No officer's house or proven garrison of the first century is known there. [Grey, BYU](https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village); [Bible Odyssey](https://bibleodyssey.com/articles/capernaum/) suggests he may have been an officer of Herod Antipas. That Marcellus is "an officer of Rome" is the game's story.
@@ -1324,9 +1324,23 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 *Guessed:* every outline, size and position; the two courts with a wall and a gate between them; the gatehouse; which room belongs to whom; the armor room behind the office; the shrine in the court; three couches in the dining room.
 
 **D244. The rooms.**
-- *Front:* stable 3.6 x 5.4, stable boy and saddles 2.7 x 3.8, gatehouse 2.9 x 3.8, steward 3.9 x 4.5, armor and strongbox 3.7 x 4.9 m, reached only through the office.
-- *Sides:* fodder 3.0 x 3.4, kitchen 3.4 x 3.5, office 4.1 x 5.0 m.
-- *Back:* food store 3.7 x 3.9, cook and servant 3.5 x 3.8, dining room 3.8 x 6.2, Marcellus 3.6 x 3.7, Greek tutor 3.2 x 3.6 m.
+- *Front:* stable 3.6 x 5.0, stable boy and saddles 2.6 x 3.6, gatehouse 3.1 x 3.6, steward 3.6 x 4.6, armor and strongbox 3.6 x 5.3 m, reached only through the office.
+- *Sides:* fodder 3.1 x 3.1, kitchen 3.1 x 3.3, office 4.2 x 5.3 m.
+- *Back:* food store 3.1 x 3.3, cook and servant 3.3 x 4.5, dining room 3.3 x 6.6, Marcellus 3.3 x 3.4, Greek tutor 3.0 x 3.3 m.
 - The gatehouse opens into the house court; the horse goes through it and the gate in the dividing wall to the service yard. 12 steps lead to the office roof, a ladder to the roof of Marcellus's room.
 - The household is the one of the town plan: Marcellus, his steward Philon, the cook Phoebus, the servant Tychon, the stable boy Syros and the tutor Theodotos. It is one house in the town, so it gets no mirror.
-- It passes the checks of D179 and D204.
+- It passes the checks of D179 and D204, except that corners may be square here (`min_crooked_deg` is 0 in its preset).
+
+**D245. How straight and square Roman buildings were.** Matt's question of 2026-12-26. Short answer: they were meant to be straight and square, and came out nearly so. The crooked walls of our village houses (D177) stay as they are; this is for Roman buildings only.
+
+*Found or written down:*
+- *Right angles were set out with an instrument,* the groma, from a point in the middle of a fort. Inside the fort at Metchley in Britain two buildings of one range differ by 3 degrees and two building stages by 7; the interior at Pen Llystyn came out as a parallelogram, less exact the farther from the starting point. [Metchley report](https://www.fulcrum.org/epubs_download_interval/cn69m7488?chapter_index=166&title=7.+Discussion+and+Synthesis).
+- *The same in this country:* the large camp at the foot of Masada (about AD 73) is of the "playing card" type but slanted like a rhombus, 168 x 136 m. A building in it is probably the quarters of the legion's senior officers: rectangular, with two dining rooms, a living wing and a service wing with a kitchen. [New Encyclopedia of Archaeological Excavations](https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/masada/).
+- *Plaster was trued* with rule and line, plumb line and square corners, in several coats. [Vitruvius 7.3](https://www.lexundria.com/vitr/7.3/mg). A dining room should be twice as long as wide. [Vitruvius 6.3](https://www.lexundria.com/vitr/6.3/mg). Walls: small stones with plenty of lime mortar, or two faces bonded through a core. [Vitruvius 2.8](https://www.lexundria.com/vitr/2.8/mg). He describes Italy, not Galilee.
+- *Whitewash inside and out, red and white painting* in the centurion's house at South Shields (about AD 230); its outer walls were rough facing stones in clay, without mortar. [Current Archaeology](https://archaeology.co.uk/articles/features/south-shields.htm).
+- *The nearest house of the kind:* at Omrit in the north of Israel, late first or early second century, with plastered floor and frescoes of plants, fish and ducks; its excavator thinks it may have been built for a Roman official. No plan or sizes were found. [Archaeology Magazine](https://archaeology.org/news/2017/02/21/170221-israel-roman-house/).
+- *Roofs:* flat in first-century Galilee ([Nazareth Village](https://nazarethvillage.com/about/research-and-archaeology/the-houses/roofs)); roof tiles came in with Roman public and military buildings ([overview](https://www.israeliarchaeology.org/תקופות/התקופה-הרומית/?lang=en), which gives no date).
+
+*Not found:* a measured plan of any officer's house of our date in Galilee, room sizes of a centurion's quarters, window sizes. The one large study of centurions' quarters (Hoffmann 1995) could not be opened.
+
+*What the plan takes from it:* every wall straight, one line of rooms on each side, 59 cm thick (two Roman feet) against 50 cm in the village; the dining room exactly twice as long as wide; the whole house slanted by 0.7 degrees, as a setting-out error. *For the building:* squared basalt in even courses, lime plaster outside and in, white walls with red bands and a red base in the dining room, office and bedroom. *Guessed:* the wall thickness, the size of the slant, where the paint is, the flat roof (tiles would be possible for an officer, but are not proven here so early).
