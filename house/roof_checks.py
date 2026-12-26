@@ -63,7 +63,7 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
     # From above, the first thing met inside the parapets is mud.
     beams_t = _tree(roof_objs, {"mat_timber", "mat_reed"})
     steps_t = _tree(stair_objs) if stair_objs else None
-    poke, n = [], 0
+    poke, n, per = [], 0, {}
     for r in R.values():
         for g in _poly(r.outer, 0.04):
             a = roof_t.ray_cast(Vector((*g, 6.0)), DOWN)
@@ -77,7 +77,9 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
                 continue                             # the landing, bedded into the wall
             if a[0] is None or (b[0] is not None and b[0].z > a[0].z - 0.02) or (w[0] is not None and w[0].z > a[0].z):
                 poke.append((*g.round(2).tolist(), *[None if x[0] is None else round(x[0].z, 2) for x in (a, b, w)]))
-    say("poking through", not poke, f"{len(poke)} of {n} spots show wood, reeds or stone from above {poke[:4]}")
+                per.setdefault(r.id, []).append(g)
+    say("poking through", not poke, f"{len(poke)} of {n} spots show wood, reeds or stone from above {poke[:4]}"
+        + "".join(f"; {k}: {len(v)} within {np.min(v, 0).round(2).tolist()} to {np.max(v, 0).round(2).tolist()}" for k, v in per.items()))
 
     # Beams: both ends on a wall, and none in a door's or window's beam.
     off, spans, prouds = [], [], []
@@ -106,7 +108,9 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
         n = (q["pi"] - q["po"]) / np.linalg.norm(q["pi"] - q["po"])
         h, g = (roof_t.ray_cast(Vector((*p, 6.0)), DOWN)[0] for p in ((q["po"] + q["pi"]) / 2, q["pi"] + n * 0.15))
         hs.append(h.z - (g.z if g is not None and abs(g.z - mt) < 0.15 else mt))
-    say("parapet", min(hs) >= c["parapet_min"], f"{min(hs):.2f} to {max(hs):.2f} m high, median {np.median(hs):.2f}")
+        if hs[-1] < c["parapet_min"]:
+            low.append(((q["po"] + q["pi"]) / 2).round(1).tolist())
+    say("parapet", min(hs) >= c["parapet_min"], f"{min(hs):.2f} to {max(hs):.2f} m high, median {np.median(hs):.2f}" + (f"; too low at {low[:6]}" if low else ""))
     # Neighbouring cross-sections must not run through each other, or the mud
     # folds over itself (a sliver of roof edge beside a stair does that).
     fold = []

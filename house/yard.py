@@ -44,6 +44,9 @@ class _Yard:
         low = [np.array(g[k], float) for k in ("low_at", "low_at_2") if k in g]
         self.ground = lambda p: (g["low"] + g["fall"] * min(math.dist(p[:2], q) for q in low) + g["noise"] * wave(p)
                                  - g["wear"] * float(self.worn(np.array([p[:2]], float))[0]))
+        if "indoors" in g:                           # an oven, a mill or a jar can also stand in a room
+            outside, rooms = self.ground, [np.array(r["outline"], float) for r in params["roofs"]["rooms"]]
+            self.ground = lambda p: g["indoors"] if any(_inside(q, np.array([p[:2]], float))[0] for q in rooms) else outside(p)
         self.tile = params["materials"]["recipes"]
 
     def rng(self, name):
