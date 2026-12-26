@@ -164,7 +164,7 @@ class Build:
     def lay(self, parts, openings=(), group="stone", hit=True, name="stone", foot=0.14, **kw):
         """Masonry with its collision. Parts that stand on the ground are founded a little under it."""
         parts = [(q if isinstance(q, Polygon) or hasattr(q, "geoms") else Polygon(q).buffer(0), a, b) for q, a, b in parts]
-        self.mason.lay(self.m[group], [(q, a - (foot if a == 0 else 0), b) for q, a, b in parts], openings, **kw)
+        self.mason.lay(self.m[group], [(q, a - (kw.get("style") == "roman" and 0.3 or foot if a == 0 else 0), b) for q, a, b in parts], openings, **kw)
         if hit:
             for q, a, b in parts:
                 self.masses(q, a, b, openings, name)
@@ -237,7 +237,54 @@ class Build:
         f = P.frame((cx, cy), turn)
         return [tuple(f(x, y)[:2]) for x, y in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))]
 
-    def roof(self, z, rooms_in=None, over=None, parapet=True, landing=None, spare=0.1, spouts=()):
+    def roman_window(self, x, y, turn, w=0.4, sill=1.5, h=0.6, bars=0):
+        """A window on the lines of the courses: one long stone for the sill, one for the head.
+        bars: how many upright iron bars stand in it."""
+        f = P.frame((x, y), turn)
+        for i in range(bars):
+            u = w * ((i + 1) / (bars + 1) - 0.5)
+            P.bar(self.m["fittings"], [f(u, 0, sill - 0.05), f(u, 0, sill + h + 0.05)], 0.011, self.rng, (0.09, 0.07, 0.06), "iron", 8)
+        if bars:
+            P.bar(self.m["fittings"], [f(-w / 2 - 0.05, 0.02, sill + h / 2), f(w / 2 + 0.05, 0.02, sill + h / 2)], 0.011, self.rng, (0.09, 0.07, 0.06), "iron", 8)
+            self.hit(Polygon(self._rect(x, y, w, 0.04, turn)), sill, sill + h, "window bars")
+        wall = unary_union([k[0] for k in self.walls if k[2] > sill + h])
+        for z0, z1, wide in ((sill - 0.3, sill, w + 0.5), (sill, sill + h, w), (sill + h, sill + h + 0.3, w + 0.5)):
+            q = Polygon(self._rect(x, y, wide, 1.0, turn))
+            self.openings.append((q, z0, z1))
+            if wide > w:
+                for g in polys(q.intersection(wall)):
+                    prism(self.m["stone"], g.buffer(-0.004, join_style="mitre"), z0 + 0.004, z1 - 0.004, "basalt", (0.5 * self.rng.uniform(0.9, 1.15),) * 3, ease=0.012)
+                    self.hit(g, z0, z1, "window stone")
+
+    def coat(self, region, bands, t=0.022):
+        """Lime plaster on the faces of the walls that lie in a region.
+        bands: [(bottom, top, material, colour)]. Beams, window stones and doorways stay bare."""
+        cuts = sorted({round(z, 3) for w in (*self.walls, *self.openings) for z in w[1:3]} | {z for k in bands for z in k[:2]})
+        gaps = [Polygon(g[0]).buffer(0.03, join_style="mitre") for g in self.p.gaps]
+        for z0, z1 in zip(cuts, cuts[1:]):
+            z = (z0 + z1) / 2
+            band = next((k for k in bands if k[0] < z < k[1]), None)
+            F = unary_union([w[0].buffer(0.002, join_style="mitre") for w in self.walls if w[1] < z < w[2]])
+            if band is None or F.is_empty:
+                continue
+            bare = unary_union([o[0].buffer(0.05, join_style="mitre") for o in self.openings if o[1] < z < o[2]] + [g for g, k in zip(gaps, self.p.gaps) if z < 2.1])
+            for q in polys(F.buffer(t, join_style="mitre").difference(F.buffer(-0.03, join_style="mitre")).difference(bare).intersection(region)):
+                prism(self.m["stone"], q, z0, z1, band[2], band[3])
+
+    def straight_parapet(self, outer, z, top, spouts=()):
+        """A Roman parapet: straight, plastered, level on top."""
+        T, up = 0.35, top + self.params["roofs"]["parapet_height"]
+        ring = outer.buffer(0.022, join_style="mitre").difference(outer.buffer(-T, join_style="mitre"))
+        prism(self.m["stone"], ring, z, up, "whitewash", ease=0.015)
+        self.hit(ring, z, up, "parapet")
+        for a, b in spouts:
+            a, b = np.array(a), np.array(b)
+            u = (b - a) / np.linalg.norm(b - a)
+            q = LineString([a - u * 0.1, b]).buffer(0.09, cap_style="flat")
+            prism(self.m["stone"], q, top - 0.02, top + 0.09, "basalt", (0.5,) * 3, ease=0.012)
+            self.hit(q, top - 0.02, top + 0.09, "spout")
+
+    def roof(self, z, rooms_in=None, over=None, parapet=True, landing=None, spare=0.1, spouts=(), straight=False):
         """A flat mud roof over walled rooms. rooms_in: an outline holding the rooms
         (else all the walls enclose); landing: see parapet()."""
         F = unary_union([Polygon(q).buffer(0.01, join_style="mitre") for q in [g[0] for g in self.p.gaps if g[1] > z - 0.05]] + [w[0].buffer(0.01, join_style="mitre") for w in self.walls if w[2] > z - 0.05])
@@ -259,7 +306,9 @@ class Build:
         top = z + 0.27
         prism(m, cover, z + 0.11, top, "mud" if parapet else "mud_roof", (0.408, 0.287, 0.178) if parapet else (0.5,) * 3, ease=0.0 if parapet else 0.05, wob=0.0 if parapet else 0.02, rng=self.rng, step=0.22, smooth=True)
         self.hit(cover, z - 0.07, top, "roof")
-        if parapet:
+        if straight:
+            self.straight_parapet(outer, z, top, spouts)
+        elif parapet:
             self.parapet(outer, z, top, landing, spouts)
         return top
 
