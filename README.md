@@ -14,15 +14,19 @@ Full addresses, so that a person or an AI tool that is only given this page can 
 |---|---|
 | Repository | https://github.com/Mcquacks/peters-house-capernaum |
 | Copy it with git | `git clone https://github.com/Mcquacks/peters-house-capernaum.git` |
-| Unreal files, all houses except type C, with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-25 |
+| Unreal files, Peter's and Hanan's house, with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-25 |
+| Unreal files, types D-small, D, A and B (corrected), with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-26-corrected |
 | Unreal files, type C (newest), with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-26 |
 | Peter's house, FBX and textures (485 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/peters-house-export.zip |
 | Hanan's house, FBX and textures (240 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/hanan-house-export.zip |
-| Ten tiny village houses (type D-small), FBX and textures (623 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-dsmall.zip |
-| Eight small village houses with a yard (type D), FBX and textures (650 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-d.zip |
-| Eight L-shaped village houses (type A), FBX and textures (896 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-a.zip |
-| Six U-shaped village houses (type B), FBX and textures (856 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-b.zip |
+| Ten tiny village houses (type D-small), FBX and textures (622 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26-corrected/village-houses-dsmall.zip |
+| Eight small village houses with a yard (type D), FBX and textures (649 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26-corrected/village-houses-d.zip |
+| Eight L-shaped village houses (type A), FBX and textures (897 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26-corrected/village-houses-a.zip |
+| Six U-shaped village houses (type B), FBX and textures (857 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26-corrected/village-houses-b.zip |
 | Five village houses with two courtyards (type C), FBX and textures (907 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26/village-houses-c.zip |
+| Harbor, wells, shops, workshops, tombs and field buildings (48 models), with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-buildings-2026-12-26 |
+| The same, FBX and textures (658 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-buildings-2026-12-26/capernaum-buildings.zip |
+| Harbor and other buildings: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/buildings/README.md |
 | Peter's house: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/README.md |
 | Peter's house: list of parts | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/manifest.json |
 | Hanan's house: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/hanan/README.md |
@@ -95,3 +99,19 @@ blender --background --python build_house.py -- --preset dsmall_1 --stage 7 --lo
 This works for any preset. `--views out,room` takes only some groups. The contact sheets go to the preset's `renders` folder as `look_*.jpg`, the single pictures to the computer's temporary folder.
 
 Check renders are written to `renders/`. Reference images in `reference/` are copyrighted and are not included in this repository.
+
+## Buildings other than houses
+
+Thirty-five models for Capernaum and the towns around it: the harbor, wells, ovens, a synagogue being built, a storehouse, customs booths, boatyards, wine shops, olive presses, potteries, a tannery, a Roman post and bath, tombs, a lepers' camp, threshing floors, field towers and sheepfolds. Thirteen of them also have a mirrored version. Pictures: [renders/buildings/](renders/buildings/). Evidence and guesses: [buildings/SOURCES.md](buildings/SOURCES.md), and B1 to B5 at the end of DECISIONS.md. **Not tested in Unreal yet.**
+
+They are built by the package `buildings/`, which needs Python with `bpy`, `numpy`, `shapely` and `Pillow`:
+
+```
+python -m buildings.shots wine1 OUTDIR          pictures of one building
+python -m buildings.around wine1 sheet.jpg      the same from all sides and from every room corner
+python -m buildings.checks wine1                walk test and collision check
+python -m buildings.export build wine1          its Unreal files, in export/buildings/
+python -m buildings.export finish               lists and import guide, once every building is exported
+```
+
+`wine1` is a key; `buildings/plans/` has all of them. `_m` behind a key (`post_m`) is the mirrored version. The export needs its textures first: see the head of `buildings/export.py`.

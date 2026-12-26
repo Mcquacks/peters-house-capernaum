@@ -1,0 +1,504 @@
+{
+ "building": "fold1_m",
+ "title": "Sheepfold, mirrored",
+ "about": "a rough stone ring, 11 m across, thorns on the wall",
+ "mirror_of": "fold1",
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   79.7,
+   -1360.9,
+   -17.5
+  ],
+  "max": [
+   1333.3,
+   -58.2,
+   186.3
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   1000.0,
+   -80.0,
+   0.0
+  ],
+  "inside": [
+   700.0,
+   -600.0,
+   0.0
+  ],
+  "trough": [
+   840.0,
+   -900.0,
+   0.0
+  ],
+  "opening": [
+   730.0,
+   -200.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 340706,
+  "things": 7692
+ },
+ "parts": [
+  {
+   "name": "SM_Fold1M_Stone",
+   "file": "SM_Fold1M_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 86412,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 26,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "4c346c2e2213"
+  },
+  {
+   "name": "SM_Fold1M_Wood",
+   "file": "SM_Fold1M_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 96,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "8c8baccdaa27"
+  },
+  {
+   "name": "SM_Fold1M_Fittings",
+   "file": "SM_Fold1M_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 254196,
+   "materials": [
+    "M_Village_stick"
+   ],
+   "collision": 131,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "fc1c2a363df4"
+  },
+  {
+   "name": "SM_Fold1M_Liquid",
+   "file": "SM_Fold1M_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "77b7a1e46fcc"
+  },
+  {
+   "name": "SM_T_trough_9b47",
+   "file": "SM_T_trough_9b47.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "8c62a08df1ec"
+  },
+  {
+   "name": "SM_T_bed_mat_b",
+   "file": "SM_T_bed_mat_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 792,
+   "materials": [
+    "M_palm_rope",
+    "M_rush_mat"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "32dc2606c639"
+  },
+  {
+   "name": "SM_T_blanket_b",
+   "file": "SM_T_blanket_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2496,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "c8792e8b4476"
+  },
+  {
+   "name": "SM_T_water_skin",
+   "file": "SM_T_water_skin.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1544,
+   "materials": [
+    "M_leather",
+    "M_twine"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "84a29252fc9f"
+  },
+  {
+   "name": "SM_T_straw_heap_low",
+   "file": "SM_T_straw_heap_low.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2144,
+   "materials": [
+    "M_twine"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "f747177e8c8b"
+  }
+ ],
+ "placements": [
+  {
+   "name": "trough_fold1_4_0_000",
+   "mesh": "SM_T_trough_9b47",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    960.0,
+    -1000.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 40.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.766040027141571,
+     0.6427900195121765,
+     0.0,
+     9.600000381469727
+    ],
+    [
+     -0.6427900195121765,
+     0.766040027141571,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bed_mat_b_001",
+   "mesh": "SM_T_bed_mat_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    770.0,
+    -290.0,
+    1.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     7.699999809265137
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.9000000953674316
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.009999999776482582
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "blanket_b_002",
+   "mesh": "SM_T_blanket_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    690.0,
+    -280.0,
+    1.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     6.900000095367432
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.799999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.009999999776482582
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "water_skin_003",
+   "mesh": "SM_T_water_skin",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    850.0,
+    -310.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     8.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.0999999046325684
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "straw_heap_low_004",
+   "mesh": "SM_T_straw_heap_low",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    460.0,
+    -1040.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "matrix_world_m": [
+    [
+     1.2000000476837158,
+     0.0,
+     0.0,
+     4.599999904632568
+    ],
+    [
+     0.0,
+     1.2000000476837158,
+     0.0,
+     10.399999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     1.2000000476837158,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "straw_heap_low_005",
+   "mesh": "SM_T_straw_heap_low",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    600.0,
+    -1100.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "matrix_world_m": [
+    [
+     1.100000023841858,
+     0.0,
+     0.0,
+     6.0
+    ],
+    [
+     0.0,
+     1.100000023841858,
+     0.0,
+     11.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.100000023841858,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ]
+}

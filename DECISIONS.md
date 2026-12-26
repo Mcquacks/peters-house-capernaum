@@ -1378,3 +1378,28 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 *Ours:* 60 x 90 cm with the sill at 1.2 m on the outer walls, 45 x 60 cm at 1.5 m for the stable, kitchen, store and servants, 90 x 120 cm at 90 cm where the dining room and the office look into the court. All have iron bars, about 17 x 20 cm apart, and two-leaved board shutters; no glass. No measured windows of an officer's house in Galilee were found, so using the Italian sizes here is a guess.
 
 *In the builder:* `fit` -> `bars`, `leaves`; `fittings` -> `window_bars`; `home` -> `pegs` -> `iron`: iron pegs in drilled holes, since the joints of squared masonry are too fine for wooden ones (a guess).
+
+## Buildings other than houses
+
+The harbor, wells, ovens, shops, workshops, tombs and field buildings are made by the package `buildings/`. What the sources give for each, and what is a guess, is in [buildings/SOURCES.md](buildings/SOURCES.md). Numbered B, apart from the houses' D.
+
+**B1. From plan to building.** The plans in `buildings/plans/` were approved first; the builder reads the same shapes, so a wall stands where its plan has it. `buildings/catalog*.py` adds what a plan does not show: windows, roofs, tools, goods. Materials and things are those of the houses, stones are laid by `buildings/masonry.py`.
+
+**B2. Roofs and parapets.** Mud parapets come from the houses' own code (`house/roofs.py`), 75 cm high or more, and run on round an open stair landing. The two field towers have dry stone ones. Every reed roof is held at each corner by a post or a wall.
+
+**B3. Collision and checks.** Collision is a list of upright solids kept while building. `python -m buildings.checks` walks a player 1.8 m tall and 60 cm wide to every place named on the plan, and lists what is seen but not solid, solid but not seen, and open edges over 1 m. What stays: open edges of quay, jetties, unfinished synagogue walls and steps; a loose mooring rope, a few thorn twigs, small mismatches on one tomb's rock, and gaps in the stripped boat too narrow to pass.
+
+**B4. Mirrored buildings.** Only what stands in more than one place has one: 13 of the 35. A mirrored building is laid with a seed of its own and then turned over, so its stones are not a reflection. The things in it are not reflected, only their places. Unlike the houses' twins it is made by turning the finished building, because these plans hold single shapes and not a layout of rooms.
+
+**B5. Unreal export** (`python -m buildings.export`, to `export/buildings/`).
+- All parts of a building share one origin, so they need no positions of their own.
+- Stones keep 20% of their triangles. Beside the full ones the pictures show next to no difference; the whole set has about 8 million triangles instead of about 35. Plaster is a part of its own and is not thinned, because thinning cracked it.
+- The stones are not baked down to flat walls as in the houses: the buildings are few, and their stones carry shapes (columns, curbs, quays) that a flat wall would lose.
+- Every mesh has one vertex colour layer, with one rule for all materials: own colour in RGB, brightness in alpha.
+- Parapets are unrolled for their texture along the wall and over the top. Projecting it from the sides, as for stones, broke it into patches on such a wavy surface.
+- Doors are parts of their own, with the pivot at the hinge.
+- All 309 files read back the same, and a player walked through the collision read from the files reaches every place in all 48. Not tested in Unreal.
+
+**B6. Wells: ring stones with lids.** The first wells had a wide curb of small stones, and the one at the inn a roller on two posts. Cisterns dug up at Bet She'arim in Lower Galilee, most of them from the late 1st or early 2nd century, had a ring-like stone with a lid over a shaft 0.5 to 0.9 m wide; the Mishnah expects a pit to be covered. So all three wells now have a low rim, a ring or square cap stone with a narrow mouth, rope grooves and a stone lid: half drawn aside in town, closed on the road, lying beside the village one. The lids are parts of their own and can move. No bucket or rope is left at a well (Matt, 2026-12-26): each household brought its own. Sources: [buildings/SOURCES.md](buildings/SOURCES.md).
+
+**B7. The Roman post and bath look Roman.** Matt asked on 2026-12-26 for Roman buildings after real finds and approved this look the same day; the layouts did not change. Walls are straight and square, of squared basalt in level courses of 30 cm. Outside is white lime over a bare foot of 60 cm; the post's yard side stays bare stone. The rooms are white with a red base, a thin line and a red band. Roofs stay flat with a straight plastered parapet, because no roof tiles are known in this country before AD 70. The post's windows are 60 x 90 cm, high and barred; the bath's are 40 x 60 cm to keep the heat in. The heights of the bands, the course height and the window sizes are guesses. Sources: [buildings/SOURCES.md](buildings/SOURCES.md).

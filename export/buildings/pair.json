@@ -1,0 +1,415 @@
+{
+ "building": "pair",
+ "title": "Zebedee's small jetty",
+ "about": "two lines of stones with a boat's berth between, 14 m",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   247.7,
+   -147.0,
+   -152.9
+  ],
+  "max": [
+   1032.2,
+   1312.5,
+   35.7
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   700.0,
+   -300.0,
+   0.0
+  ],
+  "long arm": [
+   360.0,
+   1120.0,
+   0.0
+  ],
+  "short arm": [
+   920.0,
+   940.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 78562,
+  "things": 20892
+ },
+ "parts": [
+  {
+   "name": "SM_Pair_Stone",
+   "file": "SM_Pair_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 77394,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn"
+   ],
+   "collision": 7,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "6e4d269f9bde"
+  },
+  {
+   "name": "SM_Pair_Fittings",
+   "file": "SM_Pair_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1168,
+   "materials": [
+    "M_palm_rope"
+   ],
+   "collision": 2,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "9b21a5f677ab"
+  },
+  {
+   "name": "SM_T_rope_coil",
+   "file": "SM_T_rope_coil.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1764,
+   "materials": [
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "03d856e611e8"
+  },
+  {
+   "name": "SM_T_net_heap_b",
+   "file": "SM_T_net_heap_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 7990,
+   "materials": [
+    "M_twine"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "7632d76e820e"
+  },
+  {
+   "name": "SM_T_fish_basket_a",
+   "file": "SM_T_fish_basket_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2852,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "23dec3320dd1"
+  },
+  {
+   "name": "SM_T_oar",
+   "file": "SM_T_oar.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 236,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "e9bdac62a10e"
+  },
+  {
+   "name": "SM_T_net_heap",
+   "file": "SM_T_net_heap.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 8050,
+   "materials": [
+    "M_twine"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "33e59119c78c"
+  }
+ ],
+ "placements": [
+  {
+   "name": "rope_coil_000",
+   "mesh": "SM_T_rope_coil",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    350.0,
+    1040.0,
+    -20.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "matrix_world_m": [
+    [
+     1.100000023841858,
+     0.0,
+     0.0,
+     3.5
+    ],
+    [
+     0.0,
+     1.100000023841858,
+     0.0,
+     -10.399999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     1.100000023841858,
+     -0.20000000298023224
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "net_heap_b_001",
+   "mesh": "SM_T_net_heap_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    310.0,
+    480.0,
+    -20.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.0999999046325684
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -4.800000190734863
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -0.20000000298023224
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fish_basket_a_002",
+   "mesh": "SM_T_fish_basket_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    960.0,
+    890.0,
+    -20.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     9.600000381469727
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -8.899999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -0.20000000298023224
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "oar_003",
+   "mesh": "SM_T_oar",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    360.0,
+    220.0,
+    -20.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -84.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.10452999919652939,
+     -0.9945200085639954,
+     0.0,
+     3.5999999046325684
+    ],
+    [
+     0.9945200085639954,
+     0.10452999919652939,
+     0.0,
+     -2.200000047683716
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -0.20000000298023224
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "net_heap_004",
+   "mesh": "SM_T_net_heap",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    650.0,
+    -220.0,
+    -36.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "matrix_world_m": [
+    [
+     1.399999976158142,
+     0.0,
+     0.0,
+     6.5
+    ],
+    [
+     0.0,
+     1.399999976158142,
+     0.0,
+     2.200000047683716
+    ],
+    [
+     0.0,
+     0.0,
+     1.399999976158142,
+     -0.36000001430511475
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ]
+}
