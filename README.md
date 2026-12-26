@@ -14,13 +14,15 @@ Full addresses, so that a person or an AI tool that is only given this page can 
 |---|---|
 | Repository | https://github.com/Mcquacks/peters-house-capernaum |
 | Copy it with git | `git clone https://github.com/Mcquacks/peters-house-capernaum.git` |
-| Unreal files, all houses, with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-25 |
+| Unreal files, all houses except type C, with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-25 |
+| Unreal files, type C (newest), with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-26 |
 | Peter's house, FBX and textures (485 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/peters-house-export.zip |
 | Hanan's house, FBX and textures (240 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/hanan-house-export.zip |
 | Ten tiny village houses (type D-small), FBX and textures (623 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-dsmall.zip |
 | Eight small village houses with a yard (type D), FBX and textures (650 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-d.zip |
 | Eight L-shaped village houses (type A), FBX and textures (896 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-a.zip |
 | Six U-shaped village houses (type B), FBX and textures (856 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-b.zip |
+| Five village houses with two courtyards (type C), FBX and textures (907 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26/village-houses-c.zip |
 | Peter's house: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/README.md |
 | Peter's house: list of parts | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/manifest.json |
 | Hanan's house: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/hanan/README.md |
@@ -29,6 +31,7 @@ Full addresses, so that a person or an AI tool that is only given this page can 
 | Eight houses with a yard: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/village_d/README.md |
 | Eight L-shaped houses: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/village_a/README.md |
 | Six U-shaped houses: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/village_b/README.md |
+| Five houses with two courtyards: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/village_c/README.md |
 | Spec | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/PETERSHOUSE.md |
 | Decisions and guesses | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/DECISIONS.md |
 
