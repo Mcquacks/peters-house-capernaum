@@ -1309,3 +1309,26 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 
 **D242. Unreal export of the five houses with two courts.** To `export/village_c/`, made as in D201 and working alone: 643 FBX files, 229 of them shared things, 181 textures. Every house reads back into Blender unchanged, nothing seen in the pictures is missing, and the walk test reaches every room, court and roof, with the street door shut keeping the player out. Not tested in Unreal.
 - *Published* on 2026-12-26 with Matt's go-ahead, as `village-houses-c.zip` in a release of its own (`export-2026-12-26`). The release of D215 did not change.
+
+## Buildings other than houses
+
+The harbor, wells, ovens, shops, workshops, tombs and field buildings are made by the package `buildings/`. What the sources give for each, and what is a guess, is in [buildings/SOURCES.md](buildings/SOURCES.md). Numbered B, apart from the houses' D.
+
+**B1. From plan to building.** The plans in `buildings/plans/` were approved first; the builder reads the same shapes, so a wall stands where its plan has it. `buildings/catalog*.py` adds what a plan does not show: windows, roofs, tools, goods. Materials and things are those of the houses, stones are laid by `buildings/masonry.py`.
+
+**B2. Roofs and parapets.** Mud parapets come from the houses' own code (`house/roofs.py`), 75 cm high or more, and run on round an open stair landing. The two field towers have dry stone ones. Every reed roof is held at each corner by a post or a wall.
+
+**B3. Collision and checks.** Collision is a list of upright solids kept while building. `python -m buildings.checks` walks a player 1.8 m tall and 60 cm wide to every place named on the plan, and lists what is seen but not solid, solid but not seen, and open edges over 1 m. What stays: open edges of quay, jetties, unfinished synagogue walls and steps; a loose mooring rope, a few thorn twigs, small mismatches on one tomb's rock, and gaps in the stripped boat too narrow to pass.
+
+**B4. Mirrored buildings.** Only what stands in more than one place has one: 13 of the 35. A mirrored building is laid with a seed of its own and then turned over, so its stones are not a reflection. The things in it are not reflected, only their places. Unlike the houses' twins it is made by turning the finished building, because these plans hold single shapes and not a layout of rooms.
+
+**B5. Unreal export** (`python -m buildings.export`, to `export/buildings/`).
+- All parts of a building share one origin, so they need no positions of their own.
+- Stones keep 20% of their triangles. Beside the full ones the pictures show next to no difference; the whole set has 8.9 million triangles instead of about 35.
+- The stones are not baked down to flat walls as in the houses: the buildings are few, and their stones carry shapes (columns, curbs, quays) that a flat wall would lose.
+- Every mesh has one vertex colour layer, with one rule for all materials: own colour in RGB, brightness in alpha.
+- Parapets are unrolled for their texture along the wall and over the top. Projecting it from the sides, as for stones, broke it into patches on such a wavy surface.
+- Doors are parts of their own, with the pivot at the hinge.
+- All 309 files read back the same, and a player walked through the collision read from the files reaches every place in all 48. Not tested in Unreal.
+
+**B6. Wells: ring stones with lids.** The first wells had a wide curb of small stones, and the one at the inn a roller on two posts. Cisterns dug up at Bet She'arim in Lower Galilee, most of them from the late 1st or early 2nd century, had a ring-like stone with a lid over a shaft 0.5 to 0.9 m wide; the Mishnah expects a pit to be covered. So all three wells now have a low rim, a ring or square cap stone with a narrow mouth, rope grooves and a stone lid: half drawn aside in town, closed on the road, lying beside the village one. The lids are parts of their own and can move. Sources: [buildings/SOURCES.md](buildings/SOURCES.md).

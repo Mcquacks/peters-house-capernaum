@@ -1,0 +1,993 @@
+{
+ "building": "boat2",
+ "title": "Old Jarib's boatyard",
+ "about": "a new boat half planked and an old one being stripped. Magdala",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   57.5,
+   -1369.9,
+   -25.2
+  ],
+  "max": [
+   1671.6,
+   -246.6,
+   229.9
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   1690.0,
+   -840.0,
+   0.0
+  ],
+  "new boat, west": [
+   290.0,
+   -660.0,
+   0.0
+  ],
+  "new boat, east": [
+   700.0,
+   -640.0,
+   0.0
+  ],
+  "old hull, east": [
+   1350.0,
+   -520.0,
+   0.0
+  ],
+  "work bench": [
+   950.0,
+   -1210.0,
+   0.0
+  ],
+  "pitch pot": [
+   1460.0,
+   -910.0,
+   0.0
+  ],
+  "timber": [
+   230.0,
+   -1150.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 26206,
+  "things": 8870
+ },
+ "parts": [
+  {
+   "name": "SM_Boat2_Stone",
+   "file": "SM_Boat2_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 368,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "e245cd17a3fe"
+  },
+  {
+   "name": "SM_Boat2_Wood",
+   "file": "SM_Boat2_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 18574,
+   "materials": [
+    "M_D3_timber_grey",
+    "M_D3_wood_grey"
+   ],
+   "collision": 105,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "e18ba4437a39"
+  },
+  {
+   "name": "SM_Boat2_Roof",
+   "file": "SM_Boat2_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 5228,
+   "materials": [
+    "M_reed",
+    "M_twine",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "7eddd5488cac"
+  },
+  {
+   "name": "SM_Boat2_Fittings",
+   "file": "SM_Boat2_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2036,
+   "materials": [
+    "M_ash",
+    "M_bark",
+    "M_basalt_worn",
+    "M_cookware",
+    "M_Town_liquid"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "2d4f16174ef0"
+  },
+  {
+   "name": "SM_T_adze",
+   "file": "SM_T_adze.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 236,
+   "materials": [
+    "M_iron",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "90ae45687e31"
+  },
+  {
+   "name": "SM_T_mallet",
+   "file": "SM_T_mallet.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 152,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "4a72865cda1a"
+  },
+  {
+   "name": "SM_T_chisel",
+   "file": "SM_T_chisel.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 92,
+   "materials": [
+    "M_iron",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "1f383cf86566"
+  },
+  {
+   "name": "SM_T_chisel_b",
+   "file": "SM_T_chisel_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 92,
+   "materials": [
+    "M_iron",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "6ad82f461ecf"
+  },
+  {
+   "name": "SM_T_bow_drill",
+   "file": "SM_T_bow_drill.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 288,
+   "materials": [
+    "M_twine",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "4e8cd3f2c005"
+  },
+  {
+   "name": "SM_T_shavings",
+   "file": "SM_T_shavings.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1654,
+   "materials": [
+    "M_flax"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "two_sided": true,
+   "digest": "9c180acab874"
+  },
+  {
+   "name": "SM_T_rope_coil",
+   "file": "SM_T_rope_coil.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1764,
+   "materials": [
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "03d856e611e8"
+  },
+  {
+   "name": "SM_T_bucket",
+   "file": "SM_T_bucket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1004,
+   "materials": [
+    "M_palm_rope",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "67423356d47f"
+  },
+  {
+   "name": "SM_T_firewood",
+   "file": "SM_T_firewood.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 384,
+   "materials": [
+    "M_Village_stick"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "ca7e55109093"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_carry_basket",
+   "file": "SM_T_carry_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2554,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5247ec99eac4"
+  },
+  {
+   "name": "SM_T_roller_wedge",
+   "file": "SM_T_roller_wedge.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 8,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "207effeb4904"
+  }
+ ],
+ "placements": [
+  {
+   "name": "adze_000",
+   "mesh": "SM_T_adze",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    843.66,
+    -1286.29,
+    80.2
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -22.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9271799921989441,
+     -0.3746100068092346,
+     0.0,
+     8.436650276184082
+    ],
+    [
+     0.3746100068092346,
+     0.9271799921989441,
+     0.0,
+     12.862870216369629
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8019999861717224
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "mallet_001",
+   "mesh": "SM_T_mallet",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    894.03,
+    -1288.05,
+    80.2
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -77.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.22495000064373016,
+     -0.974370002746582,
+     0.0,
+     8.940340042114258
+    ],
+    [
+     0.974370002746582,
+     0.22495000064373016,
+     0.0,
+     12.880459785461426
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8019999861717224
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "chisel_002",
+   "mesh": "SM_T_chisel",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    950.0,
+    -1290.0,
+    80.2
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -7.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9925500154495239,
+     -0.1218700036406517,
+     0.0,
+     9.5
+    ],
+    [
+     0.1218700036406517,
+     0.9925500154495239,
+     0.0,
+     12.899999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8019999861717224
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "chisel_b_003",
+   "mesh": "SM_T_chisel_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    972.39,
+    -1290.78,
+    80.2
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -16.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9612600207328796,
+     -0.27564001083374023,
+     0.0,
+     9.723859786987305
+    ],
+    [
+     0.27564001083374023,
+     0.9612600207328796,
+     0.0,
+     12.907819747924805
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8019999861717224
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bow_drill_004",
+   "mesh": "SM_T_bow_drill",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    1033.95,
+    -1292.93,
+    80.2
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -2.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9993900060653687,
+     -0.0348999984562397,
+     0.0,
+     10.339489936828613
+    ],
+    [
+     0.0348999984562397,
+     0.9993900060653687,
+     0.0,
+     12.929320335388184
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8019999861717224
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "shavings_005",
+   "mesh": "SM_T_shavings",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    1020.0,
+    -860.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "matrix_world_m": [
+    [
+     1.600000023841858,
+     0.0,
+     0.0,
+     10.199999809265137
+    ],
+    [
+     0.0,
+     1.600000023841858,
+     0.0,
+     8.600000381469727
+    ],
+    [
+     0.0,
+     0.0,
+     1.600000023841858,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "shavings_006",
+   "mesh": "SM_T_shavings",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    340.0,
+    -920.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "matrix_world_m": [
+    [
+     1.399999976158142,
+     0.0,
+     0.0,
+     3.4000000953674316
+    ],
+    [
+     0.0,
+     1.399999976158142,
+     0.0,
+     9.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.399999976158142,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "rope_coil_007",
+   "mesh": "SM_T_rope_coil",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    680.0,
+    -920.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "matrix_world_m": [
+    [
+     1.2000000476837158,
+     0.0,
+     0.0,
+     6.800000190734863
+    ],
+    [
+     0.0,
+     1.2000000476837158,
+     0.0,
+     9.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.2000000476837158,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bucket_008",
+   "mesh": "SM_T_bucket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    800.0,
+    -1190.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     8.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     11.899999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "firewood_009",
+   "mesh": "SM_T_firewood",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    1400.0,
+    -1100.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -20.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "matrix_world_m": [
+    [
+     1.1276299953460693,
+     -0.4104200005531311,
+     0.0,
+     14.0
+    ],
+    [
+     0.4104200005531311,
+     1.1276299953460693,
+     0.0,
+     11.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.2000000476837158,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_010",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1550.0,
+    -1090.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     15.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     10.899999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "carry_basket_011",
+   "mesh": "SM_T_carry_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1100.0,
+    -1190.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     11.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     11.899999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "roller_wedge_012",
+   "mesh": "SM_T_roller_wedge",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    650.0,
+    -330.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     6.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.299999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ]
+}
