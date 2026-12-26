@@ -72,12 +72,16 @@ class Part:
 
 
 class Craft:
-    def __init__(self, key, title):
-        self.key, self.title = key, title
+    def __init__(self, key, title, family=None, own=()):
+        """family: a name for parts that several crafts share, all but those named in `own`."""
+        self.key, self.title, self.family, self.own = key, title, family or key, own
         self.parts, self.states, self.walk = {}, {}, {}
 
     def part(self, name, **k):
-        return self.parts.setdefault(name, Part(name, seed=self.key, **k))
+        return self.parts.setdefault(name, Part(name, seed=self.whose(name), **k))
+
+    def whose(self, name):
+        return self.key if name in self.own else self.family
 
 
 def lowest(craft, entries, only=None, where=None):

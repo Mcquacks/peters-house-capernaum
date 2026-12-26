@@ -549,7 +549,7 @@ def patch_boards(p, ln, n):
 
 def fishing_boat(key):
     title, look, more = FISHERS[key]
-    c = Craft(key, title)
+    c = Craft(key, title, "fish", ("hull", "sail_set", "sail_rolled"))
     c.draft = 0.42
     ln = c.lines = Lines(8.2, 2.3, 1.2)
     p = c.part("hull", note="planked shell with decks, benches and floor boards")
@@ -635,7 +635,7 @@ def wreck(key):
 
 def skiff(key):
     look = {"skiff1": dict(rgb=(0.4, 0.3, 0.2), vary=0.12, mix=0.1, other=((0.5, 0.39, 0.25),)), "skiff2": dict(rgb=(0.32, 0.3, 0.265), vary=0.14, mix=0.15, other=((0.42, 0.32, 0.21), (0.25, 0.23, 0.2)))}[key]
-    c = Craft(key, "Skiff" if key == "skiff1" else "Old skiff")
+    c = Craft(key, "Skiff" if key == "skiff1" else "Old skiff", "skiff", ("hull",))
     ln = c.lines = Lines(4.5, 1.5, 0.62, bow=0.17, stern=0.12, flat=3.0, bowline=(-0.32, -0.12, 0.0), sternline=(0.3, 0.1, 0.0), rise=(0.09, 0.07), full=(3.6, 0.5, 2.2, 0.72))
     p = c.part("hull", note="open boat, no mast")
     shell(p, ln, 8, dict(look, foot=0.0, stem=0.08, curl=((-0.01, 0.07),)), 0.34, t=0.024, bands=(0, 0.45, 0.75, 1.0))

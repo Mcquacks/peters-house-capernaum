@@ -27,6 +27,8 @@ Full addresses, so that a person or an AI tool that is only given this page can 
 | Harbor, wells, shops, workshops, tombs and field buildings (48 models), with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-buildings-2026-12-26 |
 | The same, FBX and textures (658 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-buildings-2026-12-26/capernaum-buildings.zip |
 | Harbor and other buildings: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/buildings/README.md |
+| Boats and carts (11 boats, 4 carts), with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-vehicles-2026-12-26 |
+| Boats and carts: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/vehicles/README.md |
 | Peter's house: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/README.md |
 | Peter's house: list of parts | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/manifest.json |
 | Hanan's house: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/hanan/README.md |
@@ -115,3 +117,16 @@ python -m buildings.export finish               lists and import guide, once eve
 ```
 
 `wine1` is a key; `buildings/plans/` has all of them. `_m` behind a key (`post_m`) is the mirrored version. The export needs its textures first: see the head of `buildings/export.py`.
+
+## Boats and carts
+
+Eleven boats for the lake and four carts, built from movable parts by the package `vehicles/`. Pictures: `renders/vehicles/`. Sources: `vehicles/SOURCES.md`.
+
+```
+python -m vehicles.scenes fish1:beached out.jpg "[[-5.4,-6.4,3.0],[0.1,0,1.5],25]"   one picture of one state
+python -m vehicles.around cart:parked sheet.jpg     the same from all sides
+python -m vehicles.checks cart                      walk test and collision check, every state
+python -m vehicles.export build cart                its Unreal files, in export/vehicles/
+python -m vehicles.export_view walk cart            the walk test on the exported files
+python -m vehicles.export finish                    lists and import guide, once every craft is exported
+```

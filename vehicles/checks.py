@@ -15,14 +15,15 @@ SHUT = ("rowing", "swamped", "overturned", "stone", "animals")                # 
 LOOSE = ("harness", "sail_set", "sheets", "rigging")                         # soft things: seen, never solid
 
 
-def check(key, params, only=None):
+def check(key, params, only=None, fill=None):
+    """fill(yard, craft, state): puts the craft there; left out, it is built afresh."""
     c = craft(key)
     good = True
     for state in c.states:
         if only and state != only:
             continue
         y = yard(params, box=(-7, -5, 7, 5))
-        y.put(c, state)
+        fill(y, c, state) if fill else y.put(c, state)
         w = Walk(y, None, TALL)
         round_ = w.flood((0, -4.4) if key != "cargo" else (0, -4.6))
         cells = {}
