@@ -1284,4 +1284,8 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 - *Fishermen:* net heaps, floats and sinkers in the gear room, nets on poles, a salting trough and baskets in the open court, mats and one hearth for the hired men, three hearths for the family, a loom in the household room.
 - *Avtalion:* a guard at the gate, a street door with two leaves, stone benches for those who wait, a business room with table, scales and strongbox, couches in the guest hall and the dining room, tolls paid in goods (bales, salt, oil, fish) in the store, rooms for men and women servants and a housekeeper, a kitchen with a hearth and an oven inside and a second oven in the court behind it.
 - *The potter:* two wheels and a heap of clay, a clay basin in the work court, boards of pots drying in the shed, the court and the drying room, finished pots stacked in straw, and an ordinary household round the family court. No kiln (D232).
-- *In the builder:* an oven, a mill and a water jar may also stand in a room.
+- *In the builder:* an oven, a mill and a water jar may also stand in a room, and a door or cloth between two rooms may name the room it opens into.
+
+**D236. What the photos of the fishermen's house showed.** About 860 photos, taken from every side.
+- *Open court:* the trodden earth ended in a cut edge that showed as a dark line. It now slopes down under the street's ground.
+- *Doorstep of the parents' room:* a strip of the court's earth, 5 to 7 mm high, lay across the slab, because long narrow triangles crossed it between two points that had been pressed down. The earth under every doorstep is now cut in a 6 cm grid before it is pressed down. On this house and on Type B house 2, no earth or floor stands above a slab any more, more than 6 cm in from its rim.
