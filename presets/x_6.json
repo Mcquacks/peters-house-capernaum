@@ -72,7 +72,7 @@
     "fill": {"outline_scale": 1.0, "outline_power": 12.0, "small_chance": 0.0, "gap": 0.008, "roll_deg": 1.0, "grow": 1.0, "medium_shape": {"kinds": {"block": 1, "rect": 0, "trapezoid": 0, "polygon": 0}, "jitter": 0.018, "face_inset": 0.05, "back_scale": 0.95, "dome": 0.015, "smooth": 0.05}},
     "sharp_deg": 30,
     "lintel": {"window_height": 0.3, "door_height": 0.3},
-    "plaster": {"rooms": ["dining", "main", "office"], "step": 0.12, "smooth": 30, "thick": 0.012, "edge": 0.3, "splay": 0.22, "below_top": 0.04, "tone": [0.98, 1.02], "uneven": 0.02, "color": [0.82, 0.79, 0.71], "bands": [{"rooms": ["dining", "main", "office"], "z": [-1, 0.6], "mat": "paint_red", "color": [0.36, 0.07, 0.04]}, {"rooms": ["dining", "main", "office"], "z": [0.68, 0.71], "mat": "paint_red", "color": [0.36, 0.07, 0.04]}, {"rooms": ["dining", "main", "office"], "z": [1.95, 2.0], "mat": "paint_red", "color": [0.36, 0.07, 0.04]}], "outside": {"foot": 0.6, "corner": 0.03, "thick": 0.014, "smooth": 14, "splay": 0.02, "color": [0.8, 0.77, 0.69], "below_top": 0.003, "reveal": 0.018, "edge": 0.3}, "reveal": 0.018}
+    "plaster": {"rooms": ["dining", "main", "office"], "step": 0.12, "smooth": 30, "thick": 0.012, "edge": 0.3, "splay": 0.22, "below_top": 0.003, "tone": [0.98, 1.02], "uneven": 0.02, "color": [0.82, 0.79, 0.71], "bands": [{"rooms": ["dining", "main", "office"], "z": [-1, 0.6], "mat": "paint_red", "color": [0.36, 0.07, 0.04]}, {"rooms": ["dining", "main", "office"], "z": [0.68, 0.71], "mat": "paint_red", "color": [0.36, 0.07, 0.04]}, {"rooms": ["dining", "main", "office"], "z": [1.95, 2.0], "mat": "paint_red", "color": [0.36, 0.07, 0.04]}], "outside": {"foot": 0.6, "corner": 0.03, "thick": 0.014, "smooth": 14, "splay": 0.02, "color": [0.8, 0.77, 0.69], "below_top": 0.003, "reveal": 0.018, "edge": 0.3}, "reveal": 0.018}
   },
   "windows": {"width": 0.6, "height": 0.9, "sill": 1.2},
   "openings": [
@@ -165,7 +165,8 @@
     "face_mottle": 0.02,
     "patches": {"spacing": [5.0, 9.0], "tone": 0.02, "worn_tone": -0.02},
     "parapet_mat": "plaster",
-    "colors": {"mud": [0.47, 0.4, 0.3], "parapet": [0.8, 0.77, 0.69]}
+    "colors": {"mud": [0.47, 0.4, 0.3], "parapet": [0.8, 0.77, 0.69]},
+    "mud_bed_drop": 0.01
   },
   "marks": [
     {"id": "manger", "shape": "rect", "at": [3.196056, 1.48], "size": [4.2, 0.5], "rot": 0, "h": 0.8, "color": "stone", "block": true, "label": "mangers", "label_at": [3.20362, 2.1]},

@@ -32,13 +32,14 @@ def _lines(lo, hi, step, cuts):
     return np.array(sorted([*keep, *cuts]))
 
 
-def _reach(tree, edge, hole, half, side):
+def _reach(tree, edge, hole, half, side, deep=0.03):
     """The hole as it really is at the wall's inner face, where a window's
-    sides are splayed: feel outward from its middle for the stones."""
+    sides are splayed: feel outward from its middle for the stones.
+    deep: how far behind the face to feel."""
     a, u, n, L = edge
     s0, s1, z0, z1 = hole
     mid = np.array([(s0 + s1) / 2, (z0 + z1) / 2])
-    face = lambda s, z: Vector((*(a + u * s + n * (half - 0.03)), z))
+    face = lambda s, z: Vector((*(a + u * s + n * (half - deep)), z))
     def feel(ds, dz, far, near):
         ray = Vector((*(u * ds), dz))
         hits = []
@@ -113,10 +114,13 @@ def _coat(params, segs, collection, seed, c, outside):
                 return (half + c["corner"]) * (1 - v @ u) / s if abs(s) > 0.2 else 0.0
             s0, s1 = ((turn(P[i - 1], a), L - far(b, P[(i + 2) % len(P)])) if outside else
                       (turn(P[i - 1], a) - 0.05, L - turn(b, P[(i + 2) % len(P)]) + 0.05))
-            holes = [_reach(tree, edge, h, half, c["splay"]) for h in _holes(edge, segs)]
+            real = _holes(edge, segs)
+            holes = [_reach(tree, edge, h, half, c["splay"]) for h in real]
+            backs = [_reach(tree, edge, h, half, c["splay"], c["edge"] - 0.03) for h in real]
             if "reveal" in c:                                  # the coat turns the corner over the jamb stones
                 r = c["reveal"]
-                holes = [(h[0] + r, h[1] - r, h[2] + r if h[2] > 0 else h[2], h[3] - r) for h in holes]
+                holes, backs = ([(h[0] + r, h[1] - r, h[2] + r if h[2] > 0 else h[2], h[3] - r) for h in H] for H in (holes, backs))
+            deep = list(zip(holes, backs))
             if outside:
                 holes += _butting(edge, segs)
             S = _lines(s0, s1, step, [v for h in holes for v in h[:2]])
@@ -132,7 +136,7 @@ def _coat(params, segs, collection, seed, c, outside):
                     for ds, dz in fine:
                         ps = min(max(s + ds, s0 + 0.08), s1 - 0.08)
                         hit = tree.ray_cast(Vector((*(a + u * ps + n * (half + 0.3)), z + dz)), Vector((*-n, 0)), 0.45)
-                        if hit[0] is not None:
+                        if hit[0] is not None and not (outside and hit[3] < 0.24):    # a yard wall in front is not this wall
                             best.append(half + 0.3 - hit[3])
                     if best:
                         D[x, y] = max(best)
@@ -149,12 +153,19 @@ def _coat(params, segs, collection, seed, c, outside):
             cell = np.array([[not inside((S[x] + S[x + 1]) / 2, (Z[y] + Z[y + 1]) / 2) for y in range(len(Z) - 1)] for x in range(len(S) - 1)])
             front, back = {}, {}
 
+            def splayed(s, z):                                 # the same spot at the back of a splayed opening
+                for h, d in deep:
+                    if h[0] - 1e-6 < s < h[1] + 1e-6 and h[2] - 1e-6 < z < h[3] + 1e-6:
+                        return np.interp(s, h[:2], d[:2]), np.interp(z, h[2:], d[2:])
+                return s, z
+
             def vert(x, y, into=False, band=None):
                 store, key = back if into else front, (x, y, band)
                 if key not in store:
-                    p = a + u * S[x] + n * (half - c["edge"] if into else M[x, y])
+                    s, z = splayed(S[x], Z[y]) if into and "reveal" in c else (S[x], Z[y])
+                    p = a + u * s + n * (half - c["edge"] if into else M[x, y])
                     t = tone * (1 + c["uneven"] * wave((S[x] + 7 * i, Z[y] * 1.7)))
-                    store[key] = m.vert((*p, Z[y]), [k * t for k in (c["color"] if band is None else bands[band]["color"])])
+                    store[key] = m.vert((*p, z), [k * t for k in (c["color"] if band is None else bands[band]["color"])])
                 return store[key]
             for x in range(len(S) - 1):
                 for y in range(len(Z) - 1):

@@ -628,7 +628,7 @@ def build_openings(params, walls, collection, rng, seed=0):
                 for k, hinge in enumerate(("lo", "hi")):
                     half = replace(op, s=op.s + (k - 0.5) * op.width / 2, width=op.width / 2)
                     half.closure = {**op.closure, "hinge": hinge}
-                    name = f"shutter_{op.id}" + ("_2" if k else "")
+                    name = f"shutter_{op.id}" + ("_leaf_2" if k else "")
                     hung[name] = _hung_shutter(half, _Frame(w, sign), w, fc["shutter"], fc["window_splay"], wood,
                                                random.Random(f"{seed}:shutter:{op.id}:{k}"), name, collection)
                 m_stop.mat = "wood"
