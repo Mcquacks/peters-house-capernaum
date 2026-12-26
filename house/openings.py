@@ -299,6 +299,7 @@ def _curtain(m, F, op, wall, cfg, rng):
     m.mat = "linen" if c.get("color", 0) == 0 else "wool"
     drawn = c.get("drawn", 0.0)
     side = op.lo if c.get("side", "lo") == "lo" else op.hi
+    off = cfg.get("tie_gap", 0.0) * (1 if side == op.lo else -1)   # keeps the gathered cloth off a squared jamb
     x0, x1 = op.lo + cfg["side_gap"], op.hi - cfg["side_gap"]
     z_top, z_bot = zr - cfg["rod_radius"], cfg["_thr_top"] + cfg["hem_clear"]
     nx = max(8, int((x1 - x0) / cfg["col_step"]))
@@ -319,7 +320,7 @@ def _curtain(m, F, op, wall, cfg, rng):
         row = []
         for ix in range(nx + 1):
             x = x0 + (x1 - x0) * ix / nx
-            xs = side + (x - side) * k
+            xs = side + off * (1 - k) / max(cfg["gather"] * drawn, 1e-6) + (x - side) * k if drawn else x
             amp = cfg["fold_depth"] * (1 + 2.5 * (1 - k))
             dd = d + amp * math.sin(2 * math.pi * x / lam + ph)
             zz = z + (hem[ix] if iz == nz else 0.0)
@@ -334,7 +335,7 @@ def _curtain(m, F, op, wall, cfg, rng):
         zt = c.get("tie_z", cfg["tie_z"])
         k = 1 - drawn * cfg["gather"]
         w_ = abs((x1 - side) * k) if side == op.lo else abs((side - x0) * k)
-        s0, s1 = sorted((side, side + (w_ if side == op.lo else -w_)))
+        s0, s1 = sorted((side + off, side + off + (w_ if side == op.lo else -w_)))
         _box(m, F.p(0, 0, 0), F.U, F.V, np.array([0, 0, 1.0]), s0, s1 + 0.01,
              d - cfg["fold_depth"] * 4.5, d + cfg["fold_depth"] * 4.5, zt - 0.015, zt + 0.015,
              cfg["rod_color"])
