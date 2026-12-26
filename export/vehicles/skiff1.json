@@ -1,0 +1,935 @@
+{
+ "craft": "skiff1",
+ "title": "Skiff",
+ "units": "cm",
+ "up": "Z",
+ "origin": "amidships, under the keel",
+ "forward": "Unreal +X",
+ "size_cm": [
+  466,
+  155,
+  97
+ ],
+ "size_is_for": "beached",
+ "floats_with_origin_below_water_cm": 20,
+ "places_ue_cm": {
+  "floor": [
+   -50.0,
+   0.0,
+   17.0
+  ]
+ },
+ "parts": {
+  "hull": {
+   "note": "open boat, no mast",
+   "mesh": "SM_Skiff1_Hull",
+   "things": []
+  },
+  "oar_pin": {
+   "note": "wooden pin and rope ring that hold an oar; can snap",
+   "mesh": "SM_Skiff_OarPin",
+   "things": []
+  },
+  "oar": {
+   "note": "pivot where it rests against its pin; blade along +Y",
+   "mesh": "SM_Skiff_Oar",
+   "things": []
+  },
+  "pole": {
+   "note": "mooring and poling pole",
+   "mesh": "SM_Skiff_Pole",
+   "things": []
+  },
+  "anchor": {
+   "note": "basalt anchor stone with its rope; about 25 kg",
+   "mesh": "SM_Skiff_Anchor",
+   "things": []
+  },
+  "bailer": {
+   "note": "wooden scoop for bailing",
+   "mesh": "SM_Skiff_Bailer",
+   "things": []
+  },
+  "water_inside": {
+   "note": "water surface inside the swamped boat",
+   "mesh": "SM_Skiff_WaterInside",
+   "things": []
+  },
+  "water_mask": {
+   "note": "not to be drawn: the inside of the boat, where the lake must not show",
+   "mesh": "SM_Skiff_WaterMask",
+   "things": []
+  }
+ },
+ "unused_in_states": [
+  "pole",
+  "water_mask"
+ ],
+ "states": {
+  "beached": [
+   {
+    "part": "hull",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "oar_pin",
+    "location_ue_cm": [
+     -31.99,
+     -73.17,
+     69.3
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": -0.21,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.9999899864196777,
+      -0.0036700000055134296,
+      0.0,
+      -0.31992000341415405
+     ],
+     [
+      0.0036700000055134296,
+      0.9999899864196777,
+      0.0,
+      0.7317299842834473
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.6930199861526489
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "oar_pin",
+    "location_ue_cm": [
+     -31.99,
+     73.17,
+     69.3
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.21,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.9999899864196777,
+      0.0036700000055134296,
+      0.0,
+      -0.31992000341415405
+     ],
+     [
+      -0.0036700000055134296,
+      0.9999899864196777,
+      0.0,
+      -0.7317299842834473
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.6930199861526489
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "anchor",
+    "location_ue_cm": [
+     168.0,
+     0.0,
+     21.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": -90.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.0,
+      -1.0,
+      0.0,
+      1.6799999475479126
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.20999999344348907
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "bailer",
+    "location_ue_cm": [
+     -65.0,
+     -25.0,
+     17.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": -20.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.9396899938583374,
+      -0.3420200049877167,
+      0.0,
+      -0.6499999761581421
+     ],
+     [
+      0.3420200049877167,
+      0.9396899938583374,
+      0.0,
+      0.25
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.17000000178813934
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "oar",
+    "location_ue_cm": [
+     -50.0,
+     -40.0,
+     48.5
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 94.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      -0.06976000219583511,
+      0.9975600242614746,
+      0.0,
+      -0.5
+     ],
+     [
+      -0.9975600242614746,
+      -0.06976000219583511,
+      0.0,
+      0.4000000059604645
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.48500001430511475
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "oar",
+    "location_ue_cm": [
+     -50.0,
+     40.0,
+     48.5
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 86.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.06976000219583511,
+      0.9975600242614746,
+      0.0,
+      -0.5
+     ],
+     [
+      -0.9975600242614746,
+      0.06976000219583511,
+      0.0,
+      -0.4000000059604645
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.48500001430511475
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ],
+  "rowing": [
+   {
+    "part": "hull",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "oar_pin",
+    "location_ue_cm": [
+     -31.99,
+     -73.17,
+     69.3
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": -0.21,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.9999899864196777,
+      -0.0036700000055134296,
+      0.0,
+      -0.31992000341415405
+     ],
+     [
+      0.0036700000055134296,
+      0.9999899864196777,
+      0.0,
+      0.7317299842834473
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.6930199861526489
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "oar_pin",
+    "location_ue_cm": [
+     -31.99,
+     73.17,
+     69.3
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.21,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.9999899864196777,
+      0.0036700000055134296,
+      0.0,
+      -0.31992000341415405
+     ],
+     [
+      -0.0036700000055134296,
+      0.9999899864196777,
+      0.0,
+      -0.7317299842834473
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.6930199861526489
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "anchor",
+    "location_ue_cm": [
+     168.0,
+     0.0,
+     21.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": -90.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.0,
+      -1.0,
+      0.0,
+      1.6799999475479126
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.20999999344348907
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "bailer",
+    "location_ue_cm": [
+     -65.0,
+     -25.0,
+     17.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": -20.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.9396899938583374,
+      -0.3420200049877167,
+      0.0,
+      -0.6499999761581421
+     ],
+     [
+      0.3420200049877167,
+      0.9396899938583374,
+      0.0,
+      0.25
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.17000000178813934
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "oar",
+    "location_ue_cm": [
+     -35.49,
+     -73.17,
+     72.8
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": -14.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.35491999983787537
+     ],
+     [
+      0.0,
+      0.970300018787384,
+      0.24191999435424805,
+      0.7317299842834473
+     ],
+     [
+      0.0,
+      -0.24191999435424805,
+      0.970300018787384,
+      0.7280200123786926
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "oar",
+    "location_ue_cm": [
+     -35.49,
+     73.17,
+     72.8
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": -180.0,
+     "roll": -14.0
+    },
+    "matrix_m": [
+     [
+      -1.0,
+      -0.0,
+      -0.0,
+      -0.35491999983787537
+     ],
+     [
+      0.0,
+      -0.970300018787384,
+      -0.24191999435424805,
+      -0.7317299842834473
+     ],
+     [
+      0.0,
+      -0.24191999435424805,
+      0.970300018787384,
+      0.7280200123786926
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ],
+  "swamped": [
+   {
+    "part": "hull",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "oar_pin",
+    "location_ue_cm": [
+     -31.99,
+     -73.17,
+     69.3
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": -0.21,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.9999899864196777,
+      -0.0036700000055134296,
+      0.0,
+      -0.31992000341415405
+     ],
+     [
+      0.0036700000055134296,
+      0.9999899864196777,
+      0.0,
+      0.7317299842834473
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.6930199861526489
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "oar_pin",
+    "location_ue_cm": [
+     -31.99,
+     73.17,
+     69.3
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.21,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.9999899864196777,
+      0.0036700000055134296,
+      0.0,
+      -0.31992000341415405
+     ],
+     [
+      -0.0036700000055134296,
+      0.9999899864196777,
+      0.0,
+      -0.7317299842834473
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.6930199861526489
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "water_inside",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ],
+  "overturned": [
+   {
+    "part": "hull",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     84.8
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.797,
+     "yaw": 0.0,
+     "roll": 169.979
+    },
+    "matrix_m": [
+     [
+      0.9998999834060669,
+      -0.002420000033453107,
+      0.013700000010430813,
+      0.0
+     ],
+     [
+      0.0,
+      -0.9847400188446045,
+      -0.1740099936723709,
+      0.0
+     ],
+     [
+      0.013919999822974205,
+      0.17398999631404877,
+      -0.9846500158309937,
+      0.8480200171470642
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "triangles": {
+  "beached": 23188,
+  "rowing": 23188,
+  "swamped": 18458,
+  "overturned": 17988
+ },
+ "files": [
+  {
+   "name": "SM_Skiff1_Hull",
+   "file": "SM_Skiff1_Hull.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 17988,
+   "materials": [
+    "M_Town_hull_wood",
+    "M_iron"
+   ],
+   "collision": 54,
+   "note": "open boat, no mast",
+   "digest": "61be2f0ba353"
+  },
+  {
+   "name": "SM_Skiff_OarPin",
+   "file": "SM_Skiff_OarPin.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 196,
+   "materials": [
+    "M_Town_hull_wood",
+    "M_palm_rope"
+   ],
+   "collision": 0,
+   "note": "wooden pin and rope ring that hold an oar; can snap",
+   "digest": "d86962c75377"
+  },
+  {
+   "name": "SM_Skiff_Oar",
+   "file": "SM_Skiff_Oar.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 1000,
+   "materials": [
+    "M_Town_hull_wood",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "note": "pivot where it rests against its pin; blade along +Y",
+   "digest": "be7380281d07"
+  },
+  {
+   "name": "SM_Skiff_Pole",
+   "file": "SM_Skiff_Pole.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 122,
+   "materials": [
+    "M_Town_hull_wood"
+   ],
+   "collision": 0,
+   "note": "mooring and poling pole",
+   "digest": "4b4d01995b47"
+  },
+  {
+   "name": "SM_Skiff_Anchor",
+   "file": "SM_Skiff_Anchor.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 2544,
+   "materials": [
+    "M_basalt",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "note": "basalt anchor stone with its rope; about 25 kg",
+   "digest": "19b036b7247f"
+  },
+  {
+   "name": "SM_Skiff_Bailer",
+   "file": "SM_Skiff_Bailer.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 264,
+   "materials": [
+    "M_Town_hull_wood"
+   ],
+   "collision": 0,
+   "note": "wooden scoop for bailing",
+   "digest": "c065d2d6f774"
+  },
+  {
+   "name": "SM_Skiff_WaterInside",
+   "file": "SM_Skiff_WaterInside.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 78,
+   "materials": [
+    "M_Town_lake_in"
+   ],
+   "collision": 0,
+   "note": "water surface inside the swamped boat",
+   "digest": "a5b1062281d6"
+  },
+  {
+   "name": "SM_Skiff_WaterMask",
+   "file": "SM_Skiff_WaterMask.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 1016,
+   "materials": [
+    "M_Town_mask"
+   ],
+   "collision": 0,
+   "note": "not to be drawn: the inside of the boat, where the lake must not show",
+   "digest": "b1082ea2124e"
+  }
+ ]
+}

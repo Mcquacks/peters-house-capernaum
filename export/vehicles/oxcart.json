@@ -1,0 +1,2016 @@
+{
+ "craft": "oxcart",
+ "title": "Ox cart",
+ "units": "cm",
+ "up": "Z",
+ "origin": "on the ground, under the axle or the middle",
+ "forward": "Unreal +X",
+ "size_cm": [
+  501,
+  164,
+  132
+ ],
+ "size_is_for": "stone",
+ "places_ue_cm": {
+  "behind it": [
+   -200.0,
+   0.0,
+   0.0
+  ],
+  "left side": [
+   0.0,
+   -170.0,
+   0.0
+  ]
+ },
+ "parts": {
+  "body": {
+   "note": "bed and pole; pivot on the ground under the axle",
+   "mesh": "SM_Oxcart_Body",
+   "things": []
+  },
+  "wheels": {
+   "note": "both wheels and the axle in one: they turn together about Y, in the wooden bearings",
+   "mesh": "SM_Oxcart_Wheels",
+   "things": []
+  },
+  "wheel_broken": {
+   "note": "a broken wheel: one outer plank split away",
+   "mesh": "SM_Oxcart_WheelBroken",
+   "things": []
+  },
+  "yoke": {
+   "note": "neck yoke for two oxen; pivot where the pole's peg goes through",
+   "mesh": "SM_Oxcart_Yoke",
+   "things": []
+  },
+  "stakes_low": {
+   "note": "low stake side; lifts out",
+   "mesh": "SM_Oxcart_StakesLow",
+   "things": []
+  },
+  "stakes_tall": {
+   "note": "tall stake side for the harvest; lifts out",
+   "mesh": "SM_Oxcart_StakesTall",
+   "things": []
+  },
+  "wicker": {
+   "note": "wicker body, set on the bed for loose loads; lifts off",
+   "mesh": "SM_Oxcart_Wicker",
+   "things": []
+  },
+  "prop": {
+   "note": "a forked post under the pole when the oxen are out",
+   "mesh": "SM_Oxcart_Prop",
+   "things": []
+  },
+  "load_sacks": {
+   "note": "sacks of grain",
+   "mesh": null,
+   "things": [
+    {
+     "mesh": "SM_T_sack_big",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      -93.0,
+      27.0,
+      70.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": 0.0,
+      "roll": 0.0
+     },
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "matrix_m": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       -0.9300000071525574
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       -0.27000001072883606
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.699999988079071
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "mesh": "SM_T_sack_b",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      -93.0,
+      -27.0,
+      70.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": -111.0,
+      "roll": 0.0
+     },
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "matrix_m": [
+      [
+       -0.35837000608444214,
+       -0.9335799813270569,
+       0.0,
+       -0.9300000071525574
+      ],
+      [
+       0.9335799813270569,
+       -0.35837000608444214,
+       0.0,
+       0.27000001072883606
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.699999988079071
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "mesh": "SM_T_sack_b",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      -31.0,
+      27.0,
+      70.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": -37.0,
+      "roll": 0.0
+     },
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "matrix_m": [
+      [
+       0.7986400127410889,
+       -0.6018199920654297,
+       0.0,
+       -0.3100000023841858
+      ],
+      [
+       0.6018199920654297,
+       0.7986400127410889,
+       0.0,
+       -0.27000001072883606
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.699999988079071
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "mesh": "SM_T_sack",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      -31.0,
+      -27.0,
+      70.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": -148.0,
+      "roll": 0.0
+     },
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "matrix_m": [
+      [
+       -0.8480499982833862,
+       -0.5299199819564819,
+       0.0,
+       -0.3100000023841858
+      ],
+      [
+       0.5299199819564819,
+       -0.8480499982833862,
+       0.0,
+       0.27000001072883606
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.699999988079071
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "mesh": "SM_T_sack",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      31.0,
+      27.0,
+      70.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": -74.0,
+      "roll": 0.0
+     },
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "matrix_m": [
+      [
+       0.27564001083374023,
+       -0.9612600207328796,
+       0.0,
+       0.3100000023841858
+      ],
+      [
+       0.9612600207328796,
+       0.27564001083374023,
+       0.0,
+       -0.27000001072883606
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.699999988079071
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "mesh": "SM_T_sack_big",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      31.0,
+      -27.0,
+      70.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": 175.0,
+      "roll": 0.0
+     },
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "matrix_m": [
+      [
+       -0.9961900115013123,
+       0.08715999871492386,
+       0.0,
+       0.3100000023841858
+      ],
+      [
+       -0.08715999871492386,
+       -0.9961900115013123,
+       0.0,
+       0.27000001072883606
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.699999988079071
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "mesh": "SM_T_sack_big",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      93.0,
+      27.0,
+      70.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": -111.0,
+      "roll": 0.0
+     },
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "matrix_m": [
+      [
+       -0.35837000608444214,
+       -0.9335799813270569,
+       0.0,
+       0.9300000071525574
+      ],
+      [
+       0.9335799813270569,
+       -0.35837000608444214,
+       0.0,
+       -0.27000001072883606
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.699999988079071
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "mesh": "SM_T_sack_big",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      93.0,
+      -27.0,
+      70.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": 138.0,
+      "roll": 0.0
+     },
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "matrix_m": [
+      [
+       -0.7431399822235107,
+       0.6691300272941589,
+       0.0,
+       0.9300000071525574
+      ],
+      [
+       -0.6691300272941589,
+       -0.7431399822235107,
+       0.0,
+       0.27000001072883606
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.699999988079071
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "load_stone": {
+   "note": "cut basalt for a building site",
+   "mesh": "SM_Oxcart_LoadStone",
+   "things": [
+    {
+     "mesh": "SM_T_block_a",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      -62.0,
+      2.0,
+      76.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": -88.0,
+      "roll": 0.0
+     },
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "matrix_m": [
+      [
+       0.0348999984562397,
+       -0.9993900060653687,
+       0.0,
+       -0.6200000047683716
+      ],
+      [
+       0.9993900060653687,
+       0.0348999984562397,
+       0.0,
+       -0.019999999552965164
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.7599999904632568
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "mesh": "SM_T_block_b",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      5.0,
+      -3.0,
+      76.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": -90.0,
+      "roll": 0.0
+     },
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "matrix_m": [
+      [
+       0.0,
+       -1.0,
+       0.0,
+       0.05000000074505806
+      ],
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.029999999329447746
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.7599999904632568
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "mesh": "SM_T_block_a",
+     "blocks_the_player": true,
+     "location_ue_cm": [
+      68.0,
+      2.0,
+      76.0
+     ],
+     "rotation_ue_deg": {
+      "pitch": 0.0,
+      "yaw": -92.0,
+      "roll": 0.0
+     },
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "matrix_m": [
+      [
+       -0.0348999984562397,
+       -0.9993900060653687,
+       0.0,
+       0.6800000071525574
+      ],
+      [
+       0.9993900060653687,
+       -0.0348999984562397,
+       0.0,
+       -0.019999999552965164
+      ],
+      [
+       0.0,
+       0.0,
+       1.0,
+       0.7599999904632568
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "load_timber": {
+   "note": "roof beams, tied down",
+   "mesh": "SM_Oxcart_LoadTimber",
+   "things": []
+  },
+  "load_sheaves": {
+   "note": "harvest: sheaves of wheat or barley",
+   "mesh": "SM_Oxcart_LoadSheaves",
+   "things": []
+  },
+  "load_baskets": {
+   "note": "earth or fruit inside the wicker body",
+   "mesh": "SM_Oxcart_LoadBaskets",
+   "things": []
+  }
+ },
+ "unused_in_states": [
+  "load_sacks",
+  "wheel_broken"
+ ],
+ "states": {
+  "stone": [
+   {
+    "part": "body",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "wheels",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     45.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.44999998807907104
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "yoke",
+    "location_ue_cm": [
+     362.0,
+     0.0,
+     118.86
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      3.619999885559082
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      1.1885600090026855
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "stakes_low",
+    "location_ue_cm": [
+     0.0,
+     -60.0,
+     70.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.6000000238418579
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.699999988079071
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "stakes_low",
+    "location_ue_cm": [
+     0.0,
+     60.0,
+     70.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": -180.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      -1.0,
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0,
+      -0.6000000238418579
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.699999988079071
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "load_stone",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ],
+  "harvest": [
+   {
+    "part": "body",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "wheels",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     45.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.44999998807907104
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "yoke",
+    "location_ue_cm": [
+     362.0,
+     0.0,
+     118.86
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      3.619999885559082
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      1.1885600090026855
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "stakes_tall",
+    "location_ue_cm": [
+     0.0,
+     -60.0,
+     70.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.6000000238418579
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.699999988079071
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "stakes_tall",
+    "location_ue_cm": [
+     0.0,
+     60.0,
+     70.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": -180.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      -1.0,
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0,
+      -0.6000000238418579
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.699999988079071
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "load_sheaves",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ],
+  "timber": [
+   {
+    "part": "body",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "wheels",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     45.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.44999998807907104
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "yoke",
+    "location_ue_cm": [
+     362.0,
+     0.0,
+     118.86
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      3.619999885559082
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      1.1885600090026855
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "load_timber",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ],
+  "wicker": [
+   {
+    "part": "body",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "wheels",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     45.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.44999998807907104
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "prop",
+    "location_ue_cm": [
+     300.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      3.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "wicker",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     70.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.699999988079071
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "load_baskets",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ],
+  "parked": [
+   {
+    "part": "body",
+    "location_ue_cm": [
+     -12.35,
+     0.0,
+     1.73
+    ],
+    "rotation_ue_deg": {
+     "pitch": -15.934,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.9615799784660339,
+      0.0,
+      0.2745400071144104,
+      -0.123539999127388
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      -0.2745400071144104,
+      0.0,
+      0.9615799784660339,
+      0.01728999987244606
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "wheels",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     45.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.44999998807907104
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "stakes_low",
+    "location_ue_cm": [
+     6.86,
+     -60.0,
+     69.04
+    ],
+    "rotation_ue_deg": {
+     "pitch": -15.934,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.9615799784660339,
+      0.0,
+      0.2745400071144104,
+      0.06863000243902206
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.6000000238418579
+     ],
+     [
+      -0.2745400071144104,
+      0.0,
+      0.9615799784660339,
+      0.6903899908065796
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "stakes_low",
+    "location_ue_cm": [
+     6.86,
+     60.0,
+     69.04
+    ],
+    "rotation_ue_deg": {
+     "pitch": 15.934,
+     "yaw": -180.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      -0.9615799784660339,
+      -0.0,
+      0.2745400071144104,
+      0.06863000243902206
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0,
+      -0.6000000238418579
+     ],
+     [
+      0.2745400071144104,
+      0.0,
+      0.9615799784660339,
+      0.6903899908065796
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "yoke",
+    "location_ue_cm": [
+     300.0,
+     -95.0,
+     5.89
+    ],
+    "rotation_ue_deg": {
+     "pitch": -90.0,
+     "yaw": -20.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.0,
+      -0.3420200049877167,
+      0.9396899938583374,
+      3.0
+     ],
+     [
+      0.0,
+      0.9396899938583374,
+      0.3420200049877167,
+      0.949999988079071
+     ],
+     [
+      -1.0,
+      0.0,
+      0.0,
+      0.058880001306533813
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ],
+  "tipped": [
+   {
+    "part": "body",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     97.8
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": -108.076
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.3102799952030182,
+      0.9506400227546692,
+      0.0
+     ],
+     [
+      0.0,
+      -0.9506400227546692,
+      -0.3102799952030182,
+      0.9780200123786926
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "wheels",
+    "location_ue_cm": [
+     0.0,
+     -42.78,
+     83.84
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": -108.076
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.3102799952030182,
+      0.9506400227546692,
+      0.42778998613357544
+     ],
+     [
+      0.0,
+      -0.9506400227546692,
+      -0.3102799952030182,
+      0.8384000062942505
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "stakes_low",
+    "location_ue_cm": [
+     0.0,
+     -47.93,
+     19.04
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": -108.076
+    },
+    "matrix_m": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.3102799952030182,
+      0.9506400227546692,
+      0.4792799949645996
+     ],
+     [
+      0.0,
+      -0.9506400227546692,
+      -0.3102799952030182,
+      0.19043999910354614
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "stakes_low",
+    "location_ue_cm": [
+     0.0,
+     -85.16,
+     133.12
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": 180.0,
+     "roll": 108.076
+    },
+    "matrix_m": [
+     [
+      -1.0,
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      0.3102799952030182,
+      0.9506400227546692,
+      0.8516200184822083
+     ],
+     [
+      -0.0,
+      0.9506400227546692,
+      -0.3102799952030182,
+      1.3312100172042847
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "triangles": {
+  "stone": 12800,
+  "harvest": 87752,
+  "timber": 6992,
+  "wicker": 17402,
+  "parked": 9208,
+  "tipped": 7924
+ },
+ "files": [
+  {
+   "name": "SM_Oxcart_Body",
+   "file": "SM_Oxcart_Body.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 1748,
+   "materials": [
+    "M_Town_hull_wood"
+   ],
+   "collision": 4,
+   "note": "bed and pole; pivot on the ground under the axle",
+   "digest": "bfcee695cbdf"
+  },
+  {
+   "name": "SM_Oxcart_Wheels",
+   "file": "SM_Oxcart_Wheels.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 2616,
+   "materials": [
+    "M_Town_hull_wood",
+    "M_iron"
+   ],
+   "collision": 3,
+   "note": "both wheels and the axle in one: they turn together about Y, in the wooden bearings",
+   "digest": "64e1ed71de60"
+  },
+  {
+   "name": "SM_Oxcart_WheelBroken",
+   "file": "SM_Oxcart_WheelBroken.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 1008,
+   "materials": [
+    "M_Town_hull_wood",
+    "M_iron"
+   ],
+   "collision": 1,
+   "note": "a broken wheel: one outer plank split away",
+   "digest": "17f0f015ac39"
+  },
+  {
+   "name": "SM_Oxcart_Yoke",
+   "file": "SM_Oxcart_Yoke.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 1284,
+   "materials": [
+    "M_Town_hull_wood",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "note": "neck yoke for two oxen; pivot where the pole's peg goes through",
+   "digest": "1eab7431f454"
+  },
+  {
+   "name": "SM_Oxcart_StakesLow",
+   "file": "SM_Oxcart_StakesLow.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 1780,
+   "materials": [
+    "M_Town_hull_wood",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "note": "low stake side; lifts out",
+   "digest": "faef8cf008e4"
+  },
+  {
+   "name": "SM_Oxcart_StakesTall",
+   "file": "SM_Oxcart_StakesTall.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 4812,
+   "materials": [
+    "M_Town_hull_wood",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "note": "tall stake side for the harvest; lifts out",
+   "digest": "7b4c90b7b20b"
+  },
+  {
+   "name": "SM_Oxcart_Wicker",
+   "file": "SM_Oxcart_Wicker.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 7348,
+   "materials": [
+    "M_Village_stick"
+   ],
+   "collision": 4,
+   "note": "wicker body, set on the bed for loose loads; lifts off",
+   "digest": "a98de9dd47d2"
+  },
+  {
+   "name": "SM_Oxcart_Prop",
+   "file": "SM_Oxcart_Prop.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 92,
+   "materials": [
+    "M_Village_stick"
+   ],
+   "collision": 1,
+   "note": "a forked post under the pole when the oxen are out",
+   "digest": "5fdf75f3447c"
+  },
+  {
+   "name": "SM_T_sack_big",
+   "file": "SM_T_sack_big.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": 1,
+   "note": "",
+   "digest": "bfd56889ba06"
+  },
+  {
+   "name": "SM_T_sack_b",
+   "file": "SM_T_sack_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": 1,
+   "note": "",
+   "digest": "7365750d5740"
+  },
+  {
+   "name": "SM_T_sack",
+   "file": "SM_T_sack.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": 1,
+   "note": "",
+   "digest": "eea0b419b5a6"
+  },
+  {
+   "name": "SM_Oxcart_LoadStone",
+   "file": "SM_Oxcart_LoadStone.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 168,
+   "materials": [
+    "M_Town_hull_wood"
+   ],
+   "collision": 0,
+   "note": "cut basalt for a building site",
+   "digest": "07f25400be0d"
+  },
+  {
+   "name": "SM_T_block_a",
+   "file": "SM_T_block_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1240,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "note": "",
+   "digest": "1d6cf45bad65"
+  },
+  {
+   "name": "SM_T_block_b",
+   "file": "SM_T_block_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 944,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "note": "",
+   "digest": "6f9a70d8db26"
+  },
+  {
+   "name": "SM_Oxcart_LoadTimber",
+   "file": "SM_Oxcart_LoadTimber.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 1344,
+   "materials": [
+    "M_Town_hull_wood",
+    "M_palm_rope"
+   ],
+   "collision": 9,
+   "note": "roof beams, tied down",
+   "digest": "45fde078b41b"
+  },
+  {
+   "name": "SM_Oxcart_LoadSheaves",
+   "file": "SM_Oxcart_LoadSheaves.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 72480,
+   "materials": [
+    "M_palm_rope",
+    "M_Town_straw"
+   ],
+   "collision": 1,
+   "note": "harvest: sheaves of wheat or barley",
+   "digest": "8147c180358a"
+  },
+  {
+   "name": "SM_Oxcart_LoadBaskets",
+   "file": "SM_Oxcart_LoadBaskets.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 5598,
+   "materials": [
+    "M_Town_straw"
+   ],
+   "collision": 0,
+   "note": "earth or fruit inside the wicker body",
+   "digest": "77374696cc4b"
+  }
+ ]
+}

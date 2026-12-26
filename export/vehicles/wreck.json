@@ -1,0 +1,142 @@
+{
+ "craft": "wreck",
+ "title": "Malluch's sunken boat",
+ "units": "cm",
+ "up": "Z",
+ "origin": "amidships, under the keel",
+ "forward": "Unreal +X",
+ "size_cm": [
+  838,
+  342,
+  203
+ ],
+ "size_is_for": "sunk",
+ "places_ue_cm": {},
+ "parts": {
+  "hull": {
+   "note": "for the lake bed only; not a boat that floats",
+   "mesh": "SM_Wreck_Hull",
+   "things": []
+  },
+  "fallen_mast": {
+   "note": "the broken length of mast, lying beside the wreck",
+   "mesh": "SM_Wreck_FallenMast",
+   "things": []
+  }
+ },
+ "unused_in_states": [],
+ "states": {
+  "sunk": [
+   {
+    "part": "hull",
+    "location_ue_cm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": -2.0,
+     "yaw": 0.0,
+     "roll": -11.0
+    },
+    "matrix_m": [
+     [
+      0.9993900060653687,
+      -0.006659999955445528,
+      0.03426000103354454,
+      0.0
+     ],
+     [
+      0.0,
+      0.9816300272941589,
+      0.19080999493598938,
+      0.0
+     ],
+     [
+      -0.0348999984562397,
+      -0.19068999588489532,
+      0.9810299873352051,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "part": "fallen_mast",
+    "location_ue_cm": [
+     -60.0,
+     200.0,
+     0.0
+    ],
+    "rotation_ue_deg": {
+     "pitch": 0.0,
+     "yaw": -17.0,
+     "roll": 0.0
+    },
+    "matrix_m": [
+     [
+      0.9563000202178955,
+      -0.2923699915409088,
+      0.0,
+      -0.6000000238418579
+     ],
+     [
+      0.2923699915409088,
+      0.9563000202178955,
+      0.0,
+      -2.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "triangles": {
+  "sunk": 35276
+ },
+ "files": [
+  {
+   "name": "SM_Wreck_Hull",
+   "file": "SM_Wreck_Hull.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 35214,
+   "materials": [
+    "M_Town_hull_wood",
+    "M_iron"
+   ],
+   "collision": 116,
+   "note": "for the lake bed only; not a boat that floats",
+   "digest": "8577f9da485d"
+  },
+  {
+   "name": "SM_Wreck_FallenMast",
+   "file": "SM_Wreck_FallenMast.fbx",
+   "category": "part",
+   "physics": "movable",
+   "triangles": 62,
+   "materials": [
+    "M_Town_hull_wood"
+   ],
+   "collision": 1,
+   "note": "the broken length of mast, lying beside the wreck",
+   "digest": "d8fa7b528c46"
+  }
+ ]
+}
