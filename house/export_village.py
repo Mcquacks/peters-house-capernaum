@@ -277,10 +277,27 @@ class VillageHouse(House):
             return [hull_points(P, self.ex["ucx_max_points"]) for P in out]
         return super()._collide(how, names, me)
 
+    def _named(self, names):
+        """The objects of these names; a name that ends in * stands for all that begin so."""
+        have = sorted(o.name for o in bpy.data.objects)
+        return [m for n in names for m in have if m == n or n.endswith("*") and m.startswith(n[:-1])]
+
+    def forgotten(self):
+        """What the pictures show and no part of the export is made from."""
+        ex = self.ex
+        used = {*self._named([n for s in ex["structure"] for n in s["from"]]), *ex["in_walls"], "room_floors", "door_cloths", "doors",
+                *(f"roof_{r['id']}" for r in self.params["roofs"]["rooms"])}
+        out = []
+        for c in ("walls_stone", "roofs", "stairs", "shade", "openings", "rooms", "yard", "home", "home_other"):
+            for o in bpy.data.collections[c].objects if c in bpy.data.collections else []:
+                baked = c == "walls_stone" and o.name.startswith(("wall_stones_", "wall_mud_", "wall_lintels_")) and not o.name.startswith("wall_mud_hollow")
+                if o.type == "MESH" and o.name not in used and not baked and c not in ex["things_from"]:
+                    out.append(o.name)
+        return sorted(out)
+
     def structure(self):
-        have = {o.name for o in bpy.data.objects}
         for s in self.ex["structure"]:
-            names = [n for n in s["from"] if n in have]
+            names = self._named(s["from"])
             if names:
                 me = self.join(names)
                 self.add(s["name"], me, s["group"], "static", self._collide(s["collision"], names, me), s.get("note", ""), s.get("paint"))
@@ -352,7 +369,7 @@ class VillageHouse(House):
     def things(self):
         ex = self.ex
         self.placements, made, self.shared_parts = [], {}, set()
-        used = {n for s in ex["structure"] for n in s["from"]} | set(ex["in_walls"]) | {"room_floors", "door_cloths", "doors"}
+        used = set(self._named([n for s in ex["structure"] for n in s["from"]])) | set(ex["in_walls"]) | {"room_floors", "door_cloths", "doors"}
         fixed, soft = tuple(ex["fixed_things"]), tuple(ex["no_collision"])
         fitted, furnished = tuple(ex["fittings"]), ("home", "home_other", "yard")
         tag = self.tag
@@ -556,12 +573,14 @@ def house(root, name, preset, tex, seed, only_walk=False):
     h.structure()
     h.things()
     h.gates()
+    lost = h.forgotten()
+    print(f"[village] {preset}: seen in the pictures but not exported: {lost or 'nothing'}{'   <-- FAILS' if lost else ''}")
     if only_walk:
         print(f"[sides] {preset}: {json.dumps({'street_door': door[0], 'may_touch': [s for s in SIDES if sides[s]['may_touch']]})} {({s: v['because'] for s, v in sides.items() if v['because']})}")
         return walk(h, params, ex, door, roof_way(h))
     sizes = export.bake_walls(scene, walls, params, outtex, f"{h.tag}_")
     swaps = _swap(h, root, ex, tex, plan, outtex)
-    rows, bad = [], []
+    rows, bad = [], [f"not exported: {n}" for n in lost]
     for p in h.parts.list:
         p["faces"], p["tris"] = _counts(p["obj"].data)
         mats = [re.sub(r"\.\d+$", "", m.name) for m in p["obj"].data.materials if m]
@@ -610,12 +629,13 @@ def house(root, name, preset, tex, seed, only_walk=False):
 # ------------------------------------------------------------ up to the roof
 
 def roof_way(h, ladder=False):
-    """How one gets up. A house may have steps and, to a roof apart, a ladder."""
+    """How one gets up. A house may have steps and, to roofs apart, ladders."""
     p = h.params
     if p.get("ladders") and p["stairs"] and not ladder:
-        return {**roof_way_steps(h), "ladder": roof_way(h, True)}
+        more = [roof_way(h, ld) for ld in p["ladders"][1:]]
+        return {**roof_way_steps(h), "ladder": roof_way(h, True), **({"more_ladders": more} if more else {})}
     if p.get("ladders"):
-        ld = p["ladders"][0]
+        ld = ladder if isinstance(ladder, dict) else p["ladders"][0]
         o = bpy.data.objects[f"ladder_{ld['id']}"]
         P = np.array([tuple(o.matrix_world @ v.co) for v in o.data.vertices])
         out = np.array([*ld["out"], 0.0])
@@ -624,7 +644,8 @@ def roof_way(h, ladder=False):
         foot, top = at(0.0), at(h.mud_top)
         d = (top - foot) / np.linalg.norm(top - foot)
         step_off = np.array([*(np.array(ld["top"]) - out[:2] * 0.75), h.mud_top])
-        return {"kind": "ladder", "part": f"SM_{h.tag}_Ladder", "climb": {
+        part = h.ex["names"].get(f"ladder_{ld['id']}", "Ladder")
+        return {"kind": "ladder", "part": f"SM_{h.tag}_{part}", "climb": {
             "_": "make this a climbing volume: the player goes from 'foot' to 'top' in front of the ladder and steps off at 'step_off', on the roof",
             "foot_ue_cm": ue_point(foot + out * 0.38), "top_ue_cm": ue_point(top + out * 0.38), "step_off_ue_cm": ue_point(step_off),
             "faces_yaw_ue_deg": round(-math.degrees(math.atan2(-out[1], -out[0])), 1), "width_cm": 60.0, "depth_cm": 70.0,
@@ -669,10 +690,10 @@ def walk(h, params, ex, door, way):
     lad, R = way if way["kind"] == "ladder" else way.get("ladder"), np.empty((0, 3))
     if way["kind"] == "steps":
         R = up.reach(start, c["radius"], c["height"])
-    if lad:
+    for lad in [q for q in (lad, *way.get("more_ladders", [])) if q]:
         k = lad.pop("_m")
         d = near(P, k["foot"], 0.0)
-        say("foot of the ladder", d < 0.3, f"gets to within {d * 100:.0f} cm")
+        say(f"foot of the ladder {lad['part']}", d < 0.3, f"gets to within {d * 100:.0f} cm")
         hits = set()
         for t in np.linspace(0.05, 1, 40):                  # up in front of the ladder
             q = k["foot"] + (k["top"] - k["foot"]) * t

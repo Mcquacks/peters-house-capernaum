@@ -1167,7 +1167,7 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 - *Checked:* build checks, walk tests and photos from every side, as in D214.
 - *Put right in the mirrors:* straw, a sickle and an ox goad in 1, a bucket and a sitting stone in 2, two cloth rolls, the yard loom and a stirring stick in 3, curtain pegs and a row of pegs in 4.
 - *Put right in the first four:* a bowl hanging in the air in 4, a mud patch too bright and lumpy in 2, dye showing outside a jar in 3.
-- *The ladle:* it lay with its bowl on the rim of the cooking pot and its handle in the air. Now the bowl is inside the pot and the handle rests on the rim. The earlier houses (Hanan's, D-small, D) still have the old placing.
+- *The ladle:* it lay with its bowl on the rim of the cooking pot and its handle in the air. Now the bowl is inside the pot and the handle rests on the rim. The earlier houses (Hanan's, D-small, D) still have the old placing. Corrected in D-small and D on 2026-12-26 (D241); Hanan's house still has it.
 - *New setting:* `"to_ground": true` on a leaning thing makes it go down to the floor when it would otherwise stop on a stone that sticks out.
 
 **D223. Unreal export of the eight L-shaped houses.** To `export/village_a/`, made as in D201 and working alone: 705 FBX files, 204 textures, 922 MB. Settings: `presets/exports/a.json`.
@@ -1233,3 +1233,79 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 - *Checked:* each house's own checks, some files read back into Blender and compared, the walk from the street through every door and up to the roofs, the free sides measured on the built house, and the whole folder for missing, left over or differing files. No failures, after the sides written in the plans were corrected (D229). Not tested in Unreal.
 - *The carrier's street gate* has two leaves; the ground in front of it must stay free for a loaded donkey.
 - *Published* on 2026-12-25 with Matt's go-ahead, as a sixth package (`village-houses-b.zip`) in the release of D215. The other five packages did not change.
+
+### Type C, houses with two courtyards: floor plans (stage 1)
+
+**D231. What these plans are.** Three designs of our own, two on plots of 20 x 25 m and Avtalion's on 25 x 30 m: one storey, rooms round an inner court, and a second, outer court. The type comes from the project's house list, which describes it as "like Simon and Andrew's house". None copies an excavated house.
+
+*Found or written down:*
+- *Two courts at Capernaum.* Peter's house is described as a few small rooms clustered around two open courtyards. [Madain Project](https://madainproject.com/octagonal_church_(capernaum)), [Bible Reading Archeology](https://biblereadingarcheology.com/2018/07/26/is-this-the-home-of-the-apostle-peter/), which adds that related families may have lived there. Others see only one, L-shaped or irregular. [Eller](https://ellerbible.com/evidence/peters-house-at-capernaum/), [BAS](https://library.biblicalarchaeology.org/sidebar/peter-in-capernaum/). So even there the number of courts is argued over.
+- *One court behind another.* Mishnah Eruvin 6:9-10 has rules for two courtyards, one inside the other, where the people of the inner one walk out through the outer one. [Text](https://www.sefaria.org/Mishnah_Eruvin.6.9).
+- *A gatehouse and a door.* The people of a shared courtyard can make each other pay for them, though one rabbi says not every courtyard needs a gatehouse (Bava Batra 1:5). [Text](https://www.sefaria.org/Mishnah_Bava_Batra.1.5).
+- *Working at home.* A neighbor may stop a shop in a shared courtyard, but not someone who makes vessels at home and sells them in the market (Bava Batra 2:3). [Text](https://www.sefaria.org/Mishnah_Bava_Batra.2.3).
+- *A potter working at home.* At Shikhin in Galilee the kiln of a lamp maker was dug up in what was probably the courtyard of his house and workshop. It had a central pillar and was less than 3 feet (0.9 m) across; the house was simple, with packed earth floors. [Report](https://paleojudaica.blogspot.com/2017/07/the-shikhin-excavation-2017.html). Lamps were made in that village from about AD 70 to 135, later than our date. [Biblical Archaeology Society](https://www.biblicalarchaeology.org/daily/news/an-ancient-jewish-lamp-workshop-in-the-galilee/).
+
+The Mishnah was written down about AD 200, so its rules are later than our date.
+
+*Guessed:* every outline, angle and position; the families; that hired fishermen lodged in the house; that the outer court of house 1 is open, as at our Peter's house (D20); the whole house of the tax farmer (guard room, guest hall, office, store for tolls paid in goods); the potter's rooms, clay basin and drying shed, and that he dried pots on the roof; the reed roofs. Room sizes, heights, doors and windows follow D177.
+
+**D232. The three houses.** Areas include walls and courts.
+
+| | House | Over all | Rooms inside | Way to the roof | The two courts |
+|---|---|---|---|---|---|
+| 1 | Fishermen with hired men | 19.0 x 23.8 m, 404 m2 | gear 3.8 x 4.1, hired men 3.8 x 4.5, second son 3.8 x 4.1, food store 3.7 x 4.0, inner room 3.6 x 4.0, parents 3.6 x 4.2, elder son 3.8 x 4.0, household room 4.0 x 4.4 m | 12 steps; a ladder to the household room's roof | outer one open to the street and the shore; the street door leads into the inner one |
+| 2 | Avtalion, the tax farmer | 24.1 x 29.1 m, 638 m2 | guard 3.3 x 3.6, gatehouse 3.1 x 3.8, business and records 3.9 x 5.2, guest hall 4.4 x 7.0, men servants 3.8 x 4.3, tolls paid in goods 3.7 x 3.9, dining room 3.8 x 4.3, passage 1.9 x 3.9, servant women 3.8 x 4.2, food store 3.7 x 4.3, weaving room 3.6 x 4.4, son 3.7 x 4.8, inner room 3.5 x 4.0, Avtalion 3.7 x 4.4, housekeeper 3.7 x 4.0, wine and oil 3.5 x 4.1, kitchen 4.0 x 4.2 m | 12 steps; ladders to the guest hall and the kitchen | outer one for business behind the gatehouse, large inner one for the family behind a passage |
+| 3 | The potter | 19.1 x 24.0 m, 417 m2 | inner room 3.6 x 4.0, room 3.6 x 4.1, finished pots 3.7 x 4.1, son 3.5 x 4.7, drying room 3.9 x 6.0, food store 3.7 x 4.2, wheel room 3.8 x 4.0 m | 12 steps in the work court; a ladder to the street rooms | side by side: work court on the street, family court behind a wall with its own door |
+
+- They fit households of the town plan: 1 Zebedee's or a house like it, 2 Avtalion's own, 3 Shemaiah's.
+- *Avtalion's house was drawn twice.* The first plan was 19 x 24 m without a kitchen. The town plan (Map tab) gives his house about 25 x 30 m, plastered walls, a large courtyard, a kitchen with ovens where Tamar works, servants' rooms and a room for his business; the second plan has them all. It is one house in the town, so it gets no mirror.
+- *The potter has no kiln at home.* The town plan has the town's one kiln at Zakkai's yard on the edge of town, away from the houses, so Shemaiah's pots are only shaped and dried here.
+- In house 1 the reed roof moved to the hired men's door when the building began: there it can lean on the lower wall between the courts.
+- They pass the checks of D179 and D204. Mirrors of 1 and 3 follow once they are built.
+
+**D233. Stone, roofs and plaster of the three houses with two courts** (stages 2 and 3; Matt approved the plans on 2026-12-26). All guessed, to keep them apart, with the parapets of D212.
+- *Fishermen:* black stones from the shore, many of them rolled round, in brown-grey mud; the household room across the court is later and of squarer field stones.
+- *Avtalion:* the best masons in town, with large squared stones in even courses; the old west wing is rougher. The only one of the three with a roof roller.
+- *The potter:* clay-colored mud from his own pit, stones of every size; the drying room was added last.
+- *Lime plaster* (`house/plaster.py`) inside Avtalion's guest hall, dining room, business room and own room, because the town plan asks for plastered walls. It is plain and off-white: painted walls are known from rich houses in Jerusalem, and none are claimed here for Capernaum. Which rooms have it, its color and its thickness are guesses.
+- *Reed roofs moved since the plans:* Avtalion's stands against the west wall of the outer court beside the guard's room, the potter's against the east wall of the work court. Each now leans on a wall and has no spout dripping on it.
+- *Open court:* where the fishermen's outer court has no wall, the trodden earth now runs out under the street's ground. Before, its cut edge showed as a dark line.
+- *In the builder:* a door between two courts names the court it opens into (`inside`). The outline of a parapet used to break off where two rooms had worked out their shared corner less than a millimeter apart; it now joins them, and stops the build if the outline is not closed.
+
+**D234. New things for the houses with two courts** (`house/callings.py`).
+- *Potter's wheel, turned with the feet:* Sirach 38:29-30 describes the potter at his wheel, turning it with his feet and treading the clay ([text](https://bible.usccb.org/bible/sirach/38)). In a Jerusalem workshop a small stone wheel was dug up, with hollows in the floor for a row of them, but from the 2nd and 3rd centuries, later than our date ([report](https://jewishvirtuallibrary.org/politics-wing/peace-process/other-58/binyane-ha-uma-ceramics-workshop-in-jerusalem)). The wooden frame and seat are a guess.
+- *Clay basin:* settling pits of about 100 BC are known from the same site ([Levantine Ceramics Project](https://www.levantineceramics.org/kilns/jerusalem-international-convention-center-jicc)). A small one in the potter's court is a guess.
+- *Pots drying and fired:* pans, cooking pots, bowls, jugs and small jars, the kinds made at Kefar Hananya in Galilee ([Posen Library](https://www.posenlibrary.com/node/10907)).
+- *Stone tables:* after those of rich houses in Jerusalem: a high one on a single leg, 71 to 81 cm high with a top of about 46 x 86 cm, and a round one about 50 cm across that stood on three wooden legs ([Avigad](https://cojs.org/nahman-avigad-jerusalem-flourishing-a-craft-center-for-stone-pottery-and-glass-biblical-archaeology-review-9-6-1983/)). The round table's height is a guess.
+- *Couches:* reclining at table belonged mainly, perhaps only, to the Judean elite; most families did not ([Biblical Archaeology Society](https://www.biblicalarchaeology.org/daily/biblical-topics/laying-out-the-last-supper/)). So only the tax farmer has couches. That he had them in Capernaum is a guess.
+- *Scales, coin box, strongbox, wax tablets, scrolls, bales, lampstands:* guesses for what a man who collects tolls would keep.
+
+**D235. How the three houses are furnished.** What each family owns is a guess.
+- *Fishermen:* net heaps, floats and sinkers in the gear room, nets on poles, a salting trough and baskets in the open court, mats and one hearth for the hired men, three hearths for the family, a loom in the household room.
+- *Avtalion:* a guard at the gate, a street door with two leaves, stone benches for those who wait, a business room with table, scales and strongbox, couches in the guest hall and the dining room, tolls paid in goods (bales, salt, oil, fish) in the store, rooms for men and women servants and a housekeeper, a kitchen with a hearth and an oven inside and a second oven in the court behind it.
+- *The potter:* two wheels and a heap of clay, a clay basin in the work court, boards of pots drying in the shed, the court and the drying room, finished pots stacked in straw, and an ordinary household round the family court. No kiln (D232).
+- *In the builder:* an oven, a mill and a water jar may also stand in a room, and a door or cloth between two rooms may name the room it opens into.
+
+**D236. What the photos of the fishermen's house showed.** About 860 photos, taken from every side.
+- *Open court:* the trodden earth ended in a cut edge that showed as a dark line. It now slopes down under the street's ground.
+- *Doorstep of the parents' room:* a strip of the court's earth, 5 to 7 mm high, lay across the slab, because long narrow triangles crossed it between two points that had been pressed down. The earth under every doorstep is now cut in a 6 cm grid before it is pressed down. On this house and on Type B house 2, no earth or floor stands above a slab any more, more than 6 cm in from its rim.
+- *Lamp niches in the Unreal files:* the export took the niches' clay lining only where a niche is called plain `niche`. All type B houses, A2, A3, A4 and D4, with their mirrors, went out with one or more niches open to the inside of the wall. The export now takes every niche, and it stops with a message when something the pictures show is in no part. The published files still have the fault until they are made again.
+
+**D237. What the photos of the potter's house showed.** About 800 photos, taken from every side, and the outside, doors and courts once more after the corrections.
+- *Soot through the wall:* the bread oven's soot showed on the street side of the court wall. Soot was kept to its own side only up to 1.0 m from the oven (`soot_stays_in`), and this oven stands farther from its wall. The limit is 1.6 m for all Type C houses. By distance, the published houses A1, A2, A4, B1, B2, B3, D1 and D4 can have the same fault, and the small houses have no limit set at all; it has not been looked at there yet. They will get the limit when their Unreal files are made again.
+- *Doorsteps:* at three doors the court's earth lay over parts of the slab's rounded front edge, so the edge looked bitten off. Within 7 cm of a slab the earth now stays 1.6 cm under its top (`rim` in the shared settings).
+- *Things in the mirrored houses:* the stones of a mirrored house are not a reflection, so a few things met a stone there. Cloaks, a window curtain, a mattock and two net heaps have places or turns of their own in `presets/c_1m.json` and `presets/c_3m.json`.
+
+**D238. More than one ladder in the Unreal files.** Avtalion's house has two ladders, one to the guest hall's roof and one to the kitchen's. The export knew only one per house, and both had the same name, so the second had not been checked. Each has its own name now; the second is `SM_<house>_Ladder_2`, listed under `way_to_the_roof.more_ladders`, and the walk test climbs both.
+
+**D239. A wall that runs slantwise onto a house corner.** In Avtalion's house two pieces of the court wall meet the corner of the middle range at about 45 degrees. The stones of both faces stopped at the line of one house wall, so on the far side of the corner up to 39 cm of the court wall showed bare clay. Each face now runs until it meets the wall that is really there (`_onto_corner` in `house/crooked.py`). It is used only where the old way leaves more than `corner_stops` (10 cm) bare, so every other joint is laid as before. Smaller strips of the same kind are in published houses: D1 (26 cm, twice), B2 (28 cm), B3 (17 cm), A2 (16 cm), A1 (11 cm) and A4 (10 cm), with their mirrors. They can be corrected when those files are made again.
+
+**D240. Curtain rods checked against their pegs.** In the weaving room of Avtalion's house the two pegs had gone into joints 88 cm apart while the rod is 85 cm long, so rod and curtain dropped to the floor. The pegs there are now closer together, and every build checks that a rod or board lies on both of its pegs ("on its pegs"). The other 38 finished houses were measured the same way: every rod lies on its pegs.
+
+**D241. The corrections go into the houses that are already published.** `corner_stops` (D239) and `soot_stays_in` (soot from an oven stays on the oven's side of a yard wall, now for walls up to 1.6 m away) stand in `presets/shared/village_base.json` and so hold for every village house. Soot on the far side of a wall: A1, A2, A4, B1, B2, B3, D1, D4 and all small type D houses, with their mirrors. Bare clay at a slanted joint: A1, A2, A4, B2, B3, D1. Lining of the lamp niches missing in the Unreal files: A2, A3, A4, B1, B2, B3, D4. All 34 houses are built again, so every doorstep also gets its clean front edge (D237). The corrected files of these 34 houses are not published yet; the release of 2026-12-25 still has the old ones.
+- *Second small house:* where the two roofs meet, the edge makes a step of 25 cm. The inner corners were rounded by 14 cm each, more than the step has room for, so the mud folded over itself and left an open crack. The corners there are now rounded by 8 cm (`parapet_corner_round`).
+- *D3:* the rim of the lowest wooden bowl caught on a stone of the wall and hung 2 cm above its shelf (7 cm in the mirror); it stands 3 cm further out.
+- *A2 mirrored:* an oar caught on a stone 15 cm above its pegs; both oars hang about 4 cm further from the wall.
+
+**D242. Unreal export of the five houses with two courts.** To `export/village_c/`, made as in D201 and working alone: 643 FBX files, 229 of them shared things, 181 textures. Every house reads back into Blender unchanged, nothing seen in the pictures is missing, and the walk test reaches every room, court and roof, with the street door shut keeping the player out. Not tested in Unreal.
+- *Published* on 2026-12-26 with Matt's go-ahead, as `village-houses-c.zip` in a release of its own (`export-2026-12-26`). The release of D215 did not change.

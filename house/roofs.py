@@ -776,8 +776,12 @@ def _union_loops(polys, min_edge, tol=1e-5):
             V.append(pieces[k][0])
             own.append(pieces[k][2])
             dists = np.linalg.norm(starts - pieces[k][1], axis=1)
-            cand = [j for j in np.argsort(dists) if dists[j] < 1e-4 and not used[j]]
+            # Two rooms work out the corner they share each from its own walls,
+            # so their points can differ by a fraction of a millimetre.
+            cand = [j for j in np.argsort(dists) if dists[j] < 2e-3 and not used[j]]
             if not cand:
+                if np.linalg.norm(pieces[k][1] - V[0]) > 2e-3:
+                    raise ValueError(f"the roofs' outline breaks off at {pieces[k][1].round(3)} ({own[-1]})")
                 break
             k = cand[0]
         # Rooms whose outer corners miss each other by a hair leave an edge

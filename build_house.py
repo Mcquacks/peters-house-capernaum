@@ -24,7 +24,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from house import walkthrough as walk  # noqa: E402
-from house import checks, courtyard, crooked, export, export_checks, export_preset, hollows, home, layout, look_round, marks, materials, objects, openings, render, roof_checks, roofs, setting, shade, sheet, stairs, stone_checks, village, village_yard, walls, yard, yard_checks  # noqa: E402
+from house import checks, courtyard, crooked, export, export_checks, export_preset, hollows, home, layout, look_round, marks, materials, objects, openings, plaster, render, roof_checks, roofs, setting, shade, sheet, stairs, stone_checks, village, village_yard, walls, yard, yard_checks  # noqa: E402
 
 MAX_STAGE = 9   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
@@ -213,6 +213,8 @@ def build_preset_stage2(params, scene, segs, rng, seed, splay=False, hollow=Fals
     if stone_checks.report(plan, col, params["checks"]["min_width"],
                            sw["mud_inset"] + 0.02):
         print("[stone] CHECKS FAILED")
+    if "plaster" in sw:
+        plaster.build(params, segs, col, seed)
     return cuts
 
 

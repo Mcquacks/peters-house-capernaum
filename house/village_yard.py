@@ -9,6 +9,7 @@ import bmesh
 import bpy
 import numpy as np
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 from . import checks, courtyard, yard
 from .walls import _StoneMesh, _make_prototypes
@@ -55,6 +56,44 @@ def _other(y, k, spec):
     return q
 
 
+def _open_edge(y, poly, step=0.3):
+    """A court's outline with extra points where no wall stands on it (an
+    outer court open to the street); free[i]: the piece from point i is open."""
+    ring, free = [], []
+    for a, b in zip(poly, np.roll(poly, -1, axis=0)):
+        n = max(1, int(np.linalg.norm(b - a) / step))
+        Q = a + (b - a) * (np.arange(n)[:, None] / n)
+        clear = courtyard._wall_clear(y.segs, Q + (b - a) / (2 * n)) > 0.05
+        if clear.any():
+            ring += list(Q)
+            free += list(clear)
+        else:
+            ring.append(a)
+            free.append(False)
+    return np.array(ring), free
+
+
+def _run_out(m, P, free, cfg, ground, reach=0.16, deep=0.07):
+    """The trodden earth of an open court runs out under the street's ground
+    instead of ending in a cut edge."""
+    d = np.roll(P, -1, axis=0) - P
+    n = np.column_stack([d[:, 1], -d[:, 0]]) / np.linalg.norm(d, axis=1)[:, None]     # outward: the outline runs left round
+    out = n + np.roll(n, 1, axis=0)
+    out /= np.maximum(np.linalg.norm(out, axis=1), 0.3)[:, None]
+    k, ids = len(P), {}
+
+    def pair(i):
+        if i not in ids:
+            q = P[i] + out[i] * reach
+            shade = _shade(cfg["color"], cfg["variation"], cfg["_rng"])
+            ids[i] = m.vert((*P[i], ground(P[i])), shade), m.vert((*q, ground(P[i]) - deep), shade)
+        return ids[i]
+    for i in range(k):
+        if free[i]:
+            (a, a2), (b, b2) = pair(i), pair((i + 1) % k)
+            m.face([a, a2, b2, b], smooth=True)
+
+
 def _earth(y):
     """Trodden earth over the yard and the outhouse, with a few flat stones
     pressed in where it is walked on most."""
@@ -64,7 +103,9 @@ def _earth(y):
     rng = y.rng("earth")
     yards = [_ccw(k["outline"]) for k in y.params["courtyards"]]
     for poly in yards:
-        courtyard._earth(m, poly, dict(c["ground"], z=0.0, noise=1.0, _rng=rng), y.ground)
+        ring, free = _open_edge(y, poly)
+        courtyard._earth(m, ring, dict(c["ground"], z=0.0, noise=1.0, _rng=rng), y.ground)
+        _run_out(m, ring, free, dict(c["ground"], _rng=rng), y.ground)
     m.to_object("yard_earth", y.col)
 
     q, rng = c["cobbles"], y.rng("cobbles")
@@ -79,7 +120,8 @@ def _earth(y):
         near = np.min([np.linalg.norm(P - jar, axis=1) for jar in jars], axis=0) < q["jar_reach"]
         return ((y.worn(P) > 0.5) | near) & (np.array([thin(p) for p in P]) < q["cover"])
     sm = _StoneMesh()
-    n = courtyard._cobbles(sm, yards[0], "yard", dict(q, earth_patch=9.0, thin_courts=[], mask=mask, ground=y.ground), y.segs, keep, rng, protos)
+    n = sum(courtyard._cobbles(sm, poly, "yard", dict(q, earth_patch=9.0, thin_courts=[], mask=mask, ground=y.ground), y.segs, keep, rng, protos)
+            for poly in yards)
     for s in y.sets:
         if "tabun" in s.marks:
             yard._ring(s, sm, protos)
@@ -223,31 +265,72 @@ def _straw(y):
 
 # ---------------------------------------------------------------- stains
 
+def _on_slabs(slabs, step=0.02):
+    """Points in a close grid just above every doorstep, a list for each."""
+    bm = bmesh.new()
+    bm.from_mesh(slabs.data)
+    left, out = set(bm.verts), []
+    while left:
+        todo = [left.pop()]
+        one = []
+        while todo:
+            v = todo.pop()
+            one.append(v.co.copy())
+            for k in v.link_edges:
+                w = k.other_vert(v)
+                if w in left:
+                    left.remove(w)
+                    todo.append(w)
+        lo, hi = ([f(p[k] for p in one) for k in (0, 1)] for f in (min, max))
+        out.append([Vector((x, y, 1.0)) for x in np.arange(lo[0] + step / 2, hi[0], step) for y in np.arange(lo[1] + step / 2, hi[1], step)])
+    bm.free()
+    steps = tree([slabs])
+    return [P for P in ([p for p in P if steps.ray_cast(p, Vector((0, 0, -1)), 1.5)[0]] for P in out) if P]
+
+
 def clear_steps(c):
     """Beaten earth and room floor are pressed down under the doorsteps, so
-    neither shows through a slab. Returns how far each was lowered."""
+    neither shows through a slab. Close around a slab ("rim": how wide, how
+    far under its edge) they stay below its upper edge, which so reads as one
+    clean line. Returns how far each was lowered."""
     steps = tree([bpy.data.objects["wall_stones_thresholds"]])
     e, out = c["edge"], {}
+    wide, under = c.get("rim", (0.0, 0.0))
+    ring = [(wide * k * math.cos(a), wide * k * math.sin(a)) for k in (0.35, 0.7, 1.0) for a in np.arange(12) * math.pi / 6] if wide else []
+    spots = _on_slabs(bpy.data.objects["wall_stones_thresholds"])
     for name in ("yard_earth", "room_floors"):
         o = bpy.data.objects[name]
         most = 0.0
         bm = bmesh.new()                             # long triangles would bridge a slab: cut them finer there first
         bm.from_mesh(o.data)
-        for _ in range(6):
-            long = [k for k in bm.edges if k.calc_length() > c["fine"] and any(
-                steps.ray_cast(k.verts[0].co.lerp(k.verts[1].co, t) + Vector((0, 0, 0.5)), Vector((0, 0, -1)), 1.0)[0] for t in (0.1, 0.3, 0.5, 0.7, 0.9))]
-            if not long:
-                break
-            bmesh.ops.subdivide_edges(bm, edges=long, cuts=1)
+        bm.faces.ensure_lookup_table()
+        flat = BVHTree.FromBMesh(bm)
+        for slab in spots:                           # a square grid of cuts through every face under this slab
+            hit = {flat.ray_cast(p + Vector((dx, dy, 0)), Vector((0, 0, -1)), 1.5)[2] for p in slab for dx, dy in ((0, 0), *ring[-12:])} - {None}
+            if not hit:
+                continue
+            geom = {x for i in hit for x in (bm.faces[i], *bm.faces[i].edges, *bm.faces[i].verts)}
+            for k in (0, 1):
+                lo, hi = min(p[k] for p in slab) - e - wide, max(p[k] for p in slab) + e + wide
+                for q in np.linspace(lo, hi, math.ceil((hi - lo) / c["fine"]) + 1):
+                    at, n = Vector((0, 0, 0)), Vector((0, 0, 0))
+                    at[k], n[k] = q, 1.0
+                    geom = set(bmesh.ops.bisect_plane(bm, geom=list(geom), dist=1e-6, plane_co=at, plane_no=n)["geom"])
+            bm.faces.ensure_lookup_table()
+            flat = BVHTree.FromBMesh(bm)
         bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
         bm.to_mesh(o.data)
         bm.free()
         for v in o.data.vertices:
             p = o.matrix_world @ v.co
             tops = [steps.ray_cast(Vector((p.x + dx, p.y + dy, p.z + 0.5)), Vector((0, 0, -1)), 1.0)[0] for dx, dy in ((0, 0), (e, 0), (-e, 0), (0, e), (0, -e))]
-            if None in tops:
-                continue
-            low = min(q.z for q in tops) - c["below"]
+            if None in tops:                         # beside a slab, or on its very edge
+                near = [q.z for dx, dy in ring if (q := steps.ray_cast(Vector((p.x + dx, p.y + dy, p.z + 0.5)), Vector((0, 0, -1)), 1.0)[0]) is not None]
+                if not near:
+                    continue
+                low = max(near) - under
+            else:
+                low = min(q.z for q in tops) - c["below"]
             if p.z > low:
                 most = max(most, p.z - low)
                 v.co.z -= p.z - low

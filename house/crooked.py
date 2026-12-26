@@ -132,6 +132,46 @@ class Plan:
             return (q if w.id == p else p), "bend", 0.0
         return square((p, q)), "butt", 0.0
 
+    def _onto_corner(self, w, i, P, d, specs, raw):
+        """Where a wall runs slantwise onto the corner of two others, its two
+        faces reach different walls: how far from P the middle stops, and the
+        slant of each face (right, left). Empty where there is no need for it."""
+        boxes = []
+        for o in specs.values():
+            at = next((e for e in "ab" if math.dist(P, o[e]) < 0.03), None)
+            if o["id"] != w.id and at:
+                B = raw[o["id"]]
+                v = np.array(B.u) * (1 if at == "a" else -1)          # away from the corner
+                boxes.append((np.array(o[at], float), v, np.array((-v[1], v[0])), B.thickness / 2, B.length))
+        if len(boxes) < 2:
+            return {}
+
+        def hit(off):                       # coming along the wall: the first box met
+            best = None
+            for c, v, n, half, L in boxes:
+                p0, lo, hi = np.array(P) + np.array(w.n) * off - c, -9.0, 9.0
+                for axis, a, b in ((v, -half, L), (n, -half, half)):
+                    q, m = p0 @ axis, np.array(d) @ axis
+                    if abs(m) < 1e-9:
+                        lo, hi = (lo, hi) if a < q < b else (1.0, 0.0)
+                    else:
+                        lo, hi = max(lo, min((a - q) / m, (b - q) / m)), min(hi, max((a - q) / m, (b - q) / m))
+                if lo < hi:
+                    best = hi if best is None else max(best, hi)
+            return best
+        half = w.thickness / 2
+        near = hit(0.0)
+        # A face that misses both walls stops beside the corner's edge.
+        edge = max(float((c - v * h + n * k * h - np.array(P)) @ np.array(d)) for c, v, n, h, _ in boxes for k in (-1, 1))
+        x = [hit(off * half) for off in (-0.98, 0.98)]
+        x = [min(edge, near) if q is None else q for q in x]
+        sign = 1 if i == 0 else -1
+        k = tuple(sign * (q - near) / (off * half) for q, off in zip(x, (-1, 1)))
+        # Laid as before where that leaves no more than corner_stops of bare clay.
+        e = self.ends[w.id, i]
+        gone = max(abs(near + sign * off * half * q - e["near"] - sign * off * half * e["skew"]) for q, off in zip(k, (-1, 1)))
+        return {"near": near, "skew": max(k, key=abs), "sides": k} if gone > self.sw["corner_stops"] else {}
+
     def tooth(self, w, i, z):
         """How far the course at height z runs past a bend (its other half
         falls short by as much), so that no joint goes straight up."""
@@ -172,6 +212,8 @@ class Plan:
             # Slant: metres along the wall per metre to its left, on B's line.
             self.ends[w.id, i] = {"to": m[0], "kind": m[1], "near": out + reach + m[2],
                                   "skew": -_cross(w.n, B.u) / _cross(w.u, B.u)}
+            if m[1] == "butt" and self.sw.get("corner_stops"):
+                self.ends[w.id, i].update(self._onto_corner(w, i, pts[key], d, specs, raw))
         s = dataclasses.replace(w, a=new["a"], b=new["b"], ext=0.0, ext_b=0.0, skew_a=0.0, skew_b=0.0, openings=[])
         ops = [dataclasses.replace(o, s=s.project(w.point(o.s))[0]) for o in w.openings + w.blocked]
         s.blocked = []
@@ -198,7 +240,7 @@ class Plan:
             e = self.ends[w.id, i]
             if e:
                 stops = [o.lo if i == 0 else L - o.hi for o in w.openings]
-                slants.append((i, e["skew"], e["near"], max(e["near"] + 0.02, min([e["near"] + wv["slant_reach"], *stops]))))
+                slants.append((i, e.get("sides", (e["skew"], e["skew"])), e["near"], max(e["near"] + 0.02, min([e["near"] + wv["slant_reach"], *stops]))))
         quiet = [(o.lo - wv["quiet"], o.hi + wv["quiet"]) for o in w.openings]
         near = [self.ends[w.id, i]["near"] if self.ends[w.id, i] else st["quoins"]["long"][1] for i in (0, 1)]
         quiet += [(-1.0, near[0]), (L - near[1], L + 1.0)]
@@ -212,7 +254,7 @@ class Plan:
             ds = np.zeros_like(s)
             for i, k, near, stop in slants:
                 x = s if i == 0 else L - s
-                ds = ds + off * k * (1 - _smooth((x - near) / (stop - near)))
+                ds = ds + off * np.where(off < 0, *k) * (1 - _smooth((x - near) / (stop - near)))
             calm = np.ones_like(s)
             for a, b in quiet:
                 gap = np.maximum(np.maximum(a - s, s - b), 0.0)

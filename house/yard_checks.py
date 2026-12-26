@@ -171,9 +171,9 @@ def report(params, segs, facts, doors, rooms, seed, more=()):
     say("paths", min(w.values()) >= c["path_min"], ", ".join(f"{k} {v:.2f} m" for k, v in w.items()) + " (past the real things, street door open)")
 
     # Nothing hangs in the air.
-    air = []
+    air, floors = [], [o for o in bpy.data.objects if o.name == "room_floors"]     # a mill can stand in a kitchen
     for o in things:
-        rest = tree_of([x for x in [*things, *built] if x is not o])
+        rest = tree_of([x for x in [*things, *built, *floors] if x is not o])
         V, _ = mesh_of(o)
         V = V[np.argsort(V[:, 2])[: max(40, len(V) // 12)]] if o.name not in ("pen_lashings",) else V
         gap = min((h[3] - 0.03 for v in V[:: max(1, len(V) // 1500)] if (h := rest.ray_cast(Vector(v) + Vector((0, 0, 0.03)), DOWN))[0] is not None), default=9)

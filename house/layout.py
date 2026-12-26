@@ -335,7 +335,8 @@ def opening_sides(params, wall, op, probe=0.5):
     the -n side, inside sign). A roofed room counts as more 'inside' than a
     courtyard, and a courtyard more than the street; the inside sign is +1
     or -1 for the more inside side, or 0 when both sides are rooms (a
-    doorway between two rooms)."""
+    doorway between two rooms). A door between two courtyards, or one with a
+    leaf or a cloth between two rooms, names the inner one itself: "inside": id."""
     areas = [(r["id"], r["outline"], 2) for r in params["roofs"]["rooms"]]
     areas += [(c["id"], c["outline"], 1) for c in params["courtyards"]]
     found = []
@@ -345,4 +346,7 @@ def opening_sides(params, wall, op, probe=0.5):
                           ("outside", 0)))
     (na, ra), (nb, rb) = found
     sign = 0 if ra == rb else (1 if ra > rb else -1)
+    if ra == rb >= 1:
+        inner = next((o.get("inside") for o in params["openings"] if o["id"] == op.id), None)
+        sign = {na: 1, nb: -1}.get(inner, 0) if na != nb and inner else 0
     return na, nb, sign
