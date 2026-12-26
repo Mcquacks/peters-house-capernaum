@@ -86,6 +86,7 @@
   "_stone_walls_comment": "Stage 2: Hanan's stonework (D129-D134) as the starting point. 'palette' picks the local stone: basalt by the lake, limestone for hill towns. 'blocked' is how an old doorway is filled again (openings with \"blocked\"). Every house changes some of this in its own file.",
   "stone_walls": {
     "palette": "basalt",
+    "corner_stops": 0.1,
     "palettes": {"basalt": {}, "limestone": {"stone_walls": {"colors": {"basalt": [0.52, 0.46, 0.36], "basalt_variation": 0.3, "mud": [0.4, 0.33, 0.24]}}}},
     "course_height": [0.15, 0.36],
     "min_course": 0.12,
@@ -373,6 +374,7 @@
       "clean": ["leaf"],
       "off_the_ground": ["boat_wood"],
       "make": {
+        "soot_stays_in": 1.6,
         "hearth": {
           "_": "hearth soot",
           "mask": "soot",
