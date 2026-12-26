@@ -26,9 +26,7 @@ def f_press(b, at, L, turn):
     b.hit(q(-0.3, L - 0.25, -0.16, 0.16), 0.95, 1.4, "press beam")
     b.hit(q(L - 1.75, L - 0.2, -0.24, 0.24), 0, 0.62, "press weights")
     b.hit(Point(*f(1.1, -0.78)[:2]).buffer(0.33, 5), 0, 0.09, "oil vat")
-    b.openings.append((q(-0.75, 0.1, -0.24, 0.24), 0.86, 1.5))             # the niche that holds the butt of the beam
-    d = f(-0.55, 0)
-    b.lay([(q(-0.5, -0.42, -0.24, 0.24), 0.86, 1.5)], style="squared", cap="none", hit=False)
+    b.openings.append((q(-0.34, 0.1, -0.24, 0.24), 0.86, 1.5))             # the niche that holds the butt of the beam
 
 
 def f_kiln(b, at, r, h, side):

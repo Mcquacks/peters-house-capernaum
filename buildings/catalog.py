@@ -188,7 +188,7 @@ def k_mat(b, s):
 
 
 def k_earth(b, s):
-    if s.z0 > 1.5:
+    if s.z0 > 1.5 or s.z1 <= 0 and s.w > 10:                               # a roof, or the ground itself
         return
     P.heap(b.m["fittings"], (s.x, s.y), s.r, s.z1, "mud_joint", (0.5,) * 3, b.rng, 30, (0.02, 0.05))
 
@@ -283,7 +283,7 @@ def k_ramp(b, s):
     f = lambda V: V + np.column_stack([np.zeros((len(V), 2)), np.minimum(0, (V[:, 1] - 0.4) * 0.29)])
     m = Warp(b.m["stone"], f)
     b.mason.pave(m, s.q, 0.0, 0.3, "basalt_worn", 0.16, 0.015, 0.012)
-    prism(m, s.q, -0.6, -0.03, "mud_joint", step=0.4)
+    prism(m, s.q, -2.2, -0.03, "mud_joint", step=0.4)          # solid down to the lake bed
     for i in range(16):
         a, c = 0.4 - 0.3 * i, 0.1 - 0.3 * i
         b.hit(s.q.intersection(box(0, c, 60, a)), -1.6, (c - 0.4) * 0.29 + 0.04, "ramp")

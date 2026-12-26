@@ -108,7 +108,7 @@ def prism(m, poly, z0, z1, mat, rgb=(0.5, 0.5, 0.5), ease=0.0, wob=0.0, rng=None
         q = orient(q.simplify(0.004) if len(q.exterior.coords) > 400 else q)
         rings = [q.exterior, *q.interiors]
         if step:
-            rings = [Polygon(_tight(r, step)).exterior if len(r.coords) > 3 else r for r in rings]
+            rings = [Polygon(_tight(Polygon(_merged(np.array(r.coords)[:-1], min(step * 0.4, 0.06))).exterior, step)).exterior if len(r.coords) > 6 else Polygon(_tight(r, step)).exterior for r in rings]
             q = Polygon(rings[0], rings[1:]) if Polygon(rings[0], rings[1:]).is_valid else q
             q = orient(q)
             rings = [q.exterior, *q.interiors]
@@ -124,9 +124,23 @@ def prism(m, poly, z0, z1, mat, rgb=(0.5, 0.5, 0.5), ease=0.0, wob=0.0, rng=None
         N, n = np.concatenate(N), len(P)
         shake = np.array([rng.uniform(-wob, wob) for _ in range(n)]) if wob else np.zeros(n)
         lv = [(z0, 0.0)] + ([(z1 - ease, 0.0), (z1 - ease * 0.3, -ease * 0.3), (z1, -ease)] if ease else [(z1, 0.0)])
-        V = np.concatenate([np.column_stack([P + N * (o + shake[:, None] * (0.5 if i else 1)), np.full(n, z)]) for i, (z, o) in enumerate(lv)])
-        T = (len(lv) - 1) * n
-        G = [(a + T, b + T, c + T) for a, b, c in F]
+        T, lid = (len(lv) - 1) * n, F
+        for calm in (1.0, 0.3, 0.0):
+            V = np.concatenate([np.column_stack([P + N * (o + calm * shake[:, None] * (0.5 if i else 1)), np.full(n, z)]) for i, (z, o) in enumerate(lv)])
+            if not (ease or wob):
+                break
+            at, tops = 0, []                                               # the lid is cut to the top edge as it really runs
+            for r in rings:
+                k = len(r.coords) - 1
+                tops.append(V[T + at:T + at + k, :2])
+                at += k
+            t = Polygon(tops[0], tops[1:])
+            if t.is_valid:
+                lid = fill(t)[1]
+                break
+            if not calm and ease > 0.03:
+                BAD.append((mat, round(q.area, 2), ease))
+        G = [(a + T, b + T, c + T) for a, b, c in lid]
         if bottom:
             G += [(a, c, b) for a, b, c in F]
         m.add(V, G, mat, rgb)
@@ -137,6 +151,9 @@ def prism(m, poly, z0, z1, mat, rgb=(0.5, 0.5, 0.5), ease=0.0, wob=0.0, rng=None
                 S += [(lvl * n + s + i, lvl * n + s + (i + 1) % k, (lvl + 1) * n + s + (i + 1) % k, (lvl + 1) * n + s + i) for i in range(k)]
             s += k
         m.add(V, S, mat, rgb, smooth)
+
+
+BAD = []                                                                   # lids whose edge crosses itself: for the checks
 
 
 class Mason:
@@ -356,6 +373,20 @@ class Mason:
         lid = V[T:].copy()
         F = [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(rows) for i in range(n)]
         shell, idx = [V], T
+        rim = Polygon(lid[:, :2])
+        if q.area > 6 and rim.is_valid:                                    # a long rock: an even net over its top, not a fan
+            inner = rim.buffer(-step * 0.5)
+            x0, y0, x1, y1 = inner.bounds
+            G = [(x, y) for x in np.arange(x0, x1, step) for y in np.arange(y0, y1, step) if inner.contains(Point(x, y))]
+            pts, _, tris, *_ = delaunay_2d_cdt([Vector(p[:2]) for p in lid] + [Vector(p) for p in G], [(i, (i + 1) % n) for i in range(n)], [], 1, 1e-6)
+            A = np.array([[p.x, p.y, z1] for p in pts])
+            e = np.array([rim.exterior.distance(Point(p[:2])) for p in A])
+            A[:, 2] += (np.clip(e, 0, 1.2) / 1.2) ** 0.6 * top * 0.7 + noise(A) * rough * np.clip(e * 2, 0, 1)
+            V = np.concatenate([V, A])
+            F += [tuple(T + n + i for i in (t if _area(A[:, :2], [t], True) > 0 else t[::-1])) for t in tris]
+            tone = 0.5 * (1 + 0.35 * noise(V * 1.7))
+            m.add(V, F, mat, np.repeat(tone[:, None], 3, 1), True)
+            return
         for s in (0.86, 0.6, 0.3):
             L = lid.copy()
             L[:, :2] = c + (lid[:, :2] - c) * s

@@ -218,7 +218,7 @@ def mud_roof(m, room, over, z, rng, d=0.17, crown=0.05, gap=0.75):
 
 def mud_wall(m, poly, z0, z1, rng, mat="mud_wall"):
     """A thick mud parapet with a rounded top."""
-    poly = poly.buffer(-0.07).buffer(0.14, quad_segs=4).buffer(-0.07, quad_segs=4)     # no sharp corners in mud
+    poly = poly.buffer(-0.1).buffer(0.2, quad_segs=4).buffer(-0.1, quad_segs=4)     # no sharp corners in mud
     prism(m, poly, z0, z1, mat, ease=0.09, wob=0.014, rng=rng, step=0.13, smooth=True)
 
 
