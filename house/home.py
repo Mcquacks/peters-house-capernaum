@@ -546,6 +546,15 @@ def report(params, segs, home, doors, facts):
                 loose.append((it["id"], it["over"], round(d, 2)))
     say("on its stand", not loose, f"hanging above the thing it should lie on: {loose}")
 
+    fell = []                                    # a rod or board across two pegs lies on both of them
+    for it in home.c["items"]:
+        if "rack" in it and it["id"] in T:
+            z = float(mesh_of(T[it["id"]])[0][:, 2].min())
+            off = max(abs(z - float(mesh_of(T[f"peg_{it['rack']}_{i}"])[0][:, 2].max())) for i in (1, 2))
+            if off > 0.03:
+                fell.append((it["id"], round(off, 2)))
+    say("on its pegs", not fell, f"not lying on both pegs: {fell}")
+
     # Clear ways through each room, past everything taller than a shin.
     y = params["checks"]["yard"]
     P = _points([o for o in T.values()], y["shin"], y["head"])
