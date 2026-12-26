@@ -136,14 +136,14 @@ class Lines:
 MIRROR = np.array([1.0, -1.0, 1.0])
 
 
-def shell(p, ln, strakes, look, frames, t=0.03, bands=(0, 0.3, 0.55, 0.78, 1.0), gone=None):
-    """Planks, frames, keel, posts and rails. look: rgb, mix (share of planks of another color), other (those colors), mat, top (color of the top strake), nails."""
+def shell(p, ln, strakes, look, frames, t=0.03, bands=(0, 0.3, 0.55, 0.78, 1.0), gone=None, planked=None, rails=True):
+    """planked: how many strakes are on, from the keel up (all of them if left out). Planks, frames, keel, posts and rails. look: rgb, mix (share of planks of another color), other (those colors), mat, top (color of the top strake), nails."""
     m, rng = p.m, p.rng
     mat = look.get("mat", HULL)
     rgb = look["rgb"]
     e = 0.05 / strakes
     for side in (1, -1):
-        for i in range(strakes):
+        for i in range(planked or strakes):
             k0, k1 = i / strakes, (i + 1) / strakes
             cuts = [-1.0]
             while cuts[-1] < 1:
@@ -183,7 +183,7 @@ def shell(p, ln, strakes, look, frames, t=0.03, bands=(0, 0.3, 0.55, 0.78, 1.0),
             P[0, 1] = max(P[0, 1], 0.0 if half else -0.001)
             sweep(m, P * (MIRROR if side < 0 else 1), (1.0, 0, 0), rng.uniform(0.055, 0.075), 0.055, mat, _shade(look.get("ribs", rgb), 0.16, rng))
             if look.get("nails", True):
-                for i in range(1, strakes, 1):
+                for i in range(1, planked or strakes):
                     k = (i + 0.5) / strakes
                     if K[0] < k < K[-1]:
                         o = ln.inner(s, k, -0.003) * (MIRROR if side < 0 else 1)
@@ -206,8 +206,8 @@ def shell(p, ln, strakes, look, frames, t=0.03, bands=(0, 0.3, 0.55, 0.78, 1.0),
     h = np.r_[np.full(len(st) - len(curl), 0.12), np.linspace(0.11, 0.06, len(curl))] if curl else 0.12
     sweep(m, st, (0, 1.0, 0), 0.08, h, mat, c)
     # rails
-    S = np.concatenate([[-0.998, -0.99, -0.975, -0.955], np.linspace(-0.93, 0.93, 39), [0.955, 0.975, 0.99, 0.998]])
-    for side in (1, -1):
+    S = [] if not rails else np.concatenate([[-0.998, -0.99, -0.975, -0.955], np.linspace(-0.93, 0.93, 39), [0.955, 0.975, 0.99, 0.998]])
+    for side in (1, -1) if rails else ():
         g = MIRROR if side < 0 else np.ones(3)
         c = _shade(look.get("rail", rgb), 0.1, rng)
         sweep(m, [(ln.inner(s, 1.0, 0.018) + [0, 0, 0.016]) * g for s in S], (0, 1.0, 0), 0.085, 0.036, mat, c)
@@ -547,14 +547,10 @@ def patch_boards(p, ln, n):
                 bar(p.m, [ln.inner(a, b, 0.0) * g, ln.inner(a, b, -0.024) * g], 0.008, p.rng, (0.12, 0.09, 0.07), "iron", 5)
 
 
-def fishing_boat(key):
-    title, look, more = FISHERS[key]
-    c = Craft(key, title, "fish", ("hull", "sail_set", "sail_rolled"))
-    c.draft = 0.42
-    ln = c.lines = Lines(8.2, 2.3, 1.2)
-    p = c.part("hull", note="planked shell with decks, benches and floor boards")
+def fishing_hull(p, ln, look, patches=0, gone=None):
+    """The whole hull of the lake's fishing boat (the boatyards' boats use it too). Returns where the oar pins stand."""
     rgb = look["rgb"]
-    shell(p, ln, 13, look, 0.3)
+    shell(p, ln, 13, look, 0.3, gone=gone)
     inner = look.get("ribs", rgb)
     bottom_boards(p, ln, -2.35, 2.75, 0.3, inner)
     for x in (2.05, 0.1, -0.85):
@@ -567,11 +563,26 @@ def fishing_boat(key):
     S = np.linspace(-0.5, 0.62, 16)
     for side in (1, -1):                                                   # the stringer the benches rest on
         sweep(p.m, [(x, side * ln.side(x, 0.66, 0.055), 0.665) for x in S * ln.L / 2], (0, 0, 1.0), 0.07, 0.035, HULL, _shade(inner, 0.1, p.rng))
-    b = ln.side(-2.62, 1.3) + 0.24                                          # the beam the steering oar is lashed to
+    b = steering_beam(ln)                                                  # the beam the steering oar is lashed to
     plank(p.m, (-2.62, -b, 1.34), (-2.62, b, 1.34), 0.1, 0.1, p.rng, inner, HULL)
     p.beam((-2.62, -b, 1.34), (-2.62, b, 1.34), 0.05, "beam")
-    patch_boards(p, ln, more.get("patches", 0))
-    pins = tholes(p, ln, [(1.68, 1), (0.68, -1), (-0.27, 1), (-1.22, -1)], inner)
+    patch_boards(p, ln, patches)
+    return tholes(p, ln, [(1.68, 1), (0.68, -1), (-0.27, 1), (-1.22, -1)], inner)
+
+
+def steering_beam(ln):
+    """Half the length of the beam across the stern."""
+    return ln.side(-2.62, 1.3) + 0.24
+
+
+def fishing_boat(key):
+    title, look, more = FISHERS[key]
+    c = Craft(key, title, "fish", ("hull", "sail_set", "sail_rolled"))
+    c.draft = 0.42
+    ln = c.lines = Lines(8.2, 2.3, 1.2)
+    p = c.part("hull", note="planked shell with decks, benches and floor boards")
+    pins = fishing_hull(p, ln, look, more.get("patches", 0))
+    b = steering_beam(ln)
     thole_pin(c, (0.42, 0.33, 0.22))
     oar(c)
     steering_oar(c)

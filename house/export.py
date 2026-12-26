@@ -608,7 +608,7 @@ def build_setting(parts, params):
     bm_.transform(boat.matrix_world)
     hull = hull_points(_face_points(bm_, _mat_faces(boat, "timber")), params["export"]["ucx_max_points"])
     bpy.data.meshes.remove(bm_)
-    parts.add("SM_Boat", me, "setting", "static", [hull], "collision: hull only")
+    parts.add("SM_Boat", me, "setting", "static", [hull], "old design: use the boats export (`export/vehicles`, `fish3`, state `beached`) here instead")
     aw = _obj("fish_awning")
     me = join_mesh("SM_FishAwning", [(aw, None)], params)
     am = aw.data.copy()

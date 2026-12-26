@@ -93,9 +93,9 @@ def booth_shore():
     return p
 
 
-def hull(p, cx, cy, turn, z=.55, L=8.0, W=2.3, planked=True):
-    """An 8 x 2.3 m boat on its props."""
-    p.fixtures.append(("hull", dict(at=(cx, cy), turn=turn, z=z, L=L, W=W, state="whole" if planked else "frames")))
+def hull(p, cx, cy, turn, z=.55, L=8.2, W=2.3, state="repair"):
+    """An 8.2 x 2.3 m fishing boat on its props, the bow toward `turn`."""
+    p.fixtures.append(("hull", dict(at=(cx, cy), turn=turn, z=z, L=L, W=W, state=state)))
 
 
 def beach(p, w, d, shore):
@@ -119,7 +119,7 @@ def pitch(p, x, y):
 def yard_town():
     p = Plan("boat1", "9a. Tobi's boatyard", "one hull on props, a stone tool shed 4 x 3 m. Capernaum", (0, 0, 18, 14)); p.cut = None
     land = beach(p, 18, 14, 3.2)
-    hull(p, 8.6, 7.7, 82); p.label("hull under\nrepair", 11.0, 7.2, 7)
+    hull(p, 8.6, 7.7, 262); p.label("hull under\nrepair", 11.0, 7.2, 7)
     for i in range(3): p.rect(8.2 + .05 * i, 2.2 - .75 * i + 1, 2.6, .18, 0, .14, "wood", 2, False)
     p.label("rollers down to the water", 11.7, 2.6, 6.5)
     shed(p, 1.3, 9.9, 3.9, 2.9, (1.4, 2.5)); p.rect(3.2, 12.35, 2.6, .5, 0, .85, "wood", 1); p.label("tool shed", 3.2, 11.2, 7.5)
@@ -133,9 +133,9 @@ def yard_town():
 def yard_magdala():
     p = Plan("boat2", "9b. Old Jarib's boatyard", "a new boat half planked and an old one being stripped. Magdala", (0, 0, 18, 14))
     land = beach(p, 18, 14, 1.8)
-    hull(p, 4.9, 6.5, 78, planked=False); p.label("new boat", 2.4, 7.4, 7)
+    hull(p, 4.9, 6.5, 258, state="frames"); p.label("new boat", 2.4, 7.4, 7)
     # the old hull: lower and shorter, planks taken off for reuse
-    hull(p, 11.8, 6.2, 101, .25, 7.4, 2.1); p.fixtures[-1][1]["state"] = "stripped"; p.label("old hull,\nstripped for wood", 14.6, 6.0, 7)
+    hull(p, 11.8, 6.2, 281, .25, 7.4, 2.1, "stripped"); p.label("old hull,\nstripped for wood", 14.6, 6.0, 7)
     posts(p, [(7.3, 11.0), (11.6, 11.1), (7.2, 13.3), (11.6, 13.4)], 2.2, .08); p.poly([(7.0, 10.7), (11.9, 10.8), (11.9, 13.7), (6.9, 13.6)], 2.2, 2.28, "reed", False)
     p.rect(9.5, 12.9, 2.8, .6, 0, .8, "wood", 2); p.label("open work shelter", 9.4, 11.8, 7)
     pitch(p, 14.6, 10.0); p.rect(2.2, 12.6, 3.0, 1.0, 0, .55, "wood", -4); p.label("timber", 2.2, 12.6, 6.5); p.rect(15.6, 12.9, 2.2, .6, 0, .4, "wood", 6); p.label("old planks", 15.6, 12.1, 6.5)
@@ -147,7 +147,7 @@ def yard_magdala():
 def yard_bethsaida():
     p = Plan("boat3", "9c. Hothir's boatyard", "a small yard with a lean-to on a boulder wall. Bethsaida", (0, 0, 15, 12))
     land = beach(p, 15, 12, 2.8)
-    hull(p, 7.4, 6.0, 12, .5); p.label("hull under repair", 7.5, 8.1, 7)
+    hull(p, 7.4, 6.0, 12, .5, state="gray"); p.label("hull under repair", 7.5, 8.1, 7)
     wall(p, (1.0, 10.9), (6.4, 11.2), .6, 1.7); posts(p, [(1.2, 8.9), (3.8, 8.9), (6.3, 9.1)], 2.0, .06); p.poly([(.8, 8.6), (6.6, 8.8), (6.6, 11.4), (.8, 11.1)], 2.0, 2.1, "reed", False)
     p.rect(3.4, 10.3, 2.4, .5, 0, .8, "wood", 3); p.label("lean-to", 3.6, 9.5, 7); pitch(p, 12.6, 8.9)
     p.rect(10.0, 10.9, 3.0, .8, 0, .5, "wood", -3); p.label("timber", 10.0, 10.9, 6.5); p.ring(13.2, 5.4, .75, 0, .7, "block", n=9, wob=.15, seed=3); p.label("boulder", 13.2, 5.4, 6.5)

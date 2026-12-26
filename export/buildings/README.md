@@ -4,6 +4,8 @@ The harbor, wells, ovens, shops, workshops, tombs and field buildings of the "Bu
 
 The finished files are here: <https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-buildings-2026-12-26>
 
+**The three boatyards (`boat1`, `boat2`, `boat3`) and the oar on Zebedee's jetty (`pair`) changed after that zip.** Their boats are now the same as the fishing boats in `export/vehicles`. Get the small zip here and unpack it over this folder: <https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-boatyards-2026-12-26>
+
 **Not yet tested in Unreal.** Every file was read back into Blender and compared, and a player-sized shape was walked through the exported collision by script, but nobody has opened them in Unreal. Check one building first (`wine1` is a good one).
 
 **This folder works alone.** You do not need the houses' files for it.
@@ -26,9 +28,9 @@ The finished files are here: <https://github.com/Mcquacks/peters-house-capernaum
 | `store.json` | Avtalion's storehouse | walled yard with a storeroom, 12 x 15 m outside | 12.4 x 15.3 m | 780,722 / 23,102 |
 | `booth1.json` | Customs booth | a cloth awning, 4 x 3 m, beside the imperial road. Capernaum | 9.0 x 7.1 m | 22,285 / 9,276 |
 | `booth2.json` | Shore road booth | a reed shelter against a low wall. Magdala | 6.4 x 3.5 m | 56,574 / 8,560 |
-| `boat1.json` | Tobi's boatyard | one hull on props, a stone tool shed 4 x 3 m. Capernaum | 16.0 x 11.7 m | 112,529 / 15,422 |
-| `boat2.json` | Old Jarib's boatyard | a new boat half planked and an old one being stripped. Magdala | 16.1 x 11.2 m | 26,206 / 8,870 |
-| `boat3.json` | Hothir's boatyard | a small yard with a lean-to on a boulder wall. Bethsaida | 13.1 x 7.3 m | 58,159 / 8,862 |
+| `boat1.json` | Tobi's boatyard | one hull on props, a stone tool shed 4 x 3 m. Capernaum | 16.0 x 11.7 m | 141,907 / 15,422 |
+| `boat2.json` | Old Jarib's boatyard | a new boat half planked and an old one being stripped. Magdala | 16.1 x 11.4 m | 62,454 / 8,870 |
+| `boat3.json` | Hothir's boatyard | a small yard with a lean-to on a boulder wall. Bethsaida | 13.1 x 7.4 m | 87,853 / 8,862 |
 | `wine1.json` | Gaddiel's wine shop | one room, 4 x 5 m inside, with a bench by the door. Capernaum | 5.7 x 7.3 m | 218,696 / 4,736 |
 | `wine2.json` | Hashum's wine shop | an open front closed with boards at night, rough benches. Magdala | 6.8 x 5.8 m | 207,050 / 12,228 |
 | `wine3.json` | Village wine shop | a small room with a vine shade in front. Bethsaida, Chorazin | 5.6 x 7.7 m | 174,292 / 2,182 |
@@ -145,6 +147,7 @@ The weight belongs to the material (below; 0 where it is not listed). Alpha is b
 |---|---:|
 | `M_D3_wood_grey` | 0.45 |
 | `M_Town_grain` | 0.6 |
+| `M_Town_hull_wood` | 0.82 |
 | `M_Town_liquid` | 1 |
 | `M_Town_oil` | 1 |
 | `M_Town_straw` | 0.5 |
@@ -272,4 +275,4 @@ Two-sided material needed for: `SM_T_market_fish_3a81`, `SM_T_shavings`.
 
 ## Totals
 
-309 FBX files, 7,868,054 triangles with each file counted once, 117 textures.
+309 FBX files, 7,963,374 triangles with each file counted once, 120 textures.

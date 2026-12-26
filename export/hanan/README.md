@@ -155,7 +155,7 @@ The loose wall stone has its own maps too (512 px).
 | `SM_Hanan_LaneStones.fbx` | 89,760 | M_basalt | complex | static | stones lying in and along the lanes; no collision needed |
 | `SM_Hanan_Shore.fbx` | 2,390 | M_shore | complex | static | use complex collision |
 | `SM_Hanan_ShoreBoulders.fbx` | 36,456 | M_basalt | complex | static | clear of the family's boat; use complex collision |
-| `SM_Hanan_FamilyBoat.fbx` | 22,846 | M_boat_wood, M_iron, M_linen_undyed, M_timber_grey, M_twine, M_wood_grey | 1 UCX | static | the family's boat, drawn up; collision: hull only |
+| `SM_Hanan_FamilyBoat.fbx` | 22,846 | M_boat_wood, M_iron, M_linen_undyed, M_timber_grey, M_twine, M_wood_grey | 1 UCX | static | the family's boat, drawn up. Old design: use the boats export (`export/vehicles`, `fish1`, state `beached`) here instead |
 
 ## Things (one mesh per shape)
 

@@ -616,7 +616,7 @@
         { "name": "LaneStones", "from": "wall_stones_lane", "note": "stones lying in and along the lanes; no collision needed" },
         { "name": "Shore", "from": "shore" },
         { "name": "ShoreBoulders", "from": "wall_stones_shore", "note": "clear of the family's boat; use complex collision" },
-        { "name": "FamilyBoat", "from": "family_boat", "hull_below": 1.4, "note": "the family's boat, drawn up; collision: hull only" }
+        { "name": "FamilyBoat", "from": "family_boat", "hull_below": 1.4, "note": "the family's boat, drawn up. Old design: use the boats export (`export/vehicles`, `fish1`, state `beached`) here instead" }
       ],
       "shared": ["SM_Jetty", "SM_Boat", "SM_FishAwning"],
       "replaces": { "SM_Terrain": ["SM_Hanan_Terrain"], "SM_Lanes": ["SM_Hanan_Lanes", "SM_Hanan_LaneStones"], "SM_Shore": ["SM_Hanan_Shore"], "SM_ShoreBoulders": ["SM_Hanan_ShoreBoulders"] }

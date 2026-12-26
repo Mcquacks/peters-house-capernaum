@@ -31,6 +31,14 @@ class Mesh:
     def add_tris(self, V, F, mat, rgb, smooth=True):
         self.add(V, F, mat, rgb, smooth)
 
+    def join(self, other, move):
+        """Everything of another mesh, its points moved by move(points)."""
+        self.V += [move(V) for V in other.V]
+        self.C += other.C
+        self.F += [tuple(j + self.n for j in f) for f in other.F]
+        self.M, self.S, self.U = self.M + other.M, self.S + other.S, self.U + other.U
+        self.n += other.n
+
     def object(self, name, collection):
         me = bpy.data.meshes.new(name)
         V = np.concatenate(self.V)

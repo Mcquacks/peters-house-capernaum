@@ -7,6 +7,7 @@ from .build import settings
 from .export import DETAIL, GROUPS, LISTS, MIRRORED, NOTES, OUT, TEX, houses_names, keys, weights
 from .build import RECIPES
 
+BOATYARDS = "https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-boatyards-2026-12-26"
 RELEASE = "https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-buildings-2026-12-26"
 
 
@@ -70,6 +71,7 @@ def write(mans, things, mats, files, tex, total):
          f"The harbor, wells, ovens, shops, workshops, tombs and field buildings of the \"Build these first\" list: {n} models, and mirrored versions of {len(MIRRORED)} of them. "
          "Made by the scripts in <https://github.com/Mcquacks/peters-house-capernaum> (`python -m buildings.export`). Do not edit by hand: rebuild instead.", "",
          f"The finished files are here: <{RELEASE}>", "",
+         f"**The three boatyards (`boat1`, `boat2`, `boat3`) and the oar on Zebedee's jetty (`pair`) changed after that zip.** Their boats are now the same as the fishing boats in `export/vehicles`. Get the small zip here and unpack it over this folder: <{BOATYARDS}>", "",
          "**Not yet tested in Unreal.** Every file was read back into Blender and compared, and a player-sized shape was walked through the exported collision by script, but nobody has opened them in Unreal. Check one building first (`wine1` is a good one).", "",
          "**This folder works alone.** You do not need the houses' files for it.", "",
          "## The buildings", "", "| List | Building | What it is | Size on the ground | Triangles: building / things |", "|---|---|---|---|---:|"]
