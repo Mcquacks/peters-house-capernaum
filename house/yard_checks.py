@@ -104,8 +104,9 @@ def openings_report(params, segs, objs, stones, extra=()):
     V, F = mesh_of(cloth)
     names = [m.name for m in cloth.data.materials]
     F = [f for f, p in zip(F, cloth.data.polygons) if names[p.material_index] != "mat_wood"]
-    n = len(BVHTree.FromPolygons(V.tolist(), F).overlap(solid))
-    say("mats", n == 0, f"{n} places where a mat runs into stone")
+    hits = BVHTree.FromPolygons(V.tolist(), F).overlap(solid)
+    at = sorted({tuple(float(q) for q in V[F[i][0]].round(1)) for i, _ in hits})
+    say("mats", not hits, f"{len(hits)} places where a mat runs into stone" + (f", at {at[:6]}" if at else ""))
     if "shutters" in objs:
         n = len(tree_of([objs["shutters"]]).overlap(tree_of([o for o in stones if o.name.startswith("wall_stones")])))
         say("shutter", n == 0, f"{n} places where it runs into stone")
@@ -172,12 +173,13 @@ def report(params, segs, facts, doors, rooms, seed, more=()):
 
     # Nothing hangs in the air.
     air, floors = [], [o for o in bpy.data.objects if o.name == "room_floors"]     # a mill can stand in a kitchen
+    house = tree_of([*built, *floors])               # once: the whole house is far bigger than any thing in it
     for o in things:
-        rest = tree_of([x for x in [*things, *built, *floors] if x is not o])
+        rest = [house, *(t for k, t in trees.items() if k != o.name)]
         V, _ = mesh_of(o)
         V = V[np.argsort(V[:, 2])[: max(40, len(V) // 12)]] if o.name not in ("pen_lashings",) else V
-        gap = min((h[3] - 0.03 for v in V[:: max(1, len(V) // 1500)] if (h := rest.ray_cast(Vector(v) + Vector((0, 0, 0.03)), DOWN))[0] is not None), default=9)
-        if gap > c["max_gap"] and not trees[o.name].overlap(rest):
+        gap = min((h[3] - 0.03 for v in V[:: max(1, len(V) // 1500)] for t in rest if (h := t.ray_cast(Vector(v) + Vector((0, 0, 0.03)), DOWN))[0] is not None), default=9)
+        if gap > c["max_gap"] and not any(trees[o.name].overlap(t) for t in rest):
             air.append((o.name, round(gap, 3)))
     say("standing", not air, f"{len(things)} things; hanging in the air: {air}")
 

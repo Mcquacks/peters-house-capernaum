@@ -15,7 +15,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import delaunay_2d_cdt
 
-from . import checks, floors, hollows, household, objects, callings, crafts, trades  # noqa: F401 (callings, crafts and trades add their models to household.MODELS)
+from . import checks, floors, hollows, household, objects, callings, crafts, roman, trades  # noqa: F401 (callings, crafts and trades add their models to household.MODELS)
 from .layout import _merge
 from .roofs import _Mesh, _ccw, _inside, _shade, _wave, heights, tube
 from .yard_checks import _Say, _nearest, _points, mesh_of, tree_of
@@ -282,15 +282,25 @@ class Home:
                     best = (k, s + es, z + ez, 0.3 - hm)
         return best
 
+    def _drilled(self, fr, s, z):
+        """A place on the face of the wall itself, for an iron peg in a drilled hole."""
+        p = Vector(fr.out([(s, fr.half + 0.3, z)])[0])
+        h = min(self.kind[k].ray_cast(p, Vector((*-fr.n, 0)))[3] or 9 for k in ("stones", "mud"))
+        return (0.0, s, z, 0.3 - h) if h < 1 else None
+
     def pegs(self):
         """Wooden pegs driven into the mud joints, never into a stone. Those
-        of one group that carry a board or pole are level with each other."""
+        of one group that carry a board or pole are level with each other.
+        "iron": forged pegs in drilled holes, for walls whose joints are too
+        fine for wood."""
         self.hooks, self.slides, made = {}, {}, []
         for g in self.c["pegs"]:
             fr, r = hollows._Frame(self.walls[g["wall"]], g["at"]), g["radius"]
             rng = random.Random(f"{self.seed}:pegs:{g['id']}")
             along = g.get("along", [0.0])
-            if g.get("loose"):                       # each in the best joint near it: they needn't be level
+            if g.get("iron"):
+                spots = [self._drilled(fr, fr.s0 + a, g["z"]) for a in along]
+            elif g.get("loose"):                     # each in the best joint near it: they needn't be level
                 spots = []
                 for a in along:
                     spots.append(self._joint(fr, fr.s0 + a, g["z"], r, g["search"], apart=[q[1] for q in spots if q]))
@@ -309,9 +319,9 @@ class Home:
             for i, (_, s, z, face) in enumerate(spots):
                 C = fr.out([(s, fr.half + face + d, z + up * d) for d in (-g["deep"], 0.0, g["out"] * 0.5, g["out"])])
                 m = _Mesh()
-                m.mat = "wood"
+                m.mat = "iron" if g.get("iron") else "wood"
                 m.v = []
-                tube(m, C - C[1], [r * q for q in (0.8, 1.0, 1.05, 0.95)], 7, _shade(self.c["peg_color"], 0.15, rng))
+                tube(m, C - C[1], [r * q for q in (0.8, 1.0, 1.05, 0.95)], 7, _shade(g.get("color", self.c["peg_color"]), 0.15, rng))
                 name = f"peg_{g['id']}" + (f"_{i + 1}" if len(spots) > 1 else "")
                 o = m.to_object(name, self.col)
                 o.location = C[1]
@@ -558,10 +568,10 @@ def report(params, segs, home, doors, facts):
     # Clear ways through each room, past everything taller than a shin.
     y = params["checks"]["yard"]
     P = _points([o for o in T.values()], y["shin"], y["head"])
-    near, widths = _nearest(P), {}
+    near, widths, clear = _nearest(P), {}, {}
     for r in c["ways"]:
         q = dict(params, checks=dict(params["checks"], **{"from": r["from"], "to": r["to"], "reach": r.get("reach", params["checks"]["reach"])}))
-        widths.update(checks.path_widths(q, segs, extra=near))
+        widths.update(checks.path_widths(q, segs, extra=near, clear=clear))
     say("ways", min(widths.values()) >= y["path_min"], ", ".join(f"{k} {v:.2f} m" for k, v in widths.items()))
 
     # Five people round the table.

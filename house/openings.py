@@ -522,6 +522,23 @@ def _shutter_stops(m, op, F, wall, cfg, scfg, wood, rng):
              _shade(wood, cfg["hung"]["tone"], rng))
 
 
+def _window_bars(m, op, F, wall, cfg, scfg, rng):
+    """A forged iron grille let into the stones of a window's throat: upright
+    bars, and flat ones across them. The gaps vary a little, as in the
+    grilles that survive (D248)."""
+    d = _splay_box(wall, op, 1, scfg)[0] - cfg["behind"]
+    Z = np.array([0, 0, 1.0])
+    nu, na = (max(1, round(L / g) - 1) for L, g in ((op.width, cfg["gap"][0]), (op.height, cfg["gap"][1])))
+    r, j, e = cfg["radius"], cfg["jitter"], cfg["into_stone"]
+    for i in range(nu):
+        x = op.lo + op.width * (i + 1) / (nu + 1) + rng.uniform(-j, j)
+        _prism(m, F.p(x, d, op.sill - e), F.p(x, d, op.sill + op.height + e), r, 8, cfg["color"], rng)
+    for i in range(na):
+        z = op.sill + op.height * (i + 1) / (na + 1) + rng.uniform(-j, j)
+        _box(m, F.p(op.lo, d, z), F.U, F.V, Z, -e, op.width + e, r * 0.7, r * 0.7 + cfg["flat"][1],
+             -cfg["flat"][0] / 2, cfg["flat"][0] / 2, _shade(cfg["color"], 0.1, rng))
+
+
 def _hurdle(m, op, wall, cfg, rng):
     """A wattle hurdle across a doorway between two courts (built as the
     pen's gate): it stands on the threshold just inside the wall face on the
@@ -546,7 +563,7 @@ def build_openings(params, walls, collection, rng, seed=0):
     fc["mat"]["_tile"] = params["materials"]["recipes"]["rush_mat"]["tile"]
     wood = fc["wood_color"]
     stone_bm = bmesh.new()
-    m_doors, m_cloth, m_shut, m_chink, m_stop = _Mesh(), _Mesh(), _Mesh(), _Mesh(), _Mesh()
+    m_doors, m_cloth, m_shut, m_chink, m_stop, m_bars = (_Mesh() for _ in range(6))
     m_doors.mat, m_shut.mat, m_chink.mat = "wood", "wood", "mud_wall"
     chink_bm = bmesh.new()
     hung = {}
@@ -600,6 +617,22 @@ def build_openings(params, walls, collection, rng, seed=0):
                 else:
                     kind = "open"
                 counts[kind] += 1
+            if op.kind == "window" and op.closure.get("bars") and sign:
+                m_bars.mat = "iron"
+                _window_bars(m_bars, op, _Frame(w, sign), w, fc["window_bars"], fc["window_splay"], random.Random(f"{seed}:bars:{op.id}"))
+                counts["bars"] = counts.get("bars", 0) + 1
+            if op.kind == "door":
+                pass
+            elif op.closure.get("shutter") and sign and op.closure.get("leaves", 1) == 2:
+                for k, hinge in enumerate(("lo", "hi")):
+                    half = replace(op, s=op.s + (k - 0.5) * op.width / 2, width=op.width / 2)
+                    half.closure = {**op.closure, "hinge": hinge}
+                    name = f"shutter_{op.id}" + ("_2" if k else "")
+                    hung[name] = _hung_shutter(half, _Frame(w, sign), w, fc["shutter"], fc["window_splay"], wood,
+                                               random.Random(f"{seed}:shutter:{op.id}:{k}"), name, collection)
+                m_stop.mat = "wood"
+                _shutter_stops(m_stop, op, _Frame(w, sign), w, fc["shutter"], fc["window_splay"], wood, random.Random(f"{seed}:stops:{op.id}"))
+                counts["shutter"] += 1
             elif op.closure.get("shutter") and sign and "hung" in fc["shutter"]:
                 hung[f"shutter_{op.id}"] = _hung_shutter(op, _Frame(w, sign), w, fc["shutter"], fc["window_splay"], wood,
                                                          random.Random(f"{seed}:shutter:{op.id}"), f"shutter_{op.id}", collection)
@@ -629,7 +662,7 @@ def build_openings(params, walls, collection, rng, seed=0):
         collection.objects.link(objs["chinks"])
     chink_bm.free()
     for name, m in (("doors", m_doors), ("door_chinking", m_chink), ("door_cloths", m_cloth),
-                    ("shutters", m_shut), ("window_stops", m_stop)):
+                    ("shutters", m_shut), ("window_stops", m_stop), ("window_bars", m_bars)):
         if m.f:
             objs[name] = m.to_object(name, collection)
     return objs, counts
