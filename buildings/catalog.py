@@ -42,6 +42,9 @@ def k_dry(b, s):
 def k_post(b, s, r=None):
     r = r or s.r
     z = s.z1 - 0.06
+    for q in b.p.shapes:                                                   # a post ends in the rail of the roof it carries
+        if b.key != "camp" and q["z0"] > 1.5 and q["col"] in ("reed", "cloth") and Polygon(q["pts"]).buffer(0.15).contains(Point(s.x, s.y)):
+            z = q["z1"] - (0.04 if q["col"] == "cloth" else 0.12)
     P.bar(b.m["wood"], [(s.x, s.y, s.z0 - 0.25), (s.x, s.y, z)], [r * 1.08, r * 0.9], b.rng, P.WOOD, "timber" if r > 0.09 else "wood", 10, 0.012)
     b.hit(Point(s.x, s.y).buffer(r * 1.05, 3), s.z0, s.z1, "post")
 
@@ -50,7 +53,7 @@ def k_wood(b, s):
     if s.n == 8 and s.r < 0.15:
         return k_post(b, s)
     P.table(b.m["wood"], (s.x, s.y), s.w, s.d, s.z1, s.turn, b.rng)
-    b.hit(s.q, 0, s.z1, "table")
+    b.table_hit(s, "table")
 
 
 def k_bench(b, s):
@@ -60,7 +63,7 @@ def k_bench(b, s):
 def k_planks(b, s):
     """A plank bench on short legs."""
     P.table(b.m["wood"], (s.x, s.y), s.w, s.d, s.z1, s.turn, b.rng, P.GREYWOOD, boards=max(1, round(s.d / 0.3)))
-    b.hit(s.q, 0, s.z1, "bench")
+    b.table_hit(s, "bench")
 
 
 def k_trough(b, s, water=True):
@@ -150,7 +153,7 @@ def wares(b, s, kind=None):
 
 def k_heap(b, s, mat="straw", rgb=(0.5, 0.4, 0.2), bits=500, bit=(0.05, 0.2), bit_mat=None, h=None):
     P.heap(b.m["fittings"], (s.x, s.y), s.r, h or s.z1, mat, rgb, b.rng, bits, bit, bit_mat=bit_mat, z=max(0.0, s.z0))
-    b.hit(Point(s.x, s.y).buffer(s.r * 0.8, 5), 0, (h or s.z1) * 0.85, "heap")
+    b.heap_hit(s.x, s.y, s.r, h or s.z1, "heap", max(0.0, s.z0))
 
 
 def k_ash(b, s):
@@ -165,8 +168,7 @@ def k_oven(b, s, mouth=-90):
 def k_reed(b, s):
     if s.z0 < 1.5:
         return k_heap(b, s)
-    tops = [q for q in b.posts if s.q.buffer(0.15).contains(Point(q))]
-    P.reed_roof(b.m["roof"], s.q, s.z1, tops, b.rng)
+    b.shades.append((s.q, s.z1))                                          # built once the walls are known: they may carry it
     b.hit(s.q, s.z0 - 0.02, s.z1, "reed roof")
 
 
@@ -246,11 +248,9 @@ def k_rock(b, s, rough=0.2, mat="basalt"):
     q = s.q.buffer(-k).buffer(k * 1.12, quad_segs=5)                       # weathered: no sharp corners
     big = s.z1 > 0.6
     k = min(1.0, min(s.w, s.d, 1.6 * s.z1) / 0.9)                          # small stones have small crags
+    n = len(b.m["stone"].V)
     b.mason.rock(b.m["stone"], q, -0.15, s.z1 * (0.82 if big else 0.92), mat, rough * k * (1.4 if big else 1), seed=s.x * 31 + s.y, top=0.18 * k + 0.2 * big, step=0.2 * k, taper=0.3 if big else 0.14)
-    b.hit(q, 0, s.z1 * (0.6 if big else 1.0), "rock")
-    if big:
-        c = np.array(q.centroid.coords[0])
-        b.hit(Polygon([c + (np.array(p) - c) * 0.84 for p in q.exterior.coords]), s.z1 * 0.6, s.z1, "rock")
+    b.hit_points(np.concatenate(b.m["stone"].V[n:]), "rock")
 
 
 def k_crate(b, s, z=0.0):
@@ -300,7 +300,7 @@ def k_pool(b, s):
 def k_counter(b, s):
     """A stall's plank counter on trestles, with goods on it."""
     P.table(b.m["wood"], (s.x, s.y), s.w, s.d, s.z1, s.turn, b.rng, P.GREYWOOD, trestle=True)
-    b.hit(s.q, 0, s.z1, "counter")
+    b.table_hit(s, "counter", 0.08)
     f = P.frame((s.x, s.y), s.turn)
     for i, n in enumerate(b.rng.sample(["small_basket", "basket_figs", "bowl_wide", "jug", "basket_lentils", "bowl_a", "jar_b"], 5)):
         q = f(-0.42 * s.w + 0.21 * s.w * i, b.rng.uniform(-0.05, 0.05))
@@ -339,6 +339,8 @@ def harbor_more(b):
             q = Polygon(s["pts"])
             pool = Polygon(b._rect(39.8, 5.0, 2.3, 1.2, 2))
             b.dry.append((q, s["z0"], 0.0))
+        if s["col"] in ("pave", "stone") and s["z1"] <= 0:                 # its rubble footing goes on down into the lake bed
+            prism(b.m["stone"], Polygon(s["pts"]).buffer(0).buffer(-0.12), -3.4, -1.4, "mud_joint", step=0.6)
     # Nets, baskets and gear along the quay and on the jetties.
     for x, y, n, k, t in ((5.8, 2.0, "net_heap", 1.4, 0), (15.0, 2.3, "fish_basket_a", 1.1, 0), (15.6, 2.0, "fish_basket_b", 1.1, 40), (14.6, 1.8, "net_heap_b", 1.2, 80), (22.0, 1.9, "rope_coil", 1.2, 0),
                           (35.6, 3.1, "salt_sack", 1.1, 0), (36.0, 3.5, "sack_b", 1.1, 60), (35.4, 3.7, "sack_b", 1.0, 20), (43.6, 2.2, "net_heap", 1.5, 30), (44.4, 3.4, "carry_basket", 1.1, 0), (28.2, 2.4, "carry_basket", 1.1, 15)):
@@ -358,7 +360,7 @@ def shore(level, foot, slope=0.32, line=None):
 CATALOG["harbor"] = dict(
     default=dict(pave=k_skip), before=harbor_before, more=harbor_more, drystone=dict(style="dry", cap=0.62, foot=0),
     what=[(31.2, -1.8, "ramp"), (39.8, 5.0, "pool"), *[(x, y, "counter") for x, y in ((13.6, 4.55), (27.6, 4.25))], *[(x, y, "fishslab") for x, y in ((9, 5.0), (23, 4.7))]],
-    land=dict(water=-0.95, height=lambda x, y: np.where(y > 6.3, -0.02, np.where(y > 3, -0.02 - 0.4 * (6.3 - y) / 3.3 - 0.2, -2.2 - 0.02 * np.clip(-y, 0, 40))), mat="shore"),
+    land=dict(water=-0.95, height=lambda x, y: np.where(y > 6.3, -0.02, np.maximum(-0.02 - 0.4 * (6.3 - y) / 3.3 - 0.2 - 0.28 * np.clip(3 - y, 0, 99), -2.2 - 0.02 * np.clip(-y, 0, 40))), mat="shore"),
     views=[((-6, -14, 5.5), (16, 0, 0), 24), ((24, -40, 14), (24, 0, 0), 26), ((26, -2.6, 0.9), (12, 4, 0.6), 22), ((45.5, 1.8, 1.65), (28, 4.6, 0.8), 24), ((21.0, -24, 1.55), (18, 2, 0.4), 26), ((15.8, 1.6, 1.65), (9, 5.2, 0.7), 24)])
 
 
@@ -391,7 +393,7 @@ def k_curb(b, s, hole=0.42, square=False, style="squared", cap=0.36):
 
 
 def bucket_on(b, x, y, z, rope_to=None):
-    b.prop("bucket", x, y, z, b.rng.uniform(0, 360), 1.15, solid=False)
+    b.prop("bucket", x, y, z, b.rng.uniform(0, 360), 1.15, solid=True)
 
 
 def well1_more(b):
@@ -496,7 +498,7 @@ def oven3_more(b):
     b.roof(2.2, parapet=0, spare=0.16)
     b.window(4.68, 2.6, 90, 0.3, 1.5, 0.36)
     b.prop("carry_basket", 1.05, 2.55, 0.4, 0, 0.9)
-    b.prop("bowl_wide", 1.05, 3.4, 0.4, 0, 1)
+    b.prop("bowl_wide", 1.05, 3.4, 0.4, 0, 1, solid=True)
     b.prop("firewood", 4.1, 2.6, 0, 80, 1.0, solid=False)
 
 

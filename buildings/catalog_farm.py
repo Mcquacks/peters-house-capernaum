@@ -67,6 +67,7 @@ def post_more(b):
         b.prop(n, x, y, z, 30 * x if n not in ("chest",) else 0, 1.0, solid=False if n in ("sandals", "straw_heap_low") else None)
     for i in range(3):                                                     # practice posts and spears in the yard
         P.spear(b.m["fittings"], (6.3 + 0.13 * i, 6.12, 0.02), (6.32 + 0.13 * i, 6.28, 1.9), b.rng)
+    b.hit(box(6.26, 6.08, 6.62, 6.32), 0, 1.9, "spears")
     P.bar(b.m["wood"], [(3.4, 4.9, -0.3), (3.4, 4.9, 1.7)], 0.085, b.rng, P.GREYWOOD, "timber", 10)
     b.hit(Point(3.4, 4.9).buffer(0.09, 3), 0, 1.7, "practice post")
 
@@ -137,6 +138,7 @@ def bath_more(b):
     for i, z in enumerate((0, 0, 0)):                                      # pegs and towels in the changing room
         y = 3.0 + 0.7 * i
         P.bar(b.m["wood"], [(0.68, y, 1.62), (0.86, y, 1.66)], 0.014, b.rng, P.WOOD, "wood", 6)
+        b.hit(box(0.66, y - 0.03, 0.88, y + 0.03), 1.58, 1.7, "peg")
         if i != 1:
             b.prop("cloak" if i else "cloak_red", 0.81, y, 0.64, 90, (0.7, 0.8, 0.94), solid=False)
     for x, y, n, z in ((0.95, 4.6, "blanket_a", 0.45), (0.95, 3.2, "blanket_c", 0.45), (1.2, 2.3, "sandals", 0), (3.5, 1.3, "jar_a", 0), (3.55, 1.85, "jar_c", 0), (6.8, 4.9, "jar_a", 0.06), (4.8, 1.7, "bowl_wide", 0.06), (8.0, 4.8, "stone_jug_b", 0.06), (13.1, 4.0, "mattock", 0), (12.7, 2.1, "carry_basket", 0)):
@@ -183,7 +185,7 @@ def tomb(b, outer, chamber, slots, door, court=(), benches=(), blocker=None, whi
             b.hit(q, z0, z1, "rock")
     b.crown(m, out, RH, H)
     b.hit(out, RH, H, "rock")
-    b.hit(O.exterior.buffer(0.17).difference(b.mouth.buffer(0.4)), 0, H, "rock")
+    b.hit(O.exterior.buffer({"tomb1": 0.21, "tomb3": 0.13}.get(b.key, 0.17)).difference(b.mouth.buffer(0.4)), 0, H, "rock")
     for q in rooms:                                                        # floors
         prism(m, q.buffer(0.02), -0.1, 0.004, "limestone", (0.42,) * 3)
     for q in D:
@@ -333,7 +335,7 @@ def tomb_more(b):
         x, y = x + r.uniform(-0.5, 0.5), y + r.uniform(-0.3, 0.2)
         if b.hill.buffer(k + 0.1).contains(Point(x, y)) or not b.mouth.disjoint(Point(x, y).buffer(k + 0.6)):
             continue
-        b.mason.stone(b.m["stone"], (x, y, k * 0.3), (math.cos(a), math.sin(a)), (k, k * 0.8, k * 0.8), "limestone", 15, pool=b.mason.boulders)
+        b.boulder((x, y, k * 0.3), (math.cos(a), math.sin(a)), (k, k * 0.8, k * 0.8), "limestone", 15)
 
 
 def limebox(b, x, y, z, t):
@@ -549,6 +551,8 @@ def tower1_more(b):
     for q in ((2.5, 3.2), (5.0, 3.2), (2.5, 5.4), (5.0, 5.4)):
         P.bar(b.m["wood"], [(*q, 2.8), (*q, 4.56)], 0.05, r, P.WOOD, "wood", 9, 0.01)
         b.hit(Point(*q).buffer(0.05, 3), 2.87, 4.56, "post")
+    # a parapet round the head of the steps
+    b.dry += [(box(7.5, 4.2, 7.78, 5.4), 0, 3.63), (box(6.62, 5.4, 7.78, 5.68), 0, 3.63)]
     b.prop("bed_mat_b", 3.6, 4.9, 2.88, 0, 1, solid=False)
     b.prop("blanket_b", 2.95, 4.9, 2.9, 90, 0.9, solid=False)
     b.prop("jar_b", 4.6, 5.1, 2.87, 0, 1, solid=True)
@@ -565,10 +569,11 @@ def tower2_more(b):
     gap = [pt(a0 + 0.02, 2.05 + 0.4), pt(a1 - 0.02, 2.05 + 0.4), pt(a1 - 0.02, 2.05 - 0.4), pt(a0 + 0.02, 2.05 - 0.4)]
     b.p.gaps = [(gap, 2.9, 0.95)]
     b.door(np.mean(gap, 0), head=1.86, beam=0.2)
-    b.window(2.95, 5.65, -45, 0.26, 1.5, 0.34, 1.3)
+    b.window(2.95, 5.65, 45, 0.26, 1.5, 0.34, 1.3)
     b.roof(2.9, parapet=0, spare=0.06)
     P.ladder(b.m["wood"], (1.28, 4.2, 0), (1.93, 4.2, 4.05), 0.46, (0, 1), r)
-    b.hit(box(1.24, 3.95, 1.75, 4.45), 0, 2.4, "ladder")
+    for i in range(8):                                                     # it leans, so its collision climbs with it
+        b.hit(box(1.24 + 0.08 * i, 3.95, 1.36 + 0.08 * i, 4.45), 0.5 * i, 0.5 * i + 0.5, "ladder")
     b.prop("carry_basket", 5.4, 3.5, 0, 0, 1)
     b.prop("sitting_stone", 4.6, 5.1, 3.17, 0, 1, solid=True)
     b.prop("water_skin", 4.0, 5.2, 3.17, 0, 1, solid=False)
@@ -592,17 +597,38 @@ def k_thornwall(b, s):
     n = len(s.pts) // 2
     A, B = np.array(s.pts[:n]), np.array(s.pts[::-1][:n])
     line = [tuple(q) for q in (A + B) / 2]
+    k = len(b.m["fittings"].V)
     P.thorn(b.m["fittings"], line, list(np.linalg.norm(A - B, axis=1) * 0.95), s.z0 - 0.04, s.z1, b.rng, density=420)
-    w = float(np.median(np.linalg.norm(A - B, axis=1)))
-    b.hit(LineString(line).buffer(w / 2 + 0.18, cap_style="flat"), max(s.z0 - 0.1, 0), s.z1 + 0.1, "thorns")
+    thorn_hit(b, line, np.concatenate(b.m["fittings"].V[k:]), "thorns")
+
+
+def thorn_hit(b, line, V, name):
+    """Collision as wide and as high as the heap really is, half a metre at a time."""
+    import shapely
+    L = LineString(line)
+    n = max(1, round(L.length / 0.5))
+    t = shapely.line_locate_point(L, shapely.points(V[:, :2]))
+    for i in range(n):
+        a, c = (np.array(L.interpolate(k / n, normalized=True).coords[0]) for k in (i, i + 1))
+        u = (c - a) / np.linalg.norm(c - a)
+        v = np.array([-u[1], u[0]])
+        W = V[(t >= L.length * i / n) & (t <= L.length * (i + 1) / n)]
+        z0, z1 = W[:, 2].min(), np.percentile(W[:, 2], 98)
+        s = (W[:, :2] - a) @ u                                             # at the ends twigs reach past the line
+        a, c = a + u * min(0, np.percentile(s, 1)) * (i == 0), c + u * max(0, np.percentile(s, 99) - np.linalg.norm(c - a)) * (i == n - 1)
+        for lo, hi in ((z0, (z0 + z1) / 2), ((z0 + z1) / 2, z1)):
+            o = (W[(W[:, 2] >= lo) & (W[:, 2] <= hi)][:, :2] - a) @ v
+            o0, o1 = np.percentile(o, 0.6), np.percentile(o, 99.4)
+            b.hit(Polygon([a + v * o0, c + v * o0, c + v * o1, a + v * o1]), lo, hi, name)
 
 
 def k_thorngate(b, s):
     f = P.frame((s.x, s.y), s.turn)
-    P.thorn(b.m["fittings"], [tuple(f(-s.w / 2, 0)[:2]), tuple(f(s.w / 2, 0)[:2])], [s.d], 0.02, s.z1, b.rng, density=520)
+    k, line = len(b.m["fittings"].V), [tuple(f(-s.w / 2, 0)[:2]), tuple(f(s.w / 2, 0)[:2])]
+    P.thorn(b.m["fittings"], line, [s.d], 0.02, s.z1, b.rng, density=520)
+    thorn_hit(b, line, np.concatenate(b.m["fittings"].V[k:]), "thorn gate")
     for x in (-0.45, 0.05, 0.45):
         P.bar(b.m["wood"], [f(x * s.w, -0.03, 0), f(x * s.w, 0.03, s.z1)], 0.022, b.rng, P.GREYWOOD, "wood", 6, 0.012)
-    b.hit(s.q, 0, s.z1, "thorn gate")
 
 
 def fold1_more(b):
@@ -620,7 +646,9 @@ def fold2_more(b):
 
 def k_cliff(b, s):
     b.mason.rock(b.m["stone"], s.q, -0.2, s.z1, "limestone", 0.3, 11, top=0.5, step=0.3)
-    b.hit(s.q.buffer(-0.12), 0, s.z1, "rock face")
+    R = b.mason.last                                                       # its rows of points, from the foot up
+    for lo, hi in zip(R, R[1:]):
+        b.hit(Polygon((lo[:, :2] + hi[:, :2]) / 2).buffer(0).simplify(0.02), max(0, lo[0, 2]), hi[0, 2], "rock face")
 
 
 CATALOG["fold1"] = dict(more=fold1_more, default=dict(thorn=k_thornwall), what=[(8.9, 1.05, "thorngate")], masonry=dict(style="dry", name="wall"),

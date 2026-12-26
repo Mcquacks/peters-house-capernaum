@@ -150,16 +150,17 @@ def reed_roof(m, poly, z, tops, rng, slope=None):
     u, v, L, W = _axes(q)
     c = np.array(q.minimum_rotated_rectangle.centroid.coords[0])
     In = q.buffer(-0.12)
-    off = sorted({round(float((np.array(t) - c) @ v), 1) for t in tops}) if tops else []
-    lines = []
-    for o in off:
-        if not lines or o - lines[-1] > 0.5:
-            lines.append(o)
-    if len(lines) < 2:
-        lines = [-W * 0.4, W * 0.4]
-    for o in lines:
-        for a, b in _runs(In, c + v * o, u):
-            bar(m, [(*a, z - 0.12), (*b, z - 0.12)], 0.042, rng, WOOD, "wood", 8, 0.01)
+    side = [[], [], []]                                                    # what carries it: along one side, down the middle, along the other
+    for t in tops:
+        o = float((np.array(t) - c) @ v)
+        side[0 if o < -0.15 * W else 2 if o > 0.15 * W else 1].append(np.array(t, float))
+    for g, o in zip(side, (-0.4, None, 0.4)):
+        if not g and o is None:
+            continue
+        g = sorted(g, key=lambda t: t @ u) or [c + v * o * W]
+        ends = [e @ u for a, b in _runs(q, g[0], u) + _runs(q, g[-1], u) for e in (a, b)]
+        lo, hi = g[0] + u * min(0, min(ends) + 0.1 - g[0] @ u), g[-1] + u * max(0, max(ends) - 0.1 - g[-1] @ u)
+        bar(m, [(*p, z - 0.12) for p in (lo, *(t for t in g if (t - lo) @ u > 0.05 and (hi - t) @ u > 0.05), hi)], 0.042, rng, WOOD, "wood", 8, 0.004)
     n = max(3, int(L / 0.62))
     for i in range(n):
         s = (-0.5 + (i + 0.5) / n) * (L - 0.35)
@@ -174,16 +175,22 @@ def reed_roof(m, poly, z, tops, rng, slope=None):
 def cloth_roof(m, poly, z, tops, rng, rgb=CLOTHS[3], sag=0.13):
     """Cloth stretched over an outline of four corners, hanging in the middle, its edge turned down."""
     P = np.array(orient(poly).exterior.coords)[:4]
-    n = 14
+    a, b = P[1] - P[0], P[3] - P[0]
+    # how far in the posts stand, along each side: outside them the cloth lies
+    # flat on its rails, between them it hangs
+    at = [(((np.array(t) - P[0]) @ a) / (a @ a), ((np.array(t) - P[0]) @ b) / (b @ b)) for t in tops]
+    ms, mt = [(max([min(q[k], 1 - q[k]) for q in at if min(q[k], 1 - q[k]) < 0.3] or [0.0]) + (0.02 if at else 0)) for k in (0, 1)]
+    ks = np.concatenate([[0, 0.01], np.linspace(0.06, 0.94, 19), [0.99, 1]])
+    n = len(ks) - 1
     G = np.zeros((n + 1, n + 1, 3))
+    hang = lambda s, m: math.sin(math.pi * min(1, max(0, (s - m) / (1 - 2 * m)))) ** 0.7
     for i in range(n + 1):
         for j in range(n + 1):
-            s, t = i / n, j / n
+            s, t = ks[i], ks[j]
             p = P[0] * (1 - s) * (1 - t) + P[1] * s * (1 - t) + P[2] * s * t + P[3] * (1 - s) * t
-            near = min([math.dist(p, q) for q in tops] or [9])
-            edge = min(s, 1 - s, t, 1 - t)
-            G[i, j] = (*p, z - sag * math.sin(math.pi * s) ** 0.7 * math.sin(math.pi * t) ** 0.7 + 0.02 * math.sin(9 * s + 4 * t) * (edge > 0)
-                       - (0.09 + 0.025 * math.sin(14 * (s + t)) if edge == 0 else 0) + 0.03 * math.exp(-(near / 0.25) ** 2))
+            edge = min(s, 1 - s, t, 1 - t) == 0
+            h = hang(s, ms) * hang(t, mt)
+            G[i, j] = (*p, z - sag * h + 0.02 * math.sin(9 * s + 4 * t) * (h if tops else not edge) - (0.12 + 0.012 * math.sin(14 * (s + t)) if edge else 0))
     top, bot = G.reshape(-1, 3), G.reshape(-1, 3) - [0, 0, 0.008]
     k = (n + 1) ** 2
     F = []
@@ -199,7 +206,7 @@ def cloth_roof(m, poly, z, tops, rng, rgb=CLOTHS[3], sag=0.13):
         if tops:
             pa, pb = min(tops, key=lambda q: math.dist(q, P[a])), min(tops, key=lambda q: math.dist(q, P[b]))
             if math.dist(pa, pb) > 0.4:
-                bar(m, [(*pa, z - 0.06), (*pb, z - 0.06)], 0.022, rng, WOOD, "wood", 7, 0.006)
+                bar(m, [(*pa, z - 0.034), (*pb, z - 0.034)], 0.022, rng, WOOD, "wood", 7, 0.002)
 
 
 def mud_roof(m, room, over, z, rng, d=0.17, crown=0.05, gap=0.75):
@@ -425,13 +432,9 @@ def wheel(m, mason, at, rng):
 
 # ------------------------------------------------------------------- boats
 
-def hull(m, at, turn, z, L, W, rng, state="whole", rgb=(0.36, 0.27, 0.18)):
-    """A Galilee boat (8 x 2.3 m; the one dug up in 1986 was about that) on
-    its props. whole: with a few new planks; frames: planked only to the turn
-    of the bilge, ribs standing; stripped: gaps where planks were taken."""
-    f = frame((*at, z), turn)
+def hull_shape(L, W):
+    """The lines of a boat: half width along it, keel, sheer, and points on its skin."""
     B, D = W / 2, 1.18
-    ns, nk = 33, 11
     full = lambda s: max(0.02, (1 - abs(s) ** 2.5) ** 0.62) * (0.96 if s < 0 else 1.0)
     keel = lambda s: 0.24 * abs(s) ** 3 + (0.35 * max(0, abs(s) - 0.9) * 10 * 0.35)
     sheer = lambda s: D + 0.3 * s * s
@@ -443,6 +446,17 @@ def hull(m, at, turn, z, L, W, rng, state="whole", rgb=(0.36, 0.27, 0.18)):
         zz = keel(s) + (sheer(s) - keel(s)) * k ** 1.45
         return np.array([s * L / 2, max(0.0, y - off * (0.3 + 0.7 * k)), zz + off * (1 - k)])
 
+    return full, keel, sheer, skin
+
+
+def hull(m, at, turn, z, L, W, rng, state="whole", rgb=(0.36, 0.27, 0.18)):
+    """A Galilee boat (8 x 2.3 m; the one dug up in 1986 was about that) on
+    its props. whole: with a few new planks; frames: planked only to the turn
+    of the bilge, ribs standing; stripped: gaps where planks were taken."""
+    f = frame((*at, z), turn)
+    B, D = W / 2, 1.18
+    ns = 33
+    full, keel, sheer, skin = hull_shape(L, W)
     strakes = 10
     top = strakes if state != "frames" else 4
     for side in (-1, 1):

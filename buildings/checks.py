@@ -4,8 +4,9 @@ hold its collision against what can be seen.
     reach    a player 1.8 m tall and 0.6 m wide, who steps up 0.45 m at most,
              walks (a grid of 0.1 m, on every level) from the plan's start to
              every place named on the plan, and to the roof where steps lead up
-    bump     what is seen but not solid: visible points between 0.3 m and 1.8 m
-             above where the player can stand that lie inside the player's body
+    bump     what is seen but not solid: visible points between 0.5 m and 1.75 m
+             above where the player can stand that reach over 0.1 m into the
+             player's body
     ghost    what is solid but not seen: collision sides with nothing visible near
     fall     edges over 1 m high that can be walked off without a rail"""
 
@@ -91,6 +92,17 @@ class Walk:
                     cache[u, v] = self.levels(u, v)
                 ok = [q for q in cache[u, v] if q <= z + STEP]
                 if not ok:
+                    for n in range(2, 6):                                  # an edge: nothing to stand on close by, a drop just beyond
+                        u, v = i + a * n, j + c * n
+                        if not (0 <= u < self.nx and 0 <= v < self.ny) or not self.stand(i + a * (n - 1), j + c * (n - 1), z):
+                            break
+                        if (u, v) not in cache:
+                            cache[u, v] = self.levels(u, v)
+                        low = [q for q in cache[u, v] if q <= z + STEP]
+                        if low:
+                            if z - max(low) > 1.0 and self.stand(u, v, z):
+                                self.falls[(i, j)] = round(z - max(low), 1)
+                            break
                     continue
                 q = max(ok)
                 if z - q > 1.0:
@@ -151,6 +163,14 @@ def check(key, params, verbose=True):
     occ = np.full((w.nx, w.ny, 2), np.nan)
     for (i, j), z in cells.items():
         occ[i, j] = min(z), max(z) if max(z) > 2.0 else np.nan            # on the ground, and on a roof
+    head = occ.copy()
+    for k in (0, 1):                                                       # a cell further out: a body is 0.3 m deep, not a point
+        o = np.pad(occ[:, :, k], 1, constant_values=np.nan)
+        near = np.stack([o[1 + a:w.nx + 1 + a, 1 + c:w.ny + 1 + c] for a in (-1, 0, 1) for c in (-1, 0, 1)])
+        with np.errstate(all="ignore"):
+            import warnings
+            warnings.simplefilter("ignore")
+            occ[:, :, k], head[:, :, k] = np.nanmax(near, 0), np.nanmin(near, 0)
     bump = {}
     for P, name in seen_points(b):
         I, J = np.round((P[:, 0] - w.x0) / G).astype(int), np.round((P[:, 1] - w.y0) / G).astype(int)
@@ -158,7 +178,7 @@ def check(key, params, verbose=True):
         P, I, J = P[ok], I[ok], J[ok]
         for k in (0, 1):
             f = occ[I, J, k]
-            hit = (P[:, 2] > f + 0.47) & (P[:, 2] < f + w.tall - 0.05)
+            hit = (P[:, 2] > f + 0.47) & (P[:, 2] < head[I, J, k] + w.tall - 0.05)
             if hit.any():
                 for x, y, z in P[hit][:: max(1, hit.sum() // 4000)]:
                     bump.setdefault((round(x * 2) / 2, round(y * 2) / 2), [name.replace(key + "_", ""), 0, z])[1] += 1
@@ -168,21 +188,24 @@ def check(key, params, verbose=True):
         c = np.floor(p / 0.25).astype(np.int64) + 1000
         c = np.unique(c[:, 0] * 10 ** 8 + c[:, 1] * 10 ** 4 + c[:, 2])
         grid.update(zip((c // 10 ** 8 - 1000).tolist(), (c // 10 ** 4 % 10 ** 4 - 1000).tolist(), (c % 10 ** 4 - 1000).tolist()))
-    ghost = {}
+    ghost, spots = {}, {}
     for q, z0, z1, name in b.solid:
         if z1 - z0 < 0.1 or z0 > 2.2:
             continue
         L = q.exterior.length
         bad = tot = 0
-        others = [s for s in b.solid if s[0] is not q and s[1] <= z0 + 0.05 and s[2] >= z1 - 0.05]
+        others = [s for s in b.solid if s[0] is not q and s[0].distance(q) < 0.01]
         for t in np.arange(0.1, L, 0.3):
             p = q.exterior.interpolate(t)
-            if any(o[0].buffer(0.02).contains(p) for o in others):
-                continue
+            cover = [o for o in others if o[0].buffer(0.02).contains(p)]   # inside another solid: not a side at all
             for z in np.arange(max(z0, 0.05) + 0.05, min(z1, 2.2), 0.3):
+                if any(o[1] - 0.02 <= z <= o[2] + 0.02 for o in cover):
+                    continue
                 c = np.floor(np.array([p.x, p.y, z]) / 0.25).astype(int)
                 tot += 1
-                bad += not any((c[0] + a, c[1] + e, c[2] + f) in grid for a in (-1, 0, 1) for e in (-1, 0, 1) for f in (-1, 0, 1))
+                if not any((c[0] + a, c[1] + e, c[2] + f) in grid for a in (-1, 0, 1) for e in (-1, 0, 1) for f in (-1, 0, 1)):
+                    bad += 1
+                    spots.setdefault(name, []).append((round(p.x, 1), round(p.y, 1), round(float(z), 1)))
         if bad:
             ghost[name] = ghost.get(name, 0) + bad
     falls = {}
@@ -195,7 +218,7 @@ def check(key, params, verbose=True):
         if big:
             print("     bump:", "; ".join(f"{k[0]},{k[1]} {nm} ({c}, z {z})" for c, k, nm, z in big[:14]), f"... {len(big)} spots" if len(big) > 14 else "")
         if ghost:
-            print("     ghost:", ", ".join(f"{k} {v}" for k, v in ghost.items()))
+            print("     ghost:", ", ".join(f"{k} {v} at {spots[k][:: max(1, v // 4)][:5]}" for k, v in ghost.items()))
         if falls:
             print("     fall:", "; ".join(f"{k[0]},{k[1]} {max(v)} m x{len(v)}" for k, v in sorted(falls.items())[:14]))
     return miss, bump, ghost, falls

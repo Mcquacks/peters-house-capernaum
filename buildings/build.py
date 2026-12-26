@@ -16,7 +16,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix
 from shapely.geometry import LineString, MultiPoint, Point, Polygon
-from shapely.ops import unary_union
+from shapely.ops import nearest_points, unary_union
 
 import house.crafts  # noqa: F401  (they add their models to household.MODELS)
 import house.trades  # noqa: F401
@@ -89,6 +89,7 @@ class Build:
         self.holes = []                                                    # cut through the ground
         self.things, self.inst = [], []
         self.lib = SimpleNamespace(params=params, c=params["home"], models={}, info={}, shape={}, seed=seed, col=None)
+        self.shades = []                                                   # reed roofs: (outline, top)
         self.base = Polygon()
         self.done = set()
 
@@ -99,6 +100,38 @@ class Build:
             poly = Polygon(poly) if not hasattr(poly, "geoms") else poly
         for q in polys(poly):
             self.solid.append((q, float(z0), float(z1), name))
+
+    def hit_points(self, V, name, band=0.5):
+        """Collision that follows a lump of any shape: the outline of its points, band by band."""
+        V = np.asarray(V)
+        V = V[V[:, 2] > -0.05]
+        z0, z1 = max(0.0, V[:, 2].min()), V[:, 2].max()
+        zs = np.linspace(z0, z1, max(1, int((z1 - z0) / band)) + 1)        # tiers too high to climb like stairs
+        for a, c in zip(zs, zs[1:]):
+            q = V[(V[:, 2] > a - 0.14) & (V[:, 2] < c + 0.14)] if len(zs) > 2 else V
+            q = MultiPoint(q[:, :2]).convex_hull
+            if isinstance(q, Polygon):
+                self.hit(q.simplify(0.02), a, c, name)
+
+    def boulder(self, *a, **k):
+        """A loose stone with its collision."""
+        n = len(self.m["stone"].V)
+        self.mason.stone(self.m["stone"], *a, **dict(dict(pool=self.mason.boulders), **k))
+        self.hit_points(np.concatenate(self.m["stone"].V[n:]), "boulder")
+
+    def table_hit(self, s, name, splay=0.0, over=0.0):
+        """A top on four legs, open between them."""
+        f = P.frame((s.x, s.y), s.turn)
+        R = lambda x, y, w, d: Polygon([f(x + i * w / 2, y + j * d / 2)[:2] for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+        self.hit(R(0, 0, s.w + over, s.d), s.z1 - 0.1, s.z1, name)
+        for i in (-1, 1):
+            for j in (-1, 1):
+                self.hit(R(i * (s.w / 2 - min(0.18, s.w * 0.15) + splay / 2), j * (s.d / 2 - 0.08 + splay / 4), 0.08 + splay, 0.08 + splay / 2), 0, s.z1 - 0.1, name + " leg")
+
+    def heap_hit(self, x, y, r, h, name, z=0.0):
+        """A mound in three tiers."""
+        for a, c, k in ((0, 0.4, 0.97), (0.4, 0.7, 0.74), (0.7, 0.97, 0.49)) if h > 0.35 else ((0, 0.85, 0.85),):
+            self.hit(Point(x, y).buffer(r * k, 6), z + a * h, z + c * h, name)
 
     # --------------------------------------------------------------- things
 
@@ -228,6 +261,32 @@ class Build:
             P.plank(self.m["wood"], a, b, 0.13, 0.04, self.rng)
         return top
 
+    def carry_shades(self):
+        """Reed roofs, each held up at every corner: by one of the plan's posts,
+        by a wall as high as itself, or else by a short post stood on the wall
+        below (or a long one on the ground)."""
+        stand = self.walls + self.dry + [s[:3] for s in self.solid if s[3] == "rock face"]
+        for q, z in self.shades:
+            r = random.Random(f"{self.key}:{q.centroid.x:.2f}")
+            tops = [t for t in self.posts if q.buffer(0.15).contains(Point(t))]
+            for x, y in list(q.buffer(-0.2, join_style="mitre").exterior.coords)[:-1]:
+                p = Point(x, y)
+                if any(p.distance(Point(t)) < 0.75 for t in tops):
+                    continue
+                near = [w for w in stand if w[0].distance(p) < 0.45]
+                if any(w[1] < z - 0.2 < w[2] for w in near):
+                    tops.append((x, y))
+                    continue
+                low = max((w for w in near if w[2] < z), key=lambda w: w[2], default=None)
+                base = 0.0
+                spots = [w for w in (low[0].buffer(-k).intersection(q.buffer(-0.07)) for k in (0.12, 0.05)) if not w.is_empty] if low else []
+                if spots:                                                  # on the wall, but still under the roof
+                    base, p = low[2], nearest_points(spots[0], p)[0]
+                P.bar(self.m["wood"], [(p.x, p.y, base - 0.25), (p.x, p.y, z - 0.12)], [0.055, 0.048], r, P.WOOD, "wood", 10, 0.008)
+                self.hit(p.buffer(0.055, 3), base, z - 0.1, "post")
+                tops.append((p.x, p.y))
+            P.reed_roof(self.m["roof"], q, z, tops, r)
+
     # -------------------------------------------------------------- finish
 
     def run(self):
@@ -265,6 +324,7 @@ class Build:
             kinds(kind, "f_")(self, **kw)
         if spec.get("more"):
             spec["more"](self)
+        self.carry_shades()
         if self.walls:
             kw = dict(style="field", name="wall")
             kw.update(spec.get("masonry", {}))

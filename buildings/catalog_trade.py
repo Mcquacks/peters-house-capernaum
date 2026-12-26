@@ -54,7 +54,7 @@ def olives(b, x, y, r, h):
         z = h * max(0, 1 - q ** 1.7) + 0.012
         c = b.rng.choice(((0.05, 0.035, 0.05), (0.09, 0.05, 0.06), (0.12, 0.13, 0.04), (0.03, 0.03, 0.03)))
         b.m["fittings"].add(V * b.rng.uniform(0.9, 1.5) + [x + math.cos(a) * r * q, y + math.sin(a) * r * q, z], F, "produce", c, True)
-    b.hit(Point(x, y).buffer(r * 0.85, 5), 0, h * 0.85, "olives")
+    b.heap_hit(x, y, r, h, "olives")
 
 
 def k_olives(b, s):
@@ -63,7 +63,7 @@ def k_olives(b, s):
 
 def k_wetheap(b, s):
     P.heap(b.m["fittings"], (s.x, s.y), s.r, s.z1, "clay_wet", (0.5,) * 3, b.rng, 160, (0.02, 0.05), bit_mat="stick")
-    b.hit(Point(s.x, s.y).buffer(s.r * 0.85, 5), 0, s.z1 * 0.8, "heap")
+    b.heap_hit(s.x, s.y, s.r, s.z1, "heap")
 
 
 def k_vatjar(b, s):

@@ -371,6 +371,7 @@ class Mason:
         V += d * (np.minimum(noise(V), 0.35)[:, None] * rough)
         T = rows * n
         lid = V[T:].copy()
+        self.last = V.reshape(rows + 1, n, 3).copy()
         F = [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(rows) for i in range(n)]
         shell, idx = [V], T
         rim = Polygon(lid[:, :2])

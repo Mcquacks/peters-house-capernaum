@@ -115,6 +115,8 @@ def store_more(b):
     for x, y, t in ((11.62, 4.6, 90), (11.7, 11.7, 90), (0.3, 12.3, 90), (6.2, 14.6, 0), (11.68, 7.9, 90)):
         b.window(x, y, t, 0.32, 1.75, 0.42)
     b.roof_top = top
+    # a parapet beside the top steps, so that nobody walks off the open side
+    b.dry += [(box(1.6, 7.5, 1.88, 8.3), 0, 3.3), (box(1.6, 8.3, 1.88, 9.3), 0, 4.05)]
     # the weighing place, the records table, the men's things
     scales(b, 5.9, 7.2, 2.0, 15)
     for i, k in enumerate((0.1, 0.075, 0.06, 0.045)):
@@ -142,7 +144,7 @@ CATALOG["store"] = dict(
     before=store_before, more=store_more, drystone=dict(style="squared", cap=0.5, name="steps"),
     what=[(9.6, 8.8, "shelf", dict(load="records", levels=5)), (10.95, 7.4, "lidchest"), (8.8, 6.92, "wood"), (9.55, 7.87, "floor@bench"), (8.5, 5.6, "wood"), (10.6, 13.6, "crates"), (1.0, 11.0, "bench"),
           *[(x, y, "crate") for x, y in ((5.2, 13.9), (6.0, 13.95), (6.8, 13.85), (5.6, 13.3))], (5.9, 7.2, "block")],
-    views=[((-4.5, -6.5, 8.5), (6, 7, 0.6), 24), ((3.4, 1.1, 1.65), (5.2, 8.5, 1.3), 20), ((2.2, 10.6, 1.65), (8, 13, 0.7), 18, 110), ((8.1, 9.0, 1.7), (10.4, 7.4, 0.8), 18, 45), ((8.2, 1.2, 1.65), (10.6, 4.6, 0.5), 18, 70), ((-2.5, 17.5, 6.8), (7, 8, 3), 24)])
+    views=[((-4.5, -6.5, 8.5), (6, 7, 0.6), 24), ((3.4, 1.1, 1.65), (5.2, 8.5, 1.3), 20), ((2.2, 10.6, 1.65), (8, 13, 0.7), 18, 110), ((8.1, 9.0, 1.7), (10.4, 7.4, 0.8), 18, 45), ((8.2, 1.2, 1.65), (10.6, 4.6, 0.5), 18, 70), ((-2.5, 17.5, 6.8), (7, 8, 3), 24), ((5.6, 4.6, 6.2), (1.3, 8.7, 3.0), 28)])
 
 
 def k_crates(b, s):
@@ -161,7 +163,7 @@ def booth1_more(b):
     coins(b, 4.95, 4.7, 0.75, 22)
     scales_stand(b, 5.35, 4.8, 0.75, 3)
     b.prop("small_basket", 3.85, 4.78, 0.75, 0, 0.8, solid=False)
-    b.prop("water_skin", 3.05, 6.95, 0, 0, 1, solid=False)
+    b.prop("water_skin", 3.05, 6.95, 0, 0, 1, solid=True)
     # the pole that stops the carts: on a post, a stone tied to its short end
     P.bar(b.m["wood"], [(8.2, 4.25, 1.05), (8.2, 2.6, 1.07), (8.2, 0.3, 1.02)], [0.06, 0.052, 0.036], b.rng, P.NEWWOOD, "wood", 9)
     b.hit(box(8.13, 0.3, 8.27, 4.25), 0.96, 1.12, "swing pole")
@@ -198,7 +200,7 @@ def k_wbox(b, s):
 
 CATALOG["booth1"] = dict(
     what=[(3.35, 6.4, "wbox"), (5.9, 6.37, "shelf", dict(load="records", levels=3)), (8.2, 1.9, "skip@wood"), (4.55, 5.65, "planks"), (4.5, 1.8, "pave@pave", dict(size=0.62))],
-    more=booth1_more, views=[((0.2, 0.4, 1.75), (5.4, 5.6, 0.7), 22), ((9.4, 1.0, 2.4), (4.6, 5.4, 0.6), 24), ((3.9, 6.6, 1.6), (5.1, 4.4, 0.7), 22)])
+    more=booth1_more, views=[((0.2, 0.4, 1.75), (5.4, 5.6, 0.7), 22), ((9.2, 10.8, 2.4), (4.7, 6.0, 1.5), 26), ((3.9, 6.6, 1.6), (5.1, 4.4, 0.7), 22)])
 
 
 def booth2_more(b):
@@ -215,7 +217,7 @@ def k_stool(b, s):
 
 
 CATALOG["booth2"] = dict(what=[(4.75, 5.0, "block"), (4.7, 5.85, "stool"), (2.75, 6.3, "lidchest"), (4.5, 1.8, "skip@earth")], more=booth2_more,
-                         views=[((0.4, 0.5, 1.75), (4.6, 5.6, 0.7), 22), ((9.6, 2.4, 2.2), (4.4, 5.6, 0.6), 24)])
+                         views=[((0.4, 0.5, 1.75), (4.6, 5.6, 0.7), 22), ((-0.6, 10.6, 3.0), (4.2, 5.8, 1.7), 24)])
 
 
 # ------------------------------------------------------------- 9. boatyards
@@ -224,13 +226,15 @@ def f_hull(b, at, turn, z, L, W, state):
     P.hull(b.m["wood"], at, turn, z, L, W, b.rng, state)
     f = P.frame(at, turn)
     B = W / 2
-    full = lambda s: max(0.03, (1 - abs(s) ** 2.5) ** 0.62)
-    ends = np.linspace(-1, 1, 9)
-    for a, c in zip(ends, ends[1:]):                                       # slices, so nobody bumps into empty air at bow and stern
-        for k0, k1, w in ((0.0, 0.22, 0.45), (0.22, 0.6, 0.8), (0.6, 1.0, 1.0)):
-            q = Polygon([f(s * L / 2, y * B * full(s) * w)[:2] for s, y in ((a, -1), (c, -1), (c, 1), (a, 1))])
-            lift = 0.24 * min(abs(a), abs(c)) ** 3
-            b.hit(q, z + (lift if k0 == 0 else k0 * 1.2), z + k1 * 1.2 + (0.3 * max(abs(a), abs(c)) ** 2 if k1 == 1 else 0), "hull")
+    _, _, sheer, skin = P.hull_shape(L, W)
+    ends = np.linspace(-1, 1, 13)
+    for a, c in zip(ends, ends[1:]):                                       # slices that follow the skin, so nobody bumps into empty air at bow and stern
+        for k0, k1 in ((0.0, 0.3), (0.3, 0.62), (0.62, 0.85 if state == "stripped" else 1.0)):
+            y = [skin(e, k1)[1] + 0.04 for e in (a, c)]
+            q = Polygon([f(e * L / 2, v)[:2] for e, v in ((a, -y[0]), (c, -y[1]), (c, y[1]), (a, y[0]))])
+            b.hit(q, z + min(skin(e, k0)[2] for e in (a, c)), z + max(skin(e, k1)[2] for e in (a, c)), "hull")
+    for e in (-1, 1):
+        b.hit(Point(*f(e * (L / 2 + 0.03), 0)[:2]).buffer(0.09, 3), z + 0.4, z + sheer(1) + 0.18, "stem post")
     for x in (-2.3, 0.0, 2.3):
         b.hit(Polygon([f(x + i, y)[:2] for i, y in ((-0.14, -0.37), (0.14, -0.37), (0.14, 0.37), (-0.14, 0.37))]), 0, z, "keel block")
         for s in (-1, 1):
@@ -267,13 +271,17 @@ def k_trestle(b, s):
     q = f(0.2, 0)
     b.prop("adze", q[0], q[1], s.z1 + 0.003, s.turn + 25, 1, solid=False)
     b.prop("shavings", s.x, s.y - 0.1, 0, 0, 1.4, solid=False)
-    b.hit(s.q, 0, s.z1, "trestle")
+    R = lambda x, w, d: Polygon([f(x + i * w / 2, j * d / 2)[:2] for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    b.hit(R(0, s.w + 0.4, 0.3), s.z1 - 0.08, s.z1, "trestle")
+    for x in (-0.32, 0.32):
+        b.hit(R(x * s.w, 0.2, 0.64), 0, s.z1 - 0.08, "trestle legs")
+        b.hit(R(x * s.w, 0.42, 0.66), 0, s.z1 * 0.5, "trestle legs")
 
 
 def k_bench2(b, s):
     """A carpenter's bench with tools on it."""
     P.table(b.m["wood"], (s.x, s.y), s.w, s.d, s.z1, s.turn, b.rng, P.GREYWOOD, trestle=True)
-    b.hit(s.q, 0, s.z1, "bench")
+    b.table_hit(s, "bench", 0.08)
     f = P.frame((s.x, s.y), s.turn)
     for x, n, t in ((-0.38, "adze", 20), (-0.2, "mallet", 75), (0.0, "chisel", 5), (0.08, "chisel_b", 14), (0.3, "bow_drill", 0)):
         q = f(x * s.w, 0)
@@ -390,6 +398,7 @@ def wine2_more(b):
     cups(b, 3.7, 5.2, 0.6, 4)
     for i, x in enumerate((3.0, 3.5, 4.0, 4.5)):                           # aprons of the salters on their pegs
         P.bar(b.m["wood"], [(x, 7.12, 1.62), (x, 6.95, 1.66)], 0.013, b.rng, P.WOOD, "wood", 6)
+        b.hit(box(x - 0.03, 6.93, x + 0.03, 7.12), 1.58, 1.7, "peg")
         if i != 2:
             b.prop("cloak", x, 6.985, 1.62 - 0.88, 180, (0.62, 0.7, 0.84), solid=False)
     # the boards that shut the front at night, stacked beside it
