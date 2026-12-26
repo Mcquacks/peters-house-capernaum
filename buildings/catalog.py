@@ -381,6 +381,7 @@ CATALOG["pair"] = dict(
 
 
 # ----------------------------------------------------------------- 2. wells
+# No bucket or rope is left at a well: people brought their own.
 
 def k_curb(b, s, hole=0.42, square=False, style="squared", cap=0.36):
     """A well curb with its shaft; the shaft is lined and has water in it."""
@@ -395,14 +396,8 @@ def k_curb(b, s, hole=0.42, square=False, style="squared", cap=0.36):
     b.hit(H, 0, s.z1, "well mouth")
 
 
-def bucket_on(b, x, y, z, rope_to=None):
-    b.prop("bucket", x, y, z, b.rng.uniform(0, 360), 1.15, solid=True)
-
-
 def well1_more(b):
     k_lid(b, SimpleNamespace(x=5.4, y=5.62, r=0.42), 0.62, 0.08, (5.1, 5.3, 0.62), "half open")
-    b.prop("bucket", 4.63, 4.95, 0.62, 40, 1.0, solid=True)
-    b.prop("rope_coil", 6.35, 5.15, 0.06, 0, 0.9)
     for x, y, z in ((3.05, 3.74, 0.5), (3.55, 3.95, 0.5)):
         b.prop("jar_a", x, y, z, 30, 0.82, solid=True)
     b.prop("jar_c", 2.55, 3.4, 0.0, 0, 1.0)
@@ -410,8 +405,6 @@ def well1_more(b):
 
 def well2_more(b):
     k_lid(b, SimpleNamespace(x=4.8, y=5.2, r=0.37), 0.7, 0.09, (4.8, 5.2, 0.7), "closed")
-    b.prop("bucket", 5.75, 4.15, 0.05, 20, 1.15, solid=False)
-    b.prop("rope_coil", 5.35, 4.05, 0.05, 0, 0.9)
     b.prop("jar_a", 2.7, 4.0, 0, 0, 1.0)
 
 
@@ -450,7 +443,6 @@ def k_lid(b, s, z=0.0, thick=0.0, over=None, state="open"):
 
 
 def well3_more(b):
-    bucket_on(b, 5.95, 4.35, 0.56)
     b.prop("jar_a", 7.2, 7.6, 0, 0, 1.0)
     b.prop("jar_b", 4.2, 8.68, 0.42 * 0, 0, 1.0)
 
