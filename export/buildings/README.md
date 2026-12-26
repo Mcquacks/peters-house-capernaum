@@ -39,9 +39,9 @@ The finished files are here: <https://github.com/Mcquacks/peters-house-capernaum
 | `kiln1.json` | Zakkai's kiln and yard | an open yard at the edge of town, about 14 x 12 m. Capernaum | 12.4 x 10.7 m | 61,348 / 12,018 |
 | `kiln2.json` | Pottery behind a shop | a small walled yard with the kiln in the corner. Magdala | 11.3 x 10.2 m | 213,939 / 6,996 |
 | `tannery.json` | Judah's tannery | a walled yard, 17 x 15 m outside, door to the shore road. Capernaum | 17.3 x 15.2 m | 627,837 / 14,478 |
-| `post.json` | Roman post | a small walled yard with two rooms, 13 x 11 m outside | 13.2 x 11.3 m | 598,866 / 10,418 |
-| `post_m.json` | Roman post, mirrored | a small walled yard with two rooms, 13 x 11 m outside | 13.2 x 11.3 m | 614,093 / 10,418 |
-| `bath.json` | Small bathhouse | three rooms in a row and a furnace, 13.5 x 5.5 m | 14.2 x 6.4 m | 222,271 / 32,636 |
+| `post.json` | Roman post | a small walled yard with two rooms, 13 x 11 m outside | 12.9 x 11.0 m | 140,298 / 10,418 |
+| `post_m.json` | Roman post, mirrored | a small walled yard with two rooms, 13 x 11 m outside | 12.9 x 11.0 m | 141,521 / 10,418 |
+| `bath.json` | Small bathhouse | three rooms in a row and a furnace, 13.5 x 5.5 m | 14.2 x 6.4 m | 112,268 / 32,636 |
 | `tomb1.json` | Family tomb | one chamber, six slots | 8.9 x 8.4 m | 29,440 / 690 |
 | `tomb1_m.json` | Family tomb, mirrored | one chamber, six slots | 9.0 x 8.5 m | 29,433 / 690 |
 | `tomb2.json` | Tomb with a court | a bench round the chamber, four slots | 8.8 x 8.7 m | 13,964 / 690 |
@@ -95,6 +95,7 @@ Conventions as for the houses: centimeters, Z up, Blender (x, y, z) m = Unreal (
 | `Ground` | earth floors laid by the builders | yes, where the player can meet it |
 | `Liquid` | water, oil or dye standing in basins; use your own liquid material if you like | none |
 | `Parapet` | mud parapet round the roof | yes, where the player can meet it |
+| `Plaster` | lime plaster on the walls, and the straight parapets, of the Roman post and bath | yes, where the player can meet it |
 | `Door_1`, `Door_2` | a door leaf, pivot at its hinge | 1 or more |
 
 The stones of walls keep 20% of the triangles they have in the pictures. The big `Stone` meshes suit Nanite.
@@ -271,4 +272,4 @@ Two-sided material needed for: `SM_T_market_fish_3a81`, `SM_T_shavings`.
 
 ## Totals
 
-309 FBX files, 8,909,197 triangles with each file counted once, 117 textures.
+309 FBX files, 7,868,054 triangles with each file counted once, 117 textures.

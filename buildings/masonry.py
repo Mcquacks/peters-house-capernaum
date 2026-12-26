@@ -32,6 +32,8 @@ STYLE = {
     "block": dict(course=(0.345, 0.355), length=(0.5, 1.05), depth=0.36, gap=(0.006, 0.014), roll=1.5, wave=0.0, core="mud_joint", inset=0.06, mat="basalt", stack=0.0, cap="stones", dressed=True),
     # squared small blocks with good joints: Roman work, curbs
     "squared": dict(course=(0.2, 0.28), length=(0.26, 0.55), depth=0.22, gap=(0.006, 0.014), roll=2, wave=0.004, core="mud_joint", inset=0.045, mat="basalt", stack=0.0, cap="stones", dressed=True),
+    # squared blocks in level courses of one Roman foot, on one set of lines through the whole building
+    "roman": dict(course=(0.3, 0.3), length=(0.38, 0.78), depth=0.24, gap=(0.008, 0.012), roll=0.4, wave=0.0, core="mud_joint", inset=0.04, mat="basalt", stack=0.0, cap="stones", dressed=True),
 }
 
 

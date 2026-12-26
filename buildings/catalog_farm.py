@@ -51,14 +51,22 @@ def helmet(b, x, y, z, turn):
     P.plank(b.m["fittings"], f(-0.11, 0.12, 0.03), f(0.11, 0.12, 0.03), 0.09, 0.004, b.rng, (0.5,) * 3, "bronze")
 
 
+WHITE = ("whitewash", (0.5, 0.5, 0.5))
+RED = ("plaster", (0.36, 0.1, 0.06))
+LIME = [(0.6, 3.1, *WHITE)]
+PAINTED = [(0.0, 0.6, *RED), (0.6, 0.66, *WHITE), (0.66, 0.69, *RED), (0.69, 1.95, *WHITE), (1.95, 2.03, *RED), (2.03, 3.0, *WHITE)]
+
+
 def post_more(b):
-    b.lift(2.8, 3.0)
-    b.wall([(12.72, 6.2), (12.75, 11.1)], 0.6, 2.6, 3.0)
-    b.door((3.28, 6.6), leaf=(0, 95))
-    b.door((9.08, 6.5), leaf=(0, 95))
-    b.roof(3.0, spouts=[((3.0, 6.25), (3.0, 5.8)), ((10.6, 6.2), (10.6, 5.75))])
-    for x, y, t in ((0.36, 9.6, 90), (4.4, 10.86, 0), (8.4, 10.83, 0), (12.74, 8.4, 90), (5.2, 6.56, 0), (11.6, 6.5, 0)):
-        b.window(x, y, t, 0.32, 1.9, 0.42)
+    b.door((2.9, 6.5), head=2.1, beam=0.3, leaf=(0, 95))
+    b.door((8.7, 6.5), head=2.1, beam=0.3, leaf=(0, 95))
+    b.roof(3.0, straight=True, spouts=[((3.9, 6.25), (3.9, 5.8)), ((10.6, 6.25), (10.6, 5.8))])
+    for x, y, t in ((0.4, 9.6, 90), (4.4, 10.8, 0), (8.4, 10.8, 0), (12.7, 8.4, 90), (5.2, 6.5, 0), (11.6, 6.5, 0)):
+        b.roman_window(x, y, t, 0.6, 1.8, 0.9, bars=3)
+    # white lime outside over a bare foot; the yard side stays bare stone; painted rooms (as at South Shields)
+    b.coat(box(-1, -1, 14, 12).difference(box(0.3, 0.3, 12.8, 10.9)), LIME)
+    b.coat(box(0.6, 6.7, 6.1, 10.6), PAINTED)
+    b.coat(box(6.3, 6.7, 12.5, 10.6), PAINTED)
     from .catalog_town import tablet, coins
     tablet(b, 3.2, 9.75, 0.75, 4)
     helmet(b, 3.9, 9.8, 0.75, 180)
@@ -73,7 +81,7 @@ def post_more(b):
 
 
 CATALOG["post"] = dict(
-    more=post_more,
+    more=post_more, masonry=dict(style="roman", name="wall"),
     what=[(1.1, 8.6, "rack"), *[(x, 9.55, "cot") for x in (7.2, 9.5, 11.6)], (3.4, 2.4, "hearth"), (5.3, 7.6, "lidchest"), (3.4, 9.75, "wood")],
     views=[((-3.5, -6.0, 6.6), (6.5, 5, 0.8), 24), ((6.0, 0.9, 1.7), (5.4, 6.5, 1.2), 20), ((4.9, 7.3, 1.65), (1.8, 9.4, 0.9), 17, 80), ((6.8, 7.0, 1.7), (10.4, 9.8, 0.6), 17, 80), ((7.4, 2.4, 1.6), (11, 3.0, 0.9), 22)])
 
@@ -114,27 +122,23 @@ def k_plaster(b, s):
 
 
 def bath_more(b):
-    b.door((2.08, 0.4), leaf=(0, 95))
-    b.door((4.1, 4.15), head=1.9)
-    b.door((7.3, 2.35), head=1.9)
-    b.roof(2.9, spouts=[((5.7, 0.05), (5.7, -0.4)), ((9.2, 0.02), (9.2, -0.42))])
-    for x, y, t in ((5.7, 0.38, 0), (9.1, 0.37, 0), (0.4, 3.0, 90)):
-        b.window(x, y, t, 0.42, 1.45 if x == 5.7 else 1.9, 0.46)
+    b.door((2.08, 0.4), head=2.1, beam=0.3, leaf=(0, 95))
+    b.door((4.1, 4.15), head=2.1, beam=0.3)
+    b.door((7.3, 2.35), head=2.1, beam=0.3)
+    b.roof(3.0, straight=True, spouts=[((3.4, 0.1), (3.4, -0.35)), ((7.3, 0.1), (7.3, -0.35))])
+    for x, y, t in ((5.7, 0.4, 0), (9.1, 0.4, 0), (0.4, 3.0, 90)):
+        b.roman_window(x, y, t, sill=1.5 if x == 5.7 else 1.8)
     # the shutter over the low window, warped so that light and voices come through
     for i in range(3):
         x = 5.51 + 0.145 * i + (0.022 if i == 2 else 0)
-        P.plank(b.m["wood"], (x, 0.06, 1.43), (x + (0.01 if i == 2 else 0), 0.06, 1.93), 0.135, 0.028, b.rng, P.WOOD, up=(0, 1, 0))
-    for z in (1.53, 1.82):
+        P.plank(b.m["wood"], (x, 0.06, 1.47), (x + (0.01 if i == 2 else 0), 0.06, 2.12), 0.135, 0.028, b.rng, P.WOOD, up=(0, 1, 0))
+    for z in (1.6, 1.98):
         P.plank(b.m["wood"], (5.44, 0.035, z), (5.93, 0.035, z), 0.06, 0.025, b.rng, P.WOOD, up=(0, 1, 0))
-    b.hit(box(5.43, 0.03, 5.94, 0.1), 1.42, 1.94, "shutter")
-    # plaster on the walls of the warm and the hot room
-    for r in (box(4.36, 0.71, 7.04, 5.23), box(7.56, 0.71, 10.54, 5.18)):
-        ring = r.buffer(0.02, join_style="mitre").difference(r.buffer(-0.045, join_style="mitre"))
-        holes = [(box(3.6, 3.6, 4.6, 4.62), 0, 2.1), (box(6.9, 1.88, 7.8, 2.82), 0, 2.1), (box(5.36, 0, 6.04, 1), 1.36, 2.04), (box(8.76, 0, 9.44, 1), 1.81, 2.49)]
-        zs = [0.05, 1.36, 1.42, 1.5, 1.81, 2.04, 2.1, 2.49, 2.88]
-        for z0, z1 in zip(zs, zs[1:]):
-            q = ring.difference(unary_union([h for h, a, c in holes if a < (z0 + z1) / 2 < c]))
-            prism(b.m["stone"], q, z0, z1, "plaster", (0.36, 0.1, 0.06) if z0 == 1.42 else (0.52, 0.46, 0.38) if z0 < 1.42 else (0.58, 0.53, 0.45))
+    b.hit(box(5.43, 0.03, 5.94, 0.1), 1.46, 2.13, "shutter")
+    # white lime outside over a bare foot of stone; the three rooms painted
+    b.coat(box(-1, -1, 11.26, 7).difference(box(0.3, 0.3, 11.0, 5.6)), LIME)
+    for r in (box(0.6, 0.6, 4.0, 5.3), box(4.2, 0.6, 7.2, 5.3), box(7.4, 0.6, 10.7, 5.3)):
+        b.coat(r, PAINTED)
     for i, z in enumerate((0, 0, 0)):                                      # pegs and towels in the changing room
         y = 3.0 + 0.7 * i
         P.bar(b.m["wood"], [(0.68, y, 1.62), (0.86, y, 1.66)], 0.014, b.rng, P.WOOD, "wood", 6)
@@ -148,7 +152,7 @@ def bath_more(b):
 
 
 CATALOG["bath"] = dict(
-    default=dict(plaster=k_plaster, water=lambda b, s: None), more=bath_more, masonry=dict(style="squared", name="wall"),
+    default=dict(plaster=k_plaster, water=lambda b, s: None), more=bath_more, masonry=dict(style="roman", name="wall"),
     what=[(5.7, 1.1, "bathpool"), (9.95, 3.0, "bathpool@stone"), (11.75, 3.05, "furnace"), (13.4, 5.6, "firewood")],
     views=[((-3.0, -6.0, 3.4), (6, 2.5, 1.2), 24), ((16.6, -2.4, 3.0), (11, 3, 0.8), 24), ((4.7, 4.9, 1.7), (6.2, 1.2, 0.7), 16, 70), ((7.8, 1.2, 1.7), (10, 3.6, 0.6), 16, 70), ((3.5, 5.0, 1.7), (1.2, 2.2, 0.9), 16, 70)])
 

@@ -8,14 +8,14 @@
  "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
  "covers_ue_cm": {
   "min": [
-   -3.1,
-   -1127.9,
-   -30.0
+   7.6,
+   -1112.4,
+   -30.2
   ],
   "max": [
-   1313.9,
-   6.1,
-   414.2
+   1302.4,
+   -7.6,
+   409.5
   ]
  },
  "places_ue_cm": {
@@ -62,7 +62,7 @@
  },
  "holes_in_the_land_ue_cm": [],
  "triangles": {
-  "building": 614093,
+  "building": 141521,
   "things": 10418
  },
  "parts": [
@@ -71,19 +71,19 @@
    "file": "SM_PostM_Stone.fbx",
    "category": "building",
    "physics": "static",
-   "triangles": 545055,
+   "triangles": 114361,
    "materials": [
     "M_basalt",
     "M_D3_mud_joint"
    ],
-   "collision": 70,
+   "collision": 78,
    "location_ue_cm": [
     0.0,
     0.0,
     0.0
    ],
    "note": "walls and stonework",
-   "digest": "5a25866cd11c"
+   "digest": "63b77ff491a9"
   },
   {
    "name": "SM_PostM_Wood",
@@ -104,14 +104,14 @@
     0.0
    ],
    "note": "beams, posts, lintels, benches",
-   "digest": "bdbb3894127d"
+   "digest": "7a65d28715b6"
   },
   {
    "name": "SM_PostM_Roof",
    "file": "SM_PostM_Roof.fbx",
    "category": "building",
    "physics": "static",
-   "triangles": 14518,
+   "triangles": 14068,
    "materials": [
     "M_D3_mud_roof",
     "M_D3_mud_joint",
@@ -120,21 +120,21 @@
     "M_twine",
     "M_D3_wood_grey"
    ],
-   "collision": 4,
+   "collision": 2,
    "location_ue_cm": [
     0.0,
     0.0,
     0.0
    ],
    "note": "flat roofs, reed roofs, awnings",
-   "digest": "cc2ba95f9cd4"
+   "digest": "90657b39eefb"
   },
   {
    "name": "SM_PostM_Fittings",
    "file": "SM_PostM_Fittings.fbx",
    "category": "building",
    "physics": "static",
-   "triangles": 4820,
+   "triangles": 5492,
    "materials": [
     "M_ash",
     "M_bark",
@@ -151,7 +151,7 @@
     0.0
    ],
    "note": "things fixed in place",
-   "digest": "acfea36f6670"
+   "digest": "f63cf122e724"
   },
   {
    "name": "SM_PostM_Liquid",
@@ -172,14 +172,14 @@
    "digest": "d7b481da1b58"
   },
   {
-   "name": "SM_PostM_Parapet",
-   "file": "SM_PostM_Parapet.fbx",
+   "name": "SM_PostM_Plaster",
+   "file": "SM_PostM_Plaster.fbx",
    "category": "building",
    "physics": "static",
-   "triangles": 44200,
+   "triangles": 2100,
    "materials": [
-    "M_basalt",
-    "M_D3_mud_roof"
+    "M_plaster",
+    "M_Town_whitewash"
    ],
    "collision": 5,
    "location_ue_cm": [
@@ -187,8 +187,8 @@
     0.0,
     0.0
    ],
-   "note": "mud parapet round the roof",
-   "digest": "69818c02a5fa"
+   "note": "lime plaster on the walls, and the straight parapets, of the Roman post and bath",
+   "digest": "65c0fc17541b"
   },
   {
    "name": "SM_PostM_Door_1",
@@ -201,12 +201,12 @@
    ],
    "collision": 1,
    "location_ue_cm": [
-    1026.8,
-    -683.02,
+    1027.0,
+    -675.0,
     0.0
    ],
    "note": "door leaf, pivot at its hinge; built standing open",
-   "digest": "680a6e581a64"
+   "digest": "50a4333f335a"
   },
   {
    "name": "SM_PostM_Door_2",
@@ -219,12 +219,12 @@
    ],
    "collision": 1,
    "location_ue_cm": [
-    446.82,
-    -678.31,
+    447.0,
+    -675.0,
     0.0
    ],
    "note": "door leaf, pivot at its hinge; built standing open",
-   "digest": "bd1f6b73c480"
+   "digest": "f00f4b831e38"
   },
   {
    "name": "SM_T_chest",
@@ -506,8 +506,8 @@
    "kind": "door",
    "physics": "movable",
    "location_ue_cm": [
-    1026.8,
-    -683.02,
+    1027.0,
+    -675.0,
     0.0
    ],
    "rotation_ue_deg": {
@@ -532,8 +532,8 @@
    "kind": "door",
    "physics": "movable",
    "location_ue_cm": [
-    446.82,
-    -678.31,
+    447.0,
+    -675.0,
     0.0
    ],
    "rotation_ue_deg": {

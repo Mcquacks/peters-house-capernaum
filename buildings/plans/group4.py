@@ -35,9 +35,10 @@ def ring_wall(p, cx, cy, r, gap, t, h, col="wall", wob=.05, seed=1, n=26, sq=1.0
 def post():
     p = Plan("post", "12a. Roman post", "a small walled yard with two rooms, 13 x 11 m outside", (-.5, -1.4, 13.6, 11.7)); p.cut = 1.5
     g = base(p, [(-.5, -1.4), (13.6, -1.4), (13.6, 11.7), (-.5, 11.7)])
-    A, B, C, D = (.4, .4), (12.7, .3), (12.75, 10.8), (.35, 10.9)
-    wall(p, A, B, .6, 2.6, [(4.9, 6.9)]); wall(p, B, C, .6, 2.6); wall(p, C, D, .6, 2.8); wall(p, D, A, .6, 2.8)
-    wall(p, (.4, 6.6), (12.7, 6.5), .5, 2.8, [(2.4, 3.35), (8.2, 9.15)], (False, False)); wall(p, (6.2, 6.55), (6.25, 10.85), .4, 2.8, (), (False, False))
+    A, B, C, D, E, F = (.4, .4), (12.7, .4), (12.7, 10.8), (.4, 10.8), (12.7, 6.25), (.4, 6.25)      # straight and square, as Roman builders aimed for
+    wall(p, A, B, .6, 2.7, [(4.9, 6.9)]); wall(p, B, E, .6, 2.7, (), (True, False)); wall(p, F, A, .6, 2.7, (), (False, True))
+    wall(p, E, C, .6, 3.0, (), (False, True)); wall(p, C, D, .6, 3.0); wall(p, D, F, .6, 3.0, (), (True, False))
+    wall(p, (.4, 6.5), (12.7, 6.5), .5, 3.0, [(2.4, 3.35), (8.2, 9.15)], (False, False)); wall(p, (6.2, 6.5), (6.2, 10.8), .4, 3.0, (), (False, False))
     p.label("GUARDROOM", 3.3, 8.7, 8); p.label("SLEEPING ROOM\nthree beds", 9.9, 8.0, 8)
     p.rect(3.4, 9.75, 1.7, .7, 0, .75, "wood"); p.rect(1.1, 8.6, .5, 2.2, 0, 1.4, "wood"); p.label("spears, shields", 1.7, 8.6, 6.5, 90); p.rect(5.3, 7.6, .8, .5, 0, .5, "wood", 5)
     for x in (7.2, 9.5, 11.6): p.rect(x, 9.55, .85, 1.95, 0, .42, "cloth", 1)
@@ -51,13 +52,13 @@ def post():
 def bath():
     p = Plan("bath", "12b. Small bathhouse", "three rooms in a row and a furnace, 13.5 x 5.5 m", (-.5, -2.4, 15.5, 7)); p.cut = 1.5
     g = base(p, [(-.5, -2.4), (15.5, -2.4), (15.5, 7), (-.5, 7)])
-    A, B, C, D = (.4, .4), (10.9, .35), (10.9, 5.5), (.4, 5.6)
-    wall(p, A, B, .6, 2.9, [(1.2, 2.15)]); wall(p, B, C, .7, 2.9); wall(p, C, D, .6, 2.9); wall(p, D, A, .6, 2.9)
-    wall(p, (4.1, .4), (4.1, 5.55), .5, 2.9, [(3.3, 4.2)], (False, False)); wall(p, (7.3, .4), (7.3, 5.5), .5, 2.9, [(1.5, 2.4)], (False, False))
+    A, B, C, D = (.4, .4), (10.9, .4), (10.9, 5.5), (.4, 5.5)                # straight and square
+    wall(p, A, B, .6, 3.0, [(1.2, 2.15)]); wall(p, (10.9, .1), (10.9, 5.8), .7, 3.0, (), (False, False)); wall(p, C, D, .6, 3.0); wall(p, D, A, .6, 3.0)
+    wall(p, (4.1, .4), (4.1, 5.5), .5, 3.0, [(3.3, 4.2)], (False, False)); wall(p, (7.3, .4), (7.3, 5.5), .5, 3.0, [(1.5, 2.4)], (False, False))
     p.poly([(4.35, .7), (7.05, .7), (7.05, 5.25), (4.35, 5.25)], 0, .06, "plaster", False); p.poly([(7.55, .7), (10.55, .7), (10.55, 5.2), (7.55, 5.2)], 0, .06, "plaster", False)
     p.rect(.95, 3.8, .45, 2.6, 0, .45, "bench"); p.label("CHANGING\nROOM", 2.5, 3.0, 7.5); p.label("cold basin", 5.7, 1.05, 6.5); p.rect(5.7, 1.1, 2.4, .75, 0, .55, "trough"); p.label("WARM ROOM", 5.75, 3.2, 7.5)
     p.rect(9.95, 3.0, 1.1, 3.0, 0, .6, "stone"); p.rect(9.95, 3.0, .75, 2.6, .3, .61, "water", 0, False); p.label("hot\npool", 9.95, 3.0, 6.5); p.label("HOT ROOM", 8.45, 4.6, 7)
-    wall(p, (11.25, 1.5), (13.6, 1.5), .4, 1.6, (), (False, True)); wall(p, (11.25, 4.6), (13.6, 4.6), .4, 1.6, (), (False, True)); p.rect(11.75, 3.05, .9, 1.1, 0, 1.0, "fire"); p.rect(12.22, 3.05, .06, .5, .05, .55, "hole", 0, False)
+    wall(p, (11.25, 1.5), (13.6, 1.5), .4, 1.5, (), (False, True)); wall(p, (11.25, 4.6), (13.6, 4.6), .4, 1.5, (), (False, True)); p.rect(11.75, 3.05, .9, 1.1, 0, 1.0, "fire"); p.rect(12.22, 3.05, .06, .5, .05, .55, "hole", 0, False)
     p.label("furnace", 11.8, 3.05, 6.5); p.rect(13.4, 5.6, 1.6, .8, 0, .8, "wood", 3); p.label("wood", 13.4, 5.6, 6.5); p.label("stoking place", 13.4, 3.05, 6.5)
     p.label("a crack at the shutter to peek through", 5.7, -.4, 6.5)
     p.walk = ((2.1, -1.2), {"changing room": (2.2, 2), "warm room": (5.6, 3), "hot room": (8.4, 3.2), "stoking place": (12.9, 2.6), "wood": (13.3, 6.4), "under the window": (5.7, -.7)}, [g])

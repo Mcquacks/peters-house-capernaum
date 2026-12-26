@@ -1324,7 +1324,7 @@ The harbor, wells, ovens, shops, workshops, tombs and field buildings are made b
 
 **B5. Unreal export** (`python -m buildings.export`, to `export/buildings/`).
 - All parts of a building share one origin, so they need no positions of their own.
-- Stones keep 20% of their triangles. Beside the full ones the pictures show next to no difference; the whole set has 8.9 million triangles instead of about 35.
+- Stones keep 20% of their triangles. Beside the full ones the pictures show next to no difference; the whole set has about 8 million triangles instead of about 35. Plaster is a part of its own and is not thinned, because thinning cracked it.
 - The stones are not baked down to flat walls as in the houses: the buildings are few, and their stones carry shapes (columns, curbs, quays) that a flat wall would lose.
 - Every mesh has one vertex colour layer, with one rule for all materials: own colour in RGB, brightness in alpha.
 - Parapets are unrolled for their texture along the wall and over the top. Projecting it from the sides, as for stones, broke it into patches on such a wavy surface.
@@ -1332,3 +1332,5 @@ The harbor, wells, ovens, shops, workshops, tombs and field buildings are made b
 - All 309 files read back the same, and a player walked through the collision read from the files reaches every place in all 48. Not tested in Unreal.
 
 **B6. Wells: ring stones with lids.** The first wells had a wide curb of small stones, and the one at the inn a roller on two posts. Cisterns dug up at Bet She'arim in Lower Galilee, most of them from the late 1st or early 2nd century, had a ring-like stone with a lid over a shaft 0.5 to 0.9 m wide; the Mishnah expects a pit to be covered. So all three wells now have a low rim, a ring or square cap stone with a narrow mouth, rope grooves and a stone lid: half drawn aside in town, closed on the road, lying beside the village one. The lids are parts of their own and can move. No bucket or rope is left at a well (Matt, 2026-12-26): each household brought its own. Sources: [buildings/SOURCES.md](buildings/SOURCES.md).
+
+**B7. The Roman post and bath look Roman.** Matt asked on 2026-12-26 for Roman buildings after real finds and approved this look the same day; the layouts did not change. Walls are straight and square, of squared basalt in level courses of 30 cm. Outside is white lime over a bare foot of 60 cm; the post's yard side stays bare stone. The rooms are white with a red base, a thin line and a red band. Roofs stay flat with a straight plastered parapet, because no roof tiles are known in this country before AD 70. The post's windows are 60 x 90 cm, high and barred; the bath's are 40 x 60 cm to keep the heat in. The heights of the bands, the course height and the window sizes are guesses. Sources: [buildings/SOURCES.md](buildings/SOURCES.md).
