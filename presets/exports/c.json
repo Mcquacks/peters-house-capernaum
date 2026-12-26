@@ -66,7 +66,7 @@
       "salt"
     ]
   },
-  "check_import": ["Walls_room", "Walls_old_room", "StreetDoor_leaf", "Ladder", "Gate_", "V_jar_a", "V_hearth"],
+  "check_import": ["Walls_room", "Walls_old_room", "StreetDoor_leaf", "Ladder", "Ladder_2", "StreetDoor_leaf_2", "WallPlaster", "Gate_", "V_jar_a", "V_hearth"],
   "export": {
     "lap": 0.12,
     "door_headroom": 0.14,
@@ -120,14 +120,14 @@
       "sickle",
       "stone_chips",
       "straw_heap_low",
-      "hank"
+      "hank", "mending_net", "floats", "netting_needle", "sorting_board"
     ],
     "names": {"door_street_door": "StreetDoor_leaf", "door_street_door_bar": "StreetDoor_bar", "door_street_door_2": "StreetDoor_leaf_2", "ladder_ladder": "Ladder", "ladder_ladder_kitchen": "Ladder_2"},
     "notes": {
       "door_street_door_2": "the second leaf; opens after the first",
       "door_street_door": "pivot on the hinge line; built shut",
       "door_street_door_bar": "same pivot as the leaf; slides back, then turns with it",
-      "ladder_ladder": "collision only up to the roof's edge, so one can step off; needs a climbing volume (see the house's manifest)"
+      "ladder_ladder": "collision only up to the roof's edge, so one can step off; needs a climbing volume (see the house's manifest)", "ladder_ladder_kitchen": "the ladder to the kitchen roof; collision only up to the roof's edge, needs a climbing volume too"
     }
   },
   "_walk": "Metres. stairs_step: the walker is a flat-bottomed cylinder, which cannot rest on a step's edge as Unreal's round-bottomed capsule does; so on steps it may pass the edge of the second step ahead (2 x 0.237 m, and 2 cm for rounding). Every single step is 0.237 m, far under Unreal's 0.45.",
