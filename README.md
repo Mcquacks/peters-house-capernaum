@@ -14,14 +14,15 @@ Full addresses, so that a person or an AI tool that is only given this page can 
 |---|---|
 | Repository | https://github.com/Mcquacks/peters-house-capernaum |
 | Copy it with git | `git clone https://github.com/Mcquacks/peters-house-capernaum.git` |
-| Unreal files, all houses except type C, with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-25 |
+| Unreal files, Peter's and Hanan's house, with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-25 |
+| Unreal files, types D-small, D, A and B (corrected), with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-26-corrected |
 | Unreal files, type C (newest), with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-26 |
 | Peter's house, FBX and textures (485 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/peters-house-export.zip |
 | Hanan's house, FBX and textures (240 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/hanan-house-export.zip |
-| Ten tiny village houses (type D-small), FBX and textures (623 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-dsmall.zip |
-| Eight small village houses with a yard (type D), FBX and textures (650 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-d.zip |
-| Eight L-shaped village houses (type A), FBX and textures (896 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-a.zip |
-| Six U-shaped village houses (type B), FBX and textures (856 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-25/village-houses-b.zip |
+| Ten tiny village houses (type D-small), FBX and textures (622 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26-corrected/village-houses-dsmall.zip |
+| Eight small village houses with a yard (type D), FBX and textures (649 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26-corrected/village-houses-d.zip |
+| Eight L-shaped village houses (type A), FBX and textures (897 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26-corrected/village-houses-a.zip |
+| Six U-shaped village houses (type B), FBX and textures (857 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26-corrected/village-houses-b.zip |
 | Five village houses with two courtyards (type C), FBX and textures (907 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26/village-houses-c.zip |
 | Harbor, wells, shops, workshops, tombs and field buildings (48 models), with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-buildings-2026-12-26 |
 | The same, FBX and textures (700 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-buildings-2026-12-26/capernaum-buildings.zip |

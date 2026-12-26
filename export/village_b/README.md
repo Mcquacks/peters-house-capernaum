@@ -12,12 +12,12 @@ The finished files are here: <https://github.com/Mcquacks/peters-house-capernaum
 
 | Manifest | House | Household | To the roof | Street door faces | Sides that may touch a neighbour | Triangles: building / things |
 |---|---|---|---|---|---|---:|
-| `b_1.json` | Three generations | grandparents and the families of their two sons; an oil and wine store and a treading trough | stone steps | south | east, west | 462,039 / 298,839 |
-| `b_1m.json` | Three generations, mirrored | grandparents and the families of their two sons; an oil and wine store and a treading trough | stone steps | south | east, west | 455,823 / 298,865 |
-| `b_2.json` | The carrier with donkeys | a carrier's family with donkeys, a goods store, a harness room and hired drivers | stone steps | south | east, west | 453,955 / 209,927 |
-| `b_2m.json` | The carrier with donkeys, mirrored | a carrier's family with donkeys, a goods store, a harness room and hired drivers | stone steps | south | east, west | 450,671 / 209,941 |
-| `b_3.json` | The net maker | a net maker's family with a net room, a flax store and a married daughter's household | stone steps | south | north, west | 410,816 / 392,497 |
-| `b_3m.json` | The net maker, mirrored | a net maker's family with a net room, a flax store and a married daughter's household | stone steps | south | east, north | 409,306 / 392,593 |
+| `b_1.json` | Three generations | grandparents and the families of their two sons; an oil and wine store and a treading trough | stone steps | south | east, west | 468,851 / 298,839 |
+| `b_1m.json` | Three generations, mirrored | grandparents and the families of their two sons; an oil and wine store and a treading trough | stone steps | south | east, west | 462,578 / 298,865 |
+| `b_2.json` | The carrier with donkeys | a carrier's family with donkeys, a goods store, a harness room and hired drivers | stone steps | south | east, west | 460,668 / 209,927 |
+| `b_2m.json` | The carrier with donkeys, mirrored | a carrier's family with donkeys, a goods store, a harness room and hired drivers | stone steps | south | east, west | 457,449 / 209,941 |
+| `b_3.json` | The net maker | a net maker's family with a net room, a flax store and a married daughter's household | stone steps | south | north, west | 415,728 / 392,497 |
+| `b_3m.json` | The net maker, mirrored | a net maker's family with a net room, a flax store and a married daughter's household | stone steps | south | east, north | 414,177 / 392,593 |
 
 A mirrored house has the same plan with left and right changed over, but its own stones, roof, repairs, mud tone and places for things.
 
@@ -329,6 +329,7 @@ A letter at the end (a, b, c) is another shape of the same thing.
 | `Floor_younger_2` | beaten earth (in 1, 1m) | 3 UCX |
 | `NetPoles` | netpoles (in 3, 3m) | 3 UCX |
 | `NetPosts` | netposts (in 3, 3m) | 4 UCX |
+| `Niche` | the lamp's niche; the wall's collision is open here (in all) | none |
 | `Roof_corner` | roof corner (in 3, 3m) | 6 to 7 UCX |
 | `Roof_daughter` | roof daughter (in 3, 3m) | 7 to 8 UCX |
 | `Roof_drivers` | roof drivers (in 2, 2m) | 4 to 5 UCX |
@@ -367,4 +368,4 @@ The big static meshes (roofs, steps, yards) suit Nanite. The low-poly walls need
 
 ## Totals
 
-583 FBX files, 3,402,483 triangles with each file counted once, 180 textures.
+589 FBX files, 3,439,324 triangles with each file counted once, 180 textures.

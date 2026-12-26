@@ -248,7 +248,7 @@
       {"id": "hearth", "model": "hearth", "room": "main", "at": [7.95, 13.75], "turn": 20, "on_floor": true, "jitter": 0},
       {"id": "pot_on_hearth", "model": "cooking_pot", "room": "main", "at": [0, 0], "turn": 25, "over": "hearth"},
       {"id": "casserole", "model": "casserole", "room": "main", "at": [8.5, 14.35], "wall": "w_w", "turn": 20, "on_floor": true},
-      {"id": "ladle", "model": "ladle", "room": "main", "at": [0, 0], "turn": -75, "over": "casserole", "tip": -32},
+      {"id": "ladle", "model": "ladle", "room": "main", "at": [0.08, 0.096], "turn": 50, "over": "casserole", "aligned": true, "tip": -31},
       {"id": "firewood", "model": "firewood", "room": "main", "at": [8.2, 12.95], "wall": "r_s2", "turn": 3, "on_floor": true},
       {"id": "bed_1", "model": "bed_mat", "room": "main", "at": [5.65, 15.2], "turn": 4, "on_floor": true},
       {"id": "blanket_1", "model": "blanket_a", "room": "main", "at": [5.1000000000000005, 15.149999999999999], "turn": 12, "from": 0.4},
@@ -287,7 +287,7 @@
       {"id": "timber_stack", "model": "timber_stack", "room": "yard", "at": [11.65, 6.35], "turn": 68, "jitter": 0},
       {"id": "shelf_low", "model": "shelf_board", "room": "shop", "at": [0, 0], "rack": "shelf_1", "d": 0.23},
       {"id": "shelf_high", "model": "shelf_board", "room": "shop", "at": [0, 0], "rack": "shelf_2", "d": 0.23},
-      {"id": "ware_1", "model": "wooden_bowl_c", "room": "shop", "at": [-0.38, 0], "over": "shelf_low"},
+      {"id": "ware_1", "model": "wooden_bowl_c", "room": "shop", "at": [-0.38, 0.03], "over": "shelf_low"},
       {"id": "ware_2", "model": "wooden_bowl", "room": "shop", "at": [0, 0], "turn": 40, "over": "ware_1"},
       {"id": "ware_3", "model": "wooden_bowl", "room": "shop", "at": [0.0, 0], "turn": 10, "over": "shelf_low"},
       {"id": "ware_4", "model": "wooden_bowl_b", "room": "shop", "at": [0, 0], "turn": 70, "over": "ware_3"},
@@ -329,6 +329,6 @@
         "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.65, "color": [0.122, 0.086, 0.055]}]
       }
     },
-    "grime": {"make": {"soot_stays_in": 1.0}}
+    "grime": {"make": {"soot_stays_in": 1.6}}
   }
 }

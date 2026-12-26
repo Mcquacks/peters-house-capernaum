@@ -12,16 +12,16 @@ The finished files are here: <https://github.com/Mcquacks/peters-house-capernaum
 
 | Manifest | House | Household | To the roof | Street door faces | Sides that may touch a neighbour | Triangles: building / things |
 |---|---|---|---|---|---|---:|
-| `dsmall_1.json` | The widow's house | a widow living alone; spins wool | ladder | south | east, west | 93,178 / 44,635 |
-| `dsmall_1m.json` | The widow's house, mirrored | a widow living alone; spins wool | ladder | south | east, west | 92,848 / 44,597 |
-| `dsmall_2.json` | The new couple's house | a young couple with a baby, one room old and one new | stone steps | south | none | 108,062 / 58,611 |
-| `dsmall_2m.json` | The new couple's house, mirrored | a young couple with a baby, one room old and one new | stone steps | south | none | 104,934 / 58,559 |
-| `dsmall_3.json` | The laborer's house | a day laborer with wife, two children and a goat pen | ladder | south | east, west | 80,838 / 83,347 |
-| `dsmall_3m.json` | The laborer's house, mirrored | a day laborer with wife, two children and a goat pen | ladder | south | east, west | 80,209 / 83,483 |
-| `dsmall_4.json` | The corner house | a family of spinners; spindles, yarn, loom weights and a store | stone steps | south-east | none | 106,923 / 77,431 |
-| `dsmall_4m.json` | The corner house, mirrored | a family of spinners; spindles, yarn, loom weights and a store | stone steps | south-west | none | 104,891 / 77,547 |
-| `dsmall_5.json` | The old house | an old couple in a house past its best | stone steps | east | south | 129,249 / 53,655 |
-| `dsmall_5m.json` | The old house, mirrored | an old couple in a house past its best | stone steps | west | south | 127,405 / 53,695 |
+| `dsmall_1.json` | The widow's house | a widow living alone; spins wool | ladder | south | east, west | 94,222 / 44,635 |
+| `dsmall_1m.json` | The widow's house, mirrored | a widow living alone; spins wool | ladder | south | east, west | 93,800 / 44,597 |
+| `dsmall_2.json` | The new couple's house | a young couple with a baby, one room old and one new | stone steps | south | none | 110,002 / 58,611 |
+| `dsmall_2m.json` | The new couple's house, mirrored | a young couple with a baby, one room old and one new | stone steps | south | none | 107,144 / 58,559 |
+| `dsmall_3.json` | The laborer's house | a day laborer with wife, two children and a goat pen | ladder | south | east, west | 81,584 / 83,347 |
+| `dsmall_3m.json` | The laborer's house, mirrored | a day laborer with wife, two children and a goat pen | ladder | south | east, west | 81,099 / 83,483 |
+| `dsmall_4.json` | The corner house | a family of spinners; spindles, yarn, loom weights and a store | stone steps | south-east | none | 108,285 / 77,431 |
+| `dsmall_4m.json` | The corner house, mirrored | a family of spinners; spindles, yarn, loom weights and a store | stone steps | south-west | none | 106,555 / 77,547 |
+| `dsmall_5.json` | The old house | an old couple in a house past its best | stone steps | east | south | 132,648 / 53,655 |
+| `dsmall_5m.json` | The old house, mirrored | an old couple in a house past its best | stone steps | west | south | 129,632 / 53,695 |
 
 A mirrored house has the same plan with left and right changed over, but its own stones, roof, repairs, mud tone and places for things.
 
@@ -304,4 +304,4 @@ The big static meshes (roofs, steps, yards) suit Nanite. The low-poly walls need
 
 ## Totals
 
-438 FBX files, 1,503,960 triangles with each file counted once, 195 textures.
+438 FBX files, 1,520,394 triangles with each file counted once, 195 textures.
