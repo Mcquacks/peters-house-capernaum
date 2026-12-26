@@ -1167,7 +1167,7 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 - *Checked:* build checks, walk tests and photos from every side, as in D214.
 - *Put right in the mirrors:* straw, a sickle and an ox goad in 1, a bucket and a sitting stone in 2, two cloth rolls, the yard loom and a stirring stick in 3, curtain pegs and a row of pegs in 4.
 - *Put right in the first four:* a bowl hanging in the air in 4, a mud patch too bright and lumpy in 2, dye showing outside a jar in 3.
-- *The ladle:* it lay with its bowl on the rim of the cooking pot and its handle in the air. Now the bowl is inside the pot and the handle rests on the rim. The earlier houses (Hanan's, D-small, D) still have the old placing.
+- *The ladle:* it lay with its bowl on the rim of the cooking pot and its handle in the air. Now the bowl is inside the pot and the handle rests on the rim. The earlier houses (Hanan's, D-small, D) still have the old placing. Corrected in D-small and D on 2026-12-26 (D241); Hanan's house still has it.
 - *New setting:* `"to_ground": true` on a leaning thing makes it go down to the floor when it would otherwise stop on a stone that sticks out.
 
 **D223. Unreal export of the eight L-shaped houses.** To `export/village_a/`, made as in D201 and working alone: 705 FBX files, 204 textures, 922 MB. Settings: `presets/exports/a.json`.
