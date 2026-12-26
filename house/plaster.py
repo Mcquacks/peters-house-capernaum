@@ -1,5 +1,6 @@
 """Lime plaster on the inner walls of a rich house's best rooms: a thin coat
-that follows the stones beneath, cut clean round doors and windows."""
+that follows the stones beneath, cut clean round doors and windows. Painted
+bands and a coat on the outside where the preset asks for them."""
 
 import math
 import random
@@ -7,7 +8,7 @@ import random
 import numpy as np
 from mathutils import Vector
 
-from .roofs import _Mesh, _ccw, _wave
+from .roofs import _Mesh, _ccw, _union_loops, _wave
 from .yard_checks import tree_of
 
 
@@ -52,15 +53,43 @@ def _reach(tree, edge, hole, half, side):
             mid[1] - feel(0, -1, h + side, h) if z0 > 0.05 else -1.0, mid[1] + feel(0, 1, h + side, h))
 
 
+def _butting(edge, segs):
+    """Holes in the outside coat where a yard wall stands against the house."""
+    a, u, n, L = edge
+    out = []
+    for w in segs:
+        if w.kind == "court":
+            for s in (0.0, w.length):
+                p = np.array(w.point(s)) - a
+                if abs(p @ n) < 0.35 and -0.1 < p @ u < L + 0.1 and abs(np.array(w.u) @ u) < 0.5:
+                    out.append((p @ u - w.thickness / 2, p @ u + w.thickness / 2, -1.0, w.height))
+    return out
+
+
 def build(params, segs, collection, seed):
-    """One coat per room in stone_walls -> plaster -> rooms."""
+    """One coat per room in stone_walls -> plaster -> rooms, and one round
+    the outside (plaster -> outside: what it changes)."""
     c = params["stone_walls"]["plaster"]
+    o = _coat(params, segs, collection, seed, c, None)
+    if "outside" in c:
+        _coat(params, segs, collection, seed, {**c, **c["outside"]}, "outside")
+    return o
+
+
+def _coat(params, segs, collection, seed, c, outside):
     tree = tree_of([o for o in collection.objects if o.name.startswith("wall_")])
     rooms = {r["id"]: r["outline"] for r in params["roofs"]["rooms"]}
     m, step = _Mesh(), c["step"]
     m.mat, m.wound = "plaster", True
-    for rid in c["rooms"]:
-        P = np.array(_ccw(rooms[rid]), float)
+    if outside:                                    # the other way round: the free side is out
+        loops = _union_loops({k: np.array(_ccw(P), float) for k, P in rooms.items()}, 0.12)
+        polys = {f"outside_{k}": V[::-1] for k, (V, _) in enumerate(loops)}
+    else:
+        polys = {k: rooms[k] for k in c["rooms"]}
+    for rid, P in polys.items():
+        P = np.array(P if outside else _ccw(P), float)
+        bands = [b for b in c.get("bands", []) if rid in b["rooms"]]
+        stripe = lambda z: next((k for k, b in enumerate(bands) if b["z"][0] < z < b["z"][1]), None)
         rng = random.Random(f"{seed}:plaster:{rid}")
         tone, wave = rng.uniform(*c["tone"]), _wave(rng, n=4, lo=0.7, hi=2.6)
         for i in range(len(P)):
@@ -68,18 +97,31 @@ def build(params, segs, collection, seed):
             L = float(np.linalg.norm(b - a))
             u = (b - a) / L
             n = np.array([-u[1], u[0]])                        # into the room
-            w = min(segs, key=lambda q: abs(q.project((a + b) / 2)[1]) + max(0, -q.project((a + b) / 2)[0], q.project((a + b) / 2)[0] - q.length))
+            w = min((q for q in segs if q.kind != "court" and abs(np.array(q.u) @ u) > 0.9) if outside else segs, key=lambda q: abs(q.project((a + b) / 2)[1]) + max(0, -q.project((a + b) / 2)[0], q.project((a + b) / 2)[0] - q.length))
             half, edge = w.thickness / 2, (a, u, n, L)
 
             def turn(p, q):                                    # where the two inner faces meet
                 v = (q - p) / np.linalg.norm(q - p)
                 s = v[0] * u[1] - v[1] * u[0]
                 k = v @ u
+                if outside:                                    # signed: a corner of the house sticks out
+                    return (half + c["corner"]) * (1 - k) / s if abs(s) > 0.2 else 0.0
                 return half * (1 - k) / abs(s) if abs(s) > 0.2 else 0.0
-            s0, s1 = turn(P[i - 1], a) - 0.05, L - turn(b, P[(i + 2) % len(P)]) + 0.05
+            def far(p, q):                                     # hers and mine turn the same way
+                v = (q - p) / np.linalg.norm(q - p)
+                s = u[0] * v[1] - u[1] * v[0]
+                return (half + c["corner"]) * (1 - v @ u) / s if abs(s) > 0.2 else 0.0
+            s0, s1 = ((turn(P[i - 1], a), L - far(b, P[(i + 2) % len(P)])) if outside else
+                      (turn(P[i - 1], a) - 0.05, L - turn(b, P[(i + 2) % len(P)]) + 0.05))
             holes = [_reach(tree, edge, h, half, c["splay"]) for h in _holes(edge, segs)]
+            if "reveal" in c:                                  # the coat turns the corner over the jamb stones
+                r = c["reveal"]
+                holes = [(h[0] + r, h[1] - r, h[2] + r if h[2] > 0 else h[2], h[3] - r) for h in holes]
+            if outside:
+                holes += _butting(edge, segs)
             S = _lines(s0, s1, step, [v for h in holes for v in h[:2]])
-            Z = _lines(-0.03, w.height - c["below_top"], step, [v for h in holes for v in h[2:]])
+            Z = _lines(c.get("foot", -0.03), w.height - c["below_top"], step,
+                       [v for h in holes for v in h[2:]] + [v for b in bands for v in b["z"]])
 
             # how far each spot of the wall stands out, felt on a finer grid
             fine = [(ds, dz) for ds in (-0.05, 0, 0.05) for dz in (-0.05, 0, 0.05)]
@@ -100,27 +142,37 @@ def build(params, segs, collection, seed):
                 Q = np.pad(M, 1, mode="edge")
                 M = np.maximum(D, (Q[:-2, 1:-1] + Q[2:, 1:-1] + Q[1:-1, :-2] + Q[1:-1, 2:]) / 4)
             M += c["thick"]
+            if outside:                                        # both faces meet on the corner
+                for k, off in ((0, abs(s0)), (-1, abs(s1 - L))):    # where the wall runs straight on, the coat is even
+                    M[k] = half + (c["corner"] if off > 1e-3 else c["thick"] + 0.008)
             inside = lambda s, z: any(h[0] - 1e-6 < s < h[1] + 1e-6 and h[2] - 1e-6 < z < h[3] + 1e-6 for h in holes)
             cell = np.array([[not inside((S[x] + S[x + 1]) / 2, (Z[y] + Z[y + 1]) / 2) for y in range(len(Z) - 1)] for x in range(len(S) - 1)])
             front, back = {}, {}
 
-            def vert(x, y, into=False):
-                store = back if into else front
-                if (x, y) not in store:
+            def vert(x, y, into=False, band=None):
+                store, key = back if into else front, (x, y, band)
+                if key not in store:
                     p = a + u * S[x] + n * (half - c["edge"] if into else M[x, y])
                     t = tone * (1 + c["uneven"] * wave((S[x] + 7 * i, Z[y] * 1.7)))
-                    store[x, y] = m.vert((*p, Z[y]), [k * t for k in c["color"]])
-                return store[x, y]
+                    store[key] = m.vert((*p, Z[y]), [k * t for k in (c["color"] if band is None else bands[band]["color"])])
+                return store[key]
             for x in range(len(S) - 1):
                 for y in range(len(Z) - 1):
                     if not cell[x, y]:
                         continue
-                    m.face([vert(x + 1, y), vert(x, y), vert(x, y + 1), vert(x + 1, y + 1)], True)
+                    band = stripe((Z[y] + Z[y + 1]) / 2)
+                    m.mat = "plaster" if band is None else bands[band]["mat"]
+                    m.face([vert(*q, band=band) for q in ((x + 1, y), (x, y), (x, y + 1), (x + 1, y + 1))], True)
+                    if outside and y == 0:                     # the coat's lower edge, over the bare stones
+                        m.face([vert(x, y), vert(x + 1, y), vert(x + 1, y, True), vert(x, y, True)])
+                    if band is not None and bands[band]["z"][0] > 0:    # thin lines stop at the edge of an opening
+                        band = None
+                        m.mat = "plaster"
                     for (dx, dy), (p, q) in {(-1, 0): ((x, y), (x, y + 1)), (1, 0): ((x + 1, y + 1), (x + 1, y)),
                                              (0, -1): ((x + 1, y), (x, y)), (0, 1): ((x, y + 1), (x + 1, y + 1))}.items():
                         X, Y = x + dx, y + dy
                         if 0 <= X < cell.shape[0] and 0 <= Y < cell.shape[1] and not cell[X, Y]:
-                            m.face([vert(*q), vert(*p), vert(*p, True), vert(*q, True)])
-    o = m.to_object("wall_plaster", collection)
-    print(f"[plaster] {', '.join(c['rooms'])}: {len(o.data.polygons):,} faces")
+                            m.face([vert(*q, band=band), vert(*p, band=band), vert(*p, True, band), vert(*q, True, band)])
+    o = m.to_object("wall_plaster_outside" if outside else "wall_plaster", collection)
+    print(f"[plaster] {outside or ', '.join(c['rooms'])}: {len(o.data.polygons):,} faces")
     return o

@@ -1564,6 +1564,7 @@ def build_roof(R, cfg, z, seed, spec, dug=False, clip=None, roller=False):
     top, V = _mud_slab(m, R, cfg, z, rng, hole, clip)
     if R.hatch:
         hatch.lip(m, R, cfg, V, top, random.Random(f"{seed}:{R.id}:hatch_lip"))
+    m.mat = cfg.get("parapet_mat", "mud")
     _parapet(m, R, cfg, z, seed, clip)
     m.mat = "basalt"
     if roller:
