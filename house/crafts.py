@@ -281,3 +281,127 @@ def mason_square(c, rng):
 
 household.MODELS.update({f.__name__: f for f in (
     plough, upright_loom, cloth_roll, dye_jar, salt_trough, cut_block, rough_block, stone_chips, mason_hammer, iron_point, mason_square)})
+
+
+# ------------------------------------------------------------ the carrier
+
+def pack_saddle(c, rng):
+    """A pack saddle: a stuffed pad bent over the back (along x), and on it
+    two pairs of crossed sticks joined by rails, to tie the loads to."""
+    L, W, H = c["size"]
+    rgb = tuple(c["color"])
+    A = np.linspace(-1, 1, 13)
+    P = np.array([[(x, W / 2 * math.sin(a * 1.25) / math.sin(1.25), H * (math.cos(a * 1.25) - math.cos(1.25)) / (1 - math.cos(1.25)) + 0.008 * math.sin(9 * x + 4 * a))
+                   for a in A] for x in np.linspace(-L / 2, L / 2, 9)])
+    parts = [_part(household._sheet(P, c["pad"]), "sacking", tuple(c["cloth"]))]
+    top = H + c["pad"] / 2
+    for s in (-1, 1):
+        x = s * L * 0.3
+        for q in (-1, 1):                                  # two sticks that cross above the spine
+            y0, z0 = q * W * 0.36, H * 0.52 + c["pad"] / 2 + 0.012
+            parts.append(_stick([(x + 0.011 * q, y0, z0), (x + 0.011 * q, 0, top + 0.035), (x + 0.011 * q, -q * 0.085, top + 0.135)], [0.017, 0.016, 0.013], rng, _shade(rgb, 0.1, rng), 8))
+        a = np.linspace(0, 6 * math.pi, 36)
+        parts.append(_part(tube([(x - 0.02 + 0.04 * i / 35, 0.027 * math.cos(t), top + 0.035 + 0.027 * math.sin(t)) for i, t in enumerate(a)], 0.0035, 4), "twine"))
+    for q in (-1, 1):
+        parts.append(_stick([(x, q * W * 0.3, H * 0.62 + c["pad"] / 2 + 0.018) for x in np.linspace(-L * 0.42, L * 0.42, 4)], 0.014, rng, _shade(rgb, 0.1, rng), 8))
+    return _down(parts)
+
+
+def saddle_rail(c, rng):
+    """A rail on two pairs of crossed legs, along x, to keep saddles on."""
+    L, H, rgb = c["length"], c["height"], tuple(c["color"])
+    parts = [_stick([(x, 0, H + 0.006 * math.sin(3 * x)) for x in np.linspace(-L / 2, L / 2, 6)], 0.034, rng, _shade(rgb, 0.1, rng), 10)]
+    for s in (-1, 1):
+        for q in (-1, 1):
+            x = s * (L / 2 - 0.16) + 0.02 * q
+            parts.append(_stick([(x, q * 0.24, 0), (x, 0, H - 0.055), (x, -q * 0.045, H + 0.03)], [0.027, 0.025, 0.02], rng, _shade(rgb, 0.1, rng), 8))
+    return _down(parts)
+
+
+# ------------------------------------------------------------ flax and cord
+
+def flax_sheaf(c, rng):
+    """Flax pulled and tied in a sheaf, standing on its roots."""
+    H, R, parts = c["height"], c["radius"], []
+    tie = 0.46
+    core = lathe([(0, 0), (R * 0.8, 0.0), (R * 0.5, H * tie), (R * 0.66, H * 0.76), (R * 0.4, H * 0.82), (0, H * 0.84)], 14)
+    parts.append(_part(core, "flax", (0.33, 0.29, 0.16)))
+    for i in range(c["stalks"]):
+        q, a = math.sqrt((i + 0.5) / c["stalks"]), 2.399963 * i
+        lean, h = a + rng.uniform(-0.2, 0.2), H * rng.uniform(0.86, 1.04)
+        at = lambda r, z, t: (r * math.cos(t), r * math.sin(t), z)
+        path = [at(R * (0.35 + 0.65 * q), 0, a), at(R * (0.3 + 0.27 * q), H * tie, a), at(R * 1.15 * q, h, lean)]   # the heads fill the whole top
+        parts.append(_part(tube(path, 0.0032, 3), "flax", _shade((0.5, 0.45, 0.25), 0.22, rng)))
+        if i % 2 == 0:
+            B, G = _blob_at((0.012, 0.012, 0.014), rng, path[-1])
+            parts.append(_part((B, G), "flax", _shade((0.36, 0.26, 0.13), 0.2, rng)))
+    r = R * 0.6
+    a = np.linspace(0, 4 * math.pi, 40)
+    parts.append(_part(tube([(r * math.cos(t), r * math.sin(t), H * tie - 0.008 + 0.0013 * t) for t in a], 0.0045, 4), "twine"))
+    return _down(parts)
+
+
+def _blob_at(size, rng, at):
+    V, F = household._blob(size, rng, 5, 3)
+    return V + np.asarray(at, float), F
+
+
+def scutching_board(c, rng):
+    """An upright board on a foot, with a flat wooden blade leaning on it:
+    broken flax is held over the board's edge and beaten clean."""
+    W, H, t = c["size"]
+    rgb = tuple(c["color"])
+    V, F = _plank(H, W, t, rng, 0.004)
+    V = _rot(V, "y", -90)
+    foot = _plank(W * 1.9, 0.2, 0.055, rng, 0.006)
+    parts = [_part(foot, "wood", _shade(rgb, 0.1, rng)), _part((V - [V[:, 0].mean(), 0, V[:, 2].min() - 0.05], F), "wood", _shade(rgb, 0.1, rng))]
+    B, G = _plank(0.4, 0.07, 0.012, rng, 0.002)
+    B = _rot(B, "y", -76)
+    parts.append(_part((B + [0.09, 0, 0.055 - B[:, 2].min()], G), "wood", _shade((0.4, 0.32, 0.22), 0.1, rng)))
+    return _down(parts)
+
+
+def cord_posts(c, rng):
+    """The twister's frame, along x: an upright at each end of a heavy foot
+    and three cords drawn tight between them, the last part already laid
+    into one."""
+    L, H, rgb = c["length"], c["height"], tuple(c["color"])
+    parts = [_stick([(x, 0, 0.045) for x in np.linspace(-L / 2 - 0.08, L / 2 + 0.08, 5)], 0.045, rng, _shade(rgb, 0.1, rng), 9)]
+    for s in (-1, 1):
+        parts.append(_stick([(s * L / 2, 0, 0.04), (s * L / 2 + 0.008, 0.004, H * 0.6), (s * L / 2, 0, H)], [0.034, 0.03, 0.026], rng, _shade(rgb, 0.1, rng), 9))
+        parts.append(_stick([(s * L / 2, -0.24, 0.03), (s * L / 2, 0.24, 0.03)], 0.03, rng, _shade(rgb, 0.1, rng), 8))
+    z, xl, join = H * 0.82, L / 2 - 0.028, L * 0.12
+    parts.append(_stick([(-xl - 0.012, -0.11, z), (-xl - 0.012, 0.11, z)], 0.013, rng, rgb, 7))
+    for k, y in enumerate((-0.085, 0.0, 0.085)):
+        P = [(-xl, y, z)] + [(-xl + (join + xl) * t, y * (1 - t), z - 0.02 * math.sin(math.pi * t)) for t in (0.25, 0.5, 0.75)]
+        a0 = 2 * math.pi * k / 3
+        P += [(x, 0.0034 * math.cos(a0 + 150 * (x - join)), z + 0.0034 * math.sin(a0 + 150 * (x - join))) for x in np.linspace(join, xl, 70)]
+        parts.append(_part(tube(P, 0.0033, 4), "twine"))
+    return _down(parts)
+
+
+def flax_comb(c, rng):
+    """A hackle: rows of long iron needles set upright in a block of wood
+    (Mishnah Kelim 13:8), with a wisp of combed flax caught in it."""
+    L, W, H = c["size"]
+    V, F = _plank(L, W, H, rng, 0.002)
+    parts = [_part((V, F), "wood", tuple(c["color"]))]
+    n, m = c["teeth"]
+    for i in range(n):
+        for j in range(m):
+            x, y = (i + 0.5 * (j % 2) - n / 2 + 0.25) * c["pitch"], (j - (m - 1) / 2) * c["pitch"]
+            parts.append(_part(tube([(x, y, H - 0.004), (x + rng.uniform(-0.001, 0.001), y, H + c["needle"] * 0.6), (x, y, H + c["needle"])], [0.0022, 0.0018, 0.0006], 5), "iron"))
+    for i in range(c["wisp"]):
+        y, w, ph = rng.uniform(-0.5, 0.5) * m * c["pitch"], rng.uniform(0.002, 0.007), rng.uniform(0, 6.3)
+        x0, x1, z = -L * rng.uniform(0.1, 0.42), L * rng.uniform(0.44, 0.62), H + rng.uniform(0.004, 0.022)
+        P = []
+        for k in range(9):                               # soft fibres: they wave, and hang down over the block's end
+            t = k / 8
+            x = x0 + (x1 - x0) * t
+            fall = max(0.0, x - L * 0.4) / (L * 0.22)
+            P.append((x, y * (1 + 0.3 * t) + w * math.sin(ph + 5 * t), max(0.002, z * (1 - 0.9 * min(1.0, fall)))))
+        parts.append(_part(tube(P, 0.0009, 3), "flax", _shade((0.6, 0.53, 0.38), 0.15, rng)))
+    return _down(parts)
+
+
+household.MODELS.update({f.__name__: f for f in (pack_saddle, saddle_rail, flax_sheaf, scutching_board, cord_posts, flax_comb)})

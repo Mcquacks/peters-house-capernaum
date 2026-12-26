@@ -1174,3 +1174,62 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 - *Checked:* each house's own checks, some files read back into Blender and compared, the walk from the street through every door and up to the roofs, the free sides measured on the built house, and the whole folder for missing, left over or differing files. No failures. Not tested in Unreal.
 - *The cloth trader's shop* opens onto the street, so the ground in front of its counter must stay free.
 - *Published* on 2026-12-25 with Matt's go-ahead, as a fifth package (`village-houses-a.zip`) in the release of D215. The other four packages did not change and still have the ladle as it was before D222.
+
+### Type B, U-shaped houses: floor plans (stage 1)
+
+**D224. What these plans are.** Three designs of our own on plots of 20 x 24 m: one storey, rooms along three sides of one yard, for large or working households. The type comes from the project's house list. None copies an excavated house, and **no page we found describes a Galilean house of this period with rooms on exactly three sides.** The U is our reading, as the L was (D216).
+
+*Found or written down:*
+- *Rooms round a yard.* Early Roman houses at Gamla, Yodfat, Capernaum, Khirbet Qana and Sepphoris were clusters of rooms round a yard or work area, most of the rooms for sleeping or storage. [Bible Odyssey](https://www.bibleodyssey.org/articles/iron-age-houses/). Khirbet Qana had houses with a large central yard on its flattest ground. [Overview](https://en.wikipedia.org/wiki/Khirbet_Qana).
+- *Growth* as sons marry: see D216.
+- *Donkey drivers for hire:* the Mishnah has rules for hiring one (Bava Metzia 6), and the Jerusalem Talmud on it speaks of donkey caravans. [Text](https://www.sefaria.org.il/Jerusalem_Talmud_Bava_Metzia.6.4). Both are later than AD 30.
+- *Linen:* the Mishnah speaks of women in Galilee selling linen goods (Bava Kamma 10:9). [Mentioned here](https://en.wikipedia.org/wiki/Linum_strictum).
+
+*Guessed:* every outline, angle and position; the families; that a carrier kept his donkeys in a room of the house and lodged drivers; that nets were made at home as a trade, and of flax (we found no source on what Galilee's nets were made of); the treading trough in the yard; the reed roofs. Room sizes, heights, doors and windows follow D177.
+
+**D225. The three houses.** Areas include walls and yard.
+
+| | House | Over all | Rooms inside | Way to the roof | A neighbor may stand |
+|---|---|---|---|---|---|
+| 1 | Three generations | 19.1 x 23.1 m, 404 m2 | store 3.8 x 4.4, old rooms 3.3 x 3.9 and 3.2 x 4.0, eldest son 3.5 x 4.6 and 3.7 x 4.1, younger son 3.7 x 4.9 and 4.0 x 5.1 m | 12 steps in the angle | west, east |
+| 2 | The carrier with donkeys | 19.1 x 21.4 m, 353 m2 | goods 3.8 x 4.0, stable 4.1 x 6.7, packs 3.5 x 4.6, drivers 3.4 x 5.0, inner room 3.9 x 4.3, room 4.3 x 4.4, food store 4.2 x 4.3 m | 12 steps in the angle | west, east |
+| 3 | The net maker | 18.9 x 23.1 m, 400 m2 | net room 3.8 x 6.3, flax store 3.3 x 3.5, rooms 3.6 x 5.1 and 3.4 x 4.5, daughter 3.2 x 5.0 and 3.4 x 4.0 m | 12 steps in the angle; a ladder to the east roofs | west, north |
+
+- The U opens another way in each: to the street, to the east side, to the back. At the net maker's the way in lies between two street rooms.
+- They pass the checks of D179 and D204. Mirrors follow once the houses are built.
+
+**D226. Stone and roofs of the three U-shaped houses** (stages 2 and 3; Matt approved the plans on 2026-12-25). All guessed, to keep them apart, with the parapets of D212.
+- *Three generations:* dark worn stones and washed-out mud in the old rooms, longer field stones at the eldest son's, the best sorted ones at the younger son's. The only one of the three with a roof roller.
+- *The carrier with donkeys:* squared stones in reddish mud along the street, field stones in the west wing, the foot of the stable's wall mended.
+- *The net maker:* rolled shore stones in grey mud, squarer ones in the daughter's wing.
+- Where a neighbor may stand, the roof beams stop inside the wall and no spout drains that way.
+- *Changed since the plans:* the reed roofs of houses 1 and 3 are shorter, so that no spout drips on them and each leans on one straight stretch of wall; one window and one door moved by 25 and 9 cm; a wall corner of house 1 by 9 cm.
+
+**D227. New things for the U-shaped houses** (`house/crafts.py`: `pack_saddle`, `saddle_rail`, `flax_sheaf`, `scutching_board`, `flax_comb`, `cord_posts`).
+- *Pack saddle:* two pairs of crossed wooden pieces joined by side bars, on a stuffed pad. Mishnah Kelim 23:3 mentions a donkey's pack frame with gaps between its slats ([mishnah.org](https://www.mishnah.org/?p=2881)). That donkeys were hired by the weight and volume of the load is in Bava Metzia 6:5 ([mishnah.org](https://www.mishnah.org/?p=1735)). No local saddle of the period was found, so the shape is a guess, and so is the rack.
+- *Flax comb:* long needles set in a wooden block, after Kelim 13:8 ([mishnah.org](https://mishnah.org/?p=2800)).
+- *Board and blade for beating flax, dried sheaves:* the steps of the work are described [here](https://link.springer.com/article/10.1007/s12520-018-0677-8) and [here](https://acoup.blog/2021/03/12/collections-clothing-how-did-they-make-it-part-ii-scouring-in-the-shire/); the shapes are a guess.
+- *Linen nets, mended with needle and linen thread:* [Jerusalem Perspective](https://www.jerusalemperspective.com/2451/).
+- *Cord-twisting frame:* rope laying is known from Egyptian tomb scenes ([paper](https://arxiv.org/abs/1004.0814)). A frame like this in Roman Galilee is a guess.
+- *Treading trough at home:* a stone trough used for treading grapes in the yard is a guess; no find of one in a house like this turned up.
+
+**D228. How the three U-shaped houses are furnished.** Counted with lids and window cloths: 1 three generations 157 things, 2 carrier 128, 3 net maker 129. What each family owns is a guess.
+- *Three generations:* three hearths, a cradle in each son's rooms, one loom in the grandparents' second room, oil and wine jars, figs, lentils and barley in the shared store, a treading trough with baskets of grapes, two ovens and two mills in the yard. The only roof roller of the three.
+- *The carrier:* two mangers, tethers and straw in the stable, a water trough in the yard, two pack saddles on a rack, ropes and carrying baskets in the harness room, a third saddle in the yard, sacks and jars in the goods store, a room with a hearth and mats for hired drivers. The street gate has two leaves, 1.6 m wide.
+- *The net maker:* net heaps, floats, sinkers and netting needles in the net room, flax, comb and beating board in the store, nets on poles in the long back yard, the twisting frame under the reed roof.
+- *Doors between two rooms are open,* as before: only doors to the yard or the street have a leaf, a mat or a cloth.
+- *Changed by the camera check:* the flax sheaves were hollow seen from above, and the flax on the comb looked like stiff sticks.
+- *In the builder:* a yard may have a kitchen without its own oven or mill.
+
+**D229. Mirrors of the three U-shaped houses, and what the camera check changed.** `b_1m` to `b_3m`, made like the mirrors of D214 and D222: left and right of the plan are changed over, then the house is built from its own seed.
+- *Neighbor sides change over too:* 1 and 2 keep both sides, 3 has its neighbors on the east and the north. The blank back wall of house 3 was missing from its plan as a side where a neighbor may stand; the export measured it on the built house. The street door stays on the south side.
+- *Roller:* the three generations and their mirror have one, so two of the six houses do.
+- *Checked:* build checks, walk tests and photos from every side, as in D214.
+- *Put right in the mirrors:* the pegs of four window cloths and one curtain rod in 1, a peg and the height of the parapet in 2, three net heaps in 3.
+- *Folded mud at the carrier's steps:* the parapet beside the stair opening doubled back on itself in house 2 and its mirror, and showed as a ragged edge. A sliver of roof edge 3 to 4 cm long was the cause; the setting `outline_min_edge` (0.12) now leaves such slivers out.
+- *New check, "parapet folds":* neighboring cross-sections of a parapet may not run back past each other by more than 2 cm. Tried on the houses already published, it finds `dsmall_2` and `dsmall_2m` (10 cm on the inner face where two roofs meet). In the pictures that reads as a step made by hand, so they stay as they are; the check will name them if they are built again.
+
+**D230. Unreal export of the six U-shaped houses.** To `export/village_b/`, made as in D201 and working alone: 583 FBX files, 180 textures, 880 MB. Settings: `presets/exports/b.json`.
+- *Checked:* each house's own checks, some files read back into Blender and compared, the walk from the street through every door and up to the roofs, the free sides measured on the built house, and the whole folder for missing, left over or differing files. No failures, after the sides written in the plans were corrected (D229). Not tested in Unreal.
+- *The carrier's street gate* has two leaves; the ground in front of it must stay free for a loaded donkey.
+- *Published* on 2026-12-25 with Matt's go-ahead, as a sixth package (`village-houses-b.zip`) in the release of D215. The other five packages did not change.

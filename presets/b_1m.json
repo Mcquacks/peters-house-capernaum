@@ -1,0 +1,59 @@
+{
+  "_comment": "Type B, version 1 mirrored: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "b_1",
+  "preset": {"title": "Three generations, mirrored", "blend": "house_b_1m", "seed": 311},
+  "_tweak_comment": "What this house has otherwise than the first one, written in the first house's own places (they are mirrored afterwards).",
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "colors": {"mud": [0.323, 0.25, 0.159]}
+      },
+      "roofs": {
+        "remud": {
+          "patches": [
+            {"roof": "hall", "at": [11.4, 20.4], "size": [0.9, 0.6], "angle_deg": -25, "raise": 0.012, "tone": 0.83},
+            {"roof": "eldest", "at": [2.6, 15.8], "size": [1.1, 0.8], "angle_deg": 60, "raise": 0.012, "tone": 1.2},
+            {"roof": "younger_2", "at": [16.2, 20.2], "size": [0.8, 0.6], "angle_deg": 15, "raise": 0.012, "tone": 1.2}
+          ]
+        },
+        "colors": {"mud": [0.395, 0.31, 0.2], "parapet": [0.356, 0.279, 0.18]}
+      },
+      "materials": {
+        "recipes": {
+          "mud_joint": {
+            "base": {"colors": [[0.265, 0.205, 0.13], [0.411, 0.318, 0.202]]}
+          },
+          "mud_roof": {
+            "base": {"colors": [[0.246, 0.191, 0.121], [0.371, 0.287, 0.182]]}
+          }
+        }
+      },
+      "fittings": {"wood_color": [0.265, 0.2, 0.135]}
+    },
+    "pegs": {"cover_eldest": {"search_z": 0.05}, "cover_eldest_2": {"search_z": 0.05}, "cover_younger_2": {"search_z": 0.05}, "cover_hall": {"search_z": 0.05}},
+    "things": {
+      "cloak_1": {"hook": "peg_row_old_2"},
+      "onions": {"hook": "peg_row_old_1"},
+      "cover_hall_rod": {"d": 0.155},
+      "stool_1": {"turn": 80},
+      "stool_2": {"turn": 95},
+      "stool_3": {"turn": 70},
+      "blanket_1": {"turn": 18},
+      "blanket_5": {"turn": -10},
+      "blanket_10": {"turn": 22},
+      "sandals_1": {"turn": 30},
+      "sandals_2": {"turn": 110},
+      "clay_doll": {"turn": 80},
+      "spindle_1": {"turn": -40},
+      "stone_mug": {"turn": 20},
+      "bucket_1": {"turn": 110},
+      "bucket_2": {"turn": 90},
+      "grape_basket_3": {"turn": 70},
+      "grape_basket_4": {"turn": 10},
+      "barley_heap": {"turn": 80},
+      "cloak_3": {"hook": "peg_row_eldest_1"},
+      "cloak_2": {"hook": "peg_row_eldest_3"},
+      "shade_basket": {"turn": 80}
+    }
+  }
+}

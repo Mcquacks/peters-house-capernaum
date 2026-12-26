@@ -107,6 +107,17 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
         h, g = (roof_t.ray_cast(Vector((*p, 6.0)), DOWN)[0] for p in ((q["po"] + q["pi"]) / 2, q["pi"] + n * 0.15))
         hs.append(h.z - (g.z if g is not None and abs(g.z - mt) < 0.15 else mt))
     say("parapet", min(hs) >= c["parapet_min"], f"{min(hs):.2f} to {max(hs):.2f} m high, median {np.median(hs):.2f}")
+    # Neighbouring cross-sections must not run through each other, or the mud
+    # folds over itself (a sliver of roof edge beside a stair does that).
+    fold = []
+    for st_ in roofs._stations(cfg):
+        for p, q in zip(st_, st_[1:] + st_[:1]):
+            if p["seg"] in ("full", "spout"):
+                along = np.array([p["n"][1], -p["n"][0]])
+                back = min((q[k_] - p[k_]) @ along for k_ in ("po", "pi"))
+                if back < -0.02:
+                    fold.append((p["po"].round(2).tolist(), round(float(back), 2)))
+    say("parapet folds", not fold, f"{len(fold)} places where it doubles back {fold[:3]}")
 
     st = params["stairs"][0] if params["stairs"] else None
     climb = None

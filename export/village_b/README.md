@@ -1,0 +1,370 @@
+# Village houses, type B: Unreal export
+
+Six U-shaped houses, rooms on three sides of a yard, each on a plot of about 20 x 24 m: three floor plans (three generations of one family, a carrier with donkeys, a net maker), and each of them mirrored. Made by the scripts in <https://github.com/Mcquacks/peters-house-capernaum> (`build_house.py --village-export b`). Do not edit by hand: rebuild instead.
+
+The finished files are here: <https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-2026-12-25>
+
+**Not yet tested in Unreal.** Some files were read back into Blender and compared, and a player-sized shape was walked through the collision by script, but nobody has opened them in Unreal. Check one house first.
+
+**This folder works alone.** You do not need Peter's or Hanan's files for it.
+
+## The houses
+
+| Manifest | House | Household | To the roof | Street door faces | Sides that may touch a neighbour | Triangles: building / things |
+|---|---|---|---|---|---|---:|
+| `b_1.json` | Three generations | grandparents and the families of their two sons; an oil and wine store and a treading trough | stone steps | south | east, west | 462,039 / 298,839 |
+| `b_1m.json` | Three generations, mirrored | grandparents and the families of their two sons; an oil and wine store and a treading trough | stone steps | south | east, west | 455,823 / 298,865 |
+| `b_2.json` | The carrier with donkeys | a carrier's family with donkeys, a goods store, a harness room and hired drivers | stone steps | south | east, west | 453,955 / 209,927 |
+| `b_2m.json` | The carrier with donkeys, mirrored | a carrier's family with donkeys, a goods store, a harness room and hired drivers | stone steps | south | east, west | 450,671 / 209,941 |
+| `b_3.json` | The net maker | a net maker's family with a net room, a flax store and a married daughter's household | stone steps | south | north, west | 410,816 / 392,497 |
+| `b_3m.json` | The net maker, mirrored | a net maker's family with a net room, a flax store and a married daughter's household | stone steps | south | east, north | 409,306 / 392,593 |
+
+A mirrored house has the same plan with left and right changed over, but its own stones, roof, repairs, mud tone and places for things.
+
+`village.json` lists all houses, the things they share, and which maps belong to each material.
+
+## Setting a house down
+
+1. Import the FBX files the house's manifest lists under `parts` (they are all in this folder; shared things are in it once).
+2. Put every building part at its `location_ue_cm`, with no turn. The house's own origin is the **south-west corner of its plot, at street level**.
+3. Put every thing at the places in `placements` (location, `rotation_ue_deg` as pitch, yaw, roll, and scale).
+4. Group it all and move the group from the origin. The house can be turned as a whole.
+
+Conventions as for Peter's house: centimetres, Z up, Blender (x, y, z) m = Unreal (100x, -100y, 100z), so **north is -Y and east is +X**; DirectX normal maps; collision as `UCX_<mesh>_NN` in the same file; custom property `physics` = `movable` or `static`. There is no ground, lane or light in this folder: the map brings those.
+
+### Beside other houses
+
+- `outline_ue_cm` is everything the house covers seen from above, with roof edges, beam ends and spouts. Two houses fit when their outlines do not cross.
+- `sides` says for east, north, west and south whether a neighbour may stand against it (`may_touch`), and if not, why: a door, a window or a roof spout is there.
+- The carrier's street gate is wide enough for a loaded donkey: keep the ground in front of it free.
+- `street_door` says where the door is and which way it looks.
+
+## Furniture
+
+Building and furniture are separate files. In `placements`, `kind` is `fitting` (door, bar, ladder, pegs, lamp, window cloths: leave them in) or `furniture` (the family's own things: the default set, which you may change for another family).
+
+## Things that move
+
+- **Street door** `SM_<house>_StreetDoor_leaf`: pivot on the hinge line, built shut; `hinge.opens_yaw_ue_deg` in `placements`.
+- **Door bar** `SM_<house>_StreetDoor_bar`: same pivot. Slide it by `slide.to_unbar_ue_cm`, then turn it with the leaf. Bar in place = the door is locked.
+- **Two-leaf street door** (carrier) `SM_<house>_StreetDoor_leaf_2`: its own pivot and `hinge`; open the first leaf, then this one.
+- **Window cloths**: each has an open (day) and a closed (night) mesh; `state_of` says which go together. Show one of the two.
+- Keep physics off on doors, gates, ladders and pegs, and start loose things asleep.
+
+## Up to the roof
+
+- **Stone steps:** steep and real, as the old ones were: each 23.7 cm high and 25 cm deep. Keep the character's *Max Step Height* at Unreal's default of 45 cm. If he judders on them, lay a hidden ramp over the steps.
+- **Ladder:** a mesh cannot be climbed by itself. **Make a climbing volume** from `way_to_the_roof.climb` in the manifest: from `foot_ue_cm` to `top_ue_cm` (the player's middle, in front of the ladder), `width_cm` and `depth_cm` wide; at the top put the player on the roof at `step_off_ue_cm`. The ladder's collision stops at the roof's edge, so its ends do not block him. Only the net maker's house has a ladder, up to the east roofs; every house has stone steps. It stands in the manifest under `way_to_the_roof.ladder`.
+- **Roof edges** stand 75 to 87 cm high and block the player; where a stair turns onto the roof from the side, a mud guard closes the landing's open sides.
+- **Doorways** are 180 cm high; the collision over them starts 14 cm higher so a 180 cm player gets through. A small ducking animation would help.
+
+## Materials
+
+- Every house has its own mud and wood tones: `M_B1_mud_roof` and so on. They differ from the plain material only in the BaseColor map; `village.json` > `materials` names the three maps of each.
+- **Shared things** (`SM_V_…`) carry the plain material. `material_swaps` in a house's manifest says which of the house's tones to put on them.
+- Walls have their own baked maps (`T_<house>_Walls_…`), soot and mud wash included.
+- Floors, yards, roofs, steps and ovens carry their marks as **vertex colours** (linear, 0 to 1):
+
+| Channel | Mark | How to use it in the material |
+|---|---|---|
+| R | soot | mix toward linear colour (0.02, 0.018, 0.016), strength 0.92 × mask; roughness toward 1 |
+| G | not used | leave out |
+| B | damp | multiply the colour by 0.5, strength 0.8 × mask; roughness toward 0.5 |
+| A | trodden earth | multiply the colour by 0.72, strength 0.8 × mask; roughness toward 0.68 |
+
+- Things painted one by one carry their own colour there instead (`vertex_colour` = `own colour`). Mix it over the BaseColor with this weight: `M_flax` 0.7, `M_leather` 0.75, `M_linen_undyed` 0.8, `M_produce` 0.92, `M_stick` 0.55, `M_wood_grey` 0.45, `M_wool_home` 0.8. Use separate material instances for the two, and import with *Vertex Color Import Option* = **Replace**.
+- Tiling maps are 2048 px; one tile is 2 m unless `village.json` > `tile_m` says otherwise. The meshes' UVs already allow for it.
+
+### The same as in the other exports
+
+These maps are byte for byte the ones in the other two folders, under the same names, so an Unreal project that has them needs them only once:
+
+- from Peter's house (`export/textures/`): `bark`, `basalt`, `basalt_worn`, `chalkstone`, `cookware`, `earth`, `floor`, `palm_plait`, `palm_rope`, `reed`, `rush_mat`, `terracotta`, `twine`
+- from Hanan's house (`export/hanan/textures/`): `clay_tabun`, `flax`, `iron`, `leather`, `linen_undyed`, `mud_joint`, `mud_roof`, `produce`, `sackcloth`, `sacking`, `salt`, `timber_grey`, `wood_grey`, `wool_home`
+
+No mesh is shared with those two folders.
+
+## Shared things
+
+| File | Triangles | Physics | In |
+|---|---:|---|---|
+| `SM_V_barley_heap_a.fbx` | 16,104 | movable | 2, 2m |
+| `SM_V_barley_heap_b.fbx` | 16,104 | movable | 1 |
+| `SM_V_barley_heap_c.fbx` | 16,104 | movable | 1m |
+| `SM_V_basket_figs_b.fbx` | 3,278 | movable | 2m |
+| `SM_V_basket_figs_c.fbx` | 3,278 | movable | 1, 1m, 2 |
+| `SM_V_basket_lentils_a.fbx` | 3,922 | movable | 1m, 2 |
+| `SM_V_basket_lentils_b.fbx` | 3,922 | movable | 1 |
+| `SM_V_basket_lentils_c.fbx` | 3,922 | movable | 2m, 3, 3m |
+| `SM_V_bed_mat_a.fbx` | 792 | movable | 2, 2m |
+| `SM_V_bed_mat_b.fbx` | 792 | movable | 1, 1m, 3, 3m |
+| `SM_V_bed_mat_b_a.fbx` | 792 | movable | 1, 2, 3 |
+| `SM_V_bed_mat_b_b.fbx` | 792 | movable | 2m |
+| `SM_V_bed_mat_b_c.fbx` | 792 | movable | 1m, 3m |
+| `SM_V_blanket_a_a.fbx` | 3,328 | movable | 2 |
+| `SM_V_blanket_a_b.fbx` | 3,328 | movable | 1m, 3, 3m |
+| `SM_V_blanket_a_c.fbx` | 3,328 | movable | 1, 2m |
+| `SM_V_blanket_b_a.fbx` | 2,496 | movable | 2m |
+| `SM_V_blanket_b_b.fbx` | 2,496 | movable | 1, 1m, 2 |
+| `SM_V_blanket_child_a.fbx` | 2,496 | movable | 2 |
+| `SM_V_blanket_child_b.fbx` | 2,496 | movable | 1, 1m, 3, 3m |
+| `SM_V_blanket_child_c.fbx` | 2,496 | movable | 2m |
+| `SM_V_blanket_new_a.fbx` | 3,328 | movable | 1 |
+| `SM_V_blanket_new_b.fbx` | 3,328 | movable | 1m |
+| `SM_V_blanket_new_c.fbx` | 3,328 | movable | 3, 3m |
+| `SM_V_bowl_a_a.fbx` | 272 | movable | 1, 2m |
+| `SM_V_bowl_a_b.fbx` | 272 | movable | 1m, 2, 3, 3m |
+| `SM_V_bowl_b_a.fbx` | 272 | movable | 2, 3m |
+| `SM_V_bowl_b_b.fbx` | 272 | movable | 1 |
+| `SM_V_bowl_b_c.fbx` | 272 | movable | 1m, 2m, 3 |
+| `SM_V_bowl_wide_b.fbx` | 272 | movable | 2, 3 |
+| `SM_V_bowl_wide_c.fbx` | 272 | movable | 1, 1m, 2m, 3m |
+| `SM_V_broom_a.fbx` | 1,028 | movable | 1m |
+| `SM_V_broom_b.fbx` | 1,028 | movable | 1, 3, 3m |
+| `SM_V_broom_c.fbx` | 1,028 | movable | 2, 2m |
+| `SM_V_bucket_a.fbx` | 1,004 | movable | 2, 3 |
+| `SM_V_bucket_b.fbx` | 1,004 | movable | 2m, 3m |
+| `SM_V_bucket_c.fbx` | 1,004 | movable | 1, 1m |
+| `SM_V_buzz_disc_b.fbx` | 826 | movable | 1 |
+| `SM_V_buzz_disc_c.fbx` | 826 | movable | 1m |
+| `SM_V_carry_basket_a.fbx` | 2,554 | movable | 1, 2 |
+| `SM_V_carry_basket_b.fbx` | 2,554 | movable | 1m, 2m |
+| `SM_V_casserole_a.fbx` | 438 | movable | 1, 3m |
+| `SM_V_casserole_b.fbx` | 438 | movable | 2m, 3 |
+| `SM_V_casserole_c.fbx` | 438 | movable | 1m, 2 |
+| `SM_V_chest_1_b.fbx` | 484 | movable | 1, 1m |
+| `SM_V_chest_2_b.fbx` | 484 | movable | 2, 2m |
+| `SM_V_chest_3_b.fbx` | 484 | movable | 3, 3m |
+| `SM_V_clay_doll_a.fbx` | 174 | movable | 3m |
+| `SM_V_clay_doll_b.fbx` | 174 | movable | 1m, 2, 3 |
+| `SM_V_clay_doll_c.fbx` | 174 | movable | 1, 2m |
+| `SM_V_cloak_a.fbx` | 10,536 | movable | 1m, 2m, 3 |
+| `SM_V_cloak_b.fbx` | 10,536 | movable | 1 |
+| `SM_V_cloak_c.fbx` | 10,536 | movable | 2, 3m |
+| `SM_V_cloak_red_c.fbx` | 10,536 | movable | 1, 1m |
+| `SM_V_cooking_pot_a.fbx` | 496 | movable | 1m, 2 |
+| `SM_V_cooking_pot_b.fbx` | 496 | movable | 1, 2m |
+| `SM_V_cooking_pot_c.fbx` | 496 | movable | 3, 3m |
+| `SM_V_cord_posts_a.fbx` | 1,942 | movable | 3m |
+| `SM_V_cord_posts_b.fbx` | 1,942 | movable | 3 |
+| `SM_V_cradle_a.fbx` | 2,300 | movable | 1m |
+| `SM_V_cradle_b.fbx` | 2,300 | movable | 3m |
+| `SM_V_cradle_c.fbx` | 2,300 | movable | 1, 2, 2m, 3 |
+| `SM_V_cup_a_a.fbx` | 156 | movable | 1m, 3, 3m |
+| `SM_V_cup_a_b.fbx` | 156 | movable | 2, 2m |
+| `SM_V_cup_a_c.fbx` | 156 | movable | 1 |
+| `SM_V_cup_b_a.fbx` | 156 | movable | 1, 1m, 2m, 3 |
+| `SM_V_cup_b_b.fbx` | 156 | movable | 2, 3m |
+| `SM_V_firewood_a.fbx` | 384 | movable | 1m, 3m |
+| `SM_V_firewood_b.fbx` | 384 | movable | 1 |
+| `SM_V_firewood_c.fbx` | 384 | movable | 2, 2m, 3 |
+| `SM_V_flax_comb_c.fbx` | 7,988 | movable | 3, 3m |
+| `SM_V_flax_sheaf_a.fbx` | 4,164 | movable | 3 |
+| `SM_V_flax_sheaf_b.fbx` | 4,164 | movable | 3m |
+| `SM_V_flax_sheaf_b_b.fbx` | 3,724 | movable | 3m |
+| `SM_V_flax_sheaf_b_c.fbx` | 3,724 | movable | 3 |
+| `SM_V_float_string_c.fbx` | 1,056 | movable | 3, 3m |
+| `SM_V_floor_mat_small_a.fbx` | 792 | movable | 1, 2m |
+| `SM_V_floor_mat_small_b.fbx` | 792 | movable | 1m, 2 |
+| `SM_V_grape_basket_b.fbx` | 9,990 | movable | 1, 1m |
+| `SM_V_hank_flax_a.fbx` | 3,942 | movable | 3, 3m |
+| `SM_V_hank_white_b.fbx` | 3,942 | movable | 2, 2m |
+| `SM_V_hearth_a.fbx` | 514 | movable | 1, 1m, 2 |
+| `SM_V_hearth_b.fbx` | 514 | movable | 3m |
+| `SM_V_hearth_c.fbx` | 514 | movable | 2m, 3 |
+| `SM_V_jar_a_b.fbx` | 642 | movable | 1, 2m |
+| `SM_V_jar_a_c.fbx` | 642 | movable | 1m, 2, 3, 3m |
+| `SM_V_jar_b_a.fbx` | 642 | movable | 3m |
+| `SM_V_jar_b_b.fbx` | 642 | movable | 1, 2m |
+| `SM_V_jar_b_c.fbx` | 642 | movable | 1m, 2, 3 |
+| `SM_V_jar_lid_a.fbx` | 140 | movable | 2, 3m |
+| `SM_V_jar_lid_b.fbx` | 140 | movable | 1, 1m |
+| `SM_V_jar_lid_c.fbx` | 140 | movable | 2m, 3 |
+| `SM_V_jar_open_c.fbx` | 642 | movable | 1, 1m |
+| `SM_V_juglet_b.fbx` | 418 | movable | 2m, 3m |
+| `SM_V_juglet_c.fbx` | 418 | movable | 1, 1m, 2, 3 |
+| `SM_V_kitchen_slab_a.fbx` | 106 | movable | 1, 3m |
+| `SM_V_kitchen_slab_b.fbx` | 106 | movable | 1m |
+| `SM_V_kitchen_slab_c.fbx` | 106 | movable | 3 |
+| `SM_V_kitchen_stone_a.fbx` | 106 | movable | 1 |
+| `SM_V_kitchen_stone_b.fbx` | 106 | movable | 2m, 3, 3m |
+| `SM_V_kitchen_stone_c.fbx` | 106 | movable | 1m, 2 |
+| `SM_V_kitchen_stone_low_a.fbx` | 106 | movable | 2m |
+| `SM_V_kitchen_stone_low_b.fbx` | 106 | movable | 2 |
+| `SM_V_ladle_a.fbx` | 180 | movable | 2, 2m, 3m |
+| `SM_V_ladle_b.fbx` | 180 | movable | 1, 1m |
+| `SM_V_ladle_c.fbx` | 180 | movable | 3 |
+| `SM_V_loom_weights_a.fbx` | 1,076 | movable | 1, 2m, 3m |
+| `SM_V_loom_weights_b.fbx` | 1,076 | movable | 1m, 2, 3 |
+| `SM_V_manger_b.fbx` | 716 | movable | 2 |
+| `SM_V_manger_c.fbx` | 716 | movable | 2m |
+| `SM_V_mattock_a.fbx` | 326 | movable | 1m |
+| `SM_V_mattock_c.fbx` | 326 | movable | 1 |
+| `SM_V_mending_net_a.fbx` | 7,134 | movable | 3 |
+| `SM_V_mending_net_c.fbx` | 7,230 | movable | 3m |
+| `SM_V_net_heap_a.fbx` | 7,960 | movable | 3 |
+| `SM_V_net_heap_b_b.fbx` | 7,990 | movable | 3, 3m |
+| `SM_V_net_heap_c.fbx` | 8,050 | movable | 3m |
+| `SM_V_netting_needle_b.fbx` | 134 | movable | 3, 3m |
+| `SM_V_onions_a.fbx` | 1,266 | movable | 1, 3, 3m |
+| `SM_V_onions_b.fbx` | 1,266 | movable | 1m, 2, 2m |
+| `SM_V_pack_saddle_a.fbx` | 1,248 | movable | 2m |
+| `SM_V_pack_saddle_b_c.fbx` | 1,248 | movable | 2, 2m |
+| `SM_V_pack_saddle_c.fbx` | 1,248 | movable | 2 |
+| `SM_V_pannier_b.fbx` | 2,844 | movable | 2m |
+| `SM_V_pannier_c.fbx` | 2,844 | movable | 2 |
+| `SM_V_patched_mat_c.fbx` | 2,832 | movable | 2, 2m |
+| `SM_V_rag_ball_a.fbx` | 704 | movable | 2, 3, 3m |
+| `SM_V_rag_ball_c.fbx` | 704 | movable | 1, 1m, 2m |
+| `SM_V_roller_wedge_b.fbx` | 8 | movable | 1 |
+| `SM_V_roller_wedge_c.fbx` | 8 | movable | 1m |
+| `SM_V_rope_coil_a.fbx` | 1,764 | movable | 2, 3, 3m |
+| `SM_V_rope_coil_b.fbx` | 1,764 | movable | 2m |
+| `SM_V_sack_a.fbx` | 748 | movable | 2m, 3 |
+| `SM_V_sack_b.fbx` | 748 | movable | 1, 1m, 2, 3m |
+| `SM_V_sack_b_a.fbx` | 748 | movable | 2m |
+| `SM_V_sack_b_b.fbx` | 748 | movable | 1m, 2 |
+| `SM_V_sack_b_c.fbx` | 748 | movable | 1 |
+| `SM_V_sack_big_a.fbx` | 748 | movable | 2, 2m |
+| `SM_V_saddle_rail_b.fbx` | 228 | movable | 2 |
+| `SM_V_saddle_rail_c.fbx` | 228 | movable | 2m |
+| `SM_V_salt_bowl_a.fbx` | 320 | movable | 2 |
+| `SM_V_salt_bowl_b.fbx` | 320 | movable | 1m, 2m, 3m |
+| `SM_V_salt_bowl_c.fbx` | 320 | movable | 1, 3 |
+| `SM_V_sandals_a.fbx` | 680 | movable | 2m |
+| `SM_V_sandals_b.fbx` | 680 | movable | 2, 3 |
+| `SM_V_sandals_c.fbx` | 680 | movable | 1, 1m, 3m |
+| `SM_V_sandals_small_a.fbx` | 680 | movable | 1m |
+| `SM_V_sandals_small_c.fbx` | 680 | movable | 1 |
+| `SM_V_scutching_board_a.fbx` | 204 | movable | 3m |
+| `SM_V_scutching_board_b.fbx` | 204 | movable | 3 |
+| `SM_V_sinker_a_b.fbx` | 140 | movable | 3, 3m |
+| `SM_V_sinker_b_c.fbx` | 140 | movable | 3, 3m |
+| `SM_V_sinker_c_a.fbx` | 140 | movable | 3 |
+| `SM_V_sinker_c_c.fbx` | 140 | movable | 3m |
+| `SM_V_sitting_stone_a.fbx` | 106 | movable | 1, 2m |
+| `SM_V_sitting_stone_b.fbx` | 106 | movable | 1m |
+| `SM_V_sitting_stone_c.fbx` | 106 | movable | 2, 3, 3m |
+| `SM_V_small_basket_a.fbx` | 1,682 | movable | 1, 1m |
+| `SM_V_small_basket_c.fbx` | 1,682 | movable | 2, 2m, 3, 3m |
+| `SM_V_sorting_board_b.fbx` | 68 | movable | 3, 3m |
+| `SM_V_spindle_a.fbx` | 398 | movable | 2, 2m |
+| `SM_V_spindle_b.fbx` | 398 | movable | 1, 3, 3m |
+| `SM_V_spindle_c.fbx` | 398 | movable | 1m |
+| `SM_V_staff_a.fbx` | 266 | movable | 1m |
+| `SM_V_staff_b.fbx` | 266 | movable | 2m |
+| `SM_V_staff_c.fbx` | 266 | movable | 1, 2 |
+| `SM_V_stone_mug_a.fbx` | 135 | movable | 1, 1m, 3 |
+| `SM_V_stone_mug_b.fbx` | 135 | movable | 2, 3m |
+| `SM_V_stone_mug_c.fbx` | 135 | movable | 2m |
+| `SM_V_stool_1_a.fbx` | 120 | movable | 1 |
+| `SM_V_stool_1_b.fbx` | 120 | movable | 1m |
+| `SM_V_stool_2_b.fbx` | 120 | movable | 2 |
+| `SM_V_stool_2_c.fbx` | 120 | movable | 2m |
+| `SM_V_stool_3_b.fbx` | 120 | movable | 3m |
+| `SM_V_stool_3_c.fbx` | 120 | movable | 3 |
+| `SM_V_straw_heap_a.fbx` | 3,144 | movable | 2m |
+| `SM_V_straw_heap_b.fbx` | 3,144 | movable | 2 |
+| `SM_V_straw_heap_low_a.fbx` | 2,144 | movable | 2 |
+| `SM_V_straw_heap_low_b.fbx` | 2,144 | movable | 2m |
+| `SM_V_tether_c.fbx` | 948 | movable | 2, 2m |
+| `SM_V_tow_basket_a.fbx` | 3,034 | movable | 3m |
+| `SM_V_tow_basket_c.fbx` | 3,034 | movable | 3 |
+| `SM_V_tread_trough_a.fbx` | 716 | movable | 1, 1m |
+| `SM_V_upright_loom_b.fbx` | 6,072 | movable | 1 |
+| `SM_V_upright_loom_c.fbx` | 6,072 | movable | 1m |
+| `SM_V_water_skin_a.fbx` | 1,544 | movable | 1m, 3m |
+| `SM_V_water_skin_c.fbx` | 1,544 | movable | 1, 2, 2m, 3 |
+| `SM_V_water_trough_b.fbx` | 716 | movable | 2, 2m |
+| `SM_V_window_cloth_1_a.fbx` | 11,120 | static | 1 |
+| `SM_V_window_cloth_2_c.fbx` | 11,120 | static | 1m |
+| `SM_V_window_cloth_3_a.fbx` | 11,120 | static | 2 |
+| `SM_V_window_cloth_4_c.fbx` | 11,120 | static | 2m |
+| `SM_V_window_cloth_5_b.fbx` | 11,120 | static | 3 |
+| `SM_V_window_cloth_6_b.fbx` | 11,120 | static | 3m |
+| `SM_V_window_cloth_closed_1_c.fbx` | 10,600 | static | 1 |
+| `SM_V_window_cloth_closed_2_b.fbx` | 10,600 | static | 1m |
+| `SM_V_window_cloth_closed_3_b.fbx` | 10,600 | static | 2 |
+| `SM_V_window_cloth_closed_4_c.fbx` | 10,600 | static | 2m |
+| `SM_V_window_cloth_closed_5_b.fbx` | 10,600 | static | 3 |
+| `SM_V_window_cloth_closed_6_c.fbx` | 10,600 | static | 3m |
+| `SM_V_window_rod_a.fbx` | 162 | static | 2, 3m |
+| `SM_V_window_rod_b.fbx` | 162 | static | 1m |
+| `SM_V_window_rod_c.fbx` | 162 | static | 1, 2m, 3 |
+| `SM_V_wooden_fork_c.fbx` | 424 | movable | 2, 2m |
+| `SM_V_wool_basket_a.fbx` | 2,926 | movable | 3m |
+| `SM_V_wool_basket_b.fbx` | 2,926 | movable | 3 |
+| `SM_V_wool_basket_c.fbx` | 2,926 | movable | 1, 1m, 2, 2m |
+
+A letter at the end (a, b, c) is another shape of the same thing.
+
+## Building parts
+
+| Part | What | Collision |
+|---|---|---|
+| `DoorCloth_door_daughter` | rush mat on its rod; no collision, so the player walks through (in 3, 3m) | none |
+| `DoorCloth_door_drivers` | cloth on its rod; no collision, so the player walks through (in 2, 2m) | none |
+| `DoorCloth_door_eldest` | cloth on its rod; no collision, so the player walks through (in 1, 1m) | none |
+| `DoorCloth_door_eldest_2` | rush mat on its rod; no collision, so the player walks through (in 1, 1m) | none |
+| `DoorCloth_door_hall` | rush mat on its rod; no collision, so the player walks through (in 1, 1m) | none |
+| `DoorCloth_door_main` | cloth on its rod; no collision, so the player walks through (in 2, 2m, 3, 3m) | none |
+| `DoorCloth_door_old` | cloth on its rod; no collision, so the player walks through (in 1, 1m) | none |
+| `DoorCloth_door_younger` | cloth on its rod; no collision, so the player walks through (in 1, 1m) | none |
+| `Floor_corner` | beaten earth (in 3, 3m) | 3 UCX |
+| `Floor_daughter` | beaten earth (in 3, 3m) | 2 UCX |
+| `Floor_drivers` | beaten earth (in 2, 2m) | 2 UCX |
+| `Floor_eldest` | beaten earth (in 1, 1m) | 2 UCX |
+| `Floor_eldest_2` | beaten earth (in 1, 1m) | 2 UCX |
+| `Floor_flax` | beaten earth (in 3, 3m) | 2 UCX |
+| `Floor_goods` | beaten earth (in 2, 2m) | 3 UCX |
+| `Floor_hall` | beaten earth (in 1, 1m) | 2 UCX |
+| `Floor_inner` | beaten earth (in 2, 2m, 3, 3m) | 2 to 3 UCX |
+| `Floor_main` | beaten earth (in 2, 2m, 3, 3m) | 2 UCX |
+| `Floor_nets` | beaten earth (in 3, 3m) | 3 UCX |
+| `Floor_old` | beaten earth (in 1, 1m) | 2 UCX |
+| `Floor_packs` | beaten earth (in 2, 2m) | 2 UCX |
+| `Floor_stable` | beaten earth (in 2, 2m) | 2 UCX |
+| `Floor_store` | beaten earth (in 1, 1m, 2, 2m) | 2 to 3 UCX |
+| `Floor_younger` | beaten earth (in 1, 1m) | 2 UCX |
+| `Floor_younger_2` | beaten earth (in 1, 1m) | 3 UCX |
+| `NetPoles` | netpoles (in 3, 3m) | 3 UCX |
+| `NetPosts` | netposts (in 3, 3m) | 4 UCX |
+| `Roof_corner` | roof corner (in 3, 3m) | 6 to 7 UCX |
+| `Roof_daughter` | roof daughter (in 3, 3m) | 7 to 8 UCX |
+| `Roof_drivers` | roof drivers (in 2, 2m) | 4 to 5 UCX |
+| `Roof_eldest` | roof eldest (in 1, 1m) | 4 to 5 UCX |
+| `Roof_eldest_2` | roof eldest 2 (in 1, 1m) | 6 UCX |
+| `Roof_flax` | roof flax (in 3, 3m) | 5 to 6 UCX |
+| `Roof_goods` | roof goods (in 2, 2m) | 5 to 6 UCX |
+| `Roof_hall` | roof hall (in 1, 1m) | 6 UCX |
+| `Roof_inner` | roof inner (in 2, 2m, 3, 3m) | 6 to 7 UCX |
+| `Roof_main` | roof main (in 2, 2m, 3, 3m) | 4 to 5 UCX |
+| `Roof_nets` | roof nets (in 3, 3m) | 9 UCX |
+| `Roof_old` | roof old (in 1, 1m) | 4 to 5 UCX |
+| `Roof_packs` | roof packs (in 2, 2m) | 5 UCX |
+| `Roof_stable` | roof stable (in 2, 2m) | 6 UCX |
+| `Roof_store` | roof store (in 1, 1m, 2, 2m) | 6 to 7 UCX |
+| `Roof_younger` | roof younger (in 1, 1m) | 6 UCX |
+| `Roof_younger_2` | roof younger 2 (in 1, 1m) | 8 to 9 UCX |
+| `Shade` | poles and reeds over the yard's corner (in all) | 15 UCX |
+| `Steps` | steps (in all) | 12 UCX |
+| `Tabun` | tabun (in all) | 1 UCX |
+| `Tabun_2` | tabun 2 (in 1, 1m) | 1 UCX |
+| `Thresholds` | thresholds (in all) | 8 to 10 UCX |
+| `Walls_back_rooms` | low-poly, own baked maps; soot, salt, damp and mud wash are in the maps (in 2, 2m) | 29 UCX |
+| `Walls_east_wing` | low-poly, own baked maps; soot, salt, damp and mud wash are in the maps (in 3, 3m) | 12 UCX |
+| `Walls_eldest_son` | low-poly, own baked maps; soot, salt, damp and mud wash are in the maps (in 1, 1m) | 20 UCX |
+| `Walls_old_rooms` | low-poly, own baked maps; soot, salt, damp and mud wash are in the maps (in 1, 1m) | 33 UCX |
+| `Walls_street_east` | low-poly, own baked maps; soot, salt, damp and mud wash are in the maps (in 3, 3m) | 17 UCX |
+| `Walls_street_west` | low-poly, own baked maps; soot, salt, damp and mud wash are in the maps (in 3, 3m) | 9 UCX |
+| `Walls_street_wing` | low-poly, own baked maps; soot, salt, damp and mud wash are in the maps (in 2, 2m) | 14 UCX |
+| `Walls_west_wing` | low-poly, own baked maps; soot, salt, damp and mud wash are in the maps (in 2, 2m, 3, 3m) | 16 to 20 UCX |
+| `Walls_yard_walls` | low-poly, own baked maps; soot, salt, damp and mud wash are in the maps (in all) | 7 to 10 UCX |
+| `Walls_younger_son` | low-poly, own baked maps; soot, salt, damp and mud wash are in the maps (in 1, 1m) | 20 UCX |
+| `Yard` | beaten earth with a few set stones (in all) | 10 to 15 UCX |
+
+The big static meshes (roofs, steps, yards) suit Nanite. The low-poly walls need not use it.
+
+## Totals
+
+583 FBX files, 3,402,483 triangles with each file counted once, 180 textures.
