@@ -1,0 +1,58 @@
+{
+  "_comment": "Type B, version 3 mirrored: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "b_3",
+  "preset": {"title": "The net maker, mirrored", "blend": "house_b_3m", "seed": 313},
+  "_tweak_comment": "What this house has otherwise than the first one, written in the first house's own places (they are mirrored afterwards).",
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "colors": {"mud": [0.336, 0.271, 0.189]}
+      },
+      "roofs": {
+        "remud": {
+          "patches": [
+            {"roof": "inner", "at": [2.8, 13.0], "size": [0.9, 0.6], "angle_deg": 70, "raise": 0.012, "tone": 0.84},
+            {"roof": "daughter", "at": [16.6, 8.2], "size": [1.0, 0.7], "angle_deg": -70, "raise": 0.012, "tone": 1.2},
+            {"roof": "flax", "at": [12.4, 3.2], "size": [0.8, 0.6], "angle_deg": 20, "raise": 0.012, "tone": 1.2}
+          ]
+        },
+        "colors": {"mud": [0.385, 0.312, 0.218], "parapet": [0.347, 0.281, 0.196]}
+      },
+      "materials": {
+        "recipes": {
+          "mud_joint": {
+            "base": {"colors": [[0.275, 0.222, 0.155], [0.426, 0.344, 0.24]]}
+          },
+          "mud_roof": {
+            "base": {"colors": [[0.256, 0.206, 0.144], [0.385, 0.311, 0.217]]}
+          }
+        }
+      },
+      "fittings": {"wood_color": [0.27, 0.215, 0.15]}
+    },
+    "things": {
+      "net_heap_1": {"at": [1.86, 1.76]},
+      "net_heap_2": {"at": [1.86, 2.72]},
+      "net_heap_3": {"at": [2.92, 1.9]},
+      "mending_net": {"turn": 165},
+      "rope_coil_1": {"turn": 10},
+      "rope_coil_3": {"turn": 60},
+      "stool_1": {"turn": 75},
+      "stool_2": {"turn": 80},
+      "stool_3": {"turn": 70},
+      "blanket_1": {"turn": 70},
+      "blanket_2": {"turn": 25},
+      "blanket_4": {"turn": -15},
+      "sandals_1": {"turn": 30},
+      "sandals_2": {"turn": 75},
+      "clay_doll": {"turn": -30},
+      "spindle": {"turn": -40},
+      "stone_mug": {"turn": 60},
+      "bucket": {"turn": 110},
+      "cloak_1": {"hook": "peg_row_main_2"},
+      "onions": {"hook": "peg_row_main_1"},
+      "yard_net": {"turn": 70},
+      "shed_basket": {"turn": 80}
+    }
+  }
+}

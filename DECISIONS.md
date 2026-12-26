@@ -1220,3 +1220,11 @@ In a mirror east and west change over. The laborer's long closed wall is flat, s
 - *Doors between two rooms are open,* as before: only doors to the yard or the street have a leaf, a mat or a cloth.
 - *Changed by the camera check:* the flax sheaves were hollow seen from above, and the flax on the comb looked like stiff sticks.
 - *In the builder:* a yard may have a kitchen without its own oven or mill.
+
+**D229. Mirrors of the three U-shaped houses, and what the camera check changed.** `b_1m` to `b_3m`, made like the mirrors of D214 and D222: left and right of the plan are changed over, then the house is built from its own seed.
+- *Neighbor sides change over too:* 1 and 2 keep both sides, 3 has its neighbor on the east. The street door stays on the south side.
+- *Roller:* the three generations and their mirror have one, so two of the six houses do.
+- *Checked:* build checks, walk tests and photos from every side, as in D214.
+- *Put right in the mirrors:* the pegs of four window cloths and one curtain rod in 1, a peg and the height of the parapet in 2, three net heaps in 3.
+- *Folded mud at the carrier's steps:* the parapet beside the stair opening doubled back on itself in house 2 and its mirror, and showed as a ragged edge. A sliver of roof edge 3 to 4 cm long was the cause; the setting `outline_min_edge` (0.12) now leaves such slivers out.
+- *New check, "parapet folds":* neighboring cross-sections of a parapet may not run back past each other by more than 2 cm. Tried on the houses already published, it finds `dsmall_2` and `dsmall_2m` (10 cm on the inner face where two roofs meet). In the pictures that reads as a step made by hand, so they stay as they are; the check will name them if they are built again.
