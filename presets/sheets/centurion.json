@@ -1,0 +1,390 @@
+{
+ "_comment": "The pictures of the plan of the centurion's house (build_house.py --sheet centurion). Metres on the sheet.",
+ "renders": "centurion",
+ "houses": [
+  "x_6"
+ ],
+ "numbers": false,
+ "floor_color": [
+  0.9,
+  0.86,
+  0.78
+ ],
+ "scale_bar": {
+  "length": 1.8,
+  "height": 0.16,
+  "color": [
+   0.1,
+   0.1,
+   0.1
+  ]
+ },
+ "plans": {
+  "file": "plans.png",
+  "cut": 1.2,
+  "resolution": [
+   2400,
+   2200
+  ],
+  "ortho_scale": 33.5,
+  "center": [
+   12.5,
+   8.6
+  ],
+  "at": [
+   [
+    0,
+    0
+   ]
+  ],
+  "title_at": [
+   12.5,
+   21.6
+  ],
+  "title_size": 0.95,
+  "size_line_at": [
+   12.5,
+   20.6
+  ],
+  "size_line_size": 0.6,
+  "label_size": 0.5,
+  "heading": {
+   "text": "The centurion's house above the town (X6)",
+   "at": [
+    12.5,
+    23.4
+   ],
+   "size": 1.0
+  },
+  "legend": {
+   "at": [
+    1.0,
+    -2.2
+   ],
+   "step": 0.8,
+   "size": 0.5,
+   "swatch": [
+    0.85,
+    0.48
+   ]
+  },
+  "north_at": [
+   23.5,
+   -4
+  ],
+  "scale_at": [
+   14.5,
+   -4.2
+  ]
+ },
+ "iso": {
+  "file": "iso.png",
+  "resolution": [
+   2200,
+   1700
+  ],
+  "tilt_deg": 48.0,
+  "heading_deg": 38.0,
+  "distance": 120.0,
+  "ortho_scale": 37,
+  "target": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "center": [
+   12.3,
+   10
+  ],
+  "at": [
+   [
+    0,
+    0
+   ]
+  ],
+  "title_drop": 12.2,
+  "exposure": 1.0,
+  "title_size": 0.8,
+  "heading": {
+   "text": "The same plan as simple blocks, without roofs",
+   "at": [
+    0,
+    12.3
+   ],
+   "size": 0.9
+  },
+  "ground": 60.0
+ },
+ "compare": {
+  "file": "size_compare.png",
+  "cut": 1.2,
+  "resolution": [
+   2400,
+   1050
+  ],
+  "ortho_scale": 88,
+  "center": [
+   41,
+   14
+  ],
+  "others": [
+   {
+    "preset": "peters_house",
+    "at": [
+     29,
+     0
+    ],
+    "title": "Peter's house",
+    "title_at": [
+     10.5,
+     30.4
+    ]
+   },
+   {
+    "preset": "c_2",
+    "at": [
+     54,
+     0
+    ],
+    "title": "Avtalion, the tax farmer",
+    "title_at": [
+     12,
+     31
+    ]
+   }
+  ],
+  "at": [
+   [
+    0,
+    0
+   ]
+  ],
+  "title_at": [
+   12.5,
+   21.6
+  ],
+  "title_size": 1.35,
+  "scale_at": [
+   36,
+   -3.5
+  ]
+ },
+ "tiles": {
+  "_comment": "Pictures of the built houses: each house alone from the same camera, set side by side. 'target' is from the middle of its plot.",
+  "columns": 1,
+  "gap": 12,
+  "label_size": 0.042,
+  "heading_size": 0.036
+ },
+ "stage7": {
+  "finished": {
+   "kind": "iso",
+   "distance": 60.0,
+   "ortho_scale": 31.0,
+   "resolution": [
+    2200,
+    1700
+   ],
+   "target": [
+    0,
+    0,
+    1.0
+   ],
+   "tilt_deg": 50.0,
+   "heading_deg": 34.0,
+   "exposure": 0.2
+  },
+  "rooms": {
+   "kind": "iso",
+   "distance": 60.0,
+   "ortho_scale": 31.0,
+   "resolution": [
+    2200,
+    1700
+   ],
+   "target": [
+    0,
+    0,
+    1.0
+   ],
+   "tilt_deg": 36.0,
+   "heading_deg": 20.0,
+   "hide": [
+    "roof",
+    "ladder",
+    "parapet",
+    "front_beam",
+    "shed_shade"
+   ],
+   "exposure": 0.6
+  },
+  "court": {
+   "kind": "look",
+   "lens": 17,
+   "resolution": [
+    1500,
+    1000
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "exposure": 0.5,
+   "each": {
+    "x_6": {
+     "location": [
+      22.6,
+      13.6,
+      1.7
+     ],
+     "target": [
+      13.0,
+      8.6,
+      1.1
+     ]
+    }
+   }
+  },
+  "service_yard": {
+   "kind": "look",
+   "lens": 17,
+   "resolution": [
+    1500,
+    1000
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "exposure": 0.5,
+   "each": {
+    "x_6": {
+     "location": [
+      8.7,
+      14.0,
+      1.7
+     ],
+     "target": [
+      4.6,
+      6.2,
+      1.0
+     ]
+    }
+   }
+  },
+  "dining": {
+   "kind": "look",
+   "lens": 16,
+   "resolution": [
+    1500,
+    1000
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "exposure": 1.4,
+   "each": {
+    "x_6": {
+     "location": [
+      16.0,
+      15.9,
+      1.7
+     ],
+     "target": [
+      11.6,
+      18.0,
+      0.6
+     ]
+    }
+   }
+  },
+  "armor": {
+   "kind": "look",
+   "lens": 20,
+   "resolution": [
+    1500,
+    1000
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "exposure": 1.6,
+   "each": {
+    "x_6": {
+     "location": [
+      22.6,
+      4.2,
+      1.65
+     ],
+     "target": [
+      19.4,
+      1.9,
+      0.9
+     ]
+    }
+   }
+  },
+  "office": {
+   "kind": "look",
+   "lens": 18,
+   "resolution": [
+    1500,
+    1000
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "exposure": 1.4,
+   "each": {
+    "x_6": {
+     "location": [
+      19.2,
+      6.2,
+      1.65
+     ],
+     "target": [
+      23.4,
+      8.0,
+      0.8
+     ]
+    }
+   }
+  },
+  "stable_boy": {
+   "kind": "look",
+   "lens": 18,
+   "resolution": [
+    1500,
+    1000
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "exposure": 1.6,
+   "each": {
+    "x_6": {
+     "location": [
+      7.4,
+      4.4,
+      1.65
+     ],
+     "target": [
+      8.4,
+      1.8,
+      0.5
+     ]
+    }
+   }
+  }
+ }
+}

@@ -16,6 +16,7 @@ def write(path, ex, men, man, params, pale):
     of_hanan = sorted({base(f)[2:] for f in maps if base(f)[2:] in ex["plain_from"]["hanan"]})
     st = next(m["way_to_the_roof"] for m in men if m["way_to_the_roof"]["kind"] == "steps")
     say = ex["readme"]
+    alone = ex.get("own_things")                         # one house: nothing is shared or mirrored
     pre = man["houses"][0]["house"].rsplit("_", 1)[0] + "_"
     L = [f"# {say['title']}: Unreal export", "",
          f"{say['intro']} Made by the scripts in <{REPO}> (`build_house.py --village-export {ex['name']}`). Do not edit by hand: rebuild instead.", "",
@@ -26,10 +27,10 @@ def write(path, ex, men, man, params, pale):
          "## The houses", "", "| Manifest | House | Household | To the roof | Street door faces | Sides that may touch a neighbour | Triangles: building / things |", "|---|---|---|---|---|---|---:|"]
     for h, m in zip(man["houses"], men):
         L.append(f"| `{h['manifest']}` | {h['title']} | {h['household']} | {WORD[h['way_to_the_roof']]} | {h['street_door']} | {', '.join(h['may_touch']) or 'none'} | {h['triangles']['building']:,} / {h['triangles']['things']:,} |")
-    L += ["", "A mirrored house has the same plan with left and right changed over, but its own stones, roof, repairs, mud tone and places for things.", "",
-          "`village.json` lists all houses, the things they share, and which maps belong to each material.", "",
+    L += ["", *([] if alone else ["A mirrored house has the same plan with left and right changed over, but its own stones, roof, repairs, mud tone and places for things.", ""]),
+          "`village.json` lists which maps belong to each material." if alone else "`village.json` lists all houses, the things they share, and which maps belong to each material.", "",
           "## Setting a house down", "",
-          "1. Import the FBX files the house's manifest lists under `parts` (they are all in this folder; shared things are in it once).",
+          "1. Import the FBX files the house's manifest lists under `parts` (they are all in this folder" + (")." if alone else "; shared things are in it once)."),
           "2. Put every building part at its `location_ue_cm`, with no turn. The house's own origin is the **south-west corner of its plot, at street level**.",
           "3. Put every thing at the places in `placements` (location, `rotation_ue_deg` as pitch, yaw, roll, and scale).",
           "4. Group it all and move the group from the origin. The house can be turned as a whole.", "",
@@ -47,7 +48,7 @@ def write(path, ex, men, man, params, pale):
           "- **Street door** `SM_<house>_StreetDoor_leaf`: pivot on the hinge line, built shut; `hinge.opens_yaw_ue_deg` in `placements`.",
           "- **Door bar** `SM_<house>_StreetDoor_bar`: same pivot. Slide it by `slide.to_unbar_ue_cm`, then turn it with the leaf. Bar in place = the door is locked.",
           *[f"- {x}" for x in say["moves"]],
-          "- **Window cloths**: each has an open (day) and a closed (night) mesh; `state_of` says which go together. Show one of the two.",
+          *([] if alone else ["- **Window cloths**: each has an open (day) and a closed (night) mesh; `state_of` says which go together. Show one of the two."]),
           "- Keep physics off on doors, gates, ladders and pegs, and start loose things asleep.", "",
           "## Up to the roof", "",
           f"- **Stone steps:** steep and real, as the old ones were: each {st['rise_cm']:g} cm high and {st['tread_cm']:g} cm deep. Keep the character's *Max Step Height* at Unreal's default of 45 cm. If he judders on them, lay a hidden ramp over the steps.",
@@ -57,7 +58,7 @@ def write(path, ex, men, man, params, pale):
           f"- **Doorways** are 180 cm high; the collision over them starts {ex['export']['door_headroom'] * 100:.0f} cm higher so a 180 cm player gets through. A small ducking animation would help.", "",
           "## Materials", "",
           f"- Every house has its own mud and wood tones: `M_{men[0]['street_door']['part'].split('_')[1]}_mud_roof` and so on. They differ from the plain material only in the BaseColor map; `village.json` > `materials` names the three maps of each.",
-          "- **Shared things** (`SM_V_…`) carry the plain material. `material_swaps` in a house's manifest says which of the house's tones to put on them.",
+          *([] if alone else ["- **Shared things** (`SM_V_…`) carry the plain material. `material_swaps` in a house's manifest says which of the house's tones to put on them."]),
           "- Walls have their own baked maps (`T_<house>_Walls_…`), soot and mud wash included.",
           "- Floors, yards, roofs, steps and ovens carry their marks as **vertex colours** (linear, 0 to 1):", "",
           "| Channel | Mark | How to use it in the material |", "|---|---|---|"]
@@ -73,10 +74,15 @@ def write(path, ex, men, man, params, pale):
           "These maps are byte for byte the ones in the other two folders, under the same names, so an Unreal project that has them needs them only once:", "",
           f"- from Peter's house (`export/textures/`): {', '.join(f'`{r}`' for r in of_peter)}",
           f"- from Hanan's house (`export/hanan/textures/`): {', '.join(f'`{r}`' for r in of_hanan)}", "",
-          "No mesh is shared with those two folders.", "", "## Shared things", "", "| File | Triangles | Physics | In |", "|---|---:|---|---|"]
+          "No mesh is shared with those two folders.", ""]
+    if alone:
+        L += ["## Things", "", "| File | Triangles | Physics |", "|---|---:|---|"]
+        L += [f"| `{r['file']}` | {r['triangles']:,} | {r['physics']} |" for r in sorted(parts.values(), key=lambda r: r["name"]) if r["category"] == "things"]
+    else:
+        L += ["## Shared things", "", "| File | Triangles | Physics | In |", "|---|---:|---|---|"]
     for r in man["shared_things"]:
         L.append(f"| `{r['file']}` | {r['triangles']:,} | {r['physics']} | {', '.join(h.replace(pre, '') for h in r['in_houses'])} |")
-    L += ["", "A letter at the end (a, b, c) is another shape of the same thing.", "", "## Building parts", "", "| Part | What | Collision |", "|---|---|---|"]
+    L += ["", *([] if alone else ["A letter at the end (a, b, c) is another shape of the same thing.", ""]), "## Building parts", "", "| Part | What | Collision |", "|---|---|---|"]
     seen = {}
     for m in men:
         for r in m["parts"]:

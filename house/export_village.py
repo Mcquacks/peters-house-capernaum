@@ -386,7 +386,8 @@ class VillageHouse(House):
                         ucx = self._ladder_hull(me)
                     else:
                         ucx = () if o.name.startswith(soft) else [hull_points(_co(me), ex["ucx_max_points"])]
-                    name = self._model_name(o["model"]) if shared else ex["names"].get(o.name) or o.name.replace(".", "_")
+                    model, shared = shared, shared and not self.vex.get("own_things")   # a house alone: its things are its own
+                    name = self._model_name(o["model"])[0 if shared else 2:] if model else ex["names"].get(o.name) or o.name.replace(".", "_")
                     self.tag = name.split("_")[0] if shared else tag
                     ob = self.add(name[2:] if shared else name, me, "things", phys, ucx, ex["notes"].get(o.name, ""), pivot=np.zeros(3), link=False)
                     self.tag = tag
@@ -772,7 +773,7 @@ def finish(root, name):
                         bad.append(f"{who}'s export has no T_{r}_{lab}")
                     elif open(a, "rb").read() != open(b, "rb").read():
                         bad.append(f"T_{r}_{lab} is not the one in {who}'s export")
-    rec = plan[0]
+    rec = {k: v for h in reversed(ex["houses"]) for k, v in load_params(root, h)["materials"]["recipes"].items()} | plan[0]
     t0 = load_params(root, ex["houses"][0])["materials"]["bake"]["tile"]
     man = {"type": ex["type"], "units": "cm", "up": "Z", "houses": [{k: m[k] for k in ("house", "title", "household", "mirror_of", "plot_cm", "covers_ue_cm", "triangles")} |
                                                                   {"manifest": f"{m['house']}.json", "street_door": m["street_door"]["side"], "may_touch": [s for s in SIDES if m["sides"][s]["may_touch"]],

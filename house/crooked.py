@@ -313,6 +313,9 @@ class Plan:
     def _heights(self, H, q, rng):
         """Heights of a stack of corner stones, adding up to H."""
         lo, hi = q["height"]
+        if lo == hi:                     # squared masonry: corners in step with the courses
+            n = round(H / lo)
+            return [H / n] * n
         n = math.ceil(H / ((lo + hi) / 2))
         while True:
             hs = [rng.uniform(lo, hi) for _ in range(n)]
@@ -350,7 +353,11 @@ class Plan:
         for c in self.quoins:
             A, st = c["A"], self.styles[c["A"].id]
             q = st["quoins"]
-            shapes = quoin_shapes(len(c["stones"]), q, rng)
+            if "cut" in q:                       # squared by a mason, like the blocks of the wall
+                from .walls import _make_cut_prototypes
+                shapes = _make_cut_prototypes(len(c["stones"]), q["cut"], rng)
+            else:
+                shapes = quoin_shapes(len(c["stones"]), q, rng)
             for s, shape in zip(c["stones"], shapes):
                 pa, pb = rng.uniform(*q["proud"]), rng.uniform(*q["proud"])
                 gap = rng.uniform(*q["gap"])

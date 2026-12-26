@@ -152,6 +152,10 @@ def _outline_2d(kind, rng, jit):
         c = rng.uniform(0.12, 0.3)                       # knocked-off corners
         pts = [(1, -1 + c), (1, 1 - c), (1 - c, 1), (-1 + c, 1),
                (-1, 1 - c), (-1, -1 + c), (-1 + c, -1), (1 - c, -1)]
+    elif kind == "block":                                # squared by a mason: crisp corners
+        c = rng.uniform(0.03, 0.09)
+        pts = [(1, -1 + c), (1, 1 - c), (1 - c, 1), (-1 + c, 1),
+               (-1, 1 - c), (-1, -1 + c), (-1 + c, -1), (1 - c, -1)]
     elif kind == "trapezoid":
         k = rng.uniform(0.55, 0.85)
         top, bot = (k, 1.0) if rng.random() < 0.6 else (1.0, k)
@@ -175,7 +179,7 @@ def _outline_2d(kind, rng, jit):
 
 def _make_cut_prototypes(count, cfg, rng):
     """Roughly shaped fieldstones that fit together: a face outline drawn
-    from a mix of kinds (rectangle, trapezoid, irregular polygon, oval, each
+    from a mix of kinds (rectangle, squared block, trapezoid, irregular polygon, oval, each
     with knocked-off corners), carried back into the wall and narrowing a
     little toward the back, with a slightly domed face. Subdivided and
     lightly smoothed, so every edge is rounded but the outline stays close to
@@ -335,7 +339,7 @@ class _StoneMesh:
         self.cols.append(np.full((len(v), 1), shade))
         self.nv += len(v)
 
-    def to_object(self, name, base_rgb, collection):
+    def to_object(self, name, base_rgb, collection, sharp_deg=None):
         keep = [i for i, v in enumerate(self.verts) if v is not None]
         offs = np.cumsum([0] + [len(self.verts[i]) for i in keep])[:-1]
         V = np.concatenate([self.verts[i] for i in keep])
@@ -351,6 +355,8 @@ class _StoneMesh:
         mesh.polygons.foreach_set("loop_start", np.arange(0, F.size, F.shape[1]))
         mesh.update(calc_edges=True)
         mesh.polygons.foreach_set("use_smooth", np.ones(len(F), bool))
+        if sharp_deg:                                    # squared blocks keep crisp edges
+            mesh.set_sharp_from_angle(angle=math.radians(sharp_deg))
         rgba = np.concatenate([np.clip(np.array(base_rgb)[None, :] * shade, 0, 1),
                                np.ones((len(V), 1))], axis=1)
         set_point_colors(mesh, rgba)
@@ -994,7 +1000,7 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
     mud_rgb = sw["colors"]["mud"]
     out = {}
     for group, sm in groups.items():
-        stones = sm.to_object(f"wall_stones_{group}", basalt, collection)
+        stones = sm.to_object(f"wall_stones_{group}", basalt, collection, house_sw.get("sharp_deg"))
         mud = _build_mud_core([w for w in walls if w.group == group], sw,
                               collection, f"wall_mud_{group}", mud_rgb,
                               splays, params.get("fittings", {}).get("window_splay"), plan)

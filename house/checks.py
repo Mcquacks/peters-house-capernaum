@@ -111,17 +111,30 @@ def _grid(params, step, margin=1.0):
     return np.arange(i0[0], i1[0] + 1) * step, np.arange(i0[1], i1[1] + 1) * step
 
 
-def path_widths(params, walls, extra=None):
+def path_widths(params, walls, extra=None, clear=None):
     """The widest route from checks.from to each goal: its narrowest clear
     width in metres (twice the distance to the nearest obstacle). A goal is
     reached at the roomiest grid point within "reach" of it. extra(X, Y):
-    distance to further obstacles."""
+    distance to further obstacles. clear: a dict that keeps the measured
+    distances, for asking about several starts in the same rooms.
+    Points are settled from the roomiest to the narrowest, so the first one
+    settled near a goal has that goal's width; the search ends with the last goal."""
     cfg = params["checks"]
     gx, gy = _grid(params, cfg["grid"])
     X, Y = np.meshgrid(gx, gy, indexing="ij")
-    D = obstacle_distance(params, walls, X, Y)
-    if extra:
-        D = np.minimum(D, extra(X, Y))
+    if clear and "D" in clear:
+        D = clear["D"]
+    else:
+        D = obstacle_distance(params, walls, X, Y)
+        if extra:
+            D = np.minimum(D, extra(X, Y))
+        if clear is not None:
+            clear["D"] = D
+    near, open_goals = {}, set(cfg["to"])
+    for name, p in cfg["to"].items():
+        for ij in np.argwhere(np.hypot(X - p[0], Y - p[1]) <= cfg["reach"]).tolist():
+            near.setdefault(tuple(ij), []).append(name)
+    width = dict.fromkeys(cfg["to"], 0.0)
 
     def node(p):
         return int(np.argmin(np.abs(gx - p[0]))), int(np.argmin(np.abs(gy - p[1])))
@@ -130,10 +143,14 @@ def path_widths(params, walls, extra=None):
     best = np.zeros(D.shape)
     best[start] = D[start]
     heap = [(-D[start], start)]
-    while heap:
+    while heap and open_goals:
         neg, (i, j) = heapq.heappop(heap)
         if -neg < best[i, j]:
             continue
+        for name in near.get((i, j), ()):
+            if name in open_goals:
+                open_goals.remove(name)
+                width[name] = 2 * float(-neg)
         for a, b in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1),
                      (i + 1, j + 1), (i - 1, j - 1), (i + 1, j - 1), (i - 1, j + 1)):
             if 0 <= a < len(gx) and 0 <= b < len(gy):
@@ -141,7 +158,7 @@ def path_widths(params, walls, extra=None):
                 if c > best[a, b]:
                     best[a, b] = c
                     heapq.heappush(heap, (-c, (a, b)))
-    return {name: 2 * float(best[np.hypot(X - p[0], Y - p[1]) <= cfg["reach"]].max()) for name, p in cfg["to"].items()}
+    return width
 
 
 def blocked_marks(params, walls, step=0.02):

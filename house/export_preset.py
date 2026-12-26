@@ -431,6 +431,10 @@ class House:
             u = np.linalg.svd((V - V.mean(0))[:, :2], full_matrices=False)[2][0]
             u = u * np.sign(u @ (np.array(o.location)[:2] - V.mean(0)[:2])) * o["slides"]
             return {"slide": {"to_unbar_ue_cm": [round(u[0] * CM, 2), round(-u[1] * CM, 2), 0.0], "then": "turn it with the leaf, about the same pivot"}}
+        if "opens_deg" in k and o.name.startswith("shutter_"):      # placed as it hangs now
+            now = math.degrees(o.rotation_euler.z)
+            return {"hinge": {"axis": "Z, through the pivot", "opens_to": "the room side", "default_state": o["state"], "window": o["window"],
+                              "closes_yaw_ue_deg": round(now, 1), "opens_yaw_ue_deg": round(now - o["opens_deg"], 1)}}
         if "opens_deg" in k:
             return {"hinge": {"axis": "Z, through the pivot", "opens_yaw_ue_deg": round(-o["opens_deg"], 1), "default_state": "closed"}}
         if "pull" in k:

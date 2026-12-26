@@ -24,6 +24,7 @@ Full addresses, so that a person or an AI tool that is only given this page can 
 | Eight L-shaped village houses (type A), FBX and textures (897 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26-corrected/village-houses-a.zip |
 | Six U-shaped village houses (type B), FBX and textures (857 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26-corrected/village-houses-b.zip |
 | Five village houses with two courtyards (type C), FBX and textures (907 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26/village-houses-c.zip |
+| The centurion's house, a large Roman house, FBX and textures (419 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-2026-12-26-centurion/centurion-house.zip |
 | Harbor, wells, shops, workshops, tombs and field buildings (48 models), with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-buildings-2026-12-26 |
 | The same, FBX and textures (658 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-buildings-2026-12-26/capernaum-buildings.zip |
 | Harbor and other buildings: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/buildings/README.md |
@@ -38,6 +39,7 @@ Full addresses, so that a person or an AI tool that is only given this page can 
 | Eight L-shaped houses: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/village_a/README.md |
 | Six U-shaped houses: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/village_b/README.md |
 | Five houses with two courtyards: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/village_c/README.md |
+| The centurion's house: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/centurion/README.md |
 | Spec | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/PETERSHOUSE.md |
 | Decisions and guesses | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/DECISIONS.md |
 
@@ -67,6 +69,17 @@ blender --background --python build_house.py -- --preset hanan_house --stage 9
 Stages: 1 plan, 2 stone walls, 3 roofs and steps, 4 doors and windows, 5 yard, 6 materials, 7 floors and objects, 8 setting and light, 9 Unreal export. Stage 8 of Hanan's house also builds Peter's walls and roofs across the lane. Useful switches: `--no-render`, `--no-bake`, `--views name,name`.
 
 **For Unreal:** the FBX files and textures are too large for git; download them as zips from [Links and downloads](#links-and-downloads), or run stage 9 of both houses, and the files appear in `export/` and `export/hanan/`. Both manifests use the same coordinates, so the houses fit together without any offset. Hanan's export leaves out what Peter's already has and names it instead.
+
+## The centurion's house
+
+A large Roman house for Marcellus, the centurion, after real finds: straight, square walls of squared basalt, white lime plaster outside, red painted walls in the best rooms, barred windows with shutters, and rooms round a house court and a service yard. The roof is flat, since no roof tiles from before AD 70 have been found in the country. Built and furnished, with evidence and guesses in DECISIONS.md, D245 to D249. Pictures: [renders/centurion/](renders/centurion/). Settings: `presets/x_6.json`. Import guide: [export/centurion/README.md](export/centurion/README.md). **Not yet tested in Unreal.**
+
+```
+blender --background --python build_house.py -- --preset x_6 --stage 7
+blender --background --python build_house.py -- --village-export x --bake textures
+blender --background --python build_house.py -- --village-export x --preset x_6
+blender --background --python build_house.py -- --village-export x
+```
 
 ## Village houses
 

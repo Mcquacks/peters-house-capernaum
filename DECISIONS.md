@@ -1310,6 +1310,83 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 **D242. Unreal export of the five houses with two courts.** To `export/village_c/`, made as in D201 and working alone: 643 FBX files, 229 of them shared things, 181 textures. Every house reads back into Blender unchanged, nothing seen in the pictures is missing, and the walk test reaches every room, court and roof, with the street door shut keeping the player out. Not tested in Unreal.
 - *Published* on 2026-12-26 with Matt's go-ahead, as `village-houses-c.zip` in a release of its own (`export-2026-12-26`). The release of D215 did not change.
 
+### The centurion's house (X6): floor plan (stage 1)
+
+**D243. What this plan is.** Our own design for Marcellus's house above the town, on a plot of 25 x 20 m with the street door in the middle of the south wall, where the town plan ends Centurion's lane. One storey of basalt, 24.4 x 18.8 m over all, 454 m2 with walls and courts. It copies no excavated house. Matt likes the layout and asked on 2026-12-26 for Roman walls after real finds; the plan was drawn again with straight walls (D245). Nothing is built yet.
+
+*Found or written down:*
+- *A centurion at Capernaum* comes from the Gospels (Matthew 8:5-13, Luke 7:1-10). No officer's house or proven garrison of the first century is known there. [Grey, BYU](https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village); [Bible Odyssey](https://bibleodyssey.com/articles/capernaum/) suggests he may have been an officer of Herod Antipas. That Marcellus is "an officer of Rome" is the game's story.
+- *Rooms round a court, not a Roman house with colonnades:* the Roman plan was not common in Galilee this early; houses at Gamla, Yodefat and Capernaum are rooms clustered round a courtyard. [Posen Library](https://www.posenlibrary.com/node/11894).
+- *What an officer's house held:* in Roman forts the commander's house had dining room, kitchen, study, bedrooms and stables round a central court. [Segedunum guide](https://www.northeastmuseums.org.uk/segedunum/files/369566-a-short-guide-to-buildings-within-the-fort.pdf). That is Britain, a century or more later, and a higher rank.
+- *Painted walls:* a centurion's house at South Shields had red and white wall painting and whitewash, about AD 230. [Current Archaeology](https://archaeology.co.uk/articles/features/south-shields.htm).
+- *A stable with a large trough:* rock-cut stables of the first century at Eilabun in Galilee. [Jewish Virtual Library](https://www.jewishvirtuallibrary.org/archaeology-in-israel-biblical-era-roman-stables). No size of a stall was found.
+
+*Guessed:* every outline, size and position; the two courts with a wall and a gate between them; the gatehouse; which room belongs to whom; the armor room behind the office; the shrine in the court; three couches in the dining room.
+
+**D244. The rooms.**
+- *Front:* stable 3.6 x 5.0, stable boy and saddles 2.6 x 3.6, gatehouse 3.1 x 3.6, steward 3.6 x 4.6, armor and strongbox 3.6 x 5.3 m, reached only through the office.
+- *Sides:* fodder 3.1 x 3.1, kitchen 3.1 x 3.3, office 4.2 x 5.3 m.
+- *Back:* food store 3.1 x 3.3, cook and servant 3.3 x 4.5, dining room 3.3 x 6.6, Marcellus 3.3 x 3.4, Greek tutor 3.0 x 3.3 m.
+- The gatehouse opens into the house court; the horse goes through it and the gate in the dividing wall to the service yard. 12 steps lead to the office roof, a ladder to the roof of Marcellus's room.
+- The household is the one of the town plan: Marcellus, his steward Philon, the cook Phoebus, the servant Tychon, the stable boy Syros and the tutor Theodotos. It is one house in the town, so it gets no mirror.
+- It passes the checks of D179 and D204, except that corners may be square here (`min_crooked_deg` is 0 in its preset).
+
+**D245. How straight and square Roman buildings were.** Matt's question of 2026-12-26. Short answer: they were meant to be straight and square, and came out nearly so. The crooked walls of our village houses (D177) stay as they are; this is for Roman buildings only.
+
+*Found or written down:*
+- *Right angles were set out with an instrument,* the groma, from a point in the middle of a fort. Inside the fort at Metchley in Britain two buildings of one range differ by 3 degrees and two building stages by 7; the interior at Pen Llystyn came out as a parallelogram, less exact the farther from the starting point. [Metchley report](https://www.fulcrum.org/epubs_download_interval/cn69m7488?chapter_index=166&title=7.+Discussion+and+Synthesis).
+- *The same in this country:* the large camp at the foot of Masada (about AD 73) is of the "playing card" type but slanted like a rhombus, 168 x 136 m. A building in it is probably the quarters of the legion's senior officers: rectangular, with two dining rooms, a living wing and a service wing with a kitchen. [New Encyclopedia of Archaeological Excavations](https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/masada/).
+- *Plaster was trued* with rule and line, plumb line and square corners, in several coats. [Vitruvius 7.3](https://www.lexundria.com/vitr/7.3/mg). A dining room should be twice as long as wide. [Vitruvius 6.3](https://www.lexundria.com/vitr/6.3/mg). Walls: small stones with plenty of lime mortar, or two faces bonded through a core. [Vitruvius 2.8](https://www.lexundria.com/vitr/2.8/mg). He describes Italy, not Galilee.
+- *Whitewash inside and out, red and white painting* in the centurion's house at South Shields (about AD 230); its outer walls were rough facing stones in clay, without mortar. [Current Archaeology](https://archaeology.co.uk/articles/features/south-shields.htm).
+- *The nearest house of the kind:* at Omrit in the north of Israel, late first or early second century, with plastered floor and frescoes of plants, fish and ducks; its excavator thinks it may have been built for a Roman official. No plan or sizes were found. [Archaeology Magazine](https://archaeology.org/news/2017/02/21/170221-israel-roman-house/).
+- *Roofs:* flat in first-century Galilee ([Nazareth Village](https://nazarethvillage.com/about/research-and-archaeology/the-houses/roofs)); roof tiles came in with Roman public and military buildings ([overview](https://www.israeliarchaeology.org/תקופות/התקופה-הרומית/?lang=en), which gives no date).
+
+*Not found:* a measured plan of any officer's house of our date in Galilee, room sizes of a centurion's quarters, window sizes. The one large study of centurions' quarters (Hoffmann 1995) could not be opened.
+
+*What the plan takes from it:* every wall straight, one line of rooms on each side, 59 cm thick (two Roman feet) against 50 cm in the village; the dining room exactly twice as long as wide; the whole house slanted by 0.7 degrees, as a setting-out error. *For the building:* squared basalt in even courses, lime plaster outside and in, white walls with red bands and a red base in the dining room, office and bedroom. *Guessed:* the wall thickness, the size of the slant, where the paint is, the flat roof (tiles would be possible for an officer, but are not proven here so early).
+
+**D246. The centurion's walls** (stage 2). Squared basalt blocks in level courses 30 cm high, about one Roman foot, so that wall courses, corner stones, door tops and door beams share the same lines. Joints are about 1 cm. The course height and block lengths are guesses. The windows are those of D248.
+- *Plaster and paint* (stage 3): a coat of white lime on the outside from 60 cm up, over a foot of bare basalt, and on the parapets; the walls of the courts stay bare. Inside, the dining room, office and Marcellus's room are white with a red base 60 cm high, a thin red line above it and a red band at 1.95 m. Red and white painting and whitewash are from South Shields (D245). The bare foot, the heights of the bands and the shade of red are guesses. The parapets are straight and the beam ends stay hidden in the walls.
+- *In the builder:* `plaster` -> `bands`, `outside`, `reveal`; `roofs` -> `parapet_mat`.
+- *In the builder:* a squared block (`block` in `cut_shape`), corner stones cut the same way (`quoins` -> `cut`), corner heights in step with the courses when `quoins` -> `height` gives one number twice, and crisp edges (`sharp_deg`). Houses that don't ask for them are built as before.
+
+**D247. Roman household things.** Fifteen new models in `house/roman.py`, for this house and for later Greek and Roman buildings. No marble, statues, standards or emperor's image: a soldier's house, good but plain.
+
+*Found:*
+- *Silver cup*, 11 cm high: the Warren Cup is 11 x 9.9 cm, AD 5-15, and is said to come from Bittir near Jerusalem. [TheCollector](https://www.thecollector.com/gallery/warren-cup/)
+- *Folding stool*, 46 x 40 x 43 cm: an iron one in Brussels is 56 x 38.7 x 37.5 cm. [Europeana](https://classic.europeana.eu/en/item/322/Museu_ProvidedCHO_Mus_es_Royaux_d_Art_et_d_Histoire_103426)
+- *Cupboard shrine*, 73 x 163 cm: a small temple with columns over a cupboard, from Herculaneum V.31. [pompeiiinpictures](https://pompeiiinpictures.com/herculaneum/Ins%205/Herculaneum%205%2031.htm)
+- *Vine staff, medals on a harness, sword, dagger, greaves, belt with bronze plaques:* the tombstones of the centurions Marcus Caelius and Marcus Favonius Facilis. [Livius, Caelius](https://www.livius.org/articles/person/caelius/), [Livius, Facilis](https://www.livius.org/pictures/england/colchester-camulodunum/colchester-tombstone-of-centurion-marcus-favonius-facilis/)
+- *Saddle with four horns, no stirrups:* two horns in front lean out over the thighs, two behind stand straight. [EXARC](https://exarc.net/ark:/88735/10554), [Britannia](https://www.cambridge.org/core/journals/britannia/article/roman-cavalry-saddle/B94F665AA39C169357EB255B87796211)
+- *Jars of fish sauce:* a Spanish one was found in Herod's Masada. [Hebrew University](https://cris.huji.ac.il/en/publications/salted-fish-and-fish-sauces-from-masada-a-preliminary-report/)
+- *Dining:* three couches in a U round a table. [Metropolitan Museum](https://www.metmuseum.org/en/essays/the-roman-banquet)
+
+*Guessed:* the crest set crosswise on the helmet and the mail shirt (general knowledge, not confirmed by the pages above); the saddle's size; the jars' height of 95 cm; the couches' sizes; the incense bowl, roster board, horse brush and bridle; who owns what and where it stands.
+
+*For the story:* four silver cups belong to the dining table and one is missing; horse hairs lie on the dining room floor; a handful of coins lies by the trough; new leather sandals stand by the stable boy's bed.
+
+**D248. Windows and roofs: like Italy or not?** Matt's question of 2026-12-26: look up window sizes; were the roofs like those in Italy?
+
+*Roofs, found:* not yet. No roof tiles were found in any of Herod's buildings, and hundreds of dig reports from this country name none from the Persian to the Herodian period. They become common after AD 70, with the Tenth Legion. Until then houses and public buildings alike had flat roofs of beams, branches, reeds, mud and plaster, also those of rich people who liked Greek ways. [Vukosavović and others 2022](https://www.archaeopresspublishing.com/ojs/index.php/jhp/article/download/1973/1548/14344), pages 54 to 56. So this house keeps its flat roof. For later tiled buildings elsewhere: pan tiles at Pompeii measure about 59-69 x 47-52 cm. [Wikander](https://publicera.kb.se/opuscula/article/download/61483/49499/155059)
+
+*Windows, found:* a study of doors and windows in Roman houses in Italy (Michielin, Edinburgh 2019; about 460 windows with a known width). [Thesis](https://era.ed.ac.uk/server/api/core/bitstreams/2dcffd4a-4699-459c-a94a-f79f5170c27d/content)
+- Width and height keep nearly the same proportion in all places and centuries (p. 210 to 211); openings wider than high are rare (p. 179), but the average for windows is only in a diagram, so our 0.67 to 0.75 is a guess. Ground floor windows average 1.20 m wide (p. 220).
+- Windows that widen toward the room average 60 cm and are most common in the early Empire (p. 214 to 215). Windows facing outward at Herculaneum are about 70 cm wide (p. 188).
+- 45% have their sill between 90 cm and 1.5 m, 42% higher, and the high ones are much smaller (p. 219).
+- The bars that survive are mostly iron, 1 to 5 cm thick, 6 to 38 cm apart upright and 6 to 23 cm across, uneven even within one grille (p. 221). Shutters with two leaves are the kind recorded most.
+
+*Ours:* 60 x 90 cm with the sill at 1.2 m on the outer walls, 45 x 60 cm at 1.5 m for the stable, kitchen, store and servants, 90 x 120 cm at 90 cm where the dining room and the office look into the court. All have iron bars, about 17 x 20 cm apart, and two-leaved board shutters; no glass. No measured windows of an officer's house in Galilee were found, so using the Italian sizes here is a guess.
+
+*In the builder:* `fit` -> `bars`, `leaves`; `fittings` -> `window_bars`; `home` -> `pegs` -> `iron`: iron pegs in drilled holes, since the joints of squared masonry are too fine for wooden ones (a guess).
+
+**D249. The centurion's house, finished.** What the photo round from every side changed:
+- *Plaster at the yard walls:* the outer coat felt the stones of the yard walls and swelled onto them. It now ignores what stands in front of its own wall, so it ends in a straight edge.
+- *Window reveals:* in openings that widen toward the room, the plaster follows the slope of the jambs to the back (`plaster` -> `reveal`).
+- *Under the ceilings:* village roofs bed their mud 12 cm down over rough wall tops (`mud_bed_drop`); these tops are level, so it is 1 cm here.
+- *Tables:* stone only in the dining room and the office; plain wooden ones for the kitchen, the steward and the tutor (a guess: the better tables stand where guests are received).
+- *Bronze:* brown and gold, not green, since it is in daily use.
+- *Shutters in Unreal:* every leaf is a part of its own, placed as it hangs by default; the manifest gives the turns that shut it and open it wide.
+
 ## Buildings other than houses
 
 The harbor, wells, ovens, shops, workshops, tombs and field buildings are made by the package `buildings/`. What the sources give for each, and what is a guess, is in [buildings/SOURCES.md](buildings/SOURCES.md). Numbered B, apart from the houses' D.
