@@ -1,0 +1,215 @@
+{
+  "_comment": "Type C, version 3 mirrored: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "c_3",
+  "preset": {
+    "title": "The potter, mirrored",
+    "blend": "house_c_3m",
+    "seed": 413
+  },
+  "_tweak_comment": "What this house has otherwise than the first one, written in the first house's own places (they are mirrored afterwards).",
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "colors": {
+          "mud": [
+            0.395,
+            0.257,
+            0.177
+          ]
+        }
+      },
+      "roofs": {
+        "remud": {
+          "patches": [
+            {
+              "roof": "store",
+              "at": [
+                3.2,
+                3.2
+              ],
+              "size": [
+                0.9,
+                0.6
+              ],
+              "angle_deg": 25,
+              "raise": 0.012,
+              "tone": 0.84
+            },
+            {
+              "roof": "sonroom",
+              "at": [
+                2.8,
+                17.0
+              ],
+              "size": [
+                0.9,
+                0.7
+              ],
+              "angle_deg": -20,
+              "raise": 0.012,
+              "tone": 1.2
+            },
+            {
+              "roof": "pots",
+              "at": [
+                12.4,
+                22.0
+              ],
+              "size": [
+                0.8,
+                0.6
+              ],
+              "angle_deg": 50,
+              "raise": 0.012,
+              "tone": 1.18
+            }
+          ]
+        },
+        "colors": {
+          "mud": [
+            0.427,
+            0.307,
+            0.226
+          ],
+          "parapet": [
+            0.389,
+            0.277,
+            0.2
+          ]
+        }
+      },
+      "materials": {
+        "recipes": {
+          "mud_joint": {
+            "base": {
+              "colors": [
+                [
+                  0.332,
+                  0.216,
+                  0.149
+                ],
+                [
+                  0.514,
+                  0.334,
+                  0.23
+                ]
+              ]
+            }
+          },
+          "mud_roof": {
+            "base": {
+              "colors": [
+                [
+                  0.29,
+                  0.209,
+                  0.154
+                ],
+                [
+                  0.436,
+                  0.313,
+                  0.231
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "fittings": {
+        "wood_color": [
+          0.255,
+          0.195,
+          0.135
+        ]
+      }
+    },
+    "things": {
+      "clay_heap": {
+        "turn": 75
+      },
+      "raw_clay": {
+        "turn": 100
+      },
+      "slip_jar": {
+        "turn": 70
+      },
+      "bucket_w": {
+        "turn": 100
+      },
+      "stool_1": {
+        "turn": 70
+      },
+      "stool_2": {
+        "turn": 60
+      },
+      "sandals_1": {
+        "turn": 30
+      },
+      "sandals_2": {
+        "turn": 35
+      },
+      "blanket_1": {
+        "turn": -10
+      },
+      "blanket_2": {
+        "turn": -10
+      },
+      "blanket_4": {
+        "turn": -5
+      },
+      "clay_doll": {
+        "turn": -40
+      },
+      "clay_ball": {
+        "at": [
+          3.4,
+          21.8
+        ]
+      },
+      "spindle": {
+        "turn": -40
+      },
+      "barley_heap": {
+        "turn": 80
+      },
+      "packing_straw": {
+        "turn": 100
+      },
+      "bucket_1": {
+        "turn": 80
+      },
+      "bucket_2": {
+        "turn": 110
+      },
+      "carry_clay": {
+        "turn": 80
+      },
+      "court_basket": {
+        "turn": 80
+      },
+      "cover_inner_rod": {
+        "d": 0.17
+      },
+      "mattock": {"to_ground": true,
+        "at": [
+          14.35,
+          1.6
+        ],
+        "lean": 14
+      }
+    },
+    "pegs": {
+      "row_wheel": {
+        "along": [
+          -0.33,
+          0.33
+        ]
+      },
+      "row_son": {
+        "along": [
+          -0.35,
+          0.35
+        ]
+      }
+    }
+  }
+}

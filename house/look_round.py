@@ -14,10 +14,12 @@ import json
 import math
 import os
 import re
+import time
 
 import bpy
 import numpy as np
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 from . import render, sheet
 
@@ -34,15 +36,35 @@ def _visible(scene):
 
 
 class _Rays:
+    """One search tree over everything that shows, with whose each face is."""
+
     def __init__(self, scene):
-        self.scene, self.deps = scene, bpy.context.evaluated_depsgraph_get()
+        deps = bpy.context.evaluated_depsgraph_get()
+        V, F, whose, self.objs, n = [], [], [], [], 0
+        for o in scene.objects:
+            if o.type != "MESH" or not o.visible_get():
+                continue
+            e = o.evaluated_get(deps)
+            me = e.to_mesh()
+            v, tri = np.empty(len(me.vertices) * 3, np.float32), np.empty(len(me.loop_triangles) * 3, np.int32)
+            me.vertices.foreach_get("co", v)
+            me.loop_triangles.foreach_get("vertices", tri)
+            M = np.array(e.matrix_world)
+            V.append(v.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3])
+            F.append(tri.reshape(-1, 3) + n)
+            whose.append(np.full(len(F[-1]), len(self.objs), np.int32))
+            self.objs.append(o)
+            n += len(V[-1])
+            e.to_mesh_clear()
+        self.whose = np.concatenate(whose)
+        self.tree = BVHTree.FromPolygons(np.concatenate(V).tolist(), np.concatenate(F).tolist(), all_triangles=True)
 
     def far(self, a, b, reach=None):
         """How far one sees from a toward b, and what is met."""
         d = Vector(b) - Vector(a)
         L = reach or d.length
-        h = self.scene.ray_cast(self.deps, Vector(a), d.normalized(), distance=L)
-        return ((h[1] - Vector(a)).length, h[4]) if h[0] else (L, None)
+        h = self.tree.ray_cast(Vector(a), d.normalized(), L)
+        return (h[3], self.objs[self.whose[h[2]]]) if h[0] is not None else (L, None)
 
     def free(self, p, r=0.13):
         """Room for a camera here."""
@@ -96,9 +118,10 @@ def _around(rays, c, size, name=None, V=None, prefer=None):
     return best[1] if best else None
 
 
-def places(p, segs, scene, rays):
+def places(p, segs, scene, rays, views=()):
     """[(group, label, location, target, lens, light)], from the house's plan."""
     out = []
+    want = lambda g: not views or g in views
     W = np.array([q for w in segs for q in (w.a, w.b)], float)
     lo, hi = W.min(0), W.max(0)
     c, half = (lo + hi) / 2, (hi - lo) / 2
@@ -139,7 +162,7 @@ def places(p, segs, scene, rays):
             add("roof", f"{r['id']} edge {i + 1}", (*((a + b) / 2 + n / np.linalg.norm(n) * 2.2), 4.0), (*((a + b) / 2), 2.7), 24)
     groups = {}
     for o in scene.objects:
-        m = re.match(r"(wall_stones_stair_?\w*|ladder_[a-z]+)", o.name)
+        m = re.match(r"(wall_stones_stair_?\w*|ladder_[a-z_]+)", o.name)
         if m and o.type == "MESH" and not o.hide_render and "low" not in o.name:
             groups.setdefault(m[1], []).append(o)
     for g, objs in groups.items():
@@ -160,7 +183,7 @@ def places(p, segs, scene, rays):
                     add("openings", f"{op.id} foot", (*w.point(s, side * (t[w.id] + 0.6)), 0.75), (*w.point(s, 0), 0.05), 22, True)
                     add("openings", f"{op.id} head", (*w.point(s, side * (t[w.id] + 0.7)), 1.2), (*w.point(s, 0), op.height), 22, True)
     ends = []
-    for w in segs:                                       # where walls meet or end
+    for w in segs if want("joints") else ():              # where walls meet or end
         for q in (w.a, w.b):
             if all(math.dist(q, e) > 0.45 for e in ends):
                 ends.append(tuple(q))
@@ -189,6 +212,8 @@ def places(p, segs, scene, rays):
         w = W_[wid]
         for dx in (-0.8, 0.8):
             add("repairs", f"{k} on {wid}", (*w.point(s + dx, sd * (t[wid] + 1.5)), max(0.5, z + 0.2)), (*w.point(s, sd * t[wid]), z), 22, True)
+    if not want("things"):
+        return out
     for o in sorted((o for o in scene.objects if o.type == "MESH" and not o.hide_render and "model" in o or o.name in p.get("look_round", {}).get("also", ())), key=lambda o: o.name):
         V = np.array([o.matrix_world @ v.co for v in o.data.vertices])
         V = V[:: max(1, len(V) // 24)]
@@ -228,9 +253,11 @@ def run(root, out, name, stage, views, show):
     render.setup_eevee_preview(scene, dict(p["render"]["preview"], samples=cfg["samples"]), keep_materials=stage >= 6)
     _visible(scene)
     rays = _Rays(scene)
-    all_ = places(p, segs, scene, rays)
+    t0 = time.time()
+    all_ = places(p, segs, scene, rays, views)
     if views:
         all_ = [q for q in all_ if q[0] in views]
+    print(f"[look] {len(all_)} places found in {time.time() - t0:.0f} s", flush=True)
     folder = os.path.join(os.path.expandvars(cfg["folder"]), name)
     os.makedirs(folder, exist_ok=True)
     lamp = bpy.data.objects.new("look_lamp", bpy.data.lights.new("look_lamp", "POINT"))

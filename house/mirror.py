@@ -162,7 +162,7 @@ def mirrored(params, lengths):
         turn(h.get("lamp", {}), "turn")
 
     y = c["yard"]
-    move(y["ground"], "low_at")
+    move(y["ground"], *(k for k in ("low_at", "low_at_2") if k in y["ground"]))
     for q in (y, *y.get("second_households", [])):
         if "oven" in q:                              # a set of its own can be only a water jar
             aim(q["oven"], "mouth_deg")

@@ -282,9 +282,9 @@ def _apart(name, stage, view, house, folder):
            "--", "--sheet", name, "--stage", str(stage), "--views", view, "--sheet-house", str(house), "--sheet-folder", folder]
     for _ in range(2):
         try:
-            r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+            r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
         except subprocess.TimeoutExpired:
-            print(f"[sheet] {view}, house {house}: no answer in 300 s, trying again", flush=True)
+            print(f"[sheet] {view}, house {house}: no answer in 900 s, trying again", flush=True)
             continue
         if r.returncode == 0 and "Traceback" not in r.stdout + r.stderr:
             return
