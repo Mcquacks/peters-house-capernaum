@@ -79,7 +79,8 @@ def _earth(y):
         near = np.min([np.linalg.norm(P - jar, axis=1) for jar in jars], axis=0) < q["jar_reach"]
         return ((y.worn(P) > 0.5) | near) & (np.array([thin(p) for p in P]) < q["cover"])
     sm = _StoneMesh()
-    n = courtyard._cobbles(sm, yards[0], "yard", dict(q, earth_patch=9.0, thin_courts=[], mask=mask, ground=y.ground), y.segs, keep, rng, protos)
+    n = sum(courtyard._cobbles(sm, poly, "yard", dict(q, earth_patch=9.0, thin_courts=[], mask=mask, ground=y.ground), y.segs, keep, rng, protos)
+            for poly in yards)
     for s in y.sets:
         if "tabun" in s.marks:
             yard._ring(s, sm, protos)

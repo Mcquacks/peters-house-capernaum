@@ -40,8 +40,9 @@ class _Yard:
         self.stones = tree_of([o for o in bpy.data.collections["walls_stone"].objects])
         g = self.c["ground"]
         wave = _wave(random.Random(f"{seed}:ground"), n=4, lo=0.8, hi=3.0)
-        door = np.array(g["low_at"], float)
-        self.ground = lambda p: (g["low"] + g["fall"] * math.dist(p[:2], door) + g["noise"] * wave(p)
+        # water runs to the street door, and in an open outer court to the street too
+        low = [np.array(g[k], float) for k in ("low_at", "low_at_2") if k in g]
+        self.ground = lambda p: (g["low"] + g["fall"] * min(math.dist(p[:2], q) for q in low) + g["noise"] * wave(p)
                                  - g["wear"] * float(self.worn(np.array([p[:2]], float))[0]))
         self.tile = params["materials"]["recipes"]
 
