@@ -3,7 +3,7 @@
 import math
 
 import numpy as np
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 
 from . import parts as P
 from .catalog import CATALOG, DEFAULT, k_block, k_cloth, k_firewood, k_heap, k_pave, k_planks, k_skip, k_timber
@@ -224,23 +224,48 @@ CATALOG["booth2"] = dict(what=[(4.75, 5.0, "block"), (4.7, 5.85, "stool"), (2.75
 
 # ------------------------------------------------------------- 9. boatyards
 
+HULLS = {                                                                  # the four boats on props: (colors, planks and rails left off)
+    "repair": (dict(rgb=(0.37, 0.28, 0.19), vary=0.1, mix=0.14, other=((0.56, 0.43, 0.28),)), {}),
+    "gray": (dict(rgb=(0.33, 0.315, 0.285), vary=0.12, mix=0.16, other=((0.54, 0.42, 0.28), (0.25, 0.235, 0.21))), {}),
+    "frames": (dict(rgb=(0.56, 0.43, 0.28), vary=0.08, wet=-1.0, curl=((-0.03, 0.12),)), dict(planked=6, rails=False)),
+    "stripped": (dict(rgb=(0.3, 0.28, 0.24), vary=0.16, curl=((-0.03, 0.12),)), dict(rails=False)),
+}
+
+
 def f_hull(b, at, turn, z, L, W, state):
-    P.hull(b.m["wood"], at, turn, z, L, W, b.rng, state)
-    f = P.frame(at, turn)
-    B = W / 2
-    _, _, sheer, skin = P.hull_shape(L, W)
-    ends = np.linspace(-1, 1, 13)
-    for a, c in zip(ends, ends[1:]):                                       # slices that follow the skin, so nobody bumps into empty air at bow and stern
-        for k0, k1 in ((0.0, 0.3), (0.3, 0.62), (0.62, 0.85 if state == "stripped" else 1.0)):
-            y = [skin(e, k1)[1] + 0.04 for e in (a, c)]
-            q = Polygon([f(e * L / 2, v)[:2] for e, v in ((a, -y[0]), (c, -y[1]), (c, y[1]), (a, y[0]))])
-            b.hit(q, z + min(skin(e, k0)[2] for e in (a, c)), z + max(skin(e, k1)[2] for e in (a, c)), "hull")
-    for e in (-1, 1):
-        b.hit(Point(*f(e * (L / 2 + 0.03), 0)[:2]).buffer(0.09, 3), z + 0.4, z + sheer(1) + 0.18, "stem post")
+    """The lake's fishing boat, the same as in vehicles/boats.py, on blocks and props."""
+    from vehicles import boats
+    from vehicles.kit import Part
+    p = Part("hull", b.key)
+    ln = boats.Lines(L, W, 1.2 * W / 2.3)
+    look, less = HULLS[state]
+    if less:
+        lost = (lambda side, i, s, r: r.random() < (0.75 if i > 9 else 0.13 if i > 3 else 0)) if state == "stripped" else None
+        boats.shell(p, ln, 13, look, 0.3, gone=lost, **less)
+    else:                                                                  # some planks are off, and wait to be replaced
+        boats.fishing_hull(p, ln, look, gone=lambda side, i, s, r: i in (6, 7) and -0.35 < s * side < 0.25)
+    c, d = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+    move = lambda V: V @ np.array([[c, d, 0], [-d, c, 0], [0, 0, 1]]) + [*at, z]
+    b.m["wood"].join(p.m, move)
+    for V, name in p.lumps:
+        V = move(V)
+        b.hit(MultiPoint(V[:, :2]).convex_hull.buffer(0.03, 1), V[:, 2].min(), V[:, 2].max(), name)
+    g = P.frame(at, turn)
+    K = np.linspace(0, 1, 6)
+    for e in (-1, 1):                                                      # the posts at both ends, outside the planks
+        q = ln.skin(e, K) + [0.06 * e, 0, 0]
+        for u, v in zip(q, q[1:]):
+            b.hit(LineString([g(*u)[:2], g(*(v + [0.01, 0, 0]))[:2]]).buffer(0.1, 3), z + u[2] - 0.05, z + v[2] + 0.05, "stem post")
+    b.hit(LineString([g(ln.skin(1, 0.0)[0], 0)[:2], g(ln.skin(1, 0.0)[0] + 0.12, 0)[:2]]).buffer(0.06, 3), z - 0.04, z + 0.1, "stem post")
+    top = z - 0.078                                                        # under the keel
     for x in (-2.3, 0.0, 2.3):
-        b.hit(Polygon([f(x + i, y)[:2] for i, y in ((-0.14, -0.37), (0.14, -0.37), (0.14, 0.37), (-0.14, 0.37))]), 0, z, "keel block")
+        P.plank(b.m["wood"], g(x, -0.35, top / 2), g(x, 0.35, top / 2), 0.26, top, b.rng, P.GREYWOOD, "timber")
+        b.hit(Polygon([g(x + i, y)[:2] for i, y in ((-0.14, -0.37), (0.14, -0.37), (0.14, 0.37), (-0.14, 0.37))]), 0, top, "keel block")
+        q = ln.skin(x / (L / 2), 0.42 if state == "frames" else 0.66)      # it leans on the planks
+        foot = q[1] + 0.3
         for s in (-1, 1):
-            b.hit(Point(*f(x, s * (B + 0.1))[:2]).buffer(0.09, 3), 0, z + 0.7, "prop")
+            P.bar(b.m["wood"], [g(q[0], s * foot, -0.05), g(q[0], s * (q[1] + 0.03), z + q[2])], 0.05, b.rng, P.GREYWOOD, "wood", 8)
+            b.hit(Point(*g(q[0], s * (foot + q[1]) / 2)[:2]).buffer(0.17, 3), 0, z + q[2], "prop")
 
 
 def f_pitch(b, at):

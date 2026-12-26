@@ -1418,3 +1418,8 @@ The harbor, wells, ovens, shops, workshops, tombs and field buildings are made b
 - **For the player:** floor boards 30 cm above the keel in the fishing boats and a step before each deck, so no step is over 45 cm.
 - **Parts and states:** every craft is a set of parts with pivots, and its list says where each part stands in each state (sail up, rowing, beached, tipped...). The five fishing boats share all parts but hull and sails.
 - 128 files read back the same. In all 76 states a player can walk round the craft, and in the boats reach floor and decks where oars or cargo do not fill them, on the collision read from the files. Not tested in Unreal.
+
+**B9. One design of boat.** Matt asked on 2026-12-26 that the boats in the buildings have the design of the boats built as vehicles.
+- **Boatyards:** the four hulls on props are now built by the code of the lake's fishing boat (`vehicles/boats.py`): under repair with planks off (Tobi, Hothir), in frames and stripped (Jarib). The older hull in `buildings/parts.py` is gone. The yards keep their layout, and every named place is still reached.
+- **Zebedee's jetty:** the oar lying there is as long as the boats' oars (3.3 m).
+- **Peter's and Hanan's shore:** their exports still hold an older boat each (`SM_Boat`, `SM_Hanan_FamilyBoat`). The notes tell Alex to put `fish3` and `fish1` there instead; those two houses were not exported again.

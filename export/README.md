@@ -134,7 +134,7 @@ Texture files: 105 (Walls_central_room, Walls_court_walls, Walls_north_range, Wa
 | `SM_Shore.fbx` | 1,195 | 2,390 | M_shore | complex | static | use complex collision |
 | `SM_ShoreBoulders.fbx` | 39,792 | 39,792 | M_basalt | complex | static | use complex collision |
 | `SM_Jetty.fbx` | 21,200 | 21,200 | M_basalt | complex | static | use complex collision |
-| `SM_Boat.fbx` | 704 | 1,492 | M_linen, M_timber, M_wood | 1 UCX | static | collision: hull only |
+| `SM_Boat.fbx` | 704 | 1,492 | M_linen, M_timber, M_wood | 1 UCX | static | old design: use the boats export (`export/vehicles`, `fish3`, state `beached`) here instead |
 | `SM_FishAwning.fbx` | 114 | 244 | M_linen, M_wood | 7 UCX | static | collision: poles and board |
 
 ## Props (one mesh per model)

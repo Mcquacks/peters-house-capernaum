@@ -43,6 +43,8 @@ RECIPES = {
     "liquid": {"vertex": 1.0, "base": {"scale": 2.0, "colors": [[0.05, 0.03, 0.02], [0.08, 0.05, 0.03]]}, "rough": 0.12, "bump": 0.001},
     "grain": {"vertex": 0.6, "base": {"scale": 60.0, "colors": [[0.42, 0.29, 0.13], [0.6, 0.45, 0.23]]}, "fibre": [220.0, 0.9], "rough": 0.9, "bump": 0.004},
     "straw": {"vertex": 0.5, "base": {"scale": 30.0, "colors": [[0.4, 0.31, 0.14], [0.58, 0.47, 0.24]]}, "fibre": [120.0, 0.9], "rough": 0.95, "bump": 0.008},
+    "hull_wood": {"vertex": 0.82, "grain": 9.0, "base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.05, 0.036, 0.024], [0.2, 0.15, 0.1]]}, "patches": [{"scale": 2.4, "threshold": 0.56, "soft": 0.16, "amount": 0.45, "color": [0.085, 0.066, 0.048]}], "fibre": [60.0, 0.95], "rough": 0.88, "bump": 0.004},
+    "pitch": {"base": {"scale": 9.0, "colors": [[0.006, 0.0055, 0.005], [0.02, 0.017, 0.014]]}, "fibre": [40.0, 0.3], "rough": 0.62, "bump": 0.004},
 }
 
 
@@ -60,7 +62,7 @@ def settings():
     p["home"]["models"] = models
     m = p["materials"]
     m["grime"].update(oven_at=[9e3, 9e3], stains=[], origin=[0, 0], oven_sides=[], dirt_height=0.3, dirt_strength=0.35)
-    m["grime"].setdefault("off_the_ground", []).extend(["whitewash", "liquid", "oil"])
+    m["grime"].setdefault("off_the_ground", []).extend(["whitewash", "liquid", "oil", "pitch", "hull_wood"])
     m.pop("wash", None)
     return p
 

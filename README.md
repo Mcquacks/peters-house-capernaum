@@ -28,6 +28,7 @@ Full addresses, so that a person or an AI tool that is only given this page can 
 | Harbor, wells, shops, workshops, tombs and field buildings (48 models), with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-buildings-2026-12-26 |
 | The same, FBX and textures (658 MB) | https://github.com/Mcquacks/peters-house-capernaum/releases/download/export-buildings-2026-12-26/capernaum-buildings.zip |
 | Harbor and other buildings: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/buildings/README.md |
+| Boatyards with the new boats (unpack over the buildings), with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-boatyards-2026-12-26 |
 | Boats and carts (11 boats, 4 carts), with notes | https://github.com/Mcquacks/peters-house-capernaum/releases/tag/export-vehicles-2026-12-26 |
 | Boats and carts: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/vehicles/README.md |
 | Peter's house: import guide | https://raw.githubusercontent.com/Mcquacks/peters-house-capernaum/main/export/README.md |

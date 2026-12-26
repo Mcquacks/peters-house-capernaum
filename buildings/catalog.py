@@ -368,7 +368,7 @@ CATALOG["harbor"] = dict(
 
 
 def pair_more(b):
-    for x, y, n, k, t in ((3.5, -10.4, "rope_coil", 1.1, 0), (3.1, -4.8, "net_heap_b", 1.0, 0), (9.6, -8.9, "fish_basket_a", 1, 0), (3.6, -2.2, "oar", 1.0, 84)):
+    for x, y, n, k, t in ((3.5, -10.4, "rope_coil", 1.1, 0), (3.1, -4.8, "net_heap_b", 1.0, 0), (9.6, -8.9, "fish_basket_a", 1, 0), (3.6, -2.2, "oar", (1.4, 1.15, 1.15), 84)):
         b.prop(n, x, y, -0.2, t, k, solid=None if n != "oar" else False)
     b.prop("net_heap", 6.5, 2.2, -0.36, 0, 1.4)
 
