@@ -15,9 +15,9 @@ The finished files are here: <https://github.com/Mcquacks/peters-house-capernaum
 | `harbor.json` | Harbor and quay | quay 44 m long and 5 to 6 m deep, three jetties of 17 to 26 m | 44.2 x 31.8 m | 405,979 / 53,538 |
 | `pair.json` | Zebedee's small jetty | two lines of stones with a boat's berth between, 14 m | 7.8 x 14.6 m | 78,562 / 20,892 |
 | `synagogue.json` | Synagogue building site, Act 1 | hall 15.2 x 18.3 m outside, walls 1 to 2 m high, with a working yard round it | 21.8 x 23.7 m | 86,230 / 21,438 |
-| `well1.json` | Town well | a ring stone on a low round wall, 1.5 m across, with a stone lid. Capernaum | 6.5 x 5.8 m | 36,462 / 6,008 |
-| `well2.json` | Road well | a square cap stone on a low wall, closed with a lid. The inn | 7.7 x 6.8 m | 32,655 / 6,274 |
-| `well3.json` | Village well | one great ring stone, 1.9 m across, its lid beside it. Magdala, Bethsaida, Hammath | 6.1 x 6.4 m | 35,966 / 3,004 |
+| `well1.json` | Town well | a ring stone on a low round wall, 1.5 m across, with a stone lid. Capernaum | 6.5 x 5.8 m | 36,462 / 3,240 |
+| `well2.json` | Road well | a square cap stone on a low wall, closed with a lid. The inn | 7.7 x 6.8 m | 32,655 / 3,506 |
+| `well3.json` | Village well | one great ring stone, 1.9 m across, its lid beside it. Magdala, Bethsaida, Hammath | 6.1 x 6.4 m | 35,966 / 2,000 |
 | `oven1.json` | Shared oven | one large oven behind a wind wall. Capernaum | 4.1 x 3.1 m | 27,786 / 6,016 |
 | `oven2.json` | Two ovens | side by side under a reed roof. Magdala | 5.1 x 4.2 m | 35,911 / 6,064 |
 | `oven2_m.json` | Two ovens, mirrored | side by side under a reed roof. Magdala | 5.1 x 4.2 m | 34,565 / 6,064 |
@@ -177,7 +177,7 @@ Two-sided material needed for: `SM_T_market_fish_3a81`, `SM_T_shavings`.
 | `SM_T_bowl_small.fbx` | 272 | kiln1, tomb1, tomb1_m |
 | `SM_T_bowl_wide.fbx` | 272 | oven3, oven3_m, booth2, press1, kiln1, kiln2, tannery, bath, camp |
 | `SM_T_broom.fbx` | 1,028 | oven1, oven2, oven2_m, press1 |
-| `SM_T_bucket.fbx` | 1,004 | synagogue, well1, well2, well3, store, boat1, boat2, boat3, kiln1, kiln2, tannery, post, post_m |
+| `SM_T_bucket.fbx` | 1,004 | synagogue, store, boat1, boat2, boat3, kiln1, kiln2, tannery, post, post_m |
 | `SM_T_carry_basket.fbx` | 2,554 | harbor, synagogue, oven1, oven2, oven2_m, oven3, oven3_m, store, booth1, booth2, boat1, boat2, boat3, wine1, press1, press2, press2_m, kiln1, kiln2, tannery, bath, camp, floor1, floor2, floor2_m, tower1, tower1_m, tower2, tower2_m, fold2, fold2_m |
 | `SM_T_chest.fbx` | 484 | store, booth1, booth2, post, post_m |
 | `SM_T_chisel.fbx` | 92 | boat2, boat3 |
@@ -223,7 +223,7 @@ Two-sided material needed for: `SM_T_market_fish_3a81`, `SM_T_shavings`.
 | `SM_T_pot_b.fbx` | 496 | kiln1, kiln2, post, post_m, camp |
 | `SM_T_press_frail_7459.fbx` | 792 | press1 |
 | `SM_T_roller_wedge.fbx` | 8 | boat1, boat2 |
-| `SM_T_rope_coil.fbx` | 1,764 | harbor, pair, synagogue, well1, well2, store, boat1, boat2, boat3, tannery |
+| `SM_T_rope_coil.fbx` | 1,764 | harbor, pair, synagogue, store, boat1, boat2, boat3, tannery |
 | `SM_T_rough_0_ecbb.fbx` | 1,172 | synagogue |
 | `SM_T_rough_1_eee6.fbx` | 1,172 | synagogue |
 | `SM_T_rough_2_ee39.fbx` | 1,172 | synagogue |
