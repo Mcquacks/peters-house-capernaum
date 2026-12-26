@@ -79,7 +79,7 @@ Conventions as for the houses: centimeters, Z up, Blender (x, y, z) m = Unreal (
 ## The ground is yours
 
 - There is **no land and no lake** in these files. The plain sand and the water in the pictures were only for the pictures.
-- **Cut holes in the landscape** for shafts and pits in: `well1`, `well2`, `well3`, `kiln1`. The outlines are in `holes_in_the_land_ue_cm`.
+- **Holes in the landscape** are plotted for you in witness-terrain: [`output/holes.json`](https://github.com/Mcquacks/witness-terrain/blob/master/output/holes.json) and `output/holes_mask.png`, with the steps in that repository's README ("Holes under the wells"). Put the building exactly where that file says. It holds Capernaum's town well (`well1`) now; `well2` and `well3` are added when their towns are laid out. `kiln1` needs no hole: the ground under its clay pit is dipped in the terrain instead.
 - The harbor's quay and jetties and Zebedee's jetty have footings down to about 3.4 m below ground level. Let the lake bed cover their feet.
 - The boatyards and the harbor stand on the real shore: set them level with it, and let the land slope away under them.
 - Walls start 14 cm under the ground, so small bumps leave no gap.

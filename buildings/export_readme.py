@@ -64,7 +64,6 @@ def finish():
 
 def write(mans, things, mats, files, tex, total):
     doors = [(m["building"], q["mesh"], q["hinge"]) for m in mans for q in m["placements"] if q["kind"] == "door"]
-    holes = [m["building"] for m in mans if m["holes_in_the_land_ue_cm"]]
     two = sorted({p["name"] for m in mans for p in m["parts"] if p.get("two_sided")})
     n = len([m for m in mans if not m["mirror_of"]])
     L = ["# Buildings of Capernaum and its neighbors: Unreal export", "",
@@ -88,7 +87,7 @@ def write(mans, things, mats, files, tex, total):
           "`covers_ue_cm` is the box a building fills. `places_ue_cm` names useful spots in it (the way in, the counter, the oven...): all of them were reached in the walk test.", "",
           "## The ground is yours", "",
           "- There is **no land and no lake** in these files. The plain sand and the water in the pictures were only for the pictures.",
-          f"- **Cut holes in the landscape** for shafts and pits in: {', '.join(f'`{k}`' for k in holes)}. The outlines are in `holes_in_the_land_ue_cm`.",
+          "- **Holes in the landscape** are plotted for you in witness-terrain: [`output/holes.json`](https://github.com/Mcquacks/witness-terrain/blob/master/output/holes.json) and `output/holes_mask.png`, with the steps in that repository's README (\"Holes under the wells\"). Put the building exactly where that file says. It holds Capernaum's town well (`well1`) now; `well2` and `well3` are added when their towns are laid out. `kiln1` needs no hole: the ground under its clay pit is dipped in the terrain instead.",
           "- The harbor's quay and jetties and Zebedee's jetty have footings down to about 3.4 m below ground level. Let the lake bed cover their feet.",
           "- The boatyards and the harbor stand on the real shore: set them level with it, and let the land slope away under them.",
           "- Walls start 14 cm under the ground, so small bumps leave no gap.", "",
