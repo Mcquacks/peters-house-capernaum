@@ -12,14 +12,14 @@ The finished files are here: <https://github.com/Mcquacks/peters-house-capernaum
 
 | Manifest | House | Household | To the roof | Street door faces | Sides that may touch a neighbour | Triangles: building / things |
 |---|---|---|---|---|---|---:|
-| `a_1.json` | The farmer with oxen | a farmer's family with two oxen, sheep, a plough and stores | stone steps | south | east | 368,872 / 131,951 |
-| `a_1m.json` | The farmer with oxen, mirrored | a farmer's family with two oxen, sheep, a plough and stores | stone steps | south | west | 347,600 / 131,675 |
-| `a_2.json` | The boat owner | a boat owner's family; a salting room and an open net store | stone steps | south | west | 298,825 / 226,501 |
-| `a_2m.json` | The boat owner, mirrored | a boat owner's family; a salting room and an open net store | stone steps | south | east | 296,379 / 226,497 |
-| `a_3.json` | The cloth trader | a cloth trader's family with a shop, a cloth store and two looms | stone steps | south | east, west | 317,077 / 160,303 |
-| `a_3m.json` | The cloth trader, mirrored | a cloth trader's family with a shop, a cloth store and two looms | stone steps | south | east, west | 319,329 / 159,799 |
-| `a_4.json` | The stonemason's family | a stonemason's family: the parents, two married sons, and a workshop | stone steps | south | west | 368,458 / 190,507 |
-| `a_4m.json` | The stonemason's family, mirrored | a stonemason's family: the parents, two married sons, and a workshop | stone steps | south | east | 360,180 / 190,391 |
+| `a_1.json` | The farmer with oxen | a farmer's family with two oxen, sheep, a plough and stores | stone steps | south | east | 375,300 / 131,951 |
+| `a_1m.json` | The farmer with oxen, mirrored | a farmer's family with two oxen, sheep, a plough and stores | stone steps | south | west | 353,936 / 131,675 |
+| `a_2.json` | The boat owner | a boat owner's family; a salting room and an open net store | stone steps | south | west | 305,346 / 226,501 |
+| `a_2m.json` | The boat owner, mirrored | a boat owner's family; a salting room and an open net store | stone steps | south | east | 303,002 / 226,497 |
+| `a_3.json` | The cloth trader | a cloth trader's family with a shop, a cloth store and two looms | stone steps | south | east, west | 321,535 / 160,303 |
+| `a_3m.json` | The cloth trader, mirrored | a cloth trader's family with a shop, a cloth store and two looms | stone steps | south | east, west | 323,500 / 159,799 |
+| `a_4.json` | The stonemason's family | a stonemason's family: the parents, two married sons, and a workshop | stone steps | south | west | 374,417 / 190,507 |
+| `a_4m.json` | The stonemason's family, mirrored | a stonemason's family: the parents, two married sons, and a workshop | stone steps | south | east | 366,261 / 190,391 |
 
 A mirrored house has the same plan with left and right changed over, but its own stones, roof, repairs, mud tone and places for things.
 
@@ -415,7 +415,7 @@ A letter at the end (a, b, c) is another shape of the same thing.
 | `Floor_work` | beaten earth (in 4, 4m) | 3 UCX |
 | `NetPoles` | netpoles (in 2, 2m) | 2 UCX |
 | `NetPosts` | netposts (in 2, 2m) | 3 UCX |
-| `Niche` | the lamp's niche; the wall's collision is open here (in 1, 1m, 2, 2m, 3, 3m) | none |
+| `Niche` | the lamp's niche; the wall's collision is open here (in all) | none |
 | `PenStraw` | flat stalks; two-sided material (in 1, 1m) | none |
 | `Roof_cloth` | roof cloth (in 3, 3m) | 5 UCX |
 | `Roof_east` | roof east (in 1, 1m) | 6 UCX |
@@ -455,4 +455,4 @@ The big static meshes (roofs, steps, yards) suit Nanite. The low-poly walls need
 
 ## Totals
 
-705 FBX files, 3,488,721 triangles with each file counted once, 204 textures.
+707 FBX files, 3,535,298 triangles with each file counted once, 204 textures.
