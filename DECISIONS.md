@@ -1309,3 +1309,24 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 
 **D242. Unreal export of the five houses with two courts.** To `export/village_c/`, made as in D201 and working alone: 643 FBX files, 229 of them shared things, 181 textures. Every house reads back into Blender unchanged, nothing seen in the pictures is missing, and the walk test reaches every room, court and roof, with the street door shut keeping the player out. Not tested in Unreal.
 - *Published* on 2026-12-26 with Matt's go-ahead, as `village-houses-c.zip` in a release of its own (`export-2026-12-26`). The release of D215 did not change.
+
+### The centurion's house (X6): floor plan (stage 1)
+
+**D243. What this plan is.** Our own design for Marcellus's house above the town, on a plot of 25 x 20 m with the street door in the middle of the south wall, where the town plan ends Centurion's lane. One storey of basalt, 24.1 x 19.2 m over all, 440 m2 with walls and courts. It copies no excavated house. It waits for Matt's go-ahead; nothing is built yet.
+
+*Found or written down:*
+- *A centurion at Capernaum* comes from the Gospels (Matthew 8:5-13, Luke 7:1-10). No officer's house or proven garrison of the first century is known there. [Grey, BYU](https://rsc.byu.edu/ministry-peter-chief-apostle/simon-peter-capernaum-archaeological-survey-first-century-village); [Bible Odyssey](https://bibleodyssey.com/articles/capernaum/) suggests he may have been an officer of Herod Antipas. That Marcellus is "an officer of Rome" is the game's story.
+- *Rooms round a court, not a Roman house with colonnades:* the Roman plan was not common in Galilee this early; houses at Gamla, Yodefat and Capernaum are rooms clustered round a courtyard. [Posen Library](https://www.posenlibrary.com/node/11894).
+- *What an officer's house held:* in Roman forts the commander's house had dining room, kitchen, study, bedrooms and stables round a central court. [Segedunum guide](https://www.northeastmuseums.org.uk/segedunum/files/369566-a-short-guide-to-buildings-within-the-fort.pdf). That is Britain, a century or more later, and a higher rank.
+- *Painted walls:* a centurion's house at South Shields had red and white wall painting and whitewash, about AD 230. [Current Archaeology](https://archaeology.co.uk/articles/features/south-shields.htm).
+- *A stable with a large trough:* rock-cut stables of the first century at Eilabun in Galilee. [Jewish Virtual Library](https://www.jewishvirtuallibrary.org/archaeology-in-israel-biblical-era-roman-stables). No size of a stall was found.
+
+*Guessed:* every outline, size and position; the two courts with a wall and a gate between them; the gatehouse; which room belongs to whom; the armor room behind the office; the shrine in the court; three couches in the dining room.
+
+**D244. The rooms.**
+- *Front:* stable 3.6 x 5.4, stable boy and saddles 2.7 x 3.8, gatehouse 2.9 x 3.8, steward 3.9 x 4.5, armor and strongbox 3.7 x 4.9 m, reached only through the office.
+- *Sides:* fodder 3.0 x 3.4, kitchen 3.4 x 3.5, office 4.1 x 5.0 m.
+- *Back:* food store 3.7 x 3.9, cook and servant 3.5 x 3.8, dining room 3.8 x 6.2, Marcellus 3.6 x 3.7, Greek tutor 3.2 x 3.6 m.
+- The gatehouse opens into the house court; the horse goes through it and the gate in the dividing wall to the service yard. 12 steps lead to the office roof, a ladder to the roof of Marcellus's room.
+- The household is the one of the town plan: Marcellus, his steward Philon, the cook Phoebus, the servant Tychon, the stable boy Syros and the tutor Theodotos. It is one house in the town, so it gets no mirror.
+- It passes the checks of D179 and D204.

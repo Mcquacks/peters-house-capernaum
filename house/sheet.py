@@ -15,6 +15,11 @@ from mathutils import Euler, Vector, geometry
 from . import checks, layout, marks, render, roofs, walls
 
 
+def _title(sheet, n, p):
+    """The house's title, with its number unless the sheet says "numbers": false."""
+    return (f"{n}. " if sheet.get("numbers", True) else "") + p['preset']['title']
+
+
 def _collection(scene, name):
     col = bpy.data.collections.new(name)
     scene.collection.children.link(col)
@@ -102,7 +107,7 @@ def _plans(scene, sheet, houses):
         for c in [*p["courtyards"], *p["marks"], *p["stairs"], *p["ladders"]]:
             if c.get("label"):
                 render.add_text(c["label"], *c["label_at"], z, s, text)
-        render.add_text(f"{n}. {p['preset']['title']}", *cfg["title_at"], z, cfg["title_size"], text)
+        render.add_text(_title(sheet, n, p), *cfg["title_at"], z, cfg["title_size"], text)
         render.add_text(f"{W:.1f} x {D:.1f} m over all, {total:.0f} m²", *cfg["size_line_at"], z, cfg["size_line_size"], text)
         _put(col, b0, at)
         _put(text, b1, at)
@@ -157,7 +162,7 @@ def _iso(scene, sheet, houses):
         marks.build_ladders(p, col, top)
         g = ground(*at)
         _put(col, before, (g[0] - cfg["center"][0], g[1] - cfg["center"][1]))
-        text(f"{n}. {p['preset']['title']}", at[0], at[1] - cfg["title_drop"], cfg["title_size"])
+        text(_title(sheet, n, p), at[0], at[1] - cfg["title_drop"], cfg["title_size"])
     h = cfg["heading"]
     text(h["text"], *h["at"], h["size"])
     return {"sheet_iso"}, render.iso_camera(scene, cfg)
@@ -167,7 +172,7 @@ def _compare(scene, sheet, houses, root):
     cfg = sheet["compare"]
     col = _collection(scene, "sheet_compare")
     _ground(col, 80.0, cfg["center"])
-    rows = [(p, segs, at, f"{n}. {p['preset']['title']}", cfg["title_at"])
+    rows = [(p, segs, at, _title(sheet, n, p), cfg["title_at"])
             for n, ((p, segs), at) in enumerate(zip(houses, cfg["at"]), 1)]
     for o in cfg["others"]:
         p = layout.load_params(root, o["preset"])
