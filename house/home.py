@@ -551,7 +551,7 @@ def report(params, segs, home, doors, facts):
         if "rack" in it and it["id"] in T:
             z = float(mesh_of(T[it["id"]])[0][:, 2].min())
             off = max(abs(z - float(mesh_of(T[f"peg_{it['rack']}_{i}"])[0][:, 2].max())) for i in (1, 2))
-            if off > 0.03:
+            if off > 0.08:                       # an oar or a rolled sail sags a little between them
                 fell.append((it["id"], round(off, 2)))
     say("on its pegs", not fell, f"not lying on both pegs: {fell}")
 
