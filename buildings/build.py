@@ -83,7 +83,7 @@ class Build:
         self.p, self.params, self.key = plan, params, plan.key
         self.rng = random.Random(f"{seed}:{plan.key}")
         self.mason = Mason(params, f"{seed}:{plan.key}")
-        self.m = {k: Mesh() for k in ("stone", "wood", "roof", "fittings", "ground", "water")}
+        self.m = {k: Mesh() for k in ("stone", "wood", "roof", "fittings", "ground", "water", "plaster")}
         self.solid = []                                                    # collision: (outline, z0, z1, name)
         self.of_things = set()                                             # which of them belong to the houses' things
         self.walls, self.openings = [], []                                 # mud-built walls, laid together at the end
@@ -269,13 +269,13 @@ class Build:
                 continue
             bare = unary_union([o[0].buffer(0.05, join_style="mitre") for o in self.openings if o[1] < z < o[2]] + [g for g, k in zip(gaps, self.p.gaps) if z < 2.1])
             for q in polys(F.buffer(t, join_style="mitre").difference(F.buffer(-0.03, join_style="mitre")).difference(bare).intersection(region)):
-                prism(self.m["stone"], q, z0, z1, band[2], band[3])
+                prism(self.m["plaster"], q, z0, z1, band[2], band[3])
 
     def straight_parapet(self, outer, z, top, spouts=()):
         """A Roman parapet: straight, plastered, level on top."""
         T, up = 0.35, top + self.params["roofs"]["parapet_height"]
         ring = outer.buffer(0.022, join_style="mitre").difference(outer.buffer(-T, join_style="mitre"))
-        prism(self.m["stone"], ring, z, up, "whitewash", ease=0.015)
+        prism(self.m["plaster"], ring, z, up, "whitewash", ease=0.015)
         self.hit(ring, z, up, "parapet")
         for a, b in spouts:
             a, b = np.array(a), np.array(b)

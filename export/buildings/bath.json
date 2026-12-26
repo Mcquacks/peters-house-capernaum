@@ -8,14 +8,14 @@
  "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
  "covers_ue_cm": {
   "min": [
-   1.2,
+   7.6,
    -609.8,
-   -14.2
+   -30.0
   ],
   "max": [
    1423.8,
-   33.2,
-   404.4
+   35.0,
+   409.5
   ]
  },
  "places_ue_cm": {
@@ -57,7 +57,7 @@
  },
  "holes_in_the_land_ue_cm": [],
  "triangles": {
-  "building": 222271,
+  "building": 112268,
   "things": 32636
  },
  "parts": [
@@ -66,7 +66,7 @@
    "file": "SM_Bath_Stone.fbx",
    "category": "building",
    "physics": "static",
-   "triangles": 175531,
+   "triangles": 94107,
    "materials": [
     "M_basalt",
     "M_chalkstone",
@@ -74,14 +74,14 @@
     "M_D3_mud_joint",
     "M_plaster"
    ],
-   "collision": 81,
+   "collision": 72,
    "location_ue_cm": [
     0.0,
     0.0,
     0.0
    ],
    "note": "walls and stonework",
-   "digest": "7a9f59d18dfa"
+   "digest": "7ba7f9fcd3d3"
   },
   {
    "name": "SM_Bath_Wood",
@@ -101,28 +101,28 @@
     0.0
    ],
    "note": "beams, posts, lintels, benches",
-   "digest": "b170b3bfbe42"
+   "digest": "efc0cc87e3d3"
   },
   {
    "name": "SM_Bath_Roof",
    "file": "SM_Bath_Roof.fbx",
    "category": "building",
    "physics": "static",
-   "triangles": 8656,
+   "triangles": 8524,
    "materials": [
     "M_D3_mud_roof",
     "M_D3_mud_joint",
     "M_reed",
     "M_D3_timber_grey"
    ],
-   "collision": 2,
+   "collision": 1,
    "location_ue_cm": [
     0.0,
     0.0,
     0.0
    ],
    "note": "flat roofs, reed roofs, awnings",
-   "digest": "58449101a3e4"
+   "digest": "d917f1b57a67"
   },
   {
    "name": "SM_Bath_Fittings",
@@ -163,24 +163,23 @@
    "digest": "b71dcba2ef11"
   },
   {
-   "name": "SM_Bath_Parapet",
-   "file": "SM_Bath_Parapet.fbx",
+   "name": "SM_Bath_Plaster",
+   "file": "SM_Bath_Plaster.fbx",
    "category": "building",
    "physics": "static",
-   "triangles": 31108,
+   "triangles": 2661,
    "materials": [
-    "M_basalt",
-    "M_D3_mud_roof",
-    "M_terracotta"
+    "M_plaster",
+    "M_Town_whitewash"
    ],
-   "collision": 4,
+   "collision": 10,
    "location_ue_cm": [
     0.0,
     0.0,
     0.0
    ],
-   "note": "mud parapet round the roof",
-   "digest": "040365f7e71c"
+   "note": "lime plaster on the walls, and the straight parapets, of the Roman post and bath",
+   "digest": "86ba5cde4a9b"
   },
   {
    "name": "SM_Bath_Door_1",
@@ -193,12 +192,12 @@
    ],
    "collision": 1,
    "location_ue_cm": [
-    163.14,
-    -69.41,
+    163.0,
+    -70.0,
     0.0
    ],
    "note": "door leaf, pivot at its hinge; built standing open",
-   "digest": "07b93298bf78"
+   "digest": "36fac2425c1b"
   },
   {
    "name": "SM_T_cloak_red",
@@ -408,8 +407,8 @@
    "kind": "door",
    "physics": "movable",
    "location_ue_cm": [
-    163.14,
-    -69.41,
+    163.0,
+    -70.0,
     0.0
    ],
    "rotation_ue_deg": {
