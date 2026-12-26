@@ -19,7 +19,7 @@ from .kit import Yard, at
 EXTRA = {
     "hull_wood": {"vertex": 0.82, "grain": 9.0, "base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.05, 0.036, 0.024], [0.2, 0.15, 0.1]]}, "patches": [{"scale": 2.4, "threshold": 0.56, "soft": 0.16, "amount": 0.45, "color": [0.085, 0.066, 0.048]}], "fibre": [60.0, 0.95], "rough": 0.88, "bump": 0.004},
     "hide": {"vertex": 0.85, "base": {"scale": 9.0, "colors": [[0.1, 0.06, 0.035], [0.17, 0.11, 0.06]]}, "patches": [{"scale": 6.0, "threshold": 0.6, "soft": 0.1, "amount": 0.5, "color": [0.12, 0.07, 0.04]}], "fibre": [30.0, 0.2], "rough": 0.6, "bump": 0.002},
-    "pitch": {"base": {"scale": 9.0, "colors": [[0.012, 0.011, 0.01], [0.04, 0.034, 0.028]]}, "fibre": [40.0, 0.3], "rough": 0.42, "bump": 0.004},
+    "pitch": {"base": {"scale": 9.0, "colors": [[0.006, 0.0055, 0.005], [0.02, 0.017, 0.014]]}, "fibre": [40.0, 0.3], "rough": 0.62, "bump": 0.004},
     "painted": {"vertex": 0.9, "grain": 10.0, "base": {"scale": 7.0, "detail": 8.0, "colors": [[0.08, 0.07, 0.06], [0.15, 0.14, 0.13]]}, "patches": [{"scale": 5.0, "threshold": 0.62, "soft": 0.06, "amount": 0.75, "color": [0.17, 0.13, 0.09]}], "fibre": [60.0, 0.6], "rough": 0.8, "bump": 0.003},
     "lake_in": {"base": {"scale": 2.0, "colors": [[0.02, 0.045, 0.045], [0.03, 0.06, 0.055]]}, "rough": 0.05, "bump": 0.002},
     "mask": {"base": {"scale": 1.0, "colors": [[0.2, 0.5, 0.8], [0.2, 0.5, 0.8]]}, "rough": 1.0, "bump": 0.0},
@@ -66,7 +66,7 @@ def waterline(c):
 def setting(key, state, c=None):
     """Where a craft stands for its picture: (land, water level, its matrix)."""
     from .boats import BOATS
-    if key in BOATS and state in ("sail_up", "rowing", "mast_down", "afloat"):
+    if key in BOATS and state not in ("beached", "sunk", "overturned", "swamped"):
         return DEEP, 0.0, at(z=-c.draft)
     if state == "swamped":
         return DEEP, 0.0, at(z=-c.lines.D * 0.87, rx=2)

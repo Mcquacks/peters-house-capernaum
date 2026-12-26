@@ -10,7 +10,7 @@ from house.roofs import _shade
 from shapely.geometry import Polygon
 
 from .boats import HULL, board, cord, lashing, straw, sweep
-from .kit import Craft, about, at
+from .kit import Craft, about, at, lean, lowest, settle
 
 IRON = (0.12, 0.1, 0.09)
 TRACK = 1.4                                                                # wheel to wheel, the usual rut
@@ -173,6 +173,7 @@ def light_cart(key="cart1"):
     for x in (-L / 2 + 0.06, L / 2 - 0.06, 1.18):                          # cross pieces
         y = 0.62 if abs(x) < 1 else 0.40
         plank(m, (x, -y, zb - 0.06), (x, y, zb - 0.06), 0.07, 0.05, rng, rgb, HULL)
+        p.beam((x, -y, zb - 0.06), (x, y, zb - 0.06), 0.04, "cross piece")
     plank(m, (0, -0.52, zb - 0.165), (0, 0.52, zb - 0.165), 0.1, 0.1, rng, rgb, HULL)      # bolster and axle
     plank(m, (0, -0.5, R), (0, 0.5, R), 0.1, 0.1, rng, rgb, HULL)
     for s in (1, -1):
@@ -205,39 +206,43 @@ def light_cart(key="cart1"):
     sides = [("side_left", at(0, W / 2 - 0.02, zb)), ("side_left", at(0, -W / 2 + 0.02, zb, rz=180)), ("side_end", at(L / 2 - 0.02, 0, zb, rz=-90))]
     back = ("side_end", at(-L / 2 + 0.02, 0, zb, rz=90))
     level = [("body",)] + wheels + sides
-    dip = about((0, 0, R), at(ry=math.degrees(math.asin(0.79 / 2.62)) - 0.6))   # shafts let down to the ground
-    low = lambda X: [(n, *([dip @ (more[0] if more else at())])) if n != "wheel" else (n, *more) for n, *more in X]
     set_ = lambda k: [(f"load_{k}",)]
     c.states = {
         "loaded": level + [back, ("harness_donkey", at(2.42, 0, 0))] + set_("sacks"),
         "jars": level + [back, ("harness_donkey", at(2.42, 0, 0))] + set_("jars"),
         "fish": level + [("prop", at(2.2, 0.33, 0))] + set_("fish"),
         "family": level + [back, ("prop", at(2.2, 0.33, 0))] + set_("bundles"),
-        "parked": low(level + [back]),
-        "no_sides": low([("body",)] + wheels),
-        "tipped": tip(level, 0.96, 97),
-        "broken_wheel": broken(level, R, "wheel", "wheel_broken", TRACK / 2),
+        "parked": rest(c, level + [back], R),
+        "no_sides": rest(c, [("body",)] + wheels, R),
+        "tipped": tip(c, level),
+        "broken_wheel": broken(c, level, R, "wheel", "wheel_broken", TRACK / 2, 30),
     }
     c.walk = dict(state="parked", start=(0, -2, 0), goals={"behind it": (-1.8, 0, 0), "left side": (0, 1.6, 0)})
     return c
 
 
-def tip(X, z, deg):
-    """Over on its right side."""
-    return [(n, at(z=z) @ at(rx=-deg) @ (more[0] if more else at())) for n, *more in X]
+def tip(c, X):
+    """Over on its right side: resting on the wheel's rim and the edge of the bed, or a side."""
+    over = lambda d: [(n, at(rx=-d) @ (more[0] if more else at())) for n, *more in X]
+    d = lean(lambda d: lowest(c, [q for q in over(d) if not q[0].startswith("wheel")]) - lowest(c, over(d), "wheel"), 60, 140)
+    return settle(c, over(d))
 
 
-def broken(X, R, good, bad, half):
-    """Down on the left, where the wheel has gone; that wheel lies beside it."""
-    M = about((0, -half, 0), at(rx=-math.degrees(math.asin((R - 0.05) / (2 * half + 0.2)))))
-    out = []
-    for n, *more in X:
-        L = more[0] if more else at()
-        if n == good and L.translation.y > 0:
-            out.append((bad, at(0.75, half + 0.75, 0.205, rx=90, rz=25)))
-        else:
-            out.append((n, M @ L))
-    return out
+def broken(c, X, R, good, bad, half, lift):
+    """Down on the left, where the wheel has gone, its shafts on the ground; that wheel lies beside it."""
+    def down(a):
+        M = about((0, -half, 0), at(rx=-math.degrees(math.asin((R - 0.05) / (2 * half + 0.2))))) @ about((0, 0, R), at(ry=a))
+        return [(n, M @ (more[0] if more else at())) for n, *more in X if not (n == good and more[0].translation.y > 0)]
+    a = lean(lambda a: lowest(c, down(a), "body", lambda V: V[:, 0] > 1.5) - lowest(c, down(a), "body", lambda V: V[:, 0] < 1.0), 0, lift)
+    lie = settle(c, [(bad, at(0.75, half + 0.75, 0, rx=90, rz=25))])
+    return settle(c, down(a)) + lie
+
+
+def rest(c, X, R, hi=30):
+    """Shafts or pole let down until they touch the ground, turning about the axle."""
+    dip = lambda a: [(n, about((0, 0, R), at(ry=a)) @ (more[0] if more else at())) if not n.startswith("wheel") else (n, *more) for n, *more in X]
+    a = lean(lambda a: lowest(c, dip(a), "body"), 0, hi)
+    return dip(a)
 
 
 def loads(c, z, L, W, kinds):
@@ -386,15 +391,13 @@ def ox_cart(key="oxcart"):
     pair = lambda s: [(s, at(0, W / 2 - 0.05, zb)), (s, at(0, -W / 2 + 0.05, zb, rz=180))]
     yo = [("yoke", at(3.62, 0, float(np.interp(3.62, t, Z_smooth(X, Z, t))) + 0.09))]
     base = [("body",)] + ws
-    dip = about((0, 0, R), at(ry=math.degrees(math.asin((zb + 0.38) / 3.78)) + 1.5))
-    down = lambda X_: [(n_, dip @ (mo[0] if mo else at())) if n_ != "wheels" else (n_, *mo) for n_, *mo in X_]
     c.states = {
         "stone": base + yo + pair("stakes_low") + [("load_stone",)],
         "harvest": base + yo + pair("stakes_tall") + [("load_sheaves",)],
         "timber": base + yo + [("load_timber",)],
         "wicker": base + [("prop", at(3.0, 0, 0)), ("wicker", at(z=zb)), ("load_baskets",)],
-        "parked": down(base + pair("stakes_low")) + [("yoke", at(3.0, 0.9, 0.06, rx=0, ry=90, rz=20))],
-        "tipped": tip(base + pair("stakes_low"), 0.92, 97),
+        "parked": rest(c, base + pair("stakes_low"), R) + settle(c, [("yoke", at(3.0, 0.95, 0, ry=90, rz=20))]),
+        "tipped": tip(c, base + pair("stakes_low")),
     }
     c.walk = dict(state="parked", start=(0, -2, 0), goals={"behind it": (-2.0, 0, 0), "left side": (0, 1.7, 0)})
     return c
@@ -467,7 +470,11 @@ def hand_cart(key="handcart"):
     push = about((0, 0, R), at(ry=9))
     lift = lambda X: [(n, push @ (mo[0] if mo else at())) if n != "wheel" else (n, *mo) for n, *mo in X]
     q = c.part("spill", note="Zakkai's load after the cart is knocked over: jars and shards")
-    straw(q, -0.55, 0.55, -0.45, 0.45, 0.0, 0.05)
+    for x, y, k in ((-0.25, 0.1, 0.9), (0.3, -0.1, 0.8), (0.05, 0.4, 0.6)):
+        q.prop("straw_heap_low", x, y, -0.01, 90 * x, (k, k, 0.45), solid=False)
+    for _ in range(130):
+        x, y, a = q.rng.gauss(0, 0.4), q.rng.gauss(0, 0.33), q.rng.uniform(0, 6.3)
+        bar(q.m, [(x, y, 0.006), (x + 0.12 * math.cos(a), y + 0.12 * math.sin(a), 0.012)], 0.0028, q.rng, (0.5, 0.4, 0.2), "straw", 3)
     for n, x, y, z, a, k, tl in (("jar_a", 0.1, 0.1, 0.17, 30, .72, 88), ("jar_b", -0.35, -0.2, 0.17, 100, .72, 93), ("jar_c", 0.5, -0.25, 0.17, 200, .72, 85), ("jar_a", 0.75, 0.35, 0, 0, .72, 0)):
         q.prop(n, x, y, z, a, k, tilt=(tl, 0))
     for _ in range(26):
@@ -481,7 +488,7 @@ def hand_cart(key="handcart"):
         "builder": base + sides + [back, ("load_mortar", at(xm, 0, zb))],
         "empty": base,
         "pushed": lift(base + sides + [back, ("load_jars", at(xm, 0, zb))]),
-        "knocked_over": tip(base + sides[:2], 0.52, 100) + [("spill", at(-0.1, -1.55, 0))],
+        "knocked_over": tip(c, base + sides[:2]) + [("spill", at(0.0, -1.25, 0))],
     }
     c.walk = dict(state="empty", start=(0, -1.6, 0), goals={"at the handles": (-1.95, 0, 0), "left side": (0, 1.3, 0)})
     return c
