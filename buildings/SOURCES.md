@@ -77,3 +77,43 @@ Plans for entries 12 to 15 of "Build these first". Drawing and checks come from 
 - **Threshing floors.** Usually round, with a raised edge, of beaten earth, stones or cut rock, on high windy ground. <https://worldhistory.org/article/2050/threshing-floors-of-the-bible>
 - **Field towers.** Mostly square, about 3 x 5 m on average, up to about 5 x 5 m; round ones 3 to 7 m across; walls 0.7 to 0.8 m thick; doors often only 0.5 to 0.55 m wide. <https://lisa.biu.ac.il/sites/lisa/files/shared/%D7%9E%D7%92%D7%93%D7%9C%D7%99%20%D7%94%D7%A9%D7%93%D7%94.pdf> Store below, living floor above. <https://en.wikipedia.org/wiki/Watchtower_(agricultural)> Our doors are 0.75 m so the player fits. Roof parapets follow the houses' rule.
 - **Sheepfolds.** No source with sizes was found; the plan doc's ring of rough stones with thorns on top is kept.
+
+# Groups 5 to 10: the rest of the Buildings tab
+
+Plans are in `plans/group5.py` to `plans/group10.py` (162 pieces). Every exact shape and position is our own design. Where no size is given below, the size is the plan doc's or a pick. Short page names are given where the address was long.
+
+## Group 5: water, harbors, fishing
+- **Magdala's harbor.** Tower about 26 x 17 m, a porticoed square 33 x 33 m, a quay structure over 100 m long, a slipway, steps cut in the pier, waterproof plaster. <https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Levant/Magdala-Sarti2013.pdf> The Roman quay was about 3.6 m wide, with basalt mooring stones about 70 cm long, holes 8.5 to 14 cm across, standing out 25 to 36 cm (core.ac.uk, 157586419).
+- **Breakwaters.** Magdala's is given as 70 m (biblearchaeology.org, page 69919), though Sarti calls it only plausible. Kursi's is given as 150 m and curved, with a fish tank; Gadara's as 250 m, 5 m wide at the base. Ours come in shorter pieces.
+- Guess: springs, hot pools, dam, net yards, fish works, sheds, and the smugglers' cove (a story choice).
+
+## Group 6: farms, workshops, markets
+- **Lime kiln.** 3 to 4.5 m across, 2.5 to 5 m deep, lined with fieldstone, air inlet at the base, brushwood fuel (Wikipedia, "Lime pit").
+- **Laundry.** Treading tubs in niches with low walls, and three or four linked rinsing basins, as in Roman towns (Wikipedia, "Fullo").
+- **Stone cups.** At Reina they were cut in a hewn cave with chisel marks and thousands of lathe cores (embassies.gov.il).
+- **Glass.** No workshop building of this time has been found, only waste (cojs.org, on Avigad's dig). Our furnace is a guess.
+- **Donkey mills.** A runner shaped like an hourglass on a fixed cone, of volcanic stone (worldhistory.org, article 907).
+- Guess: the shops, market squares, smithies, dye works, bakeries, pens and rope walks.
+
+## Group 7: inns, synagogues, ritual baths, graves
+- **Magdala, first synagogue.** Benches round the hall, wall paintings in red, yellow, blue, black and white, a mosaic floor (worldhistory.org, article 1219). **Second.** Square, basalt and limestone, a hall and two rooms, white and colored plaster, a plastered bench, a plastered stone shelf in the south room. <https://www.haifa.ac.il/2022/01/06/migdal_synagogue/?lang=en>
+- **Tel Rekhesh.** 8.8 x 7.92 m, limestone benches, two pillars (timesofisrael.com). Bethsaida's synagogue is a guess after it.
+- **Wadi Hamam.** Only a public building under the later hall is early Roman; its plan is not known. Ours is a guess.
+- **Ritual baths.** Magdala's no. 1 has seven wide steps and a pool 2.15 x 2.3 m, 2 m deep, fed by ground water. <https://www.biblewalks.com/miqveh>
+
+## Group 8: Greek and Roman buildings
+Built the way of the centurion's house: straight walls, square corners, level courses, lime plaster with red bands.
+- **Tiberias.** The south gate had two round basalt towers, a stone threshold and a paved square behind. The first theater (about AD 18) was 60 m wide, 47 m deep, with an orchestra 18 m across; ours is about half that. <https://biblewalks.com/tiberias_theater> Of the palace only colored marble floor and painted plaster are known, so its layout is a guess. The curved wall, 7.8 to 9.2 m wide, is read as a stadium or as a harbor mole.
+- **Hippos.** The east gate had one passage about 3.2 m wide and a round tower 8 m across. It is dated 1st century, perhaps its end, so perhaps after our story. The bathhouse, theater and great entrance are 2nd century and are left out. The temple's plan is a guess.
+- **Bethsaida temple.** About 20 x 5 m, with a porch, two rooms and a back porch, of half-dressed basalt (NEAEHL).
+- Guess: barracks, jail, bank, toll post, gymnasium, baths.
+
+## Group 9: hidden places, ruins, Gamla, Arbel village
+- **Gamla.** The synagogue's complex is 20 x 16 m and the public hall 16 x 15 m, with three aisles and corbels 3.15 m up (NEAEHL).
+- **Bethsaida's old gate.** Inner gate 35 x 17 m, four chambers 10 x 3.65 m, walls still up to 3 m high (NEAEHL).
+- **Arbel's caves.** Over 300, with small plastered cisterns, ritual baths in five, lamp niches in 90 (Shivtiel, Opera Ipogea). Some of the work may be later than our story.
+- **Dolmens.** Two upright stones and a capstone of basalt, many under heaps of stones. <https://www.biblewalks.com/dolmens> Sizes are picks.
+- Guess: armory, bandit camp, Philip's cave and the empty houses.
+
+## Group 10: small pieces
+Walls, gates, troughs, shades, heaps and markers are our own designs from common village work. The dung heaps, benches and shrines have no single find behind them. Shrines stand only on Greek and Roman land.

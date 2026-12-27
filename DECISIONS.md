@@ -1459,3 +1459,11 @@ The harbor, wells, ovens, shops, workshops, tombs and field buildings are made b
 - **Boatyards:** the four hulls on props are now built by the code of the lake's fishing boat (`vehicles/boats.py`): under repair with planks off (Tobi, Hothir), in frames and stripped (Jarib). The older hull in `buildings/parts.py` is gone. The yards keep their layout, and every named place is still reached.
 - **Zebedee's jetty:** the oar lying there is as long as the boats' oars (3.3 m).
 - **Peter's and Hanan's shore:** their exports still hold an older boat each (`SM_Boat`, `SM_Hanan_FamilyBoat`). The notes tell Alex to put `fish3` and `fish1` there instead; those two houses were not exported again.
+
+**B10. The rest of the Buildings tab.** Matt asked on 2026-12-27 for the rest of the list, researched, with Roman buildings built the Roman way and variants of whatever is used more than once.
+- **162 pieces** in six groups (`buildings/plans/group5.py` to `group10.py`, models in `buildings/catalog_water.py`, `_work`, `_faith`, `_roman`, `_hidden` and `_small`). Matt has not yet approved them one by one.
+- **Roman and Greek buildings** have straight walls, square corners and level courses, like the centurion's house. Village buildings stay crooked.
+- **Left out:** watermills, screw presses, big round tomb stones, aqueducts, town walls at Magdala and Tiberias (only the south gate), and Hippos's 2nd-century bathhouse, theater and great entrance.
+- **Ruins** have broken tops that slope, not steps like battlements.
+- **Checked:** in every piece that can be entered, a player reaches every named place. Two harbor breakwaters have no walk.
+- Sources, and what is a guess: `buildings/SOURCES.md`, groups 5 to 10.
