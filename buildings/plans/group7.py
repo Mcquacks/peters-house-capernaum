@@ -174,7 +174,7 @@ def old_tombs():
 
 def philip_tomb():
     p = Plan("philip", "53. Philip's tomb", "a cut rock front 9 m wide with two columns and a plain door. Bethsaida", (0, -3, 13, 12)); p.cut = 1.8; p.roman = True; g = ground(p); g4.carve(p, [(.5, 1.0), (12.5, 1.0), (12.6, 11.6), (.4, 11.6)], [[(3.2, .5), (9.8, .5), (9.8, 3.4), (3.2, 3.4)], box(6.5, 3.9, 1.0, 1.4), box(6.5, 6.2, 3.6, 3.4), box(6.5, 8.8, 1.1, 2.2), box(3.9, 6.2, 2.2, 1.0), box(9.1, 6.2, 2.2, 1.0)], 5.0)
-    [column(p, x, 1.4, .34, 3.6) for x in (5.1, 7.9)]; steps(p, 3.2, -.4, 9.8, .5, 3, 0, .0); p.rect(8.6, 3.0, 1.1, .45, 0, 1.5, "stone", 0); p.label("porch", 6.5, 2.4, 7.5); p.label("chamber, three\nburial places", 6.5, 6.2, 7); p.label("door slab", 8.9, 2.5, 6); p.walk = ((6.5, -2.4), {"porch": (6.5, 2.2), "chamber": (6.5, 6)}, [g]); return p
+    [column(p, x, 1.4, .34, 3.6) for x in (5.1, 7.9)]; steps(p, 3.2, -.4, 9.8, .5, 3, 0, .04); p.rect(8.6, 3.0, 1.1, .45, 0, 1.5, "stone", 0); p.label("porch", 6.5, 2.4, 7.5); p.label("chamber, three\nburial places", 6.5, 6.2, 7); p.label("door slab", 8.9, 2.5, 6); p.walk = ((6.5, -2.4), {"porch": (6.5, 2.2), "chamber": (6.5, 6)}, [g]); return p
 
 
 ALL = [inn_road, inn_city, inn_caravan, wine_hippos, syn_capernaum, syn_magdala, syn_magdala2, syn_arbel, syn_small, prayer_house, ritual_magdala, ritual_magdala2, ritual_village, ritual_gamla, ritual_dry, graves_town, graves_small, old_tombs, philip_tomb]

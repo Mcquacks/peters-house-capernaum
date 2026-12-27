@@ -152,7 +152,7 @@ def gamla_spring():
 
 
 def dolmen(n):
-    p = Plan(f"dolmen{n}", f"74{'abc'[n - 1]}. Dolmen {('', 'with a fallen cap', 'half buried')[n - 1]}".strip(), ("two uprights and a capstone, 1.8 m high. Near Gamla, thousands of years old", "the capstone slid off one side", "a low heap of stones round it")[n - 1], (0, 0, 6, 6)); p.cut = .8; g = ground(p, .1); H = (1.45, 1.15, .95)[n - 1]
+    p = Plan(f"dolmen{n}", f"74{'abc'[n - 1]}. Dolmen {('', 'with a fallen cap', 'half buried')[n - 1]}".strip(), ("two uprights and a capstone, 1.8 m high. Near Gamla, thousands of years old", "the capstone slid off one side", "a low heap of stones round it")[n - 1], (0, 0, 6, 6)); g = ground(p, .1); H = (1.45, 1.15, .95)[n - 1]
     p.rect(2.2, 3.1, .5, 2.2, 0, H, "rock", 3); p.rect(3.9, 3.0, .45, 2.0, 0, H * (1 if n != 2 else .6), "rock", -4)
     p.poly([(1.5, 1.7), (4.3, 1.5), (4.8, 3.2), (4.2, 4.5), (1.8, 4.6), (1.3, 3.0)] if n != 2 else [(3.7, 1.9), (5.4, 1.8), (5.6, 3.6), (5.1, 4.4), (3.9, 4.3)], H if n != 2 else .3, H + .4 if n != 2 else .8, "block", False)
     if n == 3: rocks(p, *[(3 + 2.2 * math.cos(math.radians(a)), 3.1 + 2.0 * math.sin(math.radians(a)), .36) for a in (20, 60, 100, 140, 180, 215, 335)])

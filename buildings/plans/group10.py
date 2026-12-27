@@ -12,7 +12,7 @@ g1, g4, Plan, rot, wall, posts, jars, box, ground, steps, rocks, ruin = g9.g1, g
 def bit(key, title, sub, w, d, f, goal=None, roman=False):
     """One small piece on its own patch; f draws it."""
     def make():
-        p = Plan(key, title, sub, (0, 0, w, d)); p.cut = .3; p.roman = roman; g = ground(p, .05); f(p); p.walk = ((.35, .35), {"beside": goal or (w - .4, .4)}, [g]); return p
+        p = Plan(key, title, sub, (0, 0, w, d)); p.roman = roman; g = ground(p, .05); f(p); p.walk = ((.35, .35), {"beside": goal or (w - .4, .4)}, [g]); return p
     make.__name__ = key; return make
 
 

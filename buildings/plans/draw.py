@@ -91,10 +91,19 @@ def iso(p, out):
             h = COL[c].lstrip("#"); rgb = [(int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)]
             b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*rgb, 1); b.inputs["Roughness"].default_value = .9; mats[c] = m
         return mats[c]
-    for k, s in enumerate(p.shapes):
+    extra = []
+    for kind, kw in p.fixtures:                                                  # the crusher and the beam are built from their fixtures
+        if kind == "crusher": a, r = kw["at"], kw["r"]; extra += [(a, r, 0, .75, "stone"), (a, r * .35, .75, 1.35, "block")]
+        if kind == "press":
+            (x, y), L, t = kw["at"], kw["L"], math.radians(kw["turn"]); f = lambda u, v: (x + u * math.cos(t) - v * math.sin(t), y + u * math.sin(t) + v * math.cos(t))
+            extra += [(f(1.1, 0), .5, 0, .9, "stone")]; extra.append(([f(0, -.15), f(L, -.15), f(L, .15), f(0, .15)], None, 1.0, 1.3, "wood"))
+    extra = [dict(pts=a if r is None else [(a[0] + r * math.cos(i / 12 * math.pi), a[1] + r * math.sin(i / 12 * math.pi)) for i in range(24)], z0=z0, z1=z1, col=c, dash=False) for a, r, z0, z1, c in extra]
+    for k, s in enumerate(p.shapes + extra):
         if s["dash"] or (p.cut and s["z0"] >= min(p.cut, 1.9)): continue      # cut: roofs off, walls cut level
         g = p.grade if s["col"] != "water" else (lambda x, y: 0); top = min(s["z1"], p.cut or 99) + (.002 * (k % 9) if s["col"] == "wall" else 0)    # no two wall tops level
-        n = len(s["pts"]); v = [(x, y, s["z0"] + g(x, y)) for x, y in s["pts"]] + [(x, y, top + g(x, y)) for x, y in s["pts"]]
+        n = len(s["pts"]); mx, my = (sum(q[i] for q in s["pts"]) / n for i in (0, 1)); e = .0035 * (k % 7)    # no two wall faces flush, or they render black
+        pts = [(x - math.copysign(min(e, abs(x - mx)), x - mx), y - math.copysign(min(e, abs(y - my)), y - my)) for x, y in s["pts"]] if s["col"] != "ground" else s["pts"]
+        v = [(x, y, s["z0"] + g(x, y)) for x, y in pts] + [(x, y, top + g(x, y)) for x, y in pts]
         me = bpy.data.meshes.new("m"); me.from_pydata(v, [], [list(range(n))[::-1], list(range(n, 2 * n))] + [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)])
         o = bpy.data.objects.new("m", me); me.materials.append(mat(s["col"])); sc.collection.objects.link(o)
     x0, y0, x1, y1 = p.box; c = mathutils.Vector(((x0 + x1) / 2, (y0 + y1) / 2, 1.0 if x1 - x0 < 6 else 0)); R = max(x1 - x0, y1 - y0)
@@ -103,7 +112,7 @@ def iso(p, out):
     sc.collection.objects.link(cam); sc.camera = cam
     sun = bpy.data.objects.new("s", bpy.data.lights.new("s", "SUN")); sun.data.energy = 2.1; sun.data.angle = .02; sun.rotation_euler = (math.radians(48), 0, math.radians(-50)); sc.collection.objects.link(sun)
     w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.9, .93, 1, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .55
-    sc.render.engine = "CYCLES"; sc.cycles.samples = 24; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.cycles.device = "CPU"
+    sc.render.engine = "CYCLES"; sc.cycles.samples = int(__import__("os").environ.get("ISO", 24)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.cycles.device = "CPU"
     sc.render.threads_mode = "FIXED"; sc.render.threads = 2
     sc.view_settings.view_transform = "Standard"; sc.render.resolution_x = 900; sc.render.resolution_y = 720; sc.render.film_transparent = False
     sc.render.filepath = out; bpy.ops.render.render(write_still=True)
