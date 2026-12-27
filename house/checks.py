@@ -417,7 +417,12 @@ def roof_access(params, walls):
     def off(p, P):
         return min(_seg_dist(np.array(p, float), a, b) for a, b in zip(P, np.roll(P, -1, 0)))
     how = dict.fromkeys(rooms)
+    for r in params["roofs"]["rooms"]:
+        if r.get("open_edges") or r.get("open_spans"):
+            how[r["id"]] = "from the level above"
     for st in params["stairs"]:
+        if st.get("to_level"):
+            continue
         f, a, b, c = stair_poly(st)
         d, land = np.array(st["dir"]), st.get("landing", st["tread"])
         top = [a, b, a - d * land, b - d * land]

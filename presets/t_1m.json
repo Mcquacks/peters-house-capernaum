@@ -1,0 +1,22 @@
+{
+  "_comment": "The mirror of t_1: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "t_1",
+  "preset": {"title": "The grain dealer, street level, mirrored", "blend": "house_t_1m", "seed": 601},
+  "tweak": {
+    "set": {
+      "stone_walls": {"colors": {"mud": [0.335, 0.256, 0.19]}},
+      "roofs": {
+        "colors": {"mud": [0.391, 0.299, 0.218], "parapet": [0.349, 0.267, 0.196]},
+        "remud": {"patches": [{"roof": "shop", "at": [3.2, 3.2], "size": [1.0, 0.7], "angle_deg": 45, "raise": 0.011, "tone": 0.87}]}
+      },
+      "materials": {
+        "recipes": {
+          "mud_joint": {"base": {"colors": [[0.284, 0.214, 0.157], [0.442, 0.335, 0.245]]}},
+          "mud_roof": {"base": {"colors": [[0.265, 0.204, 0.149], [0.4, 0.307, 0.224]]}}
+        }
+      },
+      "fittings": {"wood_color": [0.27, 0.2, 0.135]}
+    },
+    "things": {"ox_straw": {"at": [17.285, 2.875]}}
+  }
+}

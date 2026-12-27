@@ -226,7 +226,7 @@ def _plank_door(m, F, op, wall, cfg, wood, rng, bar=None):
     and a sliding wooden bar. Open doors swing into the inside. bar: a mesh
     of its own for the bar. Returns the foot of the leaf's turning axis and
     how far it turns to stand square to the wall (degrees about z)."""
-    eg, r = cfg["edge_gap"], cfg["pivot_radius"]
+    eg, r = cfg["edge_gap"] + op.closure.get("ease", 0.0), cfg["pivot_radius"]      # ease: a leaf cut narrower for a rough jamb
     thr = cfg["_thr_top"]
     hinge = op.closure.get("hinge", "lo")
     hs = 1.0 if hinge == "lo" else -1.0
@@ -574,6 +574,12 @@ def build_openings(params, walls, collection, rng, seed=0):
             op.closure = by_id[op.id].get("fit", {})
             sign = opening_sides(params, w, op)[2]
             kind = op.closure.get("closure", "none")
+            lift = op.sill if op.kind == "door" else 0.0
+            if lift:                                   # built on the ground and set up afterwards
+                op = replace(op, sill=0.0)
+                op.closure = by_id[op.id].get("fit", {})
+                stone_bm.verts.ensure_lookup_table()
+                before = len(stone_bm.verts), len(chink_bm.verts), len(m_chink.v), set(hung)
             if op.kind == "door":
                 F = _Frame(w, sign if sign else 1)
                 sill = dict(thr, height=op.closure.get("threshold", thr["height"]))
@@ -618,6 +624,14 @@ def build_openings(params, walls, collection, rng, seed=0):
                 else:
                     kind = "open"
                 counts[kind] += 1
+            if lift:
+                for bm, n in ((stone_bm, before[0]), (chink_bm, before[1])):
+                    bm.verts.ensure_lookup_table()
+                    for v in list(bm.verts)[n:]:
+                        v.co.z += lift
+                m_chink.v[before[2]:] = [(x, y, z + lift) for x, y, z in m_chink.v[before[2]:]]
+                for k in set(hung) - before[3]:
+                    hung[k].location.z += lift
             if op.kind == "window" and op.closure.get("bars") and sign:
                 m_bars.mat = "iron"
                 _window_bars(m_bars, op, _Frame(w, sign), w, fc["window_bars"], fc["window_splay"], random.Random(f"{seed}:bars:{op.id}"))

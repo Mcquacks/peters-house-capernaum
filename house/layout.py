@@ -296,7 +296,7 @@ def build_layout(params):
         if off > wall.thickness * 1.5:
             raise ValueError(f"opening {o['id']}: point {o['at']} is {off:.2f} m off wall {wall.id}")
         if o["kind"] == "door":
-            op = Opening(o["id"], "door", s, o.get("width", d["width"]), 0.0,
+            op = Opening(o["id"], "door", s, o.get("width", d["width"]), o.get("sill", 0.0),       # a door onto a lane higher up has a sill
                          o.get("height", d["height"]), o.get("label", ""))
         else:
             op = Opening(o["id"], "window", s, o.get("width", win["width"]),

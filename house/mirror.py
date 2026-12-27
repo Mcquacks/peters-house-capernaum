@@ -14,6 +14,7 @@ How each value is changed over (W = width of the plot):
 """
 
 import copy
+import math
 
 SWAP = {"lo": "hi", "hi": "lo", "left": "right", "right": "left"}
 
@@ -93,6 +94,12 @@ def mirrored(params, lengths):
             room["spouts"] = [[(n - 2 - i) % n, round(1 - t, 4)] for i, t in room["spouts"]]
         if "blind" in room:
             room["blind"] = [(n - 2 - i) % n for i in room["blind"]]
+        if "open_edges" in room:
+            room["open_edges"] = [(n - 2 - i) % n for i in room["open_edges"]]
+        if "open_spans" in room:
+            P = room["outline"]
+            L = lambda i: math.dist(P[i], P[(i + 1) % n])
+            room["open_spans"] = [[(n - 2 - i) % n, round(L((n - 2 - i) % n) - b, 4), round(L((n - 2 - i) % n) - a, 4)] for i, a, b in room["open_spans"]]
     for p in (r.get("remud") or {}).get("patches", []):
         move(p, "at")
         turn(p, "angle_deg")
@@ -127,7 +134,8 @@ def mirrored(params, lengths):
 
     if "plot_sides" in c:
         q, ew = c["plot_sides"], {"east": "west", "west": "east"}
-        q["street_door"] = "-".join(ew.get(s, s) for s in q["street_door"].split("-"))
+        if q["street_door"]:                         # an upper level has none
+            q["street_door"] = "-".join(ew.get(s, s) for s in q["street_door"].split("-"))
         q["may_touch"] = [s for s in ("east", "north", "west", "south") if ew.get(s, s) in q["may_touch"]]
     for w in c.get("party_walls", []):
         w["line"] = pts(w["line"])

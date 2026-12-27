@@ -21,7 +21,7 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-from . import render, sheet
+from . import levels, render, sheet
 
 EYE = 1.65
 
@@ -250,6 +250,7 @@ def run(root, out, name, stage, views, show):
     ps = p.get("preset", {})
     bpy.ops.wm.open_mainfile(filepath=os.path.join(root, f"{ps.get('blend', 'peters_house')}_stage{stage}.blend"))
     scene = bpy.context.scene
+    levels.bring(root, name, stage, scene)
     render.setup_eevee_preview(scene, dict(p["render"]["preview"], samples=cfg["samples"]), keep_materials=stage >= 6)
     _visible(scene)
     rays = _Rays(scene)

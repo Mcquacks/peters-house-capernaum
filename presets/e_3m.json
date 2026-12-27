@@ -1,0 +1,18 @@
+{
+  "_comment": "The mirror of e_3: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "e_3",
+  "preset": {"title": "The corner house, mirrored", "blend": "house_e_3m", "seed": 651},
+  "tweak": {
+    "set": {
+      "stone_walls": {"colors": {"mud": [0.396, 0.297, 0.212]}},
+      "roofs": {"colors": {"mud": [0.462, 0.348, 0.244], "parapet": [0.413, 0.31, 0.218]}, "remud": {"patches": []}},
+      "materials": {
+        "recipes": {
+          "mud_joint": {"base": {"colors": [[0.336, 0.248, 0.175], [0.522, 0.389, 0.273]]}},
+          "mud_roof": {"base": {"colors": [[0.314, 0.237, 0.166], [0.473, 0.356, 0.25]]}}
+        }
+      },
+      "fittings": {"wood_color": [0.24, 0.17, 0.11]}
+    }
+  }
+}

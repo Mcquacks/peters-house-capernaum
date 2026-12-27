@@ -316,6 +316,8 @@ def tile_house(root, out, name, stage, views, n, folder):
     p, segs = _load(root, h)
     bpy.ops.wm.open_mainfile(filepath=os.path.join(root, f"{p['preset']['blend']}_stage{stage}.blend"))
     scene = bpy.context.scene
+    from . import levels
+    levels.bring(root, h, stage, scene)
     render.setup_eevee_preview(scene, p["render"]["preview"], keep_materials=stage >= 6)
     W, D = checks.extent(segs)
     for k, v in todo.items():
