@@ -214,7 +214,7 @@ def places(p, segs, scene, rays, views=()):
             add("repairs", f"{k} on {wid}", (*w.point(s + dx, sd * (t[wid] + 1.5)), max(0.5, z + 0.2)), (*w.point(s, sd * t[wid]), z), 22, True)
     if not want("things"):
         return out
-    for o in sorted((o for o in scene.objects if o.type == "MESH" and not o.hide_render and "model" in o or o.name in p.get("look_round", {}).get("also", ())), key=lambda o: o.name):
+    for o in sorted((o for o in scene.objects if o.type == "MESH" and not o.hide_render and "model" in o and not o.name.startswith("level2:") or o.name in p.get("look_round", {}).get("also", ())), key=lambda o: o.name):
         V = np.array([o.matrix_world @ v.co for v in o.data.vertices])
         V = V[:: max(1, len(V) // 24)]
         a, b = V.min(0), V.max(0)
