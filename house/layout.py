@@ -26,6 +26,7 @@ class Opening:
     late: bool = False # let into the wall after its stones were laid
     blocked: bool = False  # an old doorway, walled up again: jambs and lintel show
     beam: bool = False     # a wide window with a timber beam over it, as doors have (a shop front)
+    rest: float = None     # how far its lintel reaches past the gap at each side (None: as all the others)
 
     @property
     def lo(self):
@@ -296,7 +297,7 @@ def build_layout(params):
         if off > wall.thickness * 1.5:
             raise ValueError(f"opening {o['id']}: point {o['at']} is {off:.2f} m off wall {wall.id}")
         if o["kind"] == "door":
-            op = Opening(o["id"], "door", s, o.get("width", d["width"]), 0.0,
+            op = Opening(o["id"], "door", s, o.get("width", d["width"]), o.get("sill", 0.0),       # a door onto a lane higher up has a sill
                          o.get("height", d["height"]), o.get("label", ""))
         else:
             op = Opening(o["id"], "window", s, o.get("width", win["width"]),
@@ -308,6 +309,7 @@ def build_layout(params):
         if op.sill + op.height > wall.height:
             raise ValueError(f"opening {op.id} is taller than {wall.id}")
         op.blocked, op.beam = o.get("blocked", False), o.get("beam", False)
+        op.rest = o.get("rest")
         (wall.blocked if op.blocked else wall.openings).append(op)
 
     for wall in walls:

@@ -35,7 +35,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
-from . import crooked, export, export_preset, materials, openings, roofs, village_yard
+from . import crooked, export, export_preset, levels, materials, openings, roofs, village_yard
 from .export import CM, _co, _counts, _hulls_per_piece, _prisms, hull_points, join_mesh
 from .export_checks import Walk, _gap
 from .export_preset import House, _shift, ue_point, ue_turn
@@ -239,7 +239,18 @@ class VillageHouse(House):
         rc, ex = self.params["roofs"], self.ex
         h = roof_heights(self.params)
         gaps = self._ladder_gaps()
+        over = []                                           # there the slab laps over the wall's outer half too
+        for r in rc["rooms"]:                               # places where another level's yard or lane goes on
+            P = [np.array(p, float) for p in r["outline"]]
+            for i, m0, m1 in r.get("open_spans", []):
+                a, b = P[i], P[(i + 1) % len(P)]
+                e = (b - a) / np.linalg.norm(b - a)
+                gaps.append((a + e * m0, a + e * m1))
+                over.append((r["id"], a + e * m0, a + e * m1))
+            over += [(r["id"], P[i], P[(i + 1) % len(P)]) for i in r.get("open_edges", [])]
         for st in self.params["stairs"]:                    # the slab laps over the top step, so no slit is left between them
+            if st.get("to_level"):
+                continue
             a, b = stairs.gap_segment(st, h["mud_top"])
             n = np.array([b[1] - a[1], a[0] - b[0]]) / np.linalg.norm(b - a)
             if any(roofs._inside(np.array(r["outline"]), ((a + b) / 2 + n * 0.6)[None])[0] for r in rc["rooms"]):
@@ -251,6 +262,11 @@ class VillageHouse(House):
             guards = [b for st in self.params["stairs"] if st["roof"] == r["id"]
                       for b in stairs.guard_boxes(st, rc["parapet_thickness"], h["mud_top"] - 0.05, h["mud_top"] + rc["parapet_height"])]
             ucx = export._roof_ucx(me, r["outline"], rc, ex, h["bed"], None, gaps, guards)
+            for i, a, b in over:
+                if i == r["id"]:
+                    n = np.array([b[1] - a[1], a[0] - b[0]]) / np.linalg.norm(b - a) * 0.3
+                    n = -n if roofs._inside(np.array(r["outline"]), ((a + b) / 2 + n)[None])[0] else n
+                    ucx += _prisms([a, b, b + n, a + n], h["bed"], h["mud_top"])
             tm = obj.data.copy()
             tm.transform(obj.matrix_world)
             isl, stone = export._islands(tm), export._mat_faces(obj, "basalt")
@@ -414,12 +430,20 @@ class VillageHouse(House):
             F += [tuple(i + n for i in p.vertices) for p in o.data.polygons]
         tree = BVHTree.FromPolygons(V, F)
         P = np.array(V)[:, :2]
+        found = levels.partner(self.root, self.preset)
+        up = load_params(self.root, found[0]) if found and "level" not in self.params else None
+        if up:                                               # the hill between a lower level's side walls belongs to the house
+            P = np.vstack([P, *(np.array(q["outline"], float) for q in [*up["courtyards"], *up["roofs"]["rooms"]])])
         lo = P.min(0) - 3 * cell
         nx, ny = (np.ceil((P.max(0) + 3 * cell - lo) / cell)).astype(int)
         full = np.zeros((nx, ny), bool)
         for i in range(nx):
             for j in range(ny):
                 full[i, j] = tree.ray_cast(Vector((lo[0] + (i + 0.5) * cell, lo[1] + (j + 0.5) * cell, 50)), Vector((0, 0, -1)))[0] is not None
+        if up:
+            X, Y = np.meshgrid(lo[0] + (np.arange(nx) + 0.5) * cell, lo[1] + (np.arange(ny) + 0.5) * cell, indexing="ij")
+            for q in [*up["courtyards"], *up["roofs"]["rooms"]]:
+                full |= roofs._inside(np.array(q["outline"], float), np.column_stack([X.ravel(), Y.ravel()])).reshape(full.shape)
         out, todo = np.zeros_like(full), [(0, 0)]            # flood in from the corner: the rest is the house and its yard
         out[0, 0] = True
         while todo:
@@ -480,7 +504,7 @@ class VillageHouse(House):
                     for s in which(n):
                         S[s]["because"].append(f"{op.kind} ({op.id})")
                     if op.id == "street_door":
-                        door = ("-".join(sorted(which(n), key=("north", "south", "east", "west").index)), n, w.point((op.lo + op.hi) / 2))
+                        door = ("-".join(sorted(which(n), key=("north", "south", "east", "west").index)), n, w.point((op.lo + op.hi) / 2), op.sill)
         _, cfg = roofs.plan_roofs(copy.deepcopy(self.params))
         for r in cfg["rooms"]:
             P = np.array(r["outline"], float)
@@ -564,6 +588,7 @@ def house(root, name, preset, tex, seed, only_walk=False):
     os.makedirs(work, exist_ok=True)
     plan = material_plan(root, ex)
     h = VillageHouse(params, scene, segs, seed, preset, ex, root)
+    h.root = root
     L, outside = h.silhouette()
     sides, door = h.sides(outside)
     h.plain_walls()
@@ -577,7 +602,7 @@ def house(root, name, preset, tex, seed, only_walk=False):
     lost = h.forgotten()
     print(f"[village] {preset}: seen in the pictures but not exported: {lost or 'nothing'}{'   <-- FAILS' if lost else ''}")
     if only_walk:
-        print(f"[sides] {preset}: {json.dumps({'street_door': door[0], 'may_touch': [s for s in SIDES if sides[s]['may_touch']]})} {({s: v['because'] for s, v in sides.items() if v['because']})}")
+        print(f"[sides] {preset}: {json.dumps({'street_door': door and door[0], 'may_touch': [s for s in SIDES if sides[s]['may_touch']]})} {({s: v['because'] for s, v in sides.items() if v['because']})}")
         return walk(h, params, ex, door, roof_way(h))
     sizes = export.bake_walls(scene, walls, params, outtex, f"{h.tag}_")
     swaps = _swap(h, root, ex, tex, plan, outtex)
@@ -605,16 +630,16 @@ def house(root, name, preset, tex, seed, only_walk=False):
     bad += walk(h, params, ex, door, way)
     W = params["preset"]["plot"]
     said = params.get("plot_sides")
-    now = {"street_door": door[0], "may_touch": [s for s in SIDES if sides[s]["may_touch"]]}
+    now = {"street_door": door and door[0], "may_touch": [s for s in SIDES if sides[s]["may_touch"]]}
     if said != now:
         print(f"[village] {preset}: the preset says {said}, the house has {json.dumps(now)}   <-- FAILS")
         bad.append("plot sides")
     man = {"house": preset, "title": params["preset"]["title"], "type": ex["type"], "household": ex["households"][preset.rstrip("m")],
-           "mirror_of": preset[:-1] if preset.endswith("m") else None, "units": "cm", "up": "Z",
+           "mirror_of": preset[:-1] if preset.endswith("m") else None, **_level(root, preset), "units": "cm", "up": "Z",
            "origin": "the south-west corner of its plot, at street level; Unreal X = east, Y = south",
            "plot_cm": [W[0] * CM, W[1] * CM], "outline_ue_cm": [ue_point([*p, 0])[:2] for p in L],
            "covers_ue_cm": {"min": [round(L[:, 0].min() * CM, 1), round(-L[:, 1].max() * CM, 1)], "max": [round(L[:, 0].max() * CM, 1), round(-L[:, 1].min() * CM, 1)]},
-           "sides": sides, "street_door": {"side": door[0], "at_ue_cm": ue_point([*door[2], 0]), "faces_yaw_ue_deg": round(-math.degrees(math.atan2(door[1][1], door[1][0])), 1), "part": f"SM_{h.tag}_StreetDoor_leaf"},
+           "sides": sides, "street_door": door and {"side": door[0], "at_ue_cm": ue_point([*door[2], door[3]]), "faces_yaw_ue_deg": round(-math.degrees(math.atan2(door[1][1], door[1][0])), 1), "part": f"SM_{h.tag}_StreetDoor_leaf"},
            "way_to_the_roof": way, "material_swaps": dict(sorted(swaps.items())), "furniture_set": f"{preset} (default)",
            "wall_maps": {g: {"pixels": s, "area_m2": round(a, 1)} for g, (s, a) in sizes.items()}, "parts": rows,
            "placements": [{k: v for k, v in p.items() if k != "shared_with_peter"} for p in h.placements]}
@@ -625,6 +650,14 @@ def house(root, name, preset, tex, seed, only_walk=False):
           f"covers {man['covers_ue_cm']}, touch {now['may_touch']}, because {({s: v['because'] for s, v in sides.items() if v['because']})}")
     print(f"[village] {preset}: failures: {bad or 'none'}")
     return man
+
+
+def _level(root, preset):
+    """A house on two levels is two models: how the other one stands to this."""
+    found = levels.partner(root, preset)
+    if not found:
+        return {}
+    return {"other_level": {"_": "set the other level's origin at the same x and y as this one's, this much higher (or lower)", "house": found[0], "higher_by_cm": round(found[1] * CM, 1)}}
 
 
 # ------------------------------------------------------------ up to the roof
@@ -656,7 +689,7 @@ def roof_way(h, ladder=False):
 
 def roof_way_steps(h):
     st = h.params["stairs"][0]
-    return {"kind": "steps", "part": f"SM_{h.tag}_Steps", "steps": st["risers"], "rise_cm": round(h.mud_top / st["risers"] * CM, 1), "tread_cm": round(st["tread"] * CM, 1)}
+    return {"kind": "level_above" if st.get("to_level") else "steps", "part": f"SM_{h.tag}_Steps", "steps": st["risers"], "rise_cm": round(h.mud_top / st["risers"] * CM, 1), "tread_cm": round(st["tread"] * CM, 1)}
 
 
 # ------------------------------------------------------------ walking through
@@ -667,7 +700,17 @@ def walk(h, params, ex, door, way):
     c = {**ex["walk"], "leaves": [[q["name"], q["name"] + "_bar"] for q in h.placements if "hinge" in q and q["name"].startswith("door_")]}
     W = params["preset"]["plot"]
     c["area"] = [-2.0, W[0] + 2.0, -2.0, W[1] + 2.0]
-    start = np.array([*(np.array(door[2]) + door[1] * 1.0), 0.0])
+    if door:
+        start = np.array([*(np.array(door[2]) + door[1] * 1.0), door[3]])
+    else:                                                     # the upper level: one comes up the steps into its yard
+        start = np.array([*params["checks"]["from"], 0.0])
+    high, found = bool(door) and door[3] > 0, levels.partner(h.root, h.preset)
+    if high:                                                  # the lane is up there
+        y0 = door[2][1] + 0.12
+        c["beyond"] = [np.array([(x, y, z) for x in c["area"][:2] for y in (y0, c["area"][3]) for z in (door[3] - 0.3, door[3])])]
+    elif found and "level" not in params:                     # the upper level's yard, at the head of the steps
+        above = load_params(h.root, found[0])
+        c["beyond"] = [p for q in above["courtyards"] for p in _prisms(q["outline"], found[1] - 0.1, found[1])]
     P_ = {**params, "export": {**params["export"], "walk": c}}
     bad, preset = [], h.preset
 
@@ -680,6 +723,8 @@ def walk(h, params, ex, door, way):
         q = P if z is None else P[np.abs(P[:, 2] - z) < 0.25]
         return np.linalg.norm(q[:, :2] - np.asarray(p)[:2], axis=1).min() if len(q) else 99.0
     w = Walk(h, P_)
+    if high:                                                  # down the steps to begin with
+        w = Walk(h, {**P_, "export": {**P_["export"], "walk": {**c, "step": c["stairs_step"]}}})
     P = w.reach(start, c["radius"], c["height"])
     say("size", True, f"{c['radius'] * 2:.2f} m wide, {c['height']:.2f} m tall; {len(w.shapes)} shapes, {len(P)} standing places reached")
     for name, p in params["checks"]["to"].items():
@@ -689,8 +734,11 @@ def walk(h, params, ex, door, way):
         say(name, d < c["within"], f"gets to within {d * 100:.0f} cm")
     up = Walk(h, {**P_, "export": {**P_["export"], "walk": {**c, "step": c["stairs_step"]}}})
     lad, R = way if way["kind"] == "ladder" else way.get("ladder"), np.empty((0, 3))
-    if way["kind"] == "steps":
+    if way["kind"] in ("steps", "level_above"):
         R = up.reach(start, c["radius"], c["height"])
+    if "beyond" in c and not high:
+        d = near(R, above["checks"]["from"], found[1])
+        say("up into the yard above", d < c["within"], f"gets to within {d * 100:.0f} cm of its entrance")
     for lad in [q for q in (lad, *way.get("more_ladders", [])) if q]:
         k = lad.pop("_m")
         d = near(P, k["foot"], 0.0)
@@ -713,12 +761,14 @@ def walk(h, params, ex, door, way):
         m = O.mean(0)
         d = near(R, m, h.mud_top)
         say(f"roof of {r['id']}", d < 0.45, f"gets to within {d * 100:.0f} cm of its middle")
+    if not door:
+        return bad
     shut = Walk(h, P_, opened=False)
     P = shut.reach(start, c["radius"], c["height"])
     first = next(iter(params["checks"]["to"].values()))
-    d = near(P, first)
+    d = near(P, first, 0.0 if high else None)
     say("street door shut", d > 0.5, f"keeps the player out (nearest {d:.2f} m)")
-    if way["kind"] == "steps" and bad:                       # what is in the way on the steps?
+    if way["kind"] in ("steps", "level_above") and bad:                       # what is in the way on the steps?
         from . import stairs
         foot, d, o, n, rise, tread = stairs.plan(params["stairs"][0], h.mud_top)
         for i in range(n + 3):
@@ -776,7 +826,7 @@ def finish(root, name):
     rec = {k: v for h in reversed(ex["houses"]) for k, v in load_params(root, h)["materials"]["recipes"].items()} | plan[0]
     t0 = load_params(root, ex["houses"][0])["materials"]["bake"]["tile"]
     man = {"type": ex["type"], "units": "cm", "up": "Z", "houses": [{k: m[k] for k in ("house", "title", "household", "mirror_of", "plot_cm", "covers_ue_cm", "triangles")} |
-                                                                  {"manifest": f"{m['house']}.json", "street_door": m["street_door"]["side"], "may_touch": [s for s in SIDES if m["sides"][s]["may_touch"]],
+                                                                  {"manifest": f"{m['house']}.json", "street_door": m["street_door"] and m["street_door"]["side"], **({"other_level": m["other_level"]} if "other_level" in m else {}), "may_touch": [s for s in SIDES if m["sides"][s]["may_touch"]],
                                                                    "way_to_the_roof": m["way_to_the_roof"]["kind"]} for m in men],
            "shared_things": [shared[k] for k in sorted(shared)], "materials": mat_maps,
            "tile_m": {f"M_{n}": rec[plan[2][n][0] if n in plan[2] else n].get("tile", t0) for n in (t[2:] for t in sorted(tex)) if (plan[2][n][0] if n in plan[2] else n) in rec}}

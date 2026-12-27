@@ -1,0 +1,62 @@
+{
+ "_comment": "The four small houses for the steep rows (build_house.py --sheet type_e --stage 7).",
+ "renders": "type_e",
+ "houses": [
+  "e_1",
+  "e_2",
+  "e_3",
+  "e_4"
+ ],
+ "numbers": false,
+ "tiles": {
+  "_comment": "Pictures of the built houses: each house alone from the same camera, set side by side. 'target' is from the middle of its plot.",
+  "columns": 2,
+  "gap": 12,
+  "label_size": 0.042,
+  "heading_size": 0.036
+ },
+ "stage7": {
+  "finished": {
+   "kind": "iso",
+   "distance": 60.0,
+   "ortho_scale": 16,
+   "resolution": [
+    1300,
+    1000
+   ],
+   "tilt_deg": 50,
+   "heading_deg": 34,
+   "target": [
+    0,
+    0,
+    1.5
+   ],
+   "heading": "The four small houses, finished",
+   "exposure": 0.2
+  },
+  "rooms": {
+   "kind": "iso",
+   "distance": 60.0,
+   "ortho_scale": 15,
+   "resolution": [
+    1300,
+    1000
+   ],
+   "tilt_deg": 38,
+   "heading_deg": 16,
+   "target": [
+    0,
+    0,
+    1
+   ],
+   "heading": "Inside",
+   "exposure": 0.6,
+   "hide": [
+    "roof",
+    "ladder",
+    "parapet",
+    "front_beam"
+   ]
+  }
+ }
+}

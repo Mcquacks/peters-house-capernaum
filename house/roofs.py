@@ -532,6 +532,9 @@ def _mud_slab(m, R, cfg, z, rng, hole=None, clip=None):
         key = (i, in_room)
         if key not in bot:
             zb = z["reed_top"] - hang[i] if in_room else z["bed"]
+            if not in_room and "bed_wander" in cfg:      # smeared over the top stones by hand, not cut off in a line
+                x, y = V[i]
+                zb += cfg["bed_wander"] * (0.6 * math.sin(x * 9.7 + y * 7.9) + 0.4 * math.sin(x * 23.1 - y * 26.3 + 1.7))
             bot[key] = m.vert((V[i][0], V[i][1], zb), _shade(col["mud"], var, rng))
         return bot[key]
 
@@ -1462,7 +1465,8 @@ def plan_roofs(params):
     cfg["_parapet_gaps"], cfg["_flights"] = [], []
     for st in params.get("stairs", []):
         g0, g1 = stairs.gap_segment(st, mud_top)
-        cfg["_parapet_gaps"].append((g0, g1))
+        if not st.get("to_level"):               # (else it ends on the yard of the level above)
+            cfg["_parapet_gaps"].append((g0, g1))
         foot, d, o, n, rise, tread = stairs.plan(st, mud_top)
         cfg["_doors"].append((foot + d * n * tread / 2, n * tread))
         cfg["_flights"].append((foot, d, o, stairs.run(st)))
@@ -1488,6 +1492,20 @@ def plan_roofs(params):
             cfg["_parapet_gaps"].append((top - u * w / 2, top + u * w / 2))
             cfg["_flights"].append((top - u * w / 2, u, np.array(ld["out"], float), w))
             cfg["_doors"].append((top, w))
+    for spec in cfg["rooms"]:                    # where the yard of the level above goes on: no parapet
+        for i in spec.get("open_edges", ()):
+            P = np.array(spec["outline"], float)
+            a, b = P[i], P[(i + 1) % len(P)]
+            on = (b - a) / np.linalg.norm(b - a) * 0.12          # past a bend, where the outer face's corner lies further on
+            beside = [np.array(r["outline"][k % len(r["outline"])], float) for r in cfg["rooms"] if r is not spec for j in r.get("open_edges", ()) for k in (j, j + 1)]
+            near = [any(np.linalg.norm(q - x) < 0.05 for x in beside) for q in (a, b)]
+            cfg["_parapet_gaps"].append((a - on * near[0], b + on * near[1]))
+        for i, a, b in spec.get("open_spans", ()):              # the way in from there, as metres along one edge
+            P = np.array(spec["outline"], float)
+            u = P[(i + 1) % len(P)] - P[i]
+            u /= np.linalg.norm(u)
+            cfg["_parapet_gaps"].append((P[i] + u * a, P[i] + u * b))
+            cfg["_doors"].append((P[i] + u * (a + b) / 2, b - a))
     # Every room's spouts, as plan points on the wall centreline.
     cfg["_spouts"] = {}
     for spec in cfg["rooms"]:

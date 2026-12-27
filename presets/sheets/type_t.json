@@ -1,0 +1,197 @@
+{
+ "_comment": "The three houses on two levels (build_house.py --sheet type_t --stage 7). Each is shown with its upper level in place.",
+ "renders": "type_t",
+ "houses": [
+  "t_1",
+  "t_2",
+  "t_3"
+ ],
+ "titles": {
+  "t_1": "The grain dealer",
+  "t_2": "The hill farmer",
+  "t_3": "The oil seller"
+ },
+ "numbers": false,
+ "tiles": {
+  "_comment": "Pictures of the built houses: each house alone from the same camera, set side by side. 'target' is from the middle of its plot.",
+  "columns": 2,
+  "gap": 12,
+  "label_size": 0.042,
+  "heading_size": 0.036
+ },
+ "stage7": {
+  "finished": {
+   "kind": "iso",
+   "distance": 60.0,
+   "ortho_scale": 33,
+   "resolution": [
+    1300,
+    1080
+   ],
+   "tilt_deg": 50,
+   "heading_deg": 34,
+   "target": [
+    0,
+    0,
+    2.5
+   ],
+   "heading": "The three houses on two levels, finished",
+   "exposure": 0.2
+  },
+  "rooms_above": {
+   "kind": "iso",
+   "distance": 60.0,
+   "ortho_scale": 33,
+   "resolution": [
+    1300,
+    1080
+   ],
+   "tilt_deg": 38,
+   "heading_deg": 16,
+   "target": [
+    0,
+    0,
+    3
+   ],
+   "heading": "The families' rooms above (roofs taken off)",
+   "exposure": 0.6,
+   "hide": [
+    "level2:roof",
+    "level2:ladder",
+    "level2:parapet",
+    "level2:front_beam"
+   ]
+  },
+  "rooms_below": {
+   "kind": "iso",
+   "distance": 60.0,
+   "ortho_scale": 33,
+   "resolution": [
+    1300,
+    1080
+   ],
+   "tilt_deg": 38,
+   "heading_deg": 16,
+   "target": [
+    0,
+    0,
+    1
+   ],
+   "heading": "The rooms at the street, dug into the hill",
+   "exposure": 0.6,
+   "hide": [
+    "level2:",
+    "roof",
+    "parapet",
+    "ladder"
+   ],
+   "hide_above": 2.85
+  },
+  "yards": {
+   "kind": "look",
+   "lens": 17,
+   "resolution": [
+    1300,
+    900
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "exposure": 0.5,
+   "heading": "The upper yards at eye height",
+   "each": {
+    "t_1": {
+     "location": [
+      2.0,
+      6.6,
+      4.694
+     ],
+     "target": [
+      11.5,
+      14.5,
+      3.9
+     ]
+    },
+    "t_2": {
+     "location": [
+      17.4,
+      8.2,
+      4.694
+     ],
+     "target": [
+      7,
+      16.2,
+      3.894
+     ]
+    },
+    "t_3": {
+     "location": [
+      12.9,
+      8.6,
+      4.694
+     ],
+     "target": [
+      5.2,
+      12.2,
+      3.894
+     ]
+    }
+   }
+  },
+  "street": {
+   "kind": "look",
+   "lens": 17,
+   "resolution": [
+    1300,
+    900
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "exposure": 0.2,
+   "heading": "From the street",
+   "each": {
+    "t_1": {
+     "location": [
+      14.5,
+      -11.5,
+      1.7
+     ],
+     "target": [
+      9.6,
+      4,
+      2.6
+     ]
+    },
+    "t_2": {
+     "location": [
+      5,
+      -10,
+      1.7
+     ],
+     "target": [
+      10.5,
+      5,
+      2.6
+     ]
+    },
+    "t_3": {
+     "location": [
+      10.5,
+      -8.5,
+      1.7
+     ],
+     "target": [
+      6.4,
+      4,
+      2.6
+     ]
+    }
+   }
+  }
+ }
+}

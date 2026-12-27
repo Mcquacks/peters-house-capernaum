@@ -83,7 +83,7 @@ class Walk:
             if "state_of" in pl:
                 continue
             M = np.array(pl["matrix_world_m"])
-            swings = next((g for g in (self.c.get("leaves") or [self.c["swings"]]) if pl["name"] in g), None)      # a leaf and what turns with it
+            swings = next((g for g in (self.c["leaves"] if "leaves" in self.c else [self.c["swings"]]) if pl["name"] in g), None)      # a leaf and what turns with it
             if opened and swings:
                 t = math.radians(-next(q for q in house.placements if "hinge" in q and q["name"] == swings[0])["hinge"]["opens_yaw_ue_deg"])
                 R = np.eye(4)
@@ -95,6 +95,9 @@ class Walk:
             else:
                 for u in by[pl["mesh"]]["ucx"]:
                     self.shapes.append(Shape(pl["name"], u.data, M))
+        for i, P in enumerate(self.c.get("beyond", ())):       # firm ground that is not part of this house: a higher lane or yard
+            from .export import _hull_mesh
+            self.shapes.append(Shape(f"beyond_{i}", _hull_mesh(f"beyond_{i}", P), np.eye(4)))
         g = [bpy.data.objects[n] for n in self.c["ground"]]
         V, F = [], []
         for o in g:

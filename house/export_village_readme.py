@@ -1,6 +1,6 @@
 """The README that goes with the village houses' Unreal export (export_village.py)."""
 
-WORD = {"ladder": "ladder", "steps": "stone steps"}
+WORD = {"ladder": "ladder", "steps": "stone steps", "level_above": "its roofs are the yard or lane above"}
 REPO = "https://github.com/Mcquacks/peters-house-capernaum"
 
 
@@ -14,7 +14,7 @@ def write(path, ex, men, man, params, pale):
     base = lambda f: f.rsplit("_", 1)[0]
     of_peter = sorted({base(f)[2:] for f in maps if base(f) in peters})
     of_hanan = sorted({base(f)[2:] for f in maps if base(f)[2:] in ex["plain_from"]["hanan"]})
-    st = next(m["way_to_the_roof"] for m in men if m["way_to_the_roof"]["kind"] == "steps")
+    st = next(m["way_to_the_roof"] for m in men if m["way_to_the_roof"]["kind"] in ("steps", "level_above"))
     say = ex["readme"]
     alone = ex.get("own_things")                         # one house: nothing is shared or mirrored
     pre = man["houses"][0]["house"].rsplit("_", 1)[0] + "_"
@@ -26,7 +26,7 @@ def write(path, ex, men, man, params, pale):
          "**This folder works alone.** You do not need Peter's or Hanan's files for it.", "",
          "## The houses", "", "| Manifest | House | Household | To the roof | Street door faces | Sides that may touch a neighbour | Triangles: building / things |", "|---|---|---|---|---|---|---:|"]
     for h, m in zip(man["houses"], men):
-        L.append(f"| `{h['manifest']}` | {h['title']} | {h['household']} | {WORD[h['way_to_the_roof']]} | {h['street_door']} | {', '.join(h['may_touch']) or 'none'} | {h['triangles']['building']:,} / {h['triangles']['things']:,} |")
+        L.append(f"| `{h['manifest']}` | {h['title']} | {h['household']} | {WORD[h['way_to_the_roof']]} | {h['street_door'] or 'none: one comes up from the lower level'} | {', '.join(h['may_touch']) or 'none'} | {h['triangles']['building']:,} / {h['triangles']['things']:,} |")
     L += ["", *([] if alone else ["A mirrored house has the same plan with left and right changed over, but its own stones, roof, repairs, mud tone and places for things.", ""]),
           "`village.json` lists which maps belong to each material." if alone else "`village.json` lists all houses, the things they share, and which maps belong to each material.", "",
           "## Setting a house down", "",

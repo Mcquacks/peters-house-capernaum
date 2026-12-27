@@ -1,0 +1,4241 @@
+{
+ "house": "e_2m",
+ "title": "The house with a stall, mirrored",
+ "type": "E",
+ "household": "a family with a goat; a stall that opens on the lane, a light yard behind",
+ "mirror_of": "e_2",
+ "units": "cm",
+ "up": "Z",
+ "origin": "the south-west corner of its plot, at street level; Unreal X = east, Y = south",
+ "plot_cm": [
+  810.0,
+  720.0
+ ],
+ "outline_ue_cm": [
+  [
+   4.22,
+   -330.29
+  ],
+  [
+   16.22,
+   -30.29
+  ],
+  [
+   60.22,
+   -22.29
+  ],
+  [
+   60.22,
+   5.71
+  ],
+  [
+   80.22,
+   5.71
+  ],
+  [
+   84.22,
+   -22.29
+  ],
+  [
+   120.22,
+   -18.29
+  ],
+  [
+   120.22,
+   -2.29
+  ],
+  [
+   132.22,
+   -2.29
+  ],
+  [
+   132.22,
+   -18.29
+  ],
+  [
+   172.22,
+   -14.29
+  ],
+  [
+   172.22,
+   1.71
+  ],
+  [
+   184.22,
+   1.71
+  ],
+  [
+   184.22,
+   -14.29
+  ],
+  [
+   240.22,
+   -14.29
+  ],
+  [
+   284.22,
+   -10.29
+  ],
+  [
+   284.22,
+   -2.29
+  ],
+  [
+   296.22,
+   -2.29
+  ],
+  [
+   296.22,
+   -10.29
+  ],
+  [
+   348.22,
+   -6.29
+  ],
+  [
+   352.22,
+   9.71
+  ],
+  [
+   360.22,
+   9.71
+  ],
+  [
+   364.22,
+   -2.29
+  ],
+  [
+   492.22,
+   -10.29
+  ],
+  [
+   548.22,
+   -2.29
+  ],
+  [
+   556.22,
+   -14.29
+  ],
+  [
+   584.22,
+   -18.29
+  ],
+  [
+   604.22,
+   -2.29
+  ],
+  [
+   604.22,
+   -18.29
+  ],
+  [
+   660.22,
+   -18.29
+  ],
+  [
+   708.22,
+   -30.29
+  ],
+  [
+   716.22,
+   -30.29
+  ],
+  [
+   716.22,
+   -14.29
+  ],
+  [
+   728.22,
+   -18.29
+  ],
+  [
+   728.22,
+   -2.29
+  ],
+  [
+   752.22,
+   -2.29
+  ],
+  [
+   748.22,
+   -30.29
+  ],
+  [
+   784.22,
+   -30.29
+  ],
+  [
+   808.22,
+   -42.29
+  ],
+  [
+   812.22,
+   -698.29
+  ],
+  [
+   804.22,
+   -710.29
+  ],
+  [
+   452.22,
+   -706.29
+  ],
+  [
+   8.22,
+   -674.29
+  ],
+  [
+   12.22,
+   -414.29
+  ],
+  [
+   4.22,
+   -406.29
+  ]
+ ],
+ "covers_ue_cm": {
+  "min": [
+   4.2,
+   -710.3
+  ],
+  "max": [
+   812.2,
+   9.7
+  ]
+ },
+ "sides": {
+  "east": {
+   "may_touch": true,
+   "because": [],
+   "walls": [
+    "f_w",
+    "b_w"
+   ]
+  },
+  "north": {
+   "may_touch": true,
+   "because": [],
+   "walls": [
+    "b_n",
+    "c_n"
+   ]
+  },
+  "west": {
+   "may_touch": true,
+   "because": [],
+   "walls": [
+    "f_e",
+    "c_e"
+   ]
+  },
+  "south": {
+   "may_touch": false,
+   "because": [
+    "door (door_stall)",
+    "window (win_front)",
+    "door (street_door)",
+    "roof spout (stall)",
+    "roof spout (front)"
+   ],
+   "walls": [
+    "f_s1",
+    "f_s2",
+    "f_s3"
+   ]
+  }
+ },
+ "street_door": {
+  "side": "south",
+  "at_ue_cm": [
+   315.2,
+   -37.97,
+   0.0
+  ],
+  "faces_yaw_ue_deg": 93.6,
+  "part": "SM_E2m_StreetDoor_leaf"
+ },
+ "way_to_the_roof": {
+  "kind": "ladder",
+  "part": "SM_E2m_Ladder",
+  "climb": {
+   "_": "make this a climbing volume: the player goes from 'foot' to 'top' in front of the ladder and steps off at 'step_off', on the roof",
+   "foot_ue_cm": [
+    201.11,
+    -575.3,
+    0.0
+   ],
+   "top_ue_cm": [
+    268.0,
+    -571.31,
+    299.4
+   ],
+   "step_off_ue_cm": [
+    383.79,
+    -564.41,
+    299.4
+   ],
+   "faces_yaw_ue_deg": 3.4,
+   "width_cm": 60.0,
+   "depth_cm": 70.0,
+   "leans_deg": 77.4
+  }
+ },
+ "material_swaps": {
+  "M_wood_grey": "M_E1_wood_grey"
+ },
+ "furniture_set": "e_2m (default)",
+ "wall_maps": {
+  "light_yard": {
+   "pixels": 1024,
+   "area_m2": 51.5
+  },
+  "rooms": {
+   "pixels": 2048,
+   "area_m2": 194.8
+  }
+ },
+ "parts": [
+  {
+   "name": "SM_E2m_Walls_light_yard",
+   "file": "SM_E2m_Walls_light_yard.fbx",
+   "category": "walls",
+   "shared": false,
+   "physics": "static",
+   "triangles": 24,
+   "materials": [
+    "M_E2m_Walls_light_yard"
+   ],
+   "collision": [
+    "UCX_SM_E2m_Walls_light_yard_00",
+    "UCX_SM_E2m_Walls_light_yard_01"
+   ],
+   "vertex_colour": "none (own maps)",
+   "location_ue_cm": [
+    160.7,
+    -553.53,
+    0.0
+   ],
+   "note": "low-poly, own baked maps; soot, salt, damp and mud wash are in the maps",
+   "digest": "434d3af2e110d149"
+  },
+  {
+   "name": "SM_E2m_Walls_rooms",
+   "file": "SM_E2m_Walls_rooms.fbx",
+   "category": "walls",
+   "shared": false,
+   "physics": "static",
+   "triangles": 344,
+   "materials": [
+    "M_E2m_Walls_rooms"
+   ],
+   "collision": [
+    "UCX_SM_E2m_Walls_rooms_00",
+    "UCX_SM_E2m_Walls_rooms_01",
+    "UCX_SM_E2m_Walls_rooms_02",
+    "UCX_SM_E2m_Walls_rooms_03",
+    "UCX_SM_E2m_Walls_rooms_04",
+    "UCX_SM_E2m_Walls_rooms_05",
+    "UCX_SM_E2m_Walls_rooms_06",
+    "UCX_SM_E2m_Walls_rooms_07",
+    "UCX_SM_E2m_Walls_rooms_08",
+    "UCX_SM_E2m_Walls_rooms_09",
+    "UCX_SM_E2m_Walls_rooms_10",
+    "UCX_SM_E2m_Walls_rooms_11",
+    "UCX_SM_E2m_Walls_rooms_12",
+    "UCX_SM_E2m_Walls_rooms_13",
+    "UCX_SM_E2m_Walls_rooms_14",
+    "UCX_SM_E2m_Walls_rooms_15",
+    "UCX_SM_E2m_Walls_rooms_16",
+    "UCX_SM_E2m_Walls_rooms_17",
+    "UCX_SM_E2m_Walls_rooms_18",
+    "UCX_SM_E2m_Walls_rooms_19",
+    "UCX_SM_E2m_Walls_rooms_20",
+    "UCX_SM_E2m_Walls_rooms_21",
+    "UCX_SM_E2m_Walls_rooms_22",
+    "UCX_SM_E2m_Walls_rooms_23",
+    "UCX_SM_E2m_Walls_rooms_24",
+    "UCX_SM_E2m_Walls_rooms_25",
+    "UCX_SM_E2m_Walls_rooms_26"
+   ],
+   "vertex_colour": "none (own maps)",
+   "location_ue_cm": [
+    408.94,
+    -356.26,
+    0.0
+   ],
+   "note": "low-poly, own baked maps; soot, salt, damp and mud wash are in the maps",
+   "digest": "9c99bdc380083ba6"
+  },
+  {
+   "name": "SM_E2m_Floor_stall",
+   "file": "SM_E2m_Floor_stall.fbx",
+   "category": "rooms",
+   "shared": false,
+   "physics": "static",
+   "triangles": 2598,
+   "materials": [
+    "M_basalt",
+    "M_floor",
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_E2m_Floor_stall_00",
+    "UCX_SM_E2m_Floor_stall_01"
+   ],
+   "vertex_colour": "masks, all zero",
+   "location_ue_cm": [
+    621.5,
+    -206.4,
+    -0.87
+   ],
+   "note": "beaten earth",
+   "digest": "bf0606f6dcfa048b"
+  },
+  {
+   "name": "SM_E2m_Floor_front",
+   "file": "SM_E2m_Floor_front.fbx",
+   "category": "rooms",
+   "shared": false,
+   "physics": "static",
+   "triangles": 4554,
+   "materials": [
+    "M_basalt",
+    "M_floor",
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_E2m_Floor_front_00",
+    "UCX_SM_E2m_Floor_front_01",
+    "UCX_SM_E2m_Floor_front_02",
+    "UCX_SM_E2m_Floor_front_03"
+   ],
+   "vertex_colour": "masks",
+   "location_ue_cm": [
+    256.1,
+    -211.0,
+    -1.15
+   ],
+   "note": "beaten earth",
+   "digest": "ab5bab35fcf579fc"
+  },
+  {
+   "name": "SM_E2m_Floor_store",
+   "file": "SM_E2m_Floor_store.fbx",
+   "category": "rooms",
+   "shared": false,
+   "physics": "static",
+   "triangles": 2584,
+   "materials": [
+    "M_basalt",
+    "M_floor",
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_E2m_Floor_store_00",
+    "UCX_SM_E2m_Floor_store_01",
+    "UCX_SM_E2m_Floor_store_02"
+   ],
+   "vertex_colour": "masks, all zero",
+   "location_ue_cm": [
+    551.5,
+    -520.0,
+    -0.11
+   ],
+   "note": "beaten earth",
+   "digest": "1cd756d01c6d28e1"
+  },
+  {
+   "name": "SM_E2m_Roof_stall",
+   "file": "SM_E2m_Roof_stall.fbx",
+   "category": "roofs",
+   "shared": false,
+   "physics": "static",
+   "triangles": 17972,
+   "materials": [
+    "M_basalt",
+    "M_E2m_mud_roof",
+    "M_reed",
+    "M_E1_timber_grey"
+   ],
+   "collision": [
+    "UCX_SM_E2m_Roof_stall_00",
+    "UCX_SM_E2m_Roof_stall_01",
+    "UCX_SM_E2m_Roof_stall_02",
+    "UCX_SM_E2m_Roof_stall_03",
+    "UCX_SM_E2m_Roof_stall_04"
+   ],
+   "vertex_colour": "masks, all zero",
+   "location_ue_cm": [
+    637.85,
+    -188.4,
+    237.7
+   ],
+   "note": "",
+   "digest": "e169bef7909f2bab"
+  },
+  {
+   "name": "SM_E2m_Roof_front",
+   "file": "SM_E2m_Roof_front.fbx",
+   "category": "roofs",
+   "shared": false,
+   "physics": "static",
+   "triangles": 28894,
+   "materials": [
+    "M_E2m_mud_roof",
+    "M_reed",
+    "M_terracotta",
+    "M_E1_timber_grey"
+   ],
+   "collision": [
+    "UCX_SM_E2m_Roof_front_00",
+    "UCX_SM_E2m_Roof_front_01",
+    "UCX_SM_E2m_Roof_front_02",
+    "UCX_SM_E2m_Roof_front_03",
+    "UCX_SM_E2m_Roof_front_04",
+    "UCX_SM_E2m_Roof_front_05",
+    "UCX_SM_E2m_Roof_front_06",
+    "UCX_SM_E2m_Roof_front_07"
+   ],
+   "vertex_colour": "masks",
+   "location_ue_cm": [
+    240.49,
+    -209.84,
+    236.0
+   ],
+   "note": "",
+   "digest": "58bcc5a665c98ae3"
+  },
+  {
+   "name": "SM_E2m_Roof_store",
+   "file": "SM_E2m_Roof_store.fbx",
+   "category": "roofs",
+   "shared": false,
+   "physics": "static",
+   "triangles": 25900,
+   "materials": [
+    "M_E2m_mud_roof",
+    "M_reed",
+    "M_E1_timber_grey"
+   ],
+   "collision": [
+    "UCX_SM_E2m_Roof_store_00",
+    "UCX_SM_E2m_Roof_store_01",
+    "UCX_SM_E2m_Roof_store_02",
+    "UCX_SM_E2m_Roof_store_03",
+    "UCX_SM_E2m_Roof_store_04",
+    "UCX_SM_E2m_Roof_store_05",
+    "UCX_SM_E2m_Roof_store_06",
+    "UCX_SM_E2m_Roof_store_07",
+    "UCX_SM_E2m_Roof_store_08",
+    "UCX_SM_E2m_Roof_store_09",
+    "UCX_SM_E2m_Roof_store_10",
+    "UCX_SM_E2m_Roof_store_11"
+   ],
+   "vertex_colour": "masks, all zero",
+   "location_ue_cm": [
+    552.23,
+    -536.16,
+    236.0
+   ],
+   "note": "",
+   "digest": "ba2e581888dd09b3"
+  },
+  {
+   "name": "SM_E2m_DoorCloth_door_yard",
+   "file": "SM_E2m_DoorCloth_door_yard.fbx",
+   "category": "doors",
+   "shared": false,
+   "physics": "static",
+   "triangles": 860,
+   "materials": [
+    "M_linen_undyed",
+    "M_E1_wood_grey"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "location_ue_cm": [
+    167.68,
+    -369.72,
+    7.86
+   ],
+   "note": "cloth on its rod; no collision, so the player walks through",
+   "digest": "715c4af79d593e87"
+  },
+  {
+   "name": "SM_E2m_Thresholds",
+   "file": "SM_E2m_Thresholds.fbx",
+   "category": "rooms",
+   "shared": false,
+   "physics": "static",
+   "triangles": 4240,
+   "materials": [
+    "M_basalt_worn"
+   ],
+   "collision": [
+    "UCX_SM_E2m_Thresholds_00",
+    "UCX_SM_E2m_Thresholds_01",
+    "UCX_SM_E2m_Thresholds_02",
+    "UCX_SM_E2m_Thresholds_03",
+    "UCX_SM_E2m_Thresholds_04"
+   ],
+   "vertex_colour": "masks",
+   "location_ue_cm": [
+    407.8,
+    -212.06,
+    -12.0
+   ],
+   "note": "",
+   "digest": "e7194a0ade18ffcc"
+  },
+  {
+   "name": "SM_E2m_Niche",
+   "file": "SM_E2m_Niche.fbx",
+   "category": "rooms",
+   "shared": false,
+   "physics": "static",
+   "triangles": 476,
+   "materials": [
+    "M_E2m_mud_joint"
+   ],
+   "collision": [],
+   "vertex_colour": "masks",
+   "location_ue_cm": [
+    460.73,
+    -137.52,
+    127.8
+   ],
+   "note": "the lamp's niche; the wall's collision is open here",
+   "digest": "c1d164f58090510a"
+  },
+  {
+   "name": "SM_E2m_Yard",
+   "file": "SM_E2m_Yard.fbx",
+   "category": "yard",
+   "shared": false,
+   "physics": "static",
+   "triangles": 5414,
+   "materials": [
+    "M_earth",
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_E2m_Yard_00",
+    "UCX_SM_E2m_Yard_01"
+   ],
+   "vertex_colour": "masks",
+   "location_ue_cm": [
+    185.0,
+    -527.5,
+    -6.27
+   ],
+   "note": "beaten earth with a few set stones",
+   "digest": "f477af01464c4f0d"
+  },
+  {
+   "name": "SM_E2m_Tabun",
+   "file": "SM_E2m_Tabun.fbx",
+   "category": "yard",
+   "shared": false,
+   "physics": "static",
+   "triangles": 9966,
+   "materials": [
+    "M_clay_tabun",
+    "M_Village_ash"
+   ],
+   "collision": [
+    "UCX_SM_E2m_Tabun_00"
+   ],
+   "vertex_colour": "masks",
+   "location_ue_cm": [
+    119.78,
+    -569.49,
+    0.89
+   ],
+   "note": "",
+   "digest": "6b6c9d5b98170e8a"
+  },
+  {
+   "name": "SM_E2m_door_door_stall",
+   "file": "SM_E2m_door_door_stall.fbx",
+   "category": "things",
+   "shared": false,
+   "physics": "movable",
+   "triangles": 248,
+   "materials": [
+    "M_E1_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_E2m_door_door_stall_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "3a060801716cf724"
+  },
+  {
+   "name": "SM_E2m_door_door_stall_bar",
+   "file": "SM_E2m_door_door_stall_bar.fbx",
+   "category": "things",
+   "shared": false,
+   "physics": "movable",
+   "triangles": 12,
+   "materials": [
+    "M_E1_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_E2m_door_door_stall_bar_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "f1ecd4115971fd17"
+  },
+  {
+   "name": "SM_E2m_StreetDoor_leaf",
+   "file": "SM_E2m_StreetDoor_leaf.fbx",
+   "category": "things",
+   "shared": false,
+   "physics": "movable",
+   "triangles": 224,
+   "materials": [
+    "M_E1_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_E2m_StreetDoor_leaf_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "pivot on the hinge line; built shut",
+   "digest": "8391556c18eb24f7"
+  },
+  {
+   "name": "SM_E2m_StreetDoor_bar",
+   "file": "SM_E2m_StreetDoor_bar.fbx",
+   "category": "things",
+   "shared": false,
+   "physics": "movable",
+   "triangles": 12,
+   "materials": [
+    "M_E1_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_E2m_StreetDoor_bar_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "same pivot as the leaf; slides back, then turns with it",
+   "digest": "b8746f1d8885c587"
+  },
+  {
+   "name": "SM_E2m_Ladder",
+   "file": "SM_E2m_Ladder.fbx",
+   "category": "things",
+   "shared": false,
+   "physics": "movable",
+   "triangles": 6736,
+   "materials": [
+    "M_twine",
+    "M_E1_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_E2m_Ladder_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "collision only up to the roof's edge, so one can step off; needs a climbing volume (see the house's manifest)",
+   "digest": "19a5254d7b3980cd"
+  },
+  {
+   "name": "SM_E2m_lamp_by_door",
+   "file": "SM_E2m_lamp_by_door.fbx",
+   "category": "things",
+   "shared": false,
+   "physics": "movable",
+   "triangles": 196,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_E2m_lamp_by_door_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "021648eda67cb7ed"
+  },
+  {
+   "name": "SM_E2m_brushwood",
+   "file": "SM_E2m_brushwood.fbx",
+   "category": "things",
+   "shared": false,
+   "physics": "movable",
+   "triangles": 972,
+   "materials": [
+    "M_bark"
+   ],
+   "collision": [
+    "UCX_SM_E2m_brushwood_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "7dba245488eafcc7"
+  },
+  {
+   "name": "SM_E2m_water_jar",
+   "file": "SM_E2m_water_jar.fbx",
+   "category": "things",
+   "shared": false,
+   "physics": "movable",
+   "triangles": 942,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_E2m_water_jar_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "6417b36e8e65e1c0"
+  },
+  {
+   "name": "SM_V_basket_lentils_a",
+   "file": "SM_V_basket_lentils_a.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 3922,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_produce"
+   ],
+   "collision": [
+    "UCX_SM_V_basket_lentils_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "1a915a7691d43264"
+  },
+  {
+   "name": "SM_V_bed_mat_b",
+   "file": "SM_V_bed_mat_b.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 792,
+   "materials": [
+    "M_palm_rope",
+    "M_rush_mat"
+   ],
+   "collision": [
+    "UCX_SM_V_bed_mat_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "9ce29e70911cabb5"
+  },
+  {
+   "name": "SM_V_bed_mat_b_c",
+   "file": "SM_V_bed_mat_b_c.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 792,
+   "materials": [
+    "M_palm_rope",
+    "M_rush_mat"
+   ],
+   "collision": [
+    "UCX_SM_V_bed_mat_b_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "be2a6e7c6cc83845"
+  },
+  {
+   "name": "SM_V_blanket_a_c",
+   "file": "SM_V_blanket_a_c.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 3328,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "c435ad2c514baa1f"
+  },
+  {
+   "name": "SM_V_blanket_child_b",
+   "file": "SM_V_blanket_child_b.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 2496,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "7fde4c0f46485754"
+  },
+  {
+   "name": "SM_V_bowl_wide_c",
+   "file": "SM_V_bowl_wide_c.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_bowl_wide_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "99d911053882b095"
+  },
+  {
+   "name": "SM_V_bowl_a_a",
+   "file": "SM_V_bowl_a_a.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_bowl_a_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "7dbb962219275c6e"
+  },
+  {
+   "name": "SM_V_bowl_b_a",
+   "file": "SM_V_bowl_b_a.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_bowl_b_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "864cdae813c23253"
+  },
+  {
+   "name": "SM_V_bucket_c",
+   "file": "SM_V_bucket_c.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 1004,
+   "materials": [
+    "M_palm_rope",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_bucket_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "498299ba5cfd03a6"
+  },
+  {
+   "name": "SM_V_casserole_a",
+   "file": "SM_V_casserole_a.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 438,
+   "materials": [
+    "M_cookware"
+   ],
+   "collision": [
+    "UCX_SM_V_casserole_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "911ab7610cd08bf1"
+  },
+  {
+   "name": "SM_V_chest_a",
+   "file": "SM_V_chest_a.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 484,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_chest_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "e5155199f9a624f8"
+  },
+  {
+   "name": "SM_V_cloak_c",
+   "file": "SM_V_cloak_c.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 10536,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "367cc6b640b08d14"
+  },
+  {
+   "name": "SM_V_window_cloth_2_a",
+   "file": "SM_V_window_cloth_2_a.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "static",
+   "triangles": 11120,
+   "materials": [
+    "M_twine",
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "d660739cd502372b"
+  },
+  {
+   "name": "SM_V_window_rod_a",
+   "file": "SM_V_window_rod_a.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "static",
+   "triangles": 162,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "f42cd5ff34a52b4f"
+  },
+  {
+   "name": "SM_V_cup_a_c",
+   "file": "SM_V_cup_a_c.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 156,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_cup_a_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "235d970a7ea45b03"
+  },
+  {
+   "name": "SM_V_cup_b_c",
+   "file": "SM_V_cup_b_c.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 156,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_cup_b_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "fd2d441b0160e922"
+  },
+  {
+   "name": "SM_V_firewood_b",
+   "file": "SM_V_firewood_b.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 384,
+   "materials": [
+    "M_Village_stick"
+   ],
+   "collision": [
+    "UCX_SM_V_firewood_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "b89201a74df2d574"
+  },
+  {
+   "name": "SM_V_goat_trough_b",
+   "file": "SM_V_goat_trough_b.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 436,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_goat_trough_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "b364ab2be11bcb30"
+  },
+  {
+   "name": "SM_V_hearth_c",
+   "file": "SM_V_hearth_c.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 514,
+   "materials": [
+    "M_Village_ash",
+    "M_bark",
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_hearth_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "9ac9ce4269df7da0"
+  },
+  {
+   "name": "SM_V_jar_a_c",
+   "file": "SM_V_jar_a_c.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_jar_a_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "93192c53eaf7ab33"
+  },
+  {
+   "name": "SM_V_jar_lid_a",
+   "file": "SM_V_jar_lid_a.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 140,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_jar_lid_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "599fffba546e4a92"
+  },
+  {
+   "name": "SM_V_jar_b_c",
+   "file": "SM_V_jar_b_c.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_jar_b_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "c0e56fc966c69299"
+  },
+  {
+   "name": "SM_V_kitchen_stone_b",
+   "file": "SM_V_kitchen_stone_b.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 106,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_kitchen_stone_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "15e3aa3407b98865"
+  },
+  {
+   "name": "SM_V_ladle_b",
+   "file": "SM_V_ladle_b.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 180,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_ladle_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "9f23d597a5c08527"
+  },
+  {
+   "name": "SM_V_juglet_b",
+   "file": "SM_V_juglet_b.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 418,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_juglet_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "4f25233ffa800b75"
+  },
+  {
+   "name": "SM_E2m_peg_cover_front_1",
+   "file": "SM_E2m_peg_cover_front_1.fbx",
+   "category": "things",
+   "shared": false,
+   "physics": "static",
+   "triangles": 52,
+   "materials": [
+    "M_E1_wood_grey"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "6db572c8e464a95c"
+  },
+  {
+   "name": "SM_E2m_peg_cover_front_2",
+   "file": "SM_E2m_peg_cover_front_2.fbx",
+   "category": "things",
+   "shared": false,
+   "physics": "static",
+   "triangles": 52,
+   "materials": [
+    "M_E1_wood_grey"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "c14f46988ca863bb"
+  },
+  {
+   "name": "SM_E2m_peg_row_1",
+   "file": "SM_E2m_peg_row_1.fbx",
+   "category": "things",
+   "shared": false,
+   "physics": "static",
+   "triangles": 52,
+   "materials": [
+    "M_E1_wood_grey"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "9178a0cec6285ba6"
+  },
+  {
+   "name": "SM_E2m_peg_row_2",
+   "file": "SM_E2m_peg_row_2.fbx",
+   "category": "things",
+   "shared": false,
+   "physics": "static",
+   "triangles": 52,
+   "materials": [
+    "M_E1_wood_grey"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "9178a0cec6285ba6"
+  },
+  {
+   "name": "SM_V_cooking_pot_c",
+   "file": "SM_V_cooking_pot_c.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 496,
+   "materials": [
+    "M_cookware"
+   ],
+   "collision": [
+    "UCX_SM_V_cooking_pot_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "716c1f6b089b8edc"
+  },
+  {
+   "name": "SM_V_sack_c",
+   "file": "SM_V_sack_c.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": [
+    "UCX_SM_V_sack_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "7e9da4a9432660fa"
+  },
+  {
+   "name": "SM_V_sack_b_b",
+   "file": "SM_V_sack_b_b.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": [
+    "UCX_SM_V_sack_b_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "ce82fa6548648cb3"
+  },
+  {
+   "name": "SM_V_salt_bowl_b",
+   "file": "SM_V_salt_bowl_b.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 320,
+   "materials": [
+    "M_salt",
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_salt_bowl_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "b9d0af4b68bc99ed"
+  },
+  {
+   "name": "SM_V_sitting_stone_b",
+   "file": "SM_V_sitting_stone_b.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 106,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_sitting_stone_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "09f42525d7069480"
+  },
+  {
+   "name": "SM_V_stone_mug_b",
+   "file": "SM_V_stone_mug_b.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 135,
+   "materials": [
+    "M_chalkstone"
+   ],
+   "collision": [
+    "UCX_SM_V_stone_mug_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "65ddacc66b140f2e"
+  },
+  {
+   "name": "SM_V_stool_b",
+   "file": "SM_V_stool_b.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 120,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_stool_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "ee336a628776c711"
+  },
+  {
+   "name": "SM_V_straw_heap_low_c",
+   "file": "SM_V_straw_heap_low_c.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 2144,
+   "materials": [
+    "M_twine"
+   ],
+   "collision": [
+    "UCX_SM_V_straw_heap_low_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "9ef80b498fe63806"
+  },
+  {
+   "name": "SM_V_tether_b",
+   "file": "SM_V_tether_b.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 948,
+   "materials": [
+    "M_palm_rope"
+   ],
+   "collision": [],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "7fc20f13616264c8"
+  },
+  {
+   "name": "SM_V_water_skin_b",
+   "file": "SM_V_water_skin_b.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 1544,
+   "materials": [
+    "M_leather",
+    "M_twine"
+   ],
+   "collision": [
+    "UCX_SM_V_water_skin_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "648aa6da38e47a46"
+  },
+  {
+   "name": "SM_V_wooden_fork_a",
+   "file": "SM_V_wooden_fork_a.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "movable",
+   "triangles": 424,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_wooden_fork_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "b3630a6cb087778c"
+  },
+  {
+   "name": "SM_V_window_cloth_closed_2_c",
+   "file": "SM_V_window_cloth_closed_2_c.fbx",
+   "category": "things",
+   "shared": true,
+   "physics": "static",
+   "triangles": 10600,
+   "materials": [
+    "M_twine",
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "21571a75510ed774"
+  }
+ ],
+ "placements": [
+  {
+   "name": "door_door_stall",
+   "mesh": "SM_E2m_door_door_stall",
+   "kind": "fitting",
+   "physics": "movable",
+   "location_ue_cm": [
+    561.57,
+    -62.19,
+    5.7
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     5.615729808807373
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.6218900084495544
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.05700000002980232
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "opens_yaw_ue_deg": -90.0,
+    "default_state": "closed"
+   }
+  },
+  {
+   "name": "door_door_stall_bar",
+   "mesh": "SM_E2m_door_door_stall_bar",
+   "kind": "fitting",
+   "physics": "movable",
+   "location_ue_cm": [
+    561.57,
+    -62.19,
+    5.7
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     5.615729808807373
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.6218900084495544
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.05700000002980232
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "slide": {
+    "to_unbar_ue_cm": [
+     -9.96,
+     0.89,
+     0.0
+    ],
+    "then": "turn it with the leaf, about the same pivot"
+   }
+  },
+  {
+   "name": "door_street_door",
+   "mesh": "SM_E2m_StreetDoor_leaf",
+   "kind": "fitting",
+   "physics": "movable",
+   "location_ue_cm": [
+    359.45,
+    -51.72,
+    5.7
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.5945000648498535
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.5171800255775452
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.05700000002980232
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "opens_yaw_ue_deg": 90.0,
+    "default_state": "closed"
+   }
+  },
+  {
+   "name": "door_street_door_bar",
+   "mesh": "SM_E2m_StreetDoor_bar",
+   "kind": "fitting",
+   "physics": "movable",
+   "location_ue_cm": [
+    359.45,
+    -51.72,
+    5.7
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.5945000648498535
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.5171800255775452
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.05700000002980232
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "slide": {
+    "to_unbar_ue_cm": [
+     9.98,
+     0.63,
+     0.0
+    ],
+    "then": "turn it with the leaf, about the same pivot"
+   }
+  },
+  {
+   "name": "ladder_ladder",
+   "mesh": "SM_E2m_Ladder",
+   "kind": "fitting",
+   "physics": "movable",
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "lamp_by_door",
+   "mesh": "SM_E2m_lamp_by_door",
+   "kind": "fitting",
+   "physics": "movable",
+   "location_ue_cm": [
+    456.35,
+    -137.39,
+    129.66
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     4.563499927520752
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.3738700151443481
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1.2965600490570068
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "brushwood",
+   "mesh": "SM_E2m_brushwood",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    90.0,
+    -495.0,
+    1.91
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.8999999761581421
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.949999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.019060000777244568
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "water_jar",
+   "mesh": "SM_E2m_water_jar",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    273.81,
+    -431.3,
+    -3.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": -1.95,
+    "yaw": 19.903,
+    "roll": 5.675
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9397199749946594,
+     0.34193000197410583,
+     -0.001829999964684248,
+     2.738070011138916
+    ],
+    [
+     -0.3402400016784668,
+     0.9345099925994873,
+     -0.10451000183820724,
+     4.313000202178955
+    ],
+    [
+     -0.03401999920606613,
+     0.09883999824523926,
+     0.9945200085639954,
+     -0.03003999963402748
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "basket_lentils",
+   "mesh": "SM_V_basket_lentils_a",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    379.28,
+    -581.93,
+    4.06
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 93.414,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0314,
+    1.0314,
+    1.0314
+   ],
+   "matrix_world_m": [
+    [
+     -0.061409998685121536,
+     1.0296000242233276,
+     0.0,
+     3.7928099632263184
+    ],
+    [
+     -1.0296000242233276,
+     -0.061409998685121536,
+     0.0,
+     5.819310188293457
+    ],
+    [
+     0.0,
+     0.0,
+     1.0314300060272217,
+     0.040550000965595245
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bed_1",
+   "mesh": "SM_V_bed_mat_b",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    164.7,
+    -114.6,
+    4.13
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 3.6,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9992,
+    0.9992,
+    0.9992
+   ],
+   "matrix_world_m": [
+    [
+     0.9972400069236755,
+     0.06273999810218811,
+     0.0,
+     1.6469999551773071
+    ],
+    [
+     -0.06273999810218811,
+     0.9972400069236755,
+     0.0,
+     1.1460000276565552
+    ],
+    [
+     0.0,
+     0.0,
+     0.9992200136184692,
+     0.04131000116467476
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bed_2",
+   "mesh": "SM_V_bed_mat_b_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    612.0,
+    -434.2,
+    4.06
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -2.8,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9744,
+    0.9744,
+    0.9744
+   ],
+   "matrix_world_m": [
+    [
+     0.9732800126075745,
+     -0.047600001096725464,
+     0.0,
+     6.119999885559082
+    ],
+    [
+     0.047600001096725464,
+     0.9732800126075745,
+     0.0,
+     4.3420000076293945
+    ],
+    [
+     0.0,
+     0.0,
+     0.9744399785995483,
+     0.04061000049114227
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "blanket_1",
+   "mesh": "SM_V_blanket_a_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    112.8,
+    -117.9,
+    6.06
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 10.6,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0291,
+    1.0291,
+    1.0291
+   ],
+   "matrix_world_m": [
+    [
+     1.0115000009536743,
+     0.18930000066757202,
+     0.0,
+     1.128000020980835
+    ],
+    [
+     -0.18930000066757202,
+     1.0115000009536743,
+     0.0,
+     1.1790000200271606
+    ],
+    [
+     0.0,
+     0.0,
+     1.0290600061416626,
+     0.060600001364946365
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "blanket_2",
+   "mesh": "SM_V_blanket_child_b",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    663.9,
+    -436.7,
+    5.46
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 4.2,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9881,
+    0.9881,
+    0.9881
+   ],
+   "matrix_world_m": [
+    [
+     0.9854400157928467,
+     0.0723700001835823,
+     0.0,
+     6.638999938964844
+    ],
+    [
+     -0.0723700001835823,
+     0.9854400157928467,
+     0.0,
+     4.367000102996826
+    ],
+    [
+     0.0,
+     0.0,
+     0.988099992275238,
+     0.05457000061869621
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bowl_1",
+   "mesh": "SM_V_bowl_wide_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    426.66,
+    -187.51,
+    3.9
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -91.636,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0268,
+    1.0268,
+    1.0268
+   ],
+   "matrix_world_m": [
+    [
+     -0.02930999919772148,
+     -1.0263500213623047,
+     0.0,
+     4.266610145568848
+    ],
+    [
+     1.0263500213623047,
+     -0.02930999919772148,
+     0.0,
+     1.8750699758529663
+    ],
+    [
+     0.0,
+     0.0,
+     1.026769995689392,
+     0.038989998400211334
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bowl_2",
+   "mesh": "SM_V_bowl_a_a",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    426.66,
+    -187.51,
+    7.44
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 30.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.034,
+    1.034,
+    1.034
+   ],
+   "matrix_world_m": [
+    [
+     0.8954799771308899,
+     0.517009973526001,
+     0.0,
+     4.266610145568848
+    ],
+    [
+     -0.517009973526001,
+     0.8954799771308899,
+     0.0,
+     1.8750699758529663
+    ],
+    [
+     0.0,
+     0.0,
+     1.034019947052002,
+     0.07434999942779541
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bowl_3",
+   "mesh": "SM_V_bowl_b_a",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    426.66,
+    -187.51,
+    11.29
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 60.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9699,
+    0.9699,
+    0.9699
+   ],
+   "matrix_world_m": [
+    [
+     0.48493000864982605,
+     0.83992999792099,
+     0.0,
+     4.266610145568848
+    ],
+    [
+     -0.83992999792099,
+     0.48493000864982605,
+     0.0,
+     1.8750699758529663
+    ],
+    [
+     0.0,
+     0.0,
+     0.9698699712753296,
+     0.11286000162363052
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bucket_2",
+   "mesh": "SM_V_bucket_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    507.78,
+    -138.86,
+    4.09
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 88.364,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0324,
+    1.0324,
+    1.0324
+   ],
+   "matrix_world_m": [
+    [
+     0.02947000041604042,
+     1.0320099592208862,
+     0.0,
+     5.077770233154297
+    ],
+    [
+     -1.0320099592208862,
+     0.02947000041604042,
+     0.0,
+     1.388569951057434
+    ],
+    [
+     0.0,
+     0.0,
+     1.0324300527572632,
+     0.04084999859333038
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "casserole",
+   "mesh": "SM_V_casserole_a",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    83.76,
+    -338.87,
+    3.42
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 108.803,
+    "roll": 0.0
+   },
+   "scale": [
+    1.015,
+    1.015,
+    1.015
+   ],
+   "matrix_world_m": [
+    [
+     -0.32714998722076416,
+     0.9608399868011475,
+     0.0,
+     0.8375599980354309
+    ],
+    [
+     -0.9608399868011475,
+     -0.32714998722076416,
+     0.0,
+     3.388669967651367
+    ],
+    [
+     0.0,
+     0.0,
+     1.0150099992752075,
+     0.03418999910354614
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "chest",
+   "mesh": "SM_V_chest_a",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    377.13,
+    -501.97,
+    4.35
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 93.414,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9766,
+    0.9766,
+    0.9766
+   ],
+   "matrix_world_m": [
+    [
+     -0.058150000870227814,
+     0.974839985370636,
+     0.0,
+     3.7713398933410645
+    ],
+    [
+     -0.974839985370636,
+     -0.058150000870227814,
+     0.0,
+     5.019710063934326
+    ],
+    [
+     0.0,
+     0.0,
+     0.976580023765564,
+     0.043540000915527344
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cloak_row",
+   "mesh": "SM_V_cloak_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    434.93,
+    -227.26,
+    60.42
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -91.636,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0147,
+    1.0147,
+    1.0147
+   ],
+   "matrix_world_m": [
+    [
+     -0.028960000723600388,
+     -1.0143200159072876,
+     0.0,
+     4.349309921264648
+    ],
+    [
+     1.0143200159072876,
+     -0.028960000723600388,
+     0.0,
+     2.272559881210327
+    ],
+    [
+     0.0,
+     0.0,
+     1.014739990234375,
+     0.6041899919509888
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cover_front",
+   "mesh": "SM_V_window_cloth_2_a",
+   "kind": "fitting",
+   "physics": "static",
+   "location_ue_cm": [
+    195.42,
+    -76.42,
+    170.76
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 3.606,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9980199933052063,
+     0.06289000064134598,
+     0.0,
+     1.9542399644851685
+    ],
+    [
+     -0.06289000064134598,
+     0.9980199933052063,
+     0.0,
+     0.764240026473999
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1.7075899839401245
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cover_front_rod",
+   "mesh": "SM_V_window_rod_a",
+   "kind": "fitting",
+   "physics": "static",
+   "location_ue_cm": [
+    179.47,
+    -77.59,
+    229.54
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -176.394,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.9980199933052063,
+     -0.06289000064134598,
+     0.0,
+     1.7946900129318237
+    ],
+    [
+     0.06289000064134598,
+     -0.9980199933052063,
+     0.0,
+     0.775879979133606
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     2.2953500747680664
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cup_1",
+   "mesh": "SM_V_cup_a_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    428.1,
+    -213.5,
+    4.01
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 40.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9926,
+    0.9926,
+    0.9926
+   ],
+   "matrix_world_m": [
+    [
+     0.7603899836540222,
+     0.6380500197410583,
+     0.0,
+     4.281000137329102
+    ],
+    [
+     -0.6380500197410583,
+     0.7603899836540222,
+     0.0,
+     2.134999990463257
+    ],
+    [
+     0.0,
+     0.0,
+     0.9926199913024902,
+     0.04008999839425087
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cup_2",
+   "mesh": "SM_V_cup_b_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    410.3,
+    -209.0,
+    3.4
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 80.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.034,
+    1.034,
+    1.034
+   ],
+   "matrix_world_m": [
+    [
+     0.1795399934053421,
+     1.0182499885559082,
+     0.0,
+     4.103000164031982
+    ],
+    [
+     -1.0182499885559082,
+     0.1795399934053421,
+     0.0,
+     2.0899999141693115
+    ],
+    [
+     0.0,
+     0.0,
+     1.033959984779358,
+     0.03398999944329262
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "firewood",
+   "mesh": "SM_V_firewood_b",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    77.05,
+    -220.7,
+    4.22
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 91.803,
+    "roll": 0.0
+   },
+   "scale": [
+    0.973,
+    0.973,
+    0.973
+   ],
+   "matrix_world_m": [
+    [
+     -0.03061000071465969,
+     0.9725499749183655,
+     0.0,
+     0.7704700231552124
+    ],
+    [
+     -0.9725499749183655,
+     -0.03061000071465969,
+     0.0,
+     2.2070000171661377
+    ],
+    [
+     0.0,
+     0.0,
+     0.973039984703064,
+     0.04224000126123428
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "goat_trough",
+   "mesh": "SM_V_goat_trough_b",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    732.58,
+    -204.61,
+    3.65
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.554,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.009680000133812428,
+     -0.9999499917030334,
+     0.0,
+     7.3257598876953125
+    ],
+    [
+     0.9999499917030334,
+     -0.009680000133812428,
+     0.0,
+     2.0460898876190186
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0364999994635582
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "hearth",
+   "mesh": "SM_V_hearth_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    107.2,
+    -286.3,
+    3.3
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 20.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9396899938583374,
+     0.3420200049877167,
+     0.0,
+     1.0720000267028809
+    ],
+    [
+     -0.3420200049877167,
+     0.9396899938583374,
+     0.0,
+     2.86299991607666
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.032990001142024994
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_s1",
+   "mesh": "SM_V_jar_a_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    716.04,
+    -634.04,
+    0.09
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 158.698,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9722,
+    0.9722,
+    0.9722
+   ],
+   "matrix_world_m": [
+    [
+     -0.9058200120925903,
+     0.3531999886035919,
+     0.0,
+     7.160419940948486
+    ],
+    [
+     -0.3531999886035919,
+     -0.9058200120925903,
+     0.0,
+     6.340429782867432
+    ],
+    [
+     0.0,
+     0.0,
+     0.9722499847412109,
+     0.0009399999980814755
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_s1_lid",
+   "mesh": "SM_V_jar_lid_a",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    716.04,
+    -634.04,
+    56.83
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0011,
+    1.0011,
+    1.0011
+   ],
+   "matrix_world_m": [
+    [
+     1.0011399984359741,
+     0.0,
+     0.0,
+     7.160419940948486
+    ],
+    [
+     0.0,
+     1.0011399984359741,
+     0.0,
+     6.340429782867432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0011399984359741,
+     0.5682600140571594
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_s2",
+   "mesh": "SM_V_jar_b_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    666.04,
+    -633.19,
+    -0.37
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -154.302,
+    "roll": 0.0
+   },
+   "scale": [
+    1.009,
+    1.009,
+    1.009
+   ],
+   "matrix_world_m": [
+    [
+     -0.9091899991035461,
+     -0.4375300109386444,
+     0.0,
+     6.660369873046875
+    ],
+    [
+     0.4375300109386444,
+     -0.9091899991035461,
+     0.0,
+     6.331860065460205
+    ],
+    [
+     0.0,
+     0.0,
+     1.0089900493621826,
+     -0.003650000086054206
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_s2_lid",
+   "mesh": "SM_V_jar_lid_a",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    666.04,
+    -633.19,
+    50.64
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 31.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0308,
+    1.0308,
+    1.0308
+   ],
+   "matrix_world_m": [
+    [
+     0.8835300207138062,
+     0.5308799743652344,
+     0.0,
+     6.660369873046875
+    ],
+    [
+     -0.5308799743652344,
+     0.8835300207138062,
+     0.0,
+     6.331860065460205
+    ],
+    [
+     0.0,
+     0.0,
+     1.030750036239624,
+     0.5064499974250793
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_s3",
+   "mesh": "SM_V_jar_a_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    616.0,
+    -633.51,
+    0.15
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 162.698,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9869,
+    0.9869,
+    0.9869
+   ],
+   "matrix_world_m": [
+    [
+     -0.9422699809074402,
+     0.2935200035572052,
+     0.0,
+     6.160039901733398
+    ],
+    [
+     -0.2935200035572052,
+     -0.9422699809074402,
+     0.0,
+     6.335130214691162
+    ],
+    [
+     0.0,
+     0.0,
+     0.9869300127029419,
+     0.0015399999683722854
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_s3_lid",
+   "mesh": "SM_V_jar_lid_a",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    616.0,
+    -633.51,
+    57.74
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 62.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9671,
+    0.9671,
+    0.9671
+   ],
+   "matrix_world_m": [
+    [
+     0.454039990901947,
+     0.8539199829101562,
+     0.0,
+     6.160039901733398
+    ],
+    [
+     -0.8539199829101562,
+     0.454039990901947,
+     0.0,
+     6.335130214691162
+    ],
+    [
+     0.0,
+     0.0,
+     0.9671199917793274,
+     0.5774099826812744
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_s4",
+   "mesh": "SM_V_jar_a_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    566.2,
+    -627.98,
+    0.12
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -150.302,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9996,
+    0.9996,
+    0.9996
+   ],
+   "matrix_world_m": [
+    [
+     -0.8682799935340881,
+     -0.49522000551223755,
+     0.0,
+     5.662030220031738
+    ],
+    [
+     0.49522000551223755,
+     -0.8682799935340881,
+     0.0,
+     6.279839992523193
+    ],
+    [
+     0.0,
+     0.0,
+     0.9995700120925903,
+     0.0012400000123307109
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_s4_lid",
+   "mesh": "SM_V_jar_lid_a",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    566.2,
+    -627.98,
+    58.45
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 3.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9992,
+    0.9992,
+    0.9992
+   ],
+   "matrix_world_m": [
+    [
+     0.9978399872779846,
+     0.05229000002145767,
+     0.0,
+     5.662030220031738
+    ],
+    [
+     -0.05229000002145767,
+     0.9978399872779846,
+     0.0,
+     6.279839992523193
+    ],
+    [
+     0.0,
+     0.0,
+     0.999210000038147,
+     0.5844699740409851
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_s5",
+   "mesh": "SM_V_jar_b_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    516.12,
+    -630.6,
+    0.21
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 166.698,
+    "roll": 0.0
+   },
+   "scale": [
+    0.976,
+    0.976,
+    0.976
+   ],
+   "matrix_world_m": [
+    [
+     -0.9497900009155273,
+     0.2245599925518036,
+     0.0,
+     5.161180019378662
+    ],
+    [
+     -0.2245599925518036,
+     -0.9497900009155273,
+     0.0,
+     6.3060197830200195
+    ],
+    [
+     0.0,
+     0.0,
+     0.9759799838066101,
+     0.0020699999295175076
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_s5_lid",
+   "mesh": "SM_V_jar_lid_a",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    516.12,
+    -630.6,
+    49.55
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 34.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9673,
+    0.9673,
+    0.9673
+   ],
+   "matrix_world_m": [
+    [
+     0.8019199967384338,
+     0.5408999919891357,
+     0.0,
+     5.161180019378662
+    ],
+    [
+     -0.5408999919891357,
+     0.8019199967384338,
+     0.0,
+     6.3060197830200195
+    ],
+    [
+     0.0,
+     0.0,
+     0.9672899842262268,
+     0.4955100119113922
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_s6",
+   "mesh": "SM_V_jar_a_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    466.17,
+    -626.96,
+    0.09
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -146.302,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0049,
+    1.0049,
+    1.0049
+   ],
+   "matrix_world_m": [
+    [
+     -0.8360400199890137,
+     -0.5575299859046936,
+     0.0,
+     4.661739826202393
+    ],
+    [
+     0.5575299859046936,
+     -0.8360400199890137,
+     0.0,
+     6.269559860229492
+    ],
+    [
+     0.0,
+     0.0,
+     1.004889965057373,
+     0.0008999999845400453
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_s6_lid",
+   "mesh": "SM_V_jar_lid_a",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    466.17,
+    -626.96,
+    58.72
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 65.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0221,
+    1.0221,
+    1.0221
+   ],
+   "matrix_world_m": [
+    [
+     0.4319399893283844,
+     0.9262999892234802,
+     0.0,
+     4.661739826202393
+    ],
+    [
+     -0.9262999892234802,
+     0.4319399893283844,
+     0.0,
+     6.269559860229492
+    ],
+    [
+     0.0,
+     0.0,
+     1.0220600366592407,
+     0.5872399806976318
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "kitchen_stone",
+   "mesh": "SM_V_kitchen_stone_b",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    425.06,
+    -141.47,
+    4.06
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -88.636,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0343,
+    1.0343,
+    1.0343
+   ],
+   "matrix_world_m": [
+    [
+     0.024630000814795494,
+     -1.0339900255203247,
+     0.0,
+     4.250609874725342
+    ],
+    [
+     1.0339900255203247,
+     0.024630000814795494,
+     0.0,
+     1.4146699905395508
+    ],
+    [
+     0.0,
+     0.0,
+     1.0342899560928345,
+     0.04055999964475632
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "ladle",
+   "mesh": "SM_V_ladle_b",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    95.42,
+    -343.35,
+    13.8
+   ],
+   "rotation_ue_deg": {
+    "pitch": 31.0,
+    "yaw": -21.197,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0241,
+    1.0241,
+    1.0241
+   ],
+   "matrix_world_m": [
+    [
+     0.8184700012207031,
+     -0.3703100085258484,
+     -0.49178001284599304,
+     0.9542199969291687
+    ],
+    [
+     0.3174099922180176,
+     0.9548500180244446,
+     -0.19072000682353973,
+     3.433459997177124
+    ],
+    [
+     0.5274699926376343,
+     0.0,
+     0.8778600096702576,
+     0.13804000616073608
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "oil_juglet",
+   "mesh": "SM_V_juglet_b",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    422.75,
+    -128.52,
+    24.81
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 75.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.028,
+    1.028,
+    1.028
+   ],
+   "matrix_world_m": [
+    [
+     0.26607999205589294,
+     0.9930099844932556,
+     0.0,
+     4.227519989013672
+    ],
+    [
+     -0.9930099844932556,
+     0.26607999205589294,
+     0.0,
+     1.2851899862289429
+    ],
+    [
+     0.0,
+     0.0,
+     1.0280400514602661,
+     0.24809999763965607
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "peg_cover_front_1",
+   "mesh": "SM_E2m_peg_cover_front_1",
+   "kind": "fitting",
+   "physics": "static",
+   "location_ue_cm": [
+    212.58,
+    -62.48,
+    227.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.125839948654175
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.6247599720954895
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     2.2699999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "peg_cover_front_2",
+   "mesh": "SM_E2m_peg_cover_front_2",
+   "kind": "fitting",
+   "physics": "static",
+   "location_ue_cm": [
+    144.72,
+    -66.75,
+    227.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.4471800327301025
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.6675199866294861
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     2.2699999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "peg_row_1",
+   "mesh": "SM_E2m_peg_row_1",
+   "kind": "fitting",
+   "physics": "static",
+   "location_ue_cm": [
+    450.73,
+    -229.22,
+    163.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     4.507269859313965
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.2921700477600098
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1.6299999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "peg_row_2",
+   "mesh": "SM_E2m_peg_row_2",
+   "kind": "fitting",
+   "physics": "static",
+   "location_ue_cm": [
+    449.01,
+    -289.19,
+    159.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     4.490149974822998
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.8919200897216797
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1.590000033378601
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "pot_on_hearth",
+   "mesh": "SM_V_cooking_pot_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    107.2,
+    -286.3,
+    16.47
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 25.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0155,
+    1.0155,
+    1.0155
+   ],
+   "matrix_world_m": [
+    [
+     0.9203199744224548,
+     0.4291499853134155,
+     0.0,
+     1.0720000267028809
+    ],
+    [
+     -0.4291499853134155,
+     0.9203199744224548,
+     0.0,
+     2.86299991607666
+    ],
+    [
+     0.0,
+     0.0,
+     1.0154600143432617,
+     0.16471999883651733
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "sack_s1",
+   "mesh": "SM_V_sack_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    734.33,
+    -580.75,
+    4.08
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -69.061,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0257,
+    1.0257,
+    1.0257
+   ],
+   "matrix_world_m": [
+    [
+     0.3665800094604492,
+     -0.9580100178718567,
+     0.0,
+     7.343249797821045
+    ],
+    [
+     0.9580100178718567,
+     0.3665800094604492,
+     0.0,
+     5.807519912719727
+    ],
+    [
+     0.0,
+     0.0,
+     1.0257500410079956,
+     0.04075999930500984
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "sack_s2",
+   "mesh": "SM_V_sack_b_b",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    732.98,
+    -533.76,
+    4.17
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -14.061,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9698,
+    0.9698,
+    0.9698
+   ],
+   "matrix_world_m": [
+    [
+     0.9407699704170227,
+     -0.23562000691890717,
+     0.0,
+     7.32981014251709
+    ],
+    [
+     0.23562000691890717,
+     0.9407699704170227,
+     0.0,
+     5.337609767913818
+    ],
+    [
+     0.0,
+     0.0,
+     0.9698299765586853,
+     0.04171999916434288
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "salt_bowl",
+   "mesh": "SM_V_salt_bowl_b",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    422.37,
+    -154.54,
+    25.36
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0071,
+    1.0071,
+    1.0071
+   ],
+   "matrix_world_m": [
+    [
+     1.0071200132369995,
+     0.0,
+     0.0,
+     4.223710060119629
+    ],
+    [
+     0.0,
+     1.0071200132369995,
+     0.0,
+     1.5453499555587769
+    ],
+    [
+     0.0,
+     0.0,
+     1.0071200132369995,
+     0.25356000661849976
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "sitting_stone",
+   "mesh": "SM_V_sitting_stone_b",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    176.13,
+    -616.4,
+    11.35
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 176.301,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9897,
+    0.9897,
+    0.9897
+   ],
+   "matrix_world_m": [
+    [
+     -0.9876599907875061,
+     0.06384000182151794,
+     0.0,
+     1.761330008506775
+    ],
+    [
+     -0.06384000182151794,
+     -0.9876599907875061,
+     0.0,
+     6.163949966430664
+    ],
+    [
+     0.0,
+     0.0,
+     0.9897199869155884,
+     0.11354000121355057
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "stone_mug",
+   "mesh": "SM_V_stone_mug_b",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    395.9,
+    -150.7,
+    3.14
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 120.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0247,
+    1.0247,
+    1.0247
+   ],
+   "matrix_world_m": [
+    [
+     -0.5123299956321716,
+     0.8873800039291382,
+     0.0,
+     3.9590001106262207
+    ],
+    [
+     -0.8873800039291382,
+     -0.5123299956321716,
+     0.0,
+     1.5069999694824219
+    ],
+    [
+     0.0,
+     0.0,
+     1.024649977684021,
+     0.03136000037193298
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "stool",
+   "mesh": "SM_V_stool_b",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    270.0,
+    -240.0,
+    2.05
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 20.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9676,
+    0.9676,
+    0.9676
+   ],
+   "matrix_world_m": [
+    [
+     0.9092400074005127,
+     0.33094000816345215,
+     0.0,
+     2.700000047683716
+    ],
+    [
+     -0.33094000816345215,
+     0.9092400074005127,
+     0.0,
+     2.4000000953674316
+    ],
+    [
+     0.0,
+     0.0,
+     0.9675899744033813,
+     0.020500000566244125
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "straw_low",
+   "mesh": "SM_V_straw_heap_low_c",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    615.0,
+    -220.0,
+    3.23
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 80.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.17364999651908875,
+     0.9848099946975708,
+     0.0,
+     6.150000095367432
+    ],
+    [
+     -0.9848099946975708,
+     0.17364999651908875,
+     0.0,
+     2.200000047683716
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.032260000705718994
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "tether",
+   "mesh": "SM_V_tether_b",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    550.0,
+    -300.0,
+    3.61
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 30.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0319,
+    1.0319,
+    1.0319
+   ],
+   "matrix_world_m": [
+    [
+     0.8936399817466736,
+     0.5159500241279602,
+     0.0,
+     5.5
+    ],
+    [
+     -0.5159500241279602,
+     0.8936399817466736,
+     0.0,
+     3.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0318900346755981,
+     0.03610000014305115
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "water_skin_row",
+   "mesh": "SM_V_water_skin_b",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    433.6,
+    -288.75,
+    111.2
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -91.636,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0232,
+    1.0232,
+    1.0232
+   ],
+   "matrix_world_m": [
+    [
+     -0.029200000688433647,
+     -1.022760033607483,
+     0.0,
+     4.336009979248047
+    ],
+    [
+     1.022760033607483,
+     -0.029200000688433647,
+     0.0,
+     2.8875200748443604
+    ],
+    [
+     0.0,
+     0.0,
+     1.0231800079345703,
+     1.1120200157165527
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "wooden_fork",
+   "mesh": "SM_V_wooden_fork_a",
+   "kind": "furniture",
+   "physics": "movable",
+   "location_ue_cm": [
+    520.2,
+    -269.22,
+    4.07
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 88.364,
+    "roll": 9.0
+   },
+   "scale": [
+    0.9771,
+    0.9771,
+    0.9771
+   ],
+   "matrix_world_m": [
+    [
+     0.027890000492334366,
+     0.964680016040802,
+     -0.15278999507427216,
+     5.201970100402832
+    ],
+    [
+     -0.9767100214958191,
+     0.027550000697374344,
+     -0.004360000137239695,
+     2.6921699047088623
+    ],
+    [
+     -0.0,
+     0.15285000205039978,
+     0.9650800228118896,
+     0.0407399982213974
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cover_front_closed",
+   "mesh": "SM_V_window_cloth_closed_2_c",
+   "kind": "fitting",
+   "physics": "static",
+   "location_ue_cm": [
+    179.5,
+    -77.58,
+    170.02
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 3.606,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9980199933052063,
+     0.06289000064134598,
+     0.0,
+     1.795050024986267
+    ],
+    [
+     -0.06289000064134598,
+     0.9980199933052063,
+     0.0,
+     0.7758399844169617
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1.7002400159835815
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "state_of": "cover_front",
+   "shown": "at night, in place of the open one"
+  }
+ ],
+ "triangles": {
+  "building": 103826,
+  "things": 60215
+ }
+}

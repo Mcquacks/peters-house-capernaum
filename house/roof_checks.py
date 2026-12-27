@@ -64,6 +64,15 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
     beams_t = _tree(roof_objs, {"mat_timber", "mat_reed"})
     steps_t = _tree(stair_objs) if stair_objs else None
     poke, n, per = [], 0, {}
+    # Where a level above goes on, its yard's earth lies over the wall's back,
+    # and a wall that holds the hill stands higher than the roof beside it.
+    yard_on = [(np.array(s["outline"][i], float), np.array(s["outline"][(i + 1) % len(s["outline"])], float))
+               for s in params["roofs"]["rooms"] for i in s.get("open_edges", ())]
+    tall = [w for w in segs if w.kind == "court" and w.height > mt]
+
+    def covered(g):
+        return any(abs((g - w.a) @ (-w.u[1], w.u[0])) < w.thickness / 2 + 0.06 and -0.3 < (g - w.a) @ w.u < w.length + 0.3 for w in tall) or \
+            bool(yard_on) and min(roofs._seg_dist([q], g[None])[0] for q in yard_on) < 0.35 and not roofs._inside(r.inner, g[None])[0]
     for r in R.values():
         for g in _poly(r.outer, 0.04):
             a = roof_t.ray_cast(Vector((*g, 6.0)), DOWN)
@@ -75,6 +84,8 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
             s = steps_t.ray_cast(Vector((*g, 6.0)), DOWN) if steps_t else (None,)
             if a[0] is None and s[0] is not None and s[0].z > mt - 0.08:
                 continue                             # the landing, bedded into the wall
+            if (yard_on or tall) and covered(g):
+                continue
             if a[0] is None or (b[0] is not None and b[0].z > a[0].z - 0.02) or (w[0] is not None and w[0].z > a[0].z):
                 poke.append((*g.round(2).tolist(), *[None if x[0] is None else round(x[0].z, 2) for x in (a, b, w)]))
                 per.setdefault(r.id, []).append(g)
@@ -180,8 +191,10 @@ def _climb(params, c, cfg, st, stair_objs, roof_objs, col_walls, shade, solid, m
     ss = [(j + 0.55) * tread for j in range(n - 1)] + [L - last / 2]
     route = [foot + d * s + o * W * 0.5 for s in ss]
     # Over the wall onto the roof: turning on the landing, or straight on.
+    if st.get("to_level"):                       # the yard of the level above is not part of this house
+        route = route[:n]
     e, on, across = (foot + d * (L - last / 2), -o, d) if "landing" in st else (foot + d * L + o * W / 2, d, o)
-    route += [e + on * k for k in (0.15, 0.45, 0.8)]
+    route += [e + on * k for k in (0.15, 0.45, 0.8)] if not st.get("to_level") else []
     for p in route:
         zs = [h.z for q in np.linspace(-0.25, 0.25, 7) if (h := st_t.ray_cast(Vector((*(p + o * q * (p is not None and len(levels) <= n)), 6.0)), DOWN)[0])]
         levels.append(float(np.median(zs)))
@@ -204,6 +217,8 @@ def _climb(params, c, cfg, st, stair_objs, roof_objs, col_walls, shade, solid, m
                 if hit[0] is not None:
                     poke_in.append(W * 0.95 - hit[3])
     say("room on the steps", W - max(poke_in, default=0) >= c["min_climb"], f"{W - max(poke_in, default=0):.2f} m clear at the tightest")
+    if st.get("to_level"):
+        return route, levels, n
     g0, g1 = cfg["_parapet_gaps"][0]
     gap_w = []
     for h in np.arange(0.08, 0.4, 0.08):

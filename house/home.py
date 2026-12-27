@@ -543,7 +543,7 @@ def report(params, segs, home, doors, facts):
             low.append((k, round(d, 3)))
     say("standing", not air and not low, f"{len(T)} things; hanging in the air {air}; sunk {low}")
     if "caught" in home.c:                       # set on the ground, yet resting on a stone of the wall
-        aloft = {it["id"] for it in home.c["items"] if {"hook", "rack", "over", "roller", "sill"} & set(it)}
+        aloft = {it["id"] for it in home.c["items"] if {"hook", "rack", "over", "roller", "sill"} & set(it) or it.get("from", 0) > 3}      # or lies on a roof
         high = [(k, round(z, 2)) for k, o in T.items() if k not in aloft and not k.startswith("peg_")
                 and (z := float(mesh_of(o)[0][:, 2].min())) > home.c["caught"]]
         say("on the ground", not high, f"caught on a wall or on something else: {high}")

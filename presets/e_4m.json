@@ -1,0 +1,19 @@
+{
+  "_comment": "The mirror of e_4: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "e_4",
+  "preset": {"title": "The house below the lane, mirrored", "blend": "house_e_4m", "seed": 678},
+  "tweak": {
+    "set": {
+      "stone_walls": {"colors": {"mud": [0.324, 0.245, 0.18]}},
+      "roofs": {"bed_wander": 0.055, "mud_bed_drop": 0.075, "colors": {"mud": [0.378, 0.287, 0.207], "parapet": [0.338, 0.255, 0.185]}, "remud": {"patches": []}},
+      "materials": {
+        "recipes": {
+          "mud_joint": {"base": {"colors": [[0.275, 0.205, 0.149], [0.427, 0.32, 0.232]]}},
+          "mud_roof": {"base": {"colors": [[0.257, 0.195, 0.141], [0.387, 0.294, 0.212]]}}
+        }
+      },
+      "fittings": {"wood_color": [0.31, 0.22, 0.14]}
+    },
+    "things": {"cover_front_rod": {"d": 0.16}}
+  }
+}

@@ -84,8 +84,8 @@ def swing(leaf, bar, others, step):
 def openings_report(params, segs, objs, stones, extra=()):
     c = params["checks"]["yard"]
     say = _Say("doors")
-    leaf, bar = objs["street_door"], objs["street_door_bar"]
-    deg, what, at = swing(leaf, bar, [*stones, objs["thresholds"], objs["door_chinking"], objs["chinks"], *extra], c["swing_step"])
+    leaf, bar = objs.get("street_door"), objs.get("street_door_bar")          # an upper level has none
+    deg, what, at = swing(leaf, bar, [*stones, objs["thresholds"], objs["door_chinking"], objs["chinks"], *extra], c["swing_step"]) if leaf else (180, None, None)
     say("street door", deg >= c["min_swing"], f"opens {deg:.0f} degrees" + (f", then meets {what} at {at}" if what else ", all the way"))
     if "street_door_2" in objs:
         deg, what, at = swing(objs["street_door_2"], None, [*stones, objs["thresholds"], objs["door_chinking"], objs["chinks"], *extra], c["swing_step"])
@@ -94,17 +94,18 @@ def openings_report(params, segs, objs, stones, extra=()):
     tops = {}
     for w in segs:
         for op in w.openings:
-            if op.kind == "door":
+            if op.kind == "door" and op.sill == 0:
                 zs = [solid.ray_cast(Vector((*w.point(op.s + q, d), 1.0)), DOWN)[0] for q in np.linspace(-0.35, 0.35, 9)
                       for d in np.linspace(-0.25, 0.25, 7)]
                 tops[op.id] = max(z.z for z in zs if z)
     say("thresholds", max(tops.values()) <= c["threshold_max"], ", ".join(f"{k} {v * 100:.1f} cm" for k, v in tops.items()))
     # Only the rod, set into the jambs, may touch the stones.
-    cloth = objs["door_cloths"]
-    V, F = mesh_of(cloth)
-    names = [m.name for m in cloth.data.materials]
-    F = [f for f, p in zip(F, cloth.data.polygons) if names[p.material_index] != "mat_wood"]
-    hits = BVHTree.FromPolygons(V.tolist(), F).overlap(solid)
+    hits, cloth = [], objs.get("door_cloths")
+    if cloth:
+        V, F = mesh_of(cloth)
+        names = [m.name for m in cloth.data.materials]
+        F = [f for f, p in zip(F, cloth.data.polygons) if names[p.material_index] != "mat_wood"]
+        hits = BVHTree.FromPolygons(V.tolist(), F).overlap(solid)
     at = sorted({tuple(float(q) for q in V[F[i][0]].round(1)) for i, _ in hits})
     say("mats", not hits, f"{len(hits)} places where a mat runs into stone" + (f", at {at[:6]}" if at else ""))
     if "shutters" in objs:
@@ -150,13 +151,13 @@ def report(params, segs, facts, doors, rooms, seed, more=()):
     things = [*cols["yard"].objects, *more]
     stones = list(cols["walls_stone"].objects)
     built = [*stones, *cols["roofs"].objects, *cols["stairs"].objects, *cols["shade"].objects]
-    leaf, bar = doors["street_door"], doors["street_door_bar"]
+    leaf, bar = doors.get("street_door"), doors.get("street_door_bar")
     trees = {o.name: tree_of([o]) for o in things}
 
-    deg, what, at = swing(leaf, bar, things, c["swing_step"])
+    deg, what, at = swing(leaf, bar, things, c["swing_step"]) if leaf else (180, None, None)
     say("street door", deg >= c["min_swing"], f"opens {deg:.0f} degrees past everything in the yard" + (f", then meets {what} at {at}" if what else ""))
 
-    leaves = [leaf]
+    leaves = [leaf] if leaf else []
     if "street_door_2" in doors:
         leaves.append(doors["street_door_2"])
         deg, what, at = swing(leaves[1], None, things, c["swing_step"])

@@ -347,7 +347,9 @@ def stains(params):
     M = {m["id"]: m for m in params["marks"]}
     out = []
     others = list(enumerate(params["yard"].get("second_households", []), 2))
-    for name, o in [("tabun", params["yard"]["oven"]), *((f"tabun_{i}", {**params["yard"]["oven"], **s.get("oven", {})}) for i, s in others if f"tabun_{i}" in M)]:
+    if "tabun" not in M:                             # a level without an oven
+        g["oven_at"], g["oven_sides"] = [999.0, 999.0], []
+    for name, o in [*([("tabun", params["yard"]["oven"])] if "tabun" in M else []), *((f"tabun_{i}", {**params["yard"]["oven"], **s.get("oven", {})}) for i, s in others if f"tabun_{i}" in M)]:
         at, a = np.array(M[name]["at"], float), math.radians(o["mouth_deg"])
         if name == "tabun":
             g["oven_at"] = [float(x) for x in at]

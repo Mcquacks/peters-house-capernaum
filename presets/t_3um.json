@@ -1,0 +1,19 @@
+{
+  "_comment": "The mirror of t_3u: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "t_3u",
+  "preset": {"title": "The oil seller, upper level, mirrored", "blend": "house_t_3um", "seed": 623},
+  "level": {"over": "t_3m"},
+  "tweak": {
+    "set": {
+      "stone_walls": {"colors": {"mud": [0.353, 0.259, 0.176]}},
+      "roofs": {"bed_wander": 0.055, "mud_bed_drop": 0.075, "colors": {"mud": [0.412, 0.303, 0.202], "parapet": [0.367, 0.27, 0.181]}, "remud": {"patches": []}},
+      "materials": {
+        "recipes": {
+          "mud_joint": {"base": {"colors": [[0.299, 0.216, 0.145], [0.465, 0.338, 0.227]]}},
+          "mud_roof": {"base": {"colors": [[0.279, 0.206, 0.138], [0.421, 0.31, 0.208]]}}
+        }
+      },
+      "fittings": {"wood_color": [0.24, 0.17, 0.11]}
+    }
+  }
+}

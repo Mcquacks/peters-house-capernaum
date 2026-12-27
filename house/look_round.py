@@ -21,7 +21,7 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-from . import render, sheet
+from . import levels, render, sheet
 
 EYE = 1.65
 
@@ -214,7 +214,7 @@ def places(p, segs, scene, rays, views=()):
             add("repairs", f"{k} on {wid}", (*w.point(s + dx, sd * (t[wid] + 1.5)), max(0.5, z + 0.2)), (*w.point(s, sd * t[wid]), z), 22, True)
     if not want("things"):
         return out
-    for o in sorted((o for o in scene.objects if o.type == "MESH" and not o.hide_render and "model" in o or o.name in p.get("look_round", {}).get("also", ())), key=lambda o: o.name):
+    for o in sorted((o for o in scene.objects if o.type == "MESH" and not o.hide_render and "model" in o and not o.name.startswith("level2:") or o.name in p.get("look_round", {}).get("also", ())), key=lambda o: o.name):
         V = np.array([o.matrix_world @ v.co for v in o.data.vertices])
         V = V[:: max(1, len(V) // 24)]
         a, b = V.min(0), V.max(0)
@@ -250,6 +250,7 @@ def run(root, out, name, stage, views, show):
     ps = p.get("preset", {})
     bpy.ops.wm.open_mainfile(filepath=os.path.join(root, f"{ps.get('blend', 'peters_house')}_stage{stage}.blend"))
     scene = bpy.context.scene
+    levels.bring(root, name, stage, scene)
     render.setup_eevee_preview(scene, dict(p["render"]["preview"], samples=cfg["samples"]), keep_materials=stage >= 6)
     _visible(scene)
     rays = _Rays(scene)
