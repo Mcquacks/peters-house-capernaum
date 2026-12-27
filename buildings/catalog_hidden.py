@@ -336,10 +336,10 @@ def gtower_more(b):
     c = np.array([0.0, 0.0])
     pt = lambda a, k: tuple(k * np.array([math.cos(math.radians(a)), math.sin(math.radians(a))]))
     gap = [pt(-103, 4.25), pt(-77, 4.25), pt(-77, 2.65), pt(-103, 2.65)]
-    q = Polygon([pt(a, 4.25) for a in (-103, -96, -90, -84, -77)] + [pt(a, 2.65) for a in (-77, -84, -90, -96, -103)])
+    q = Polygon([pt(a, 4.25) for a in (-108, -103, -96, -90, -84, -77, -72)] + [pt(a, 2.66) for a in (-72, -77, -84, -90, -96, -103, -108)])
     b.p.gaps = [([(-0.75, -4.25), (0.75, -4.25), (0.62, -2.5), (-0.62, -2.5)], 2.5, 1.4)]
     b.door((0, -3.4), head=2.0, beam=0.3)
-    b.walls.append((q, 2.5, 10.0))
+    b.walls.append((q, 2.3, 10.0))
     leaves(b, (-0.62, -2.5), (0.62, -2.5), 1.95, 80)
     for a, z in ((180, 3.2), (75, 5.6), (150, 6.4)):
         x, y = pt(a, 3.45)

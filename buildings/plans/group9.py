@@ -123,7 +123,7 @@ def flour_mill():
 
 
 def gamla_tower():
-    p = Plan("gtower", "73g. Round tower of Gamla", "8.5 m across, 10 m high, basalt, a stair inside", (-6, -6.4, 6, 6)); p.cut = 1.6; g = ground(p); g4.ring_wall(p, 0, 0, 3.45, (-103, -77), 1.6, 10.0, "wall", .015, 2, 40); p.fixtures.append(("towerstair", dict(at=(0, 0), r=1.85, w=1.1, z=8.8))); p.ring(-1.2, 1.2, .3, 0, .6, "goods"); p.label("one room, 5.3 m,\nstair along the wall", 0, .2, 6.5); p.walk = ((0, -5.6), {"inside": (0, -1.2)}, [g]); return p
+    p = Plan("gtower", "73g. Round tower of Gamla", "8.5 m across, 10 m high, basalt, a stair inside", (-6, -6.4, 6, 6)); p.cut = 1.6; g = ground(p); g4.ring_wall(p, 0, 0, 3.45, (-103, -77), 1.6, 10.0, "wall", .003, 2, 40, uneven=.012); p.fixtures.append(("towerstair", dict(at=(0, 0), r=1.85, w=1.1, z=8.8))); p.ring(-1.2, 1.2, .3, 0, .6, "goods"); p.label("one room, 5.3 m,\nstair along the wall", 0, .2, 6.5); p.walk = ((0, -5.6), {"inside": (0, -1.2)}, [g]); return p
 
 
 def gamla_square():

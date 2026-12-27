@@ -22,13 +22,13 @@ def box(cx, cy, w, d, turn=0):
     return rot([(cx - w / 2, cy - d / 2), (cx + w / 2, cy - d / 2), (cx + w / 2, cy + d / 2), (cx - w / 2, cy + d / 2)], turn, (cx, cy))
 
 
-def ring_wall(p, cx, cy, r, gap, t, h, col="wall", wob=.05, seed=1, n=26, sq=1.0):
+def ring_wall(p, cx, cy, r, gap, t, h, col="wall", wob=.05, seed=1, n=26, sq=1.0, uneven=.1):
     """Round dry stone wall, open between two angles (degrees)."""
     rnd = random.Random(seed); a0, a1 = gap[1], gap[0] + 360
     pts = []
     for i in range(n + 1):
         a = math.radians(a0 + (a1 - a0) * i / n); k = r * (1 + rnd.uniform(-wob, wob)); pts.append((cx + k * math.cos(a), cy + k * sq * math.sin(a)))
-    p.strip(pts, [t * (1 + rnd.uniform(-.1, .1)) for _ in pts], 0, h, col)
+    p.strip(pts, [t * (1 + rnd.uniform(-uneven, uneven)) for _ in pts], 0, h, col)
     return pts
 
 

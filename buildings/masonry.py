@@ -260,6 +260,7 @@ class Mason:
             for a, b in zip(corners, corners[1:] + [corners[0] + n]):
                 runs.append(([P[i % n] for i in range(a, b + 1)], turn[a % n] > 0, turn[b % n] > 0))
         else:
+            P = np.roll(P, -(k * 5 % n), 0)                               # a round wall: every course starts elsewhere, so no joint runs up it
             runs.append(([*P, P[0]], None, None))
         D, r = st["depth"], self.rng
         for line, c0, c1 in runs:

@@ -86,7 +86,7 @@ def gate_tiberias():
 
 
 def gate_hippos():
-    p = new("gate2", "58b. East gate of Hippos", "a passage of 3.2 m, one round tower of 8 m and one square one, after the dig", (-12, -6, 9, 13), 1.7); H = 9.0; g4.ring_wall(p, -5.8, 0, 3.2, (62, 84), 1.6, H, "wall", 0, 1, 40); p.rect(4.2, 0, 5.0, 5.0, 0, 8.0, "wall")
+    p = new("gate2", "58b. East gate of Hippos", "a passage of 3.2 m, one round tower of 8 m and one square one, after the dig", (-12, -6, 9, 13), 1.7); H = 9.0; g4.ring_wall(p, -5.8, 0, 3.2, (62, 84), 1.6, H, "wall", 0, 1, 40, uneven=.012); p.rect(4.2, 0, 5.0, 5.0, 0, 8.0, "wall")
     wall(p, (1.9, 2.5), (1.9, 7.4), .8, 6.2, (), (False, True)); wall(p, (-1.9, 1.2), (-1.9, 7.4), .8, 6.2, [(4.3, 5.3)], (False, True)); wall(p, (-1.9, 7.4), (-9.4, 7.4), .8, 6.2, (), (False, True)); wall(p, (-9.4, 7.4), (-9.4, 1.6), .8, 6.2, (), (False, False)); p.poly([(-1.5, -5.6), (1.5, -5.6), (1.5, 12.6), (-1.5, 12.6)], 0, .05, "pave", False); p.poly([(-2.0, 3.2), (2.0, 3.2), (2.0, 7.7), (-2.0, 7.7)], 4.4, 6.2, "wall", False)
     p.label("round tower\n8 m across", -5.8, 0, 7); p.label("guardroom", -5.8, 5.9, 7); p.label("street", 0, 10.4, 8); p.rect(-8.6, 6.0, .6, 1.8, 0, .45, "bench"); p.walk = ((0, -5), {"passage": (0, 5), "guardroom": (-5, 5.8), "street": (0, 11.6)}, [p.floor]); return p
 
