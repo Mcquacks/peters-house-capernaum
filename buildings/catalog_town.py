@@ -16,7 +16,7 @@ def k_shelf(b, s, load="jars", levels=4, face=None):
     zs, f = P.shelves(b.m["wood"], (s.x, s.y), s.w, s.d, s.z1 - s.z0, s.turn, r, levels, s.z0)
     b.hit(s.q, s.z0, s.z1, "shelves")
     sets = dict(jars=["jar_b", "jug", "bowl_wide", "juglet", "bowl_a", "small_basket"], pots=["bowl_a", "bowl_wide", "pot_b", "jug", "juglet", "bowl_b", "bowl_small"], tools=["adze", "mallet", "rope_coil", "small_basket", "chisel_b", "hank_flax"],
-                frails=["press_frail"], helmets=["helmet", "small_basket", "water_skin", "jug"])
+                none=[], frails=["press_frail"], helmets=["helmet", "small_basket", "water_skin", "jug"])
     for z in zs[:-1] if s.z1 > 1.0 else zs:
         room = (zs[1] - zs[0]) - 0.05
         if load == "records":
@@ -37,7 +37,7 @@ def k_shelf(b, s, load="jars", levels=4, face=None):
                     x += 0.22
                 x += r.uniform(0.02, 0.1)
             continue
-        n = max(1, int(s.w / (0.36 if load != "frails" else 0.7)))
+        n = max(1, int(s.w / (0.36 if load != "frails" else 0.7))) if sets.get(load) else 0
         for i in range(n):
             if r.random() < 0.12:
                 continue

@@ -85,7 +85,7 @@ class Build:
         self.p, self.params, self.key = plan, params, plan.key
         self.rng = random.Random(f"{seed}:{plan.key}")
         self.mason = Mason(params, f"{seed}:{plan.key}")
-        self.m = {k: Mesh() for k in ("stone", "wood", "roof", "fittings", "ground", "water", "plaster")}
+        self.m = {k: Mesh() for k in ("stone", "wood", "roof", "fittings", "ground", "water", "plaster", "plants")}
         self.solid = []                                                    # collision: (outline, z0, z1, name)
         self.of_things = set()                                             # which of them belong to the houses' things
         self.walls, self.openings = [], []                                 # mud-built walls, laid together at the end
@@ -528,7 +528,7 @@ def ground(b, scene, spec):
 def make(plan, params, seed=7, with_land=True, mirror=False):
     """Build one plan into an empty scene. Returns the Build."""
     from .catalog import CATALOG
-    from . import catalog_farm, catalog_town, catalog_trade  # noqa: F401
+    from . import catalog_farm, catalog_kit, catalog_town, catalog_trade, catalog_water  # noqa: F401
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     b = Build(plan, params, seed + 1 if mirror else seed).run()

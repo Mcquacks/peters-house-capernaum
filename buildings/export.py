@@ -44,8 +44,8 @@ LISTS = os.path.join(ROOT, "textures", "work_buildings")                    # ea
 # Built more than once in the game, so a mirrored one is worth having.
 MIRRORED = ("oven2", "oven3", "wine3", "press2", "post", "tomb1", "tomb2", "tomb3", "floor2", "tower1", "tower2", "fold1", "fold2")
 DETAIL = {"stone": 0.2}                                                    # share of the triangles kept
-GROUPS = {"stone": "Stone", "wood": "Wood", "roof": "Roof", "fittings": "Fittings", "ground": "Ground", "water": "Liquid", "parapet": "Parapet", "plaster": "Plaster"}
-NOTES = {"stone": "walls and stonework", "wood": "beams, posts, lintels, benches", "roof": "flat roofs, reed roofs, awnings", "fittings": "things fixed in place",
+GROUPS = {"stone": "Stone", "wood": "Wood", "roof": "Roof", "fittings": "Fittings", "ground": "Ground", "water": "Liquid", "parapet": "Parapet", "plaster": "Plaster", "plants": "Plants"}
+NOTES = {"plants": "reeds and weeds, no collision, for your own plants to replace", "stone": "walls and stonework", "wood": "beams, posts, lintels, benches", "roof": "flat roofs, reed roofs, awnings", "fittings": "things fixed in place",
          "ground": "earth floors laid by the builders", "water": "water, oil or dye standing in basins; use your own liquid material if you like",
          "parapet": "mud parapet round the roof", "plaster": "lime plaster on the walls, and the straight parapets, of the Roman post and bath"}
 

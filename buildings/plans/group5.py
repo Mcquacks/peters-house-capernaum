@@ -299,7 +299,7 @@ def fishtank():
 def watchtower():
     p = Plan("harbortower", "27. Harbor watchtower", "squared basalt, 6 x 6 m and 10.5 m high, stairs inside. Magdala", (-1, -2.4, 7.4, 7.4)); p.cut = 1.6; g = ground(p)
     A, B, C, D = (.45, .45), (5.75, .45), (5.75, 5.75), (.45, 5.75); wall(p, A, B, .9, 10.5, [(2.2, 3.2)]); wall(p, B, C, .9, 10.5); wall(p, C, D, .9, 10.5); wall(p, D, A, .9, 10.5)
-    p.fixtures.append(("towerstair", dict(x0=.9, y0=.9, x1=5.3, y1=5.3, w=.95, z=(3.4, 6.8, 10.2)))); steps(p, 4.35, 1.4, 5.3, 4.35, 9, 0, 2.2); p.rect(4.82, 4.82, .95, .95, 0, 2.2, "low"); steps(p, 4.35, 4.35, 2.2, 5.3, 5, 2.2, 3.4, "x")
+    p.fixtures.append(("towerstair", dict(x0=.9, y0=.9, x1=5.3, y1=5.3, w=.95, z=(3.4, 6.8, 10.2)))); steps(p, 4.35, 1.4, 5.3, 4.35, 9, 0, 2.2); p.rect(4.82, 4.82, .95, .95, 0, 2.2, "low"); steps(p, 4.35, 4.35, 3.0, 5.3, 5, 2.2, 3.4, "x")
     p.label("stair climbs\nround the walls", 3.0, 3.2, 7); p.label("door 1 m", 3.15, -.7, 7); p.rect(1.2, 2.2, .5, 1.8, 0, .42, "bench")
     p.walk = ((3.1, -1.8), {"inside": (3.1, 2.2), "bench": (1.9, 2.4)}, [g]); return p
 
