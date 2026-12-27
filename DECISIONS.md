@@ -1417,6 +1417,11 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 - All: the clay under the ceilings ends in an uneven, hand-smeared line over the top stones (`bed_wander`, `mud_bed_drop`); a straight line made the stones look cut off. The houses published before keep the old line.
 - After the repairs all fourteen houses (20 levels) were built, walked and photographed again.
 
+**D254. Export of the terraced houses.** Two sets on 2026-12-27, made like the other village sets, each complete by itself.
+- *Type T* (`export/village_t`): 12 models, two for each house, 530 FBX files and 200 textures, zip 988 MB. The manifest names the other level and the height between them (299.4 cm).
+- *Type E* (`export/village_e`): 8 models, 318 FBX files and 144 textures, zip 453 MB.
+- Both folders passed the script's checks and the walk through the collision. Not tested in Unreal.
+
 ## Buildings other than houses
 
 The harbor, wells, ovens, shops, workshops, tombs and field buildings are made by the package `buildings/`. What the sources give for each, and what is a guess, is in [buildings/SOURCES.md](buildings/SOURCES.md). Numbered B, apart from the houses' D.
