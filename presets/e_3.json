@@ -16,8 +16,8 @@
     {"id": "b_w", "group": "rooms", "kind": "room", "a": [0.6, 6.5], "b": [0.45, 3.9]},
     {"id": "b_n", "group": "rooms", "kind": "room", "a": [0.6, 6.5], "b": [4.6, 6.6]},
     {"id": "b_e", "group": "rooms", "kind": "room", "a": [4.55, 4.0], "b": [4.6, 6.6]},
-    {"id": "c_n", "group": "light_yard", "kind": "court", "a": [4.6, 6.6], "b": [7.6, 6.65], "height": 3.75, "thickness": 0.45},
-    {"id": "c_e", "group": "light_yard", "kind": "court", "a": [7.6, 6.65], "b": [7.75, 4.1], "height": 3.75, "thickness": 0.45}
+    {"id": "c_n", "group": "light_yard", "kind": "court", "a": [4.87, 6.604], "b": [7.6, 6.65], "height": 3.75, "thickness": 0.45},
+    {"id": "c_e", "group": "light_yard", "kind": "court", "a": [7.6, 6.65], "b": [7.734, 4.37], "height": 3.75, "thickness": 0.45}
   ],
   "openings": [
     {
@@ -59,7 +59,9 @@
         "blind": [2],
         "open_spans": [[2, 1.2, 2.5]]
       }
-    ]
+    ],
+    "bed_wander": 0.055,
+    "mud_bed_drop": 0.075
   },
   "checks": {
     "from": [0.404, 2.401],
@@ -264,7 +266,7 @@
       {"id": "sack_s2", "model": "sack_b", "room": "store", "at": [0.987, 5.055], "wall": "b_w", "turn": 75, "on_floor": true},
       {"id": "basket_lentils", "model": "basket_lentils", "room": "store", "at": [4.123, 5.209], "wall": "b_e", "on_floor": true},
       {"id": "basket_figs", "model": "basket_figs", "room": "store", "at": [4.114, 4.759], "wall": "b_e", "on_floor": true},
-      {"id": "sitting_stone", "model": "sitting_stone", "room": "yard", "at": [5.807, 6.195], "wall": "c_n"}
+      {"id": "sitting_stone", "model": "sitting_stone", "room": "yard", "at": [6.077, 6.199], "wall": "c_n"}
     ]
   },
   "materials": {

@@ -532,6 +532,9 @@ def _mud_slab(m, R, cfg, z, rng, hole=None, clip=None):
         key = (i, in_room)
         if key not in bot:
             zb = z["reed_top"] - hang[i] if in_room else z["bed"]
+            if not in_room and "bed_wander" in cfg:      # smeared over the top stones by hand, not cut off in a line
+                x, y = V[i]
+                zb += cfg["bed_wander"] * (0.6 * math.sin(x * 9.7 + y * 7.9) + 0.4 * math.sin(x * 23.1 - y * 26.3 + 1.7))
             bot[key] = m.vert((V[i][0], V[i][1], zb), _shade(col["mud"], var, rng))
         return bot[key]
 
