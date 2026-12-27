@@ -1387,7 +1387,7 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 - *Bronze:* brown and gold, not green, since it is in daily use.
 - *Shutters in Unreal:* every leaf is a part of its own, placed as it hangs by default; the manifest gives the turns that shut it and open it wide.
 
-**D250. Terraced houses: floor plans (types E and T, not built yet).** Matt's request of 2026-12-26: terraced homes, some of them for Capernaum. Drawn by `presets/sheets/type_e_plans.py`; pictures in `renders/type_e/`.
+**D250. Terraced houses: floor plans (types E and T; built since, see D251).** Matt's request of 2026-12-26: terraced homes, some of them for Capernaum. Drawn by `presets/sheets/type_e_plans.py`; pictures in `renders/type_e/`.
 
 *Found:*
 - *Gamla's houses* stood close together on a slope so steep that the town seemed to hang; when Roman soldiers climbed on the low roofs, houses fell and pulled down those below them. [Josephus, War 4.5 to 4.26](https://lexundria.com/j_bj/4.1-4.30/wst)
@@ -1397,6 +1397,19 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 *Guessed:* every plan; 3 m from a floor to the roof one walks on (it fits the rows in `gamla.json`, where one floor is about 3 m above the next); that Capernaum had such houses at all. The houses dug there stand on flat ground by the shore, and the slope is that of our map.
 
 *Slopes in Capernaum,* measured on the ground before it was cut level: ten of the family houses, besides Avtalion's, stand where the land rises 4 m or more across the lot. In all ten the street door is on the downhill side, so the plans put the street at the bottom.
+
+**D251. Terraced houses: two levels, two presets.** Matt approved the plans of D250 on 2026-12-26 and asked for all seven with mirrors.
+- *Two levels (T1, T2, T3):* each level is a preset of its own (`t_1` at the street, `t_1u` above), built and checked alone with its floor at 0. The upper one stands 2.994 m higher, level with the lower roofs, at the same x and y (`house/levels.py`). The upper yard runs out over the lower roofs: those have no parapet on that side (`open_edges`), only toward the street.
+- *Walls in the hill:* the back and side walls of the lower level hold the earth themselves. They are solid stone from the lower floor up to the upper yard, without door or window (lamp niches are only cut into the room side), so the ground can lie right against them. The windows in the north wall of the upper rooms are about 1.5 m above the upper floor: behind them the ground has to stay at the height of that floor.
+- *Small houses (E1 to E4):* one level, the back in the hill. The roofs at the back have no parapet where they carry the yard or lane above. E4 is entered from the lane above: its street door is 3 m up, with steps down into a court.
+
+**D252. What changed from the plans while building.**
+- Steps between the levels: 13 steps of 23 cm, 0.9 m wide in T1, T3 and E4, 1.0 m in T2 (guess; the ones in our other houses are as steep).
+- T1: the steps start farther back, so that the top one meets the upper yard; the door to the shop is 0.9 m wide.
+- E1: the oven stands in the corner, to keep the foot of the ladder free.
+- E4: the wall beside the gate rises to the height of the lane, as a parapet for the steps (Deut 22:8).
+- Doors between two rooms have neither mat nor curtain.
+- Each house has its own shade of mud and wood; each mirror is built with its own seed. A roof roller lies on T1 and E3.
 
 ## Buildings other than houses
 

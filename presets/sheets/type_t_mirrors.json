@@ -1,0 +1,39 @@
+{
+ "_comment": "Each type T house beside its mirror (build_house.py --sheet type_t_mirrors --stage 7), all seen from the street side.",
+ "renders": "type_t",
+ "houses": [
+  "t_1",
+  "t_1m",
+  "t_2",
+  "t_2m",
+  "t_3",
+  "t_3m"
+ ],
+ "numbers": false,
+ "tiles": {
+  "_comment": "Pictures of the built houses: each house alone from the same camera, set side by side. 'target' is from the middle of its plot.",
+  "columns": 2,
+  "gap": 12,
+  "label_size": 0.042,
+  "heading_size": 0.036
+ },
+ "stage7": {
+  "mirrors": {
+   "kind": "iso",
+   "tilt_deg": 48.0,
+   "heading_deg": 0.0,
+   "distance": 60.0,
+   "ortho_scale": 30,
+   "target": [
+    0,
+    0,
+    2
+   ],
+   "resolution": [
+    1200,
+    1000
+   ],
+   "exposure": 0.2
+  }
+ }
+}

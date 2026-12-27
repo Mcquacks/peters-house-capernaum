@@ -1,0 +1,41 @@
+{
+ "_comment": "Each type E house beside its mirror (build_house.py --sheet type_e_mirrors --stage 7), all seen from the street side.",
+ "renders": "type_e",
+ "houses": [
+  "e_1",
+  "e_1m",
+  "e_2",
+  "e_2m",
+  "e_3",
+  "e_3m",
+  "e_4",
+  "e_4m"
+ ],
+ "numbers": false,
+ "tiles": {
+  "_comment": "Pictures of the built houses: each house alone from the same camera, set side by side. 'target' is from the middle of its plot.",
+  "columns": 2,
+  "gap": 12,
+  "label_size": 0.042,
+  "heading_size": 0.036
+ },
+ "stage7": {
+  "mirrors": {
+   "kind": "iso",
+   "tilt_deg": 48.0,
+   "heading_deg": 0.0,
+   "distance": 60.0,
+   "ortho_scale": 15,
+   "target": [
+    0,
+    0,
+    1.5
+   ],
+   "resolution": [
+    1200,
+    1000
+   ],
+   "exposure": 0.2
+  }
+ }
+}
