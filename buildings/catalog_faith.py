@@ -69,7 +69,7 @@ from .catalog_town import k_steps as _steps  # noqa: E402
 
 INN = dict(WORK, reed=DEFAULT["reed"], goods=DEFAULT["goods"], pave=DEFAULT["pave"], cloth=k_beds, fire=lambda b, s: (P.oven(b.m["fittings"], (s.x, s.y, s.z0), s.r, s.z1 - s.z0, b.rng), b.hit(s.q, s.z0, s.z1, "oven")))
 item("inn1", inn1_more, default=INN, masonry=FIELD, what=[(6.6, 13.2, "upper@pave")], goals={"upper yard": (8.8, 19.0, 1.4), "common room": (3.2, 6.6, 1.4), "guest room": (3.2, 17.9, 1.4), "kitchen": (8.6, 3.4, 1.4), "roof": (3.2, 18, 4.45)},
-     views=[((31, 40, 13), (11, 13, 1), 24), ((18.0, 26.6, 1.8), (9.5, 12, 1.6), 18), ((3.2, 12.0, 3.0), (3.0, 3.0, 2.6), 16, 120), ((21.0, 7.0, 1.7), (18.0, 16.4, 0.8), 16, 90), ((8.6, 23.6, 3.1), (9.6, 8.4, 1.8), 18)])
+     views=[((31, 40, 13), (11, 13, 1), 24), ((18.6, 23.4, 1.8), (9.5, 11, 1.6), 18), ((3.2, 12.0, 3.0), (3.0, 3.0, 2.6), 16, 120), ((21.0, 7.0, 1.7), (18.0, 16.4, 0.8), 16, 90), ((8.6, 23.6, 3.1), (9.6, 8.4, 1.8), 18)])
 
 
 def inn2_more(b):

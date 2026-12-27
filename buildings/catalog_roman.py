@@ -292,12 +292,12 @@ def gate1_more(b):
         b.hit(box(min(s * 1.68, s * 2.5), 2.5, max(s * 1.68, s * 2.5), 6.1), 0, 2.9, "gate pier")
         tower_top(b, s * 5.6, 0, 3.5, 9.0)
         b.door((s * 5.8, 6.4), head=2.1, beam=0.3, leaf=(0, 92))
-        q = box(min(s * 2.5, s * 9.2), 1.2, max(s * 2.5, s * 9.2), 6.0).difference(Point(s * 5.6, 0).buffer(3.5, 10))
+        q = box(min(s * 2.5, s * 8.5), 1.2, max(s * 2.5, s * 8.5), 6.0).difference(Point(s * 5.6, 0).buffer(3.5, 10))
         slab_roof(b, q.buffer(0.1), H - 0.35, H - 0.05, edge=False)
-        merlons(b, [(s * 9.6, 2.8), (s * 9.6, 6.4), (s * 2.5, 6.4)], H)
+        merlons(b, [(s * 8.9, 3.0), (s * 8.9, 6.4), (s * 2.5, 6.4)], H)
         entablature(b, box(min(s * 1.9, s * 6.0), 8.68, max(s * 1.9, s * 6.0), 9.32), 4.4, 4.9)
-        b.roman_window(s * 9.6, 4.6, 90, 0.4, 2.1, 0.6, bars=2)
-        b.coat(box(min(s * 2.45, s * 9.25), 1.0, max(s * 2.45, s * 9.25), 6.05).difference(Point(s * 5.6, 0).buffer(3.4)), tall(PAINTED, 6.0))
+        b.roman_window(s * 8.9, 4.6, 90, 0.4, 2.1, 0.6, bars=2)
+        b.coat(box(min(s * 2.45, s * 8.55), 1.0, max(s * 2.45, s * 8.55), 6.05).difference(Point(s * 5.6, 0).buffer(3.4)), tall(PAINTED, 6.0))
     merlons(b, [(-2.4, 2.75), (2.4, 2.75)], H)
     leaves(b, (-1.68, 2.95), (1.68, 2.95), 2.85, 90, 0.1)
     put(b, (-7.4, 4.0, "table"), (-6.6, 4.1, "stool"), (-3.4, 5.5, "jar_a"), (3.6, 5.4, "chest"), (6.8, 4.3, "bed_mat_a", 90), (4.4, 11.0, "jar_a"))
@@ -313,10 +313,10 @@ def gate2_more(b):
     H = 6.2
     vault(b, (-1.52, 5.4), (1.52, 5.4), 2.8, H, 4.0, ring=0.48)
     for s in (-1, 1):
-        q = box(min(s * 1.48, s * 1.95), 3.3, max(s * 1.48, s * 1.95), 7.5) if s > 0 else unary_union([box(-1.95, 3.3, -1.48, 4.2), box(-1.95, 5.6, -1.48, 7.5)])
+        q = box(min(s * 1.48, s * 1.95), 3.3, max(s * 1.48, s * 1.95), 7.5) if s > 0 else unary_union([box(-1.95, 3.3, -1.48, 5.35), box(-1.95, 6.65, -1.48, 7.5)])
         prism(b.m["stone"], q, -0.05, 2.8, "basalt_worn", (0.46,) * 3, ease=0.015) if s > 0 else [prism(b.m["stone"], g, -0.05, 2.8, "basalt_worn", (0.46,) * 3, ease=0.015) for g in polys(q)]
         b.hit(q, 0, 2.8, "gate pier")
-    b.door((-1.9, 4.9), head=2.1, beam=0.3)
+    b.door((-1.9, 6.0), head=2.1, beam=0.3)
     c = Point(-5.8, 0)
     b.walls.append((c.buffer(4.0, 10).difference(c.buffer(2.4, 10)).intersection(Polygon([(-5.8, 0), *[(-5.8 + 6 * math.cos(math.radians(a)), 6 * math.sin(math.radians(a))) for a in (60, 73, 86)]])), 2.1, 9.0))
     prism(b.m["stone"], Polygon([(-5.8 + k * math.cos(math.radians(a)), k * math.sin(math.radians(a))) for k, a in ((2.45, 56), (3.95, 58), (3.95, 88), (2.45, 90))]), 1.8, 2.1, "basalt_worn", ease=0.012)
@@ -709,12 +709,12 @@ def theater_low(b, s):
 
 
 def theater_steps(b, s):
-    if s.n >= 14 and s.r < 0.4:
+    if s.y < -5:
         return column(b, s.x, s.y, s.r, 1.1, s.z1, "limestone")
     z0 = max(0, s.z1 - 0.21)
     prism(b.m["stone"], s.q, z0, s.z1, "limestone", (0.55 * b.rng.uniform(0.92, 1.05),) * 3, ease=0.012)
     if z0 > 0.02:
-        prism(b.m["stone"], s.q.buffer(-0.005), 0, z0, "basalt", (0.42,) * 3)
+        prism(b.m["stone"], s.q.buffer(-0.005), 0, z0, "limestone", (0.45,) * 3)
     b.hit(s.q, 0, s.z1, "stair")
 
 

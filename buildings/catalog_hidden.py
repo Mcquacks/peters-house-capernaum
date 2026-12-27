@@ -13,7 +13,7 @@ from .build import Mesh
 from .catalog import DEFAULT, k_skip
 from .catalog_faith import SYN, bath_before, f_mikveh, girders, hallcol
 from .catalog_farm import PAINTED
-from .catalog_kit import KIT, WORK, Warp, arch, cave, fallen, k_low, k_rim, k_stones, leaves, mound, put, rock_of
+from .catalog_kit import KIT, WORK, Warp, arch, cave, crags, fallen, k_low, k_rim, k_stones, leaves, mound, put, rock_of
 from .catalog_water import reeds_at, sunk
 from .catalog_work import FIELDSTONE, item, weeds
 from .masonry import polys, prism
@@ -120,6 +120,7 @@ def caves_more(b):
         R.append((Polygon(c).buffer(0), h))
     cave(b, [(.2, 1.4), (7, .6), (14, 1.2), (21, .5), (28, 1.2), (33.8, .7), (33.8, 15.8), (.2, 15.8)], R, 5.0, "limestone", pits=[box(29.2, 5.4, 31.6, 8.8).buffer(0.1, join_style="mitre"), Point(28.0, 8.6).buffer(0.38)])
     curb(b, 28.0, 8.6)
+    crags(b, (0.4, 1.5, 1.6, 2.8), (8.2, 0.7, 2.2, 1.5), (15.4, 1.1, 2.4, 2.4), (18.4, 0.8, 1.8, 1.2), (25.0, 0.8, 2.6, 1.9), (33.4, 0.9, 1.8, 3.0), (0.0, 8.5, 2.4, 3.6), (34.0, 9.0, 2.6, 3.2), (6.0, 0.5, 1.4, 0.8))
     L = Polygon([(.3, -3.4), (33.7, -3.6), (33.7, .3), (28, .8), (21, .1), (14, .8), (7, .2), (.3, 1.0)])
     prism(b.m["stone"], L.buffer(0.3), -0.3, 0.05, "limestone", (0.45,) * 3, ease=0.04)
     b.hit(L, -0.1, 0.05, "ledge")
@@ -173,6 +174,7 @@ def armory_more(b):
     pool = box(4.35, 13.75, 6.55, 15.4)
     cave(b, [(.2, 1.0), (6, .4), (12, 1.2), (17.8, .7), (17.8, 16.8), (.2, 16.8)], R, 4.4, "basalt", floor="basalt_worn", pits=[pool.buffer(0.1, join_style="mitre")])
     sunk(b, pool, 2.6, -0.3, [(box(4.35, 13.75, 4.85, 15.4), -0.55), (box(6.05, 13.75, 6.55, 15.4), -0.55)], t=0.12, wall="basalt_worn", rgb=(0.02, 0.035, 0.035))
+    crags(b, (4.6, 0.5, 2.6, 2.0), (11.4, 1.0, 2.6, 2.6), (15.6, 0.8, 2.4, 1.5), (0.2, 4.6, 1.6, 2.6), (17.9, 6.0, 2.4, 2.8), (0.1, 11.0, 1.8, 2.2), mat="basalt")
     r = b.rng
     for i in range(7):                                                     # swords laid out on the bench
         sword(b.m["fittings"], (8.0 + 0.27 * i, 8.75, 0.83), (0.12, 1, 0), r)

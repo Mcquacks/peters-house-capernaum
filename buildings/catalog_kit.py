@@ -280,6 +280,16 @@ def cave(b, outer, rooms, H, mat="limestone", inside=0.05, fine=0.1, floor="lime
             prism(m, g.buffer(0.03), -0.1, 0.004, floor, (0.42,) * 3)
 
 
+def crags(b, *spots, mat="limestone"):
+    """Rough outcrops against a cut rock, so that it does not stand like a box: (x, y, width, height)."""
+    for i, (x, y, w, h) in enumerate(spots):
+        g = b.rng
+        q = Polygon([(x + w / 2 * g.uniform(0.75, 1.15) * math.cos(a), y + w / 2 * g.uniform(0.6, 0.95) * math.sin(a)) for a in np.linspace(0, 6.2832, 10)[:-1]]).buffer(-0.15).buffer(0.18, quad_segs=4)
+        n = len(b.m["stone"].V)
+        b.mason.rock(b.m["stone"], q, -0.2, h * 0.86, mat, 0.22, seed=x * 31 + y, top=0.3, step=0.22, taper=0.34)
+        b.hit_points(np.concatenate(b.m["stone"].V[n:]), "rock")
+
+
 def paving_body(b, foot=-3.4, cap=True):
     """A quay or jetty: one body of dry stone on a rubble footing."""
     for i, s in enumerate(b.p.shapes):

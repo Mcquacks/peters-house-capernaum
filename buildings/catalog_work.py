@@ -8,7 +8,7 @@ from shapely.ops import unary_union
 
 from . import parts as P
 from .catalog import CATALOG, DEFAULT, k_block, k_dry, k_firewood, k_heap, k_oven, k_pave, k_skip, k_trough
-from .catalog_kit import DYES, KIT, WORK, boards, cave, column, house, k_low, k_rim, k_vat, k_woods, mound, niches, pile, put, rock_of, slab_roof, surface, wall_down, water, wobble
+from .catalog_kit import crags, DYES, KIT, WORK, boards, cave, column, house, k_low, k_rim, k_vat, k_woods, mound, niches, pile, put, rock_of, slab_roof, surface, wall_down, water, wobble
 from .catalog_town import k_bar, k_shelf
 from .masonry import polys, prism
 
@@ -259,6 +259,7 @@ def f_caveniches(b, room, z):
 def dove2_more(b):
     outer = [(.3, 2.0), (3.0, 1.4), (5.2, 1.5), (7.7, 2.1), (7.6, 7.6), (.4, 7.7)]
     cave(b, outer, [(CAVE_D.buffer(0.01), 2.3), ([(3.4, .9), (4.6, .9), (4.6, 3.02), (3.4, 3.02)], 1.95)], 3.3, "limestone", inside=0.03, floor="limestone")
+    crags(b, (0.5, 2.6, 2.2, 1.7), (7.5, 2.9, 2.0, 2.3), (0.3, 5.6, 2.6, 2.5), (7.7, 6.0, 2.6, 1.6), (2.0, 1.7, 1.3, 0.8), (6.2, 1.8, 1.5, 1.1), (3.0, 7.8, 3.0, 2.2), (6.0, 7.9, 2.4, 1.5))
     niches(b, CAVE_D, 0.55, 2.2, mat="limestone", rgb=(0.5,) * 3, skip=box(3.3, 2.5, 4.7, 3.6))
     put(b, (3.0, 5.6, "small_basket"), (5.4, 5.9, "salt_bowl"), (5.5, 1.0, "carry_basket", 0, 1.1))
 
