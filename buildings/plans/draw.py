@@ -51,6 +51,12 @@ def draw(ax, p):
         roof = s["z0"] >= 1.9
         ax.add_patch(MP(s["pts"], closed=True, fc="none" if (roof or s["dash"]) else COL[s["col"]], ec="#8a7a4a" if roof else ("#777" if s["dash"] else "#6f6a63"),
                         lw=1.0 if roof else .5, ls="--" if roof or s["dash"] else "-"))
+    for kind, kw in p.fixtures:                                              # the crusher and the beam are built from their fixtures
+        if kind == "crusher":
+            for r, c in ((kw["r"], "stone"), (kw["r"] * .35, "block")): ax.add_patch(MP([(kw["at"][0] + r * math.cos(a / 12 * math.pi), kw["at"][1] + r * math.sin(a / 12 * math.pi)) for a in range(24)], closed=True, fc=COL[c], ec="#6f6a63", lw=.5))
+        if kind == "press":
+            (x, y), L, t = kw["at"], kw["L"], math.radians(kw["turn"]); at = lambda u, v: (x + u * math.cos(t) - v * math.sin(t), y + u * math.sin(t) + v * math.cos(t))
+            ax.add_patch(MP([at(0, -.15), at(L, -.15), at(L, .15), at(0, .15)], closed=True, fc=COL["wood"], ec="#6f6a63", lw=.5)); ax.add_patch(MP([at(1.1 + .5 * math.cos(a / 8 * math.pi), .5 * math.sin(a / 8 * math.pi)) for a in range(16)], closed=True, fc=COL["stone"], ec="#6f6a63", lw=.5))
     for t, x, y, z, r in p.labels:
         ax.text(x, y, t, fontsize=z, rotation=r, ha="center", va="center", color="#333")
     x0, y0, x1, y1 = p.box
