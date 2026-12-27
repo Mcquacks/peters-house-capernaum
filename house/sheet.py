@@ -326,9 +326,12 @@ def tile_house(root, out, name, stage, views, n, folder):
         cam = render.iso_camera(scene, c) if v["kind"] == "iso" else render.look_camera(scene, f"cam_{k}", c)
         scene.render.resolution_x, scene.render.resolution_y = v["resolution"]
         gone = [o for o in scene.objects if o.name.startswith(tuple(v.get("hide", ()))) and not o.hide_render]
+        if "hide_above" in v:                    # what lies on a roof that is taken off
+            gone += [o for o in scene.objects if o.type == "MESH" and o not in gone and not o.hide_render
+                     and min((o.matrix_world @ Vector(b)).z for b in o.bound_box) > v["hide_above"]]
         for o in gone:
             o.hide_render = True
-        text = [_overlay(scene, cam, (f"{n}. " if sheet.get("numbers", True) else "") + p['preset']['title'], (0.02, 0.975), t["label_size"] * v.get("text", 1.0), v["resolution"], v.get("dark", True))]
+        text = [_overlay(scene, cam, sheet.get("titles", {}).get(h) or _title(sheet, n, p), (0.02, 0.975), t["label_size"] * v.get("text", 1.0), v["resolution"], v.get("dark", True))]
         if n == 1 and v.get("heading") and len(sheet["houses"]) % t["columns"] == 0:
             print(f"[sheet] {k}: no free place for the heading")
         scene.view_settings.exposure = v.get("exposure", 0.0)

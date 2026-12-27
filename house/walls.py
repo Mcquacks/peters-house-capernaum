@@ -787,6 +787,8 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
             for op in w.openings:
                 if abs(op.sill + op.height - z0) < 1e-4:
                     bl, br = rng.uniform(*lint["bearing"]), rng.uniform(*lint["bearing"])
+                    if op.rest is not None:
+                        bl = br = op.rest
                     m0, m1 = (plan.beam_margin(w, 0), plan.beam_margin(w, 1)) if plan else (0.0, 0.0)
                     lo, hi = max(op.lo - bl, s_lo + m0), min(op.hi + br, s_hi - m1)
                     if op.sill > 0.05 and not op.beam:
