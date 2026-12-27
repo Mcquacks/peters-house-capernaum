@@ -275,9 +275,9 @@ def cave(b, outer, rooms, H, mat="limestone", inside=0.05, fine=0.1, floor="lime
     b.crown(m, out, top, H)
     b.hit(out, top, H, "rock")
     b.hit(O.exterior.buffer(0.15).difference(b.mouth.buffer(0.4)), 0, H, "rock")
-    for q, _ in rooms:
-        for g in polys(q.intersection(O.buffer(0.1)).difference(pits)):
-            prism(m, g.buffer(0.03), -0.1, 0.004, floor, (0.42,) * 3)
+    for g in polys(unary_union([q.buffer(0.002) for q, _ in rooms]).intersection(O.buffer(0.1)).difference(pits)):
+        prism(m, g.buffer(0.03), -0.1, 0.028, floor, (0.42,) * 3)
+        b.hit(g, -0.1, 0.028, "cave floor")
 
 
 def crags(b, *spots, mat="limestone"):

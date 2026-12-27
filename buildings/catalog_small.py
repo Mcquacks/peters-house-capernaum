@@ -87,6 +87,8 @@ for _k, _t in (("shade1", ((2.0, 2.4, "eating_mat"), (3.2, 2.6, "jar_b"))), ("sh
 # ------------------------------------------------------------- 81. hitching rails
 
 def k_railbar(b, s):
+    if s.z0 < 0.5:                                                         # its posts
+        return DEFAULT["wood"](b, s)
     P.bar(b.m["wood"], [(s.x - s.w / 2, s.y, 1.04), (s.x, s.y + 0.01, 1.03), (s.x + s.w / 2, s.y, 1.045)], [0.055, 0.045], b.rng, P.GREYWOOD, "wood", 10, 0.01)
     for x in (-1.5, 1.5):
         P.bar(b.m["wood"], [(s.x + x + 0.075 * math.cos(t), s.y + 0.09 * math.sin(t) * 0.6 + 0.003 * t, 1.03 + 0.085 * math.sin(t * 1.0 + 0.8)) for t in np.linspace(0, 18, 32)], 0.009, b.rng, (0.42, 0.34, 0.22), "rope", 5)

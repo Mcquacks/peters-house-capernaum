@@ -19,10 +19,10 @@ def ruin(p, pts, t, seed, lo=.2, hi=1.3, gaps=()):
     """A broken wall: short lengths of uneven height along a line, with gaps left out."""
     r = random.Random(seed)
     for (ax, ay), (bx, by) in zip(pts, pts[1:]):
-        L = math.hypot(bx - ax, by - ay); n = max(1, int(L / 1.1))
+        L = math.hypot(bx - ax, by - ay); n = max(1, int(L / .6)); K = [r.uniform(lo, hi) for _ in range(int(n / 4) + 3)]   # the top rises and falls in long slopes
         for i in range(n):
             if (round(ax + (bx - ax) * i / n, 1), round(ay + (by - ay) * i / n, 1)) in gaps: continue
-            f = lambda k: (ax + (bx - ax) * k / n, ay + (by - ay) * k / n); wall(p, f(i), f(i + 1), t * r.uniform(.9, 1.05), r.uniform(lo, hi), (), (False, False))
+            f = lambda k: (ax + (bx - ax) * k / n, ay + (by - ay) * k / n); wall(p, f(i), f(i + 1), t * r.uniform(.96, 1.02), max(.15, K[i // 4] + (K[i // 4 + 1] - K[i // 4]) * (i % 4) / 4 + r.uniform(-.05, .05)), (), (False, False))
 
 
 # --------------------------------------------------------- hidden places

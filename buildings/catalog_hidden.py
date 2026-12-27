@@ -76,6 +76,8 @@ def k_bedroll(b, s):
 
 
 def k_seatlog(b, s):
+    if s.z1 > 1:                                                           # a tent pole, or a post of the donkey line
+        return DEFAULT["wood"](b, s)
     f = P.frame((s.x, s.y), s.turn)
     P.bar(b.m["wood"], [f(-s.w / 2, 0, s.z1 * 0.45), f(0, 0.02, s.z1 * 0.47), f(s.w / 2, 0, s.z1 * 0.45)], [s.z1 * 0.5, s.z1 * 0.46], b.rng, (0.24, 0.18, 0.12), "bark", 13, 0.03)
     b.hit(s.q, 0, s.z1 * 0.92, "log")
@@ -436,4 +438,4 @@ def f_basinsteps(b, at, w, d, n):
     b.mason.pave(b.m["stone"], Q[0].buffer(0.7, join_style="mitre").difference(Q[0].buffer(0.02)).difference(box(0, 6.0, 9, 9)), 0.03, 0.5, "limestone", 0.1, 0.012, 0.012)
 
 
-item("aspring", lambda b: (reeds_at(b, (1.0, 5.6, 24, 0.6), (7.2, 5.4, 26, 0.6)), put(b, (2.0, 1.0, "jar_a"), (5.9, 1.1, "jar_b"))), before=bath_before, default=dict(WORK, water=k_skip), masonry=FIELD, views=[((-2.4, -4.4, 3.2), (4, 3.8, 0.1), 25), ((6.6, 0.8, 1.7), (3.4, 4.6, 0), 22)])
+item("aspring", lambda b: (reeds_at(b, (1.0, 5.6, 24, 0.6), (7.2, 5.4, 26, 0.6)), put(b, (2.0, 1.0, "jar_a"), (5.9, 1.1, "jar_b"))), before=lambda b: b.done.update(i for i, s in enumerate(b.p.shapes) if s["col"] in ("low", "water")), default=dict(WORK, water=k_skip), masonry=FIELD, views=[((-2.4, -4.4, 3.2), (4, 3.8, 0.1), 25), ((6.6, 0.8, 1.7), (3.4, 4.6, 0), 22)])

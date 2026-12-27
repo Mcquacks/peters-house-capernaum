@@ -722,6 +722,7 @@ def theater_pave(b, s):
     if s.z1 < 0.1:
         r0 = 4.6
         return tiles(b, Point(0, 0).buffer(r0, 16).intersection(box(-5, 0, 5, 5)), 0.03, 0.75, border=0.35)
+    prism(b.m["stone"], s.q.buffer(0.08), s.z1 - 0.3, s.z1 - 0.012, "limestone", (0.44,) * 3)
     prism(b.m["stone"], s.q, s.z1 - 0.3, s.z1, "limestone", (0.48,) * 3, ease=0.01)
     prism(b.m["stone"], s.q.buffer(-0.01), 0, s.z1 - 0.3, "basalt", (0.42,) * 3)
     b.hit(s.q, 0, s.z1, "walk")

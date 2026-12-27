@@ -79,7 +79,7 @@ def toll():
 def gate_tiberias():
     p = new("gate1", "58a. South gate of Tiberias", "two round towers, 7 m across, a 3.6 m passage and a paved square behind", (-11, -7, 11, 17), 1.7); H = 9.0
     for s in (-1, 1):
-        p.ring(s * 5.6, 0, 3.5, 0, H, "wall", True, 40); wall(p, (s * 2.1, 2.2), (s * 2.1, 6.4), .8, 6.4, (), (False, True)); wall(p, (s * 2.1, 6.4), (s * 8.9, 6.4), .8, 6.4, [(3.2, 4.2)], (False, True)); wall(p, (s * 8.9, 6.4), (s * 8.9, .9), .8, 6.4, (), (False, True)); column(p, s * 2.3, 9.0, .32, 4.4); column(p, s * 5.6, 9.0, .32, 4.4)
+        p.ring(s * 5.6, 0, 3.5, 0, H, "wall", True, 40); wall(p, (s * 2.1, 1.2), (s * 2.1, 6.4), .8, 6.4, (), (False, True)); wall(p, (s * 2.1, 6.4), (s * 8.9, 6.4), .8, 6.4, [(3.2, 4.2)], (False, True)); wall(p, (s * 8.9, 6.4), (s * 8.9, .9), .8, 6.4, (), (False, True)); column(p, s * 2.3, 9.0, .32, 4.4); column(p, s * 5.6, 9.0, .32, 4.4)
     p.poly([(-1.75, -6.6), (1.75, -6.6), (1.75, 6.8), (-1.75, 6.8)], 0, .05, "pave", False); p.poly([(-10.6, 6.9), (10.6, 6.9), (10.6, 16.6), (-10.6, 16.6)], 0, .05, "pave", False); p.poly([(-2.2, 2.4), (2.2, 2.4), (2.2, 6.6), (-2.2, 6.6)], 4.6, 6.4, "wall", False); p.rect(0, 2.5, 3.4, .5, 0, .06, "low", 0, False)
     p.label("guardroom", -5.8, 4.7, 7); p.label("guardroom", 5.8, 4.7, 7); p.label("PAVED SQUARE", 0, 13, 9); p.label("two leaves of wood\nand iron", 0, 4.4, 6); p.rect(-8.1, 4.8, .6, 1.8, 0, .45, "bench"); p.rect(8.0, 4.8, .6, 1.8, 0, 1.4, "wood")
     p.walk = ((0, -6), {"passage": (0, 4), "square": (0, 12), "west guardroom": (-5.4, 5.4), "east guardroom": (5.4, 5.4)}, [p.floor]); return p
