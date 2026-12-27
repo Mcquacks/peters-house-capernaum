@@ -3,14 +3,14 @@
 import math
 
 import numpy as np
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 from shapely.ops import unary_union
 
 from . import parts as P
 from .build import Warp
 from .catalog import CATALOG, DEFAULT, fish_on, k_block, k_dry, k_firewood, k_lid, k_ringstone, k_skip, k_wall
 from .catalog_farm import LIME, PAINTED, tall
-from .catalog_kit import KIT, WATER, boards, cave, inner, k_boulder, k_channel, k_rim, k_rocks, k_sacks, k_tub, k_vat, k_woodw, paving_body, pierced, pile, rock_of, water
+from .catalog_kit import KIT, WATER, boards, cave, cords, inner, k_boulder, k_channel, k_rim, k_rocks, k_sacks, k_tub, k_vat, k_woodw, paving_body, pierced, pile, rock_of, water
 from .catalog_town import k_shelf
 from .masonry import polys, prism
 
@@ -268,17 +268,30 @@ for k, v in (("mole1", [((-4, -22, 5), (18, -7, -0.8), 26), ((8, 1.6, 1.2), (24,
 
 # ------------------------------------------- 23. net yards, 24. fish yard
 
-def f_ropes(*a, **k):
-    pass
+def hang_nets(b):
+    """Nets on every other rack of the beach."""
+    n = 0
+    for s in b.p.shapes:
+        q = Polygon(s["pts"])
+        R = np.array(q.minimum_rotated_rectangle.exterior.coords)
+        a, c = sorted((R[1] - R[0], R[2] - R[1]), key=np.linalg.norm)
+        if s["col"] == "wood" and len(R) == 5 and np.linalg.norm(a) < 0.1 and np.linalg.norm(c) > 1.5 and 1 < s["z1"] < 1.8:
+            n += 1
+            if n % 3 == 0:
+                continue
+            m, u = np.array(q.centroid.coords[0]), c / 2 * 0.92
+            p = lambda k, z, o=0.0: np.array([*(m + u * k + a / np.linalg.norm(a) * o), z])
+            cords(b, p(-1, s["z1"] + 0.03), p(1, s["z1"] + 0.03), p(0.95, 0.16, 0.05), p(-0.93, 0.1, 0.04))
+            b.hit(LineString([m - u, m + u]).buffer(0.06, cap_style="flat"), 0.1, s["z1"], "net")
 
 
 CATALOG["nets1"] = dict(default=KIT, what=[(12.0, 7.8, "vat@stone"), (12.3, 5.6, "firewood")], masonry=dict(style="dry", name="wall"),
                         more=lambda b: put(b, (12.9, 3.6, "netting_needle", 0, 1, 0), (12.1, 3.2, "small_basket", 0, 1, 0.42), (10.9, 8.6, "net_heap", 0, 1.4), (1.6, 9.4, "net_heap", 40, 1.3), (10.6, 4.0, "sorting_board"), (13.2, 9.0, "jar_b"), (12.0, 6.9, "stirring_stick", 90)),
                         views=[((16, -3, 3.2), (7, 5, 0.8), 24), ((10.6, 1.0, 1.65), (3.4, 6.4, 0.9), 22), ((10.2, 9.4, 1.7), (12.4, 5.4, 0.5), 22)])
-CATALOG["nets2"] = dict(default=KIT, what=[(9.9, 6.6, "tub@wood")],
+CATALOG["nets2"] = dict(default=KIT, after=hang_nets, what=[(9.9, 6.6, "tub@wood")],
                         more=lambda b: put(b, (6.0, 4.2, "mending_net", 0, 1.2), (7.6, 4.8, "net_heap", 0, 1.3), (5.7, 5.2, "small_basket"), (9.2, 7.5, "net_heap_b", 0, 1.2), (11.0, 7.0, "firewood", 80), (3.8, 1.2, "oar", 20, 1.3)),
                         views=[((15, -4, 3.4), (7, 5, 0.8), 24), ((3.4, 3.6, 1.65), (8, 6.4, 0.7), 22)], land=dict(mat="shore"))
-CATALOG["nets3"] = dict(default=KIT, what=[(6.2, 2.5, "netflat@cloth"), (10.43, 2.1, "netflat@cloth")], more=lambda b: put(b, (3.4, 1.4, "net_heap", 0, 1.2), (8.2, 3.6, "fish_basket_a"),), land=dict(mat="shore"),
+CATALOG["nets3"] = dict(default=KIT, after=hang_nets, what=[(6.2, 2.5, "netflat@cloth"), (10.43, 2.1, "netflat@cloth")], more=lambda b: put(b, (3.4, 1.4, "net_heap", 0, 1.2), (8.2, 3.6, "fish_basket_a"),), land=dict(mat="shore"),
                         views=[((3, -5, 2.4), (6, 2.6, 0.6), 24), ((11.6, -0.6, 1.6), (5.6, 2.6, 0.8), 24)])
 
 
@@ -371,7 +384,7 @@ def shed_more(extra=()):
 for k, extra, what in (("shed1", ((13.9, 2.6, "jar_lid", 0, 1, 0.75), (13.9, 3.4, "small_basket", 0, 1, 0.75), (5.0, 1.0, "carry_basket", 0, 1.2), (9.6, 0.95, "rope_coil"), (13.8, 5.2, "salt_sack")), []),
                        ("shed2", ((3.4, 3.4, "winnowing_shovel", 30), (6.6, 5.4, "salt_scoop", 0, 1.3), (6.4, 1.0, "carry_basket", 0, 1.2), (13.6, 1.4, "carry_basket", 0, 1.2)), [(10.2 + .85 * i, 5.3, "sacks@cloth") for i in range(5)]),
                        ("shed3", ((3.0, 4.6, "gutting_board", 0, 1, 0.8), (3.8, 4.7, "gutting_knife", 0, 1, 0.8), (7.2, 4.6, "fish_basket_a", 0, 1, 0.8), (12.4, 4.6, "salt_bowl", 0, 1, 0.8), (13.4, 4.5, "bowl_wide", 0, 1, 0.8), (1.2, 5.2, "fish_basket_b"), (14.0, 1.4, "jar_a"), (14.1, 2.0, "jar_a")), [(9.9, 5.3, "sacks@goods")])):
-    CATALOG[k] = dict(default=KIT, more=shed_more(extra), what=what, views=[((-3.5, -7, 4.6), (7, 3, 1), 24), ((1.6, 1.4, 1.65), (9, 4.8, 0.7), 17, 110), ((13.8, 1.2, 1.65), (5, 4.6, 0.8), 17, 110)])
+    CATALOG[k] = dict(default=KIT, more=shed_more(extra), what=what, views=[((-3.5, -7, 4.6), (7, 3, 1), 24), ((3.4, 1.4, 1.65), (9.6, 4.8, 0.7), 17, 110), ((13.8, 1.2, 1.65), (5, 4.6, 0.8), 17, 110)])
 
 
 CATALOG["fishtank"] = dict(default=KIT, more=lambda b: (reeds_at(b, (10.0, 7.2, 40, 0.9), (1.2, 3.0, 30, 0.7)), put(b, (8.7, 1.6, "fish_basket_a"), (8.0, 7.6, "net_heap", 0, 1.1), (9.4, 3.4, "small_basket", 0, 1, 0.42))),
@@ -473,7 +486,7 @@ def harbortower_more(b):
 
 CATALOG["harbortower"] = dict(default=KIT, more=harbortower_more, masonry=dict(style="squared", name="wall"), drystone=dict(style="squared", cap=0.4, name="steps"),
                               goals={"first floor": (3.0, 2.6, 3.4), "second floor": (3.2, 3.4, 6.8), "roof": (2.6, 2.6, 10.2)},
-                              views=[((-9, -14, 3.0), (3.1, 3, 5.4), 26), ((1.4, 1.3, 1.65), (4.9, 4.4, 1.6), 15, 90), ((1.3, 3.0, 5.05), (4.6, 2.4, 4.4), 15, 90), ((12, -9, 16), (3.1, 3.1, 10.0), 26)])
+                              views=[((-9, -14, 3.0), (3.1, 3, 5.4), 26), ((3.6, 1.3, 1.65), (3.6, 5.0, 1.9), 14, 90), ((3.9, 3.6, 5.05), (1.2, 2.2, 4.6), 14, 90), ((12, -9, 16), (3.1, 3.1, 10.0), 26)])
 
 
 # ---------------------------------------------- 28. net store, 29. the cove
@@ -489,7 +502,7 @@ def netstore_more(b):
 
 
 CATALOG["netstore"] = dict(default=KIT, more=netstore_more, what=[(.95, 3.6, "shelf@wood", dict(load="none")), (3.3, 5.6, "shelf@wood", dict(load="tools"))],
-                           views=[((-3, -6, 3.4), (3, 3, 1.1), 24), ((3.9, 0.95, 1.65), (2.4, 4.8, 0.8), 15, 90)])
+                           views=[((-3, -6, 3.4), (3, 3, 1.1), 24), ((3.3, 1.3, 1.65), (2.4, 4.8, 0.8), 14, 90)])
 
 
 def cove_before(b):
@@ -501,6 +514,10 @@ def cove_more(b):
     outer = [(.2, 2.6), (2.6, 1.6), (5.0, 1.9), (8.6, 1.7), (11.6, 2.4), (13.8, 1.5), (13.8, 10.8), (.2, 10.8)]
     room = [(5.6, 1.0), (7.6, 1.0), (7.9, 3.6), (9.7, 4.6), (10.1, 6.6), (8.6, 7.9), (5.6, 8.1), (4.0, 6.8), (4.2, 4.8), (5.4, 3.6)]
     cave(b, outer, [(room, 2.6)], 4.4, "basalt", inside=0.06, floor="shore")
+    for x, y, z, w, d, h in ((5.35, 1.5, 0.35, 0.9, 0.8, 0.9), (5.3, 1.6, 1.25, 0.75, 0.8, 1.0), (5.6, 1.5, 2.25, 1.0, 0.9, 0.8), (7.9, 1.5, 0.45, 0.9, 0.8, 1.1), (7.95, 1.5, 1.5, 0.8, 0.8, 1.2), (7.5, 1.45, 2.4, 1.1, 0.9, 0.7), (6.6, 1.5, 2.62, 1.3, 0.8, 0.6)):
+        n = len(b.m["stone"].V)                                            # fallen and hanging rock breaks the line of the mouth
+        b.mason.stone(b.m["stone"], (x, y, z), (0.15 * (x - 6.6), -1), (w, d, h), "basalt", 22, pool=b.mason.boulders)
+        b.hit(MultiPoint(np.concatenate(b.m["stone"].V[n:])[:, :2]).convex_hull.buffer(-0.08), max(0, z - h * 0.42), z + h * 0.42, "rock")
     put(b, (5.9, 5.0, "rope_coil", 0, 1.2), (8.0, 7.2, "sack_b"), (4.7, 5.4, "jar_c"), (9.2, 5.9, "small_basket"))
 
 

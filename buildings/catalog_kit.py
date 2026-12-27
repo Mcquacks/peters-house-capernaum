@@ -8,7 +8,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 from . import parts as P
-from .build import Warp
+from .build import Mesh, Warp
 from .catalog import DEFAULT, k_bench, k_block, k_dry, k_firewood, k_heap, k_post, k_skip, k_trough, k_wood
 from .catalog_farm import rockface
 from .masonry import _tight, orient, polys, prism
@@ -92,7 +92,7 @@ def k_board(b, s, rgb=P.WOOD):
     b.hit(s.q, s.z0, s.z1, "boards")
 
 
-def cords(b, A, B, C, D, step=0.075, sag=0.05, rgb=(0.42, 0.34, 0.22), r=0.0026):
+def cords(b, A, B, C, D, step=0.075, sag=0.05, rgb=(0.42, 0.34, 0.22), r=0.004):
     """A net between four corners: A-B along its top, D-C along its foot."""
     A, B, C, D = (np.asarray(p, float) for p in (A, B, C, D))
     w, h = np.linalg.norm(B - A), np.linalg.norm(D - A)
@@ -288,3 +288,495 @@ def paving_body(b, foot=-3.4, cap=True):
 
 
 KIT = dict(wood=k_woodw, stone=k_rim, low=k_low, rock=k_rocks, cloth=lambda b, s: k_net(b, s) if s.d < 0.1 else DEFAULT["cloth"](b, s), white=k_salt)
+
+
+# ------------------------------------------------------- shared by groups 6 to 10
+
+def put(b, *what):
+    """Things set about: (x, y, name[, turn[, size[, height]]])."""
+    for x, y, n, *k in what:
+        t, s, z = (*k, *(0, 1, 0)[len(k):])
+        b.prop(n, x, y, z, t, s, solid=False if n in FLAT or (z > 0.1 and z not in getattr(b, "floors", ())) else None)
+
+
+FLAT = {"ladle", "tether", "sandals", "rope_coil", "net_heap_b", "oar", "eating_mat", "bed_mat_a", "bed_mat_b", "straw_heap_low", "floor_mat_small", "stirring_stick"}
+
+
+def house(b, z, doors=(), wins=(), roman=False, rooms_in=None, head=1.95, spouts=(), coat=None, parapet=True, **kw):
+    """Lintels, windows and a flat roof for walled rooms.
+    doors: (x, y[, leaf]); wins: (x, y, turn); coat: how high the lime goes."""
+    for x, y, *leaf in doors:
+        b.door((x, y), head=2.1 if roman else head, beam=0.3 if roman else 0.2, leaf=leaf[0] if leaf else None)
+    if z:
+        b.roof(z, rooms_in=rooms_in, straight=roman and parapet, spouts=spouts, parapet=parapet, **kw)
+    for x, y, t in wins:
+        if roman:
+            b.roman_window(x, y, t, 0.6, 1.8, 0.9, bars=3)
+        else:
+            b.window(x, y, t, 0.34, 1.7, 0.44)
+    if coat:
+        F = unary_union([w[0] for w in b.walls] + [Polygon(g[0]).buffer(0.01) for g in b.p.gaps])
+        out = unary_union([Polygon(q.exterior) for q in polys(F.buffer(0.01, join_style="mitre"))])
+        from .catalog_farm import LIME, PAINTED, tall
+        b.coat(out.buffer(2).difference(out.buffer(-0.12, join_style="mitre")), tall(LIME, coat))
+        b.coat(out.buffer(-0.12, join_style="mitre"), tall(PAINTED, coat))
+
+
+def surface(m, outline, holes, z, step=0.2, mat="field", rgb=(0.5,) * 3, lines=()):
+    """Ground or rock with a height for every place: z(x, y), cut out where the holes are."""
+    from mathutils import Vector
+    from mathutils.geometry import delaunay_2d_cdt
+    Q = Polygon(outline).buffer(0) if not hasattr(outline, "area") else outline
+    H = unary_union([h if hasattr(h, "area") else Polygon(h) for h in holes]) if holes else Polygon()
+    R = Q.difference(H)
+    pts, edges = [], []
+    for g in polys(R):
+        for ring in (g.exterior, *g.interiors):
+            r = ring.segmentize(step * 1.1)
+            c = list(r.coords)[:-1]
+            n = len(pts)
+            pts += c
+            edges += [(n + i, n + (i + 1) % len(c)) for i in range(len(c))]
+    x0, y0, x1, y1 = R.bounds
+    import shapely
+    X, Y = np.meshgrid(np.arange(x0, x1, step), np.arange(y0, y1, step * 0.87))
+    X = X + (np.arange(len(X)) % 2)[:, None] * step / 2
+    ok = shapely.contains_xy(R.buffer(-step * 0.4), X, Y)
+    pts += list(zip(X[ok], Y[ok]))
+    V, _, F, *_ = delaunay_2d_cdt([Vector((float(p[0]), float(p[1]))) for p in pts], edges, [], 0, 1e-5)
+    V = np.array([(v.x, v.y) for v in V])
+    F = np.array([f for f in F if len(f) == 3])
+    C = V[F].mean(1)
+    F = F[shapely.contains_xy(R, C[:, 0], C[:, 1])]
+    a, c = V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]
+    flip = a[:, 0] * c[:, 1] - a[:, 1] * c[:, 0] < 0
+    F[flip] = F[flip][:, ::-1]
+    Z = np.array([z(x, y) for x, y in V])
+    m.add(np.column_stack([V, Z]), [tuple(int(i) for i in f) for f in F], mat, rgb, True)
+
+
+def wall_down(m, ring, z, bottom, mat, rgb=(0.5,) * 3, step=0.2, inward=True):
+    """The side of a hole or an edge, from the surface down to a level."""
+    r = Polygon(ring) if not hasattr(ring, "exterior") else ring
+    c = np.array(orient(r).exterior.segmentize(step).coords)
+    top = np.array([z(x, y) for x, y in c])
+    n = len(c)
+    V = np.concatenate([np.column_stack([c, top]), np.column_stack([c, np.full(n, bottom)])])
+    F = [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)]
+    m.add(V, F if inward else [f[::-1] for f in F], mat, rgb)
+
+
+def wobble(seed, size=0.05, scale=1.0):
+    """Gentle uneven ground: a height for every place."""
+    k = np.random.default_rng(int(abs(seed) * 1000) % 2 ** 31)
+    W = [(k.uniform(0.6, 3.2) / scale, k.uniform(0, 6.3), k.uniform(0, 6.3)) for _ in range(6)]
+    return lambda x, y: size / 2.4 * sum(math.sin(f * (x * math.cos(a) + y * math.sin(a)) + p) for f, a, p in W)
+
+
+def mound(b, q, H, slope, mat="field", rgb=(0.5,) * 3, holes=(), step=0.25, rough=0.06, name="mound", foot=-0.06, steps=None, seed=1.0):
+    """A bank or hill over an outline: rising from its edge at a slope to H. Returns its height function."""
+    from shapely import distance, points
+    q = Polygon(q).buffer(0) if not hasattr(q, "area") else q
+    w = wobble(seed + H, rough)
+    E = q.exterior
+
+    def z(x, y):
+        d = E.distance(Point(x, y)) if q.contains(Point(x, y)) else 0.0
+        t = min(1.0, d * slope / H)
+        return foot + (H - foot) * (t * (2 - t) if t < 1 else 1) + w(x, y) * min(1, d * 2)
+    hs = [h if hasattr(h, "area") else Polygon(h) for h in holes]
+    surface(b.m["fittings"], q, hs, z, step, mat, rgb)
+    n = steps or max(2, round(H / 0.35))
+    for i in range(n):
+        lo, hi = H * i / n, H * (i + 1) / n
+        t = 1 - math.sqrt(1 - (i + 0.5) / n)
+        g = q.buffer(-t * H / slope)
+        if hs:
+            g = g.difference(unary_union(hs))
+        b.hit(g, lo if i else -0.2, hi, name)
+    return z
+
+
+def niches(b, line, z0, z1, h=0.2, w=0.2, every=0.36, row=0.36, deep=0.2, mat="plaster", rgb=(0.46, 0.42, 0.34), skip=None):
+    """A lining along the inside of a wall, full of square nest holes. line: the room's outline."""
+    q = line if hasattr(line, "area") else Polygon(line)
+    ring = q.buffer(0.03, join_style="mitre").difference(q.buffer(-deep, join_style="mitre"))
+    if skip is not None:
+        ring = ring.difference(skip)
+    E = orient(q).exterior
+    n = int(E.length / every)
+    cut = []
+    for odd in (0, 1):
+        c = []
+        for i in range(n):
+            t = (i + 0.5 * odd + 0.25) * E.length / n
+            p, a = np.array(E.interpolate(t % E.length).coords[0]), np.array(E.interpolate((t + 0.01) % E.length).coords[0])
+            u = (a - p) / np.linalg.norm(a - p)
+            v = np.array([-u[1], u[0]])
+            c.append(Polygon([p - u * w / 2 - v * 0.0, p + u * w / 2 - v * 0.0, p + u * w / 2 + v * (deep + 0.1), p - u * w / 2 + v * (deep + 0.1)]))
+        cut.append(unary_union(c))
+    z, k = z0, 0
+    prism(b.m["plaster"], ring, 0, z0, mat, rgb)
+    while z + row <= z1:
+        prism(b.m["plaster"], ring.difference(cut[k % 2]), z, z + h, mat, rgb)
+        prism(b.m["plaster"], ring, z + h, z + row, mat, rgb)
+        z += row
+        k += 1
+    b.hit(ring, 0, z, "nest holes")
+    return z
+
+
+def column(b, x, y, r, z0, z1, mat="basalt_worn", capital=True, base=True):
+    """A column on its base, with a plain Doric head: drums set one on another."""
+    f = b.m["stone"]
+    c = (0.5 * b.rng.uniform(0.92, 1.08),) * 3
+    zb = z0 + (r * 0.55 if base else 0)
+    zt = z1 - (r * 0.75 if capital else 0)
+    if base:
+        prism(f, box(x - r * 1.35, y - r * 1.35, x + r * 1.35, y + r * 1.35), z0 - 0.1, z0 + r * 0.25, mat, c, ease=0.012)
+        P.turned(f, [(r * 1.0, r * 0.2), (r * 1.3, r * 0.25), (r * 1.33, r * 0.38), (r * 1.2, r * 0.48), (r * 1.02, r * 0.56)], (x, y, z0), 36, mat, c, b.rng)
+        b.hit(box(x - r * 1.35, y - r * 1.35, x + r * 1.35, y + r * 1.35), z0, z0 + r * 0.55, "column base")
+    n = max(1, round((zt - zb) / 1.1))
+    for i in range(n):
+        a, d = zb + (zt - zb) * i / n, zb + (zt - zb) * (i + 1) / n
+        k = lambda z: r * (1 - 0.13 * ((z - zb) / (zt - zb)) ** 1.6)
+        P.turned(f, [(k(a) - 0.008, a), (k(a), a + 0.012), *[(k(a + (d - a) * t), a + (d - a) * t) for t in (0.33, 0.66)], (k(d), d - 0.012), (k(d) - 0.008, d)], (x, y), 36, mat, tuple(q * b.rng.uniform(0.95, 1.05) for q in c), b.rng)
+    if capital:
+        P.turned(f, [(r * 0.86, zt - 0.01), (r * 0.92, zt + r * 0.05), (r * 0.88, zt + r * 0.1), (r * 1.18, zt + r * 0.42), (r * 0.4, zt + r * 0.43)], (x, y), 36, mat, c, b.rng)
+        prism(f, box(x - r * 1.25, y - r * 1.25, x + r * 1.25, y + r * 1.25), zt + r * 0.42, z1, mat, c, ease=0.01)
+        b.hit(box(x - r * 1.25, y - r * 1.25, x + r * 1.25, y + r * 1.25), zt, z1, "column head")
+    b.hit(Point(x, y).buffer(r, 5), z0, z1, "column")
+
+
+def slab_roof(b, q, z0, z1, along=None, edge=True):
+    """A flat roof carried on beams: timbers, reeds, mud, and a lime edge."""
+    m = b.m["roof"]
+    P.beams(m, q.buffer(-0.12, join_style="mitre"), z0 + 0.14, b.rng, 0.7, 0.16)
+    P.reeds(m, q.buffer(-0.1, join_style="mitre"), z0 + 0.17, b.rng, along=P._axes(q)[0], gap=0.06, r=0.014)
+    prism(m, q, z0 + 0.15, z1, "mud", (0.408, 0.287, 0.178), ease=0.02)
+    if edge:
+        prism(b.m["plaster"], q.buffer(0.02, join_style="mitre").difference(q.buffer(-0.1, join_style="mitre")), z0 + 0.13, z1 + 0.05, "whitewash", ease=0.012)
+    b.hit(q, z0, z1, "roof")
+
+
+def k_hang(b, s, rgb=None):
+    """A cloth hung over a line or a pole to dry."""
+    f = P.frame((s.x, s.y), s.turn)
+    r = b.rng
+    n = max(1, round(s.w / 1.3))
+    for k in range(n):
+        c = rgb or r.choice(DYES)
+        u0, u1 = (-0.5 + (k + 0.04) / n) * s.w, (-0.5 + (k + 0.96) / n) * s.w
+        a, h = r.uniform(0, 6), s.z1 - s.z0
+        for side, drop in ((1, r.uniform(0.75, 1.0)), (-1, r.uniform(0.55, 0.95))):
+            N, M = 22, 8
+            V = [f(u0 + (u1 - u0) * i / N, side * (0.03 + 0.012 * j / M) + 0.02 * math.sin(14 * (u0 + (u1 - u0) * i / N) + a) * j / M, s.z1 + 0.02 - h * drop * j / M - 0.02 * math.sin(5 * i / N + a) * j / M) for j in range(M + 1) for i in range(N + 1)]
+            F = [(j * (N + 1) + i, j * (N + 1) + i + 1, (j + 1) * (N + 1) + i + 1, (j + 1) * (N + 1) + i) for j in range(M) for i in range(N)]
+            b.m["fittings"].add(V, F + [q[::-1] for q in F] if False else F, "linen_undyed" if sum(c) > 1.2 else "wool", c, True)
+            b.m["fittings"].add(np.array(V) + (f(0, -side * 0.004) - f(0, 0)), [q[::-1] for q in F], "linen_undyed" if sum(c) > 1.2 else "wool", c, True)
+    b.hit(s.q.buffer(0.05), s.z0, s.z1, "cloth")
+
+
+DYES = ((0.05, 0.09, 0.22), (0.35, 0.05, 0.04), (0.5, 0.33, 0.08), (0.55, 0.5, 0.42), (0.16, 0.05, 0.13), (0.12, 0.17, 0.07))
+
+
+def k_woods(b, s, load="pots"):
+    """Wood on the plans of groups 6 to 10: posts, poles, gates, shelves, benches, tables."""
+    lo, hi = min(s.w, s.d), max(s.w, s.d)
+    if s.n >= 12:                                                          # a stool, or a block of tree trunk
+        if s.z1 < 0.5:
+            return put(b, (s.x, s.y, "stool", s.x * 50))
+        P.turned(b.m["wood"], [(0, 0), (s.r, 0), (s.r * 0.97, s.z1 - 0.03), (s.r * 0.93, s.z1), (0, s.z1)], (s.x, s.y), 26, "bark", (0.2, 0.15, 0.1), b.rng, 0.03)
+        P.turned(b.m["wood"], [(s.r * 0.93, s.z1 + 0.002), (0, s.z1 + 0.003)], (s.x, s.y), 26, "timber", P.WOOD, b.rng, 0.03)
+        return b.hit(s.q, 0, s.z1, "trunk")
+    if s.n >= 8 and s.r < 0.17:
+        return k_post(b, s)
+    if lo < 0.17:
+        f = P.frame((s.x, s.y), s.turn + (90 if s.d > s.w else 0))
+        if s.z1 - s.z0 > 0.5 and s.z0 < 0.3:
+            m = b.m["wood"]
+            P.lattice_door(m, f(-hi / 2, 0)[:2], f(hi / 2, 0)[:2], s.z1, b.rng)
+            return b.hit(s.q, 0, s.z1, "gate")
+        z = (s.z0 + s.z1) / 2
+        P.bar(b.m["wood"], [f(-hi / 2 - 0.08, 0, z), f(0, 0, z - 0.012), f(hi / 2 + 0.08, 0, z)], [0.045, 0.035], b.rng, P.WOOD, "wood", 8, 0.01)
+        return b.hit(s.q, s.z0, s.z1, "pole")
+    if s.z1 >= 1.3 and s.z0 < 0.2:
+        from .catalog_town import k_shelf
+        if s.d > s.w:
+            s.w, s.d, s.turn = s.d, s.w, s.turn + 90
+        return k_shelf(b, s, load=load, levels=4 if s.z1 > 1.35 else 3)
+    if s.d > s.w:
+        s.w, s.d, s.turn = s.d, s.w, s.turn + 90
+    k_wood(b, s)
+
+
+def k_stones(b, s):
+    """Worked stone: a rim if the plan draws water in it, else a block or a low wall."""
+    if any(True for _ in inner(b, s)):
+        return k_rim(b, s, style="squared")
+    if s.n >= 12 and s.r < 0.45 and s.z1 > 1.6:
+        return column(b, s.x, s.y, s.r, 0, s.z1)
+    if s.w * s.d < 0.9 or s.n >= 12:
+        return k_block(b, s)
+    b.lay([(s.q, max(0, s.z0), s.z1)], style="squared", cap=0.45, name="stonework")
+
+
+WORK = dict(wood=k_woods, stone=k_stones, low=k_low, rock=k_rocks, cloth=lambda b, s: k_hang(b, s) if min(s.w, s.d) < 0.1 else DEFAULT["cloth"](b, s), white=k_salt,
+            bench=lambda b, s: k_bench(b, s))
+
+
+def f_ladder(self, a, b, across=(1, 0)):
+    P.ladder(self.m["wood"], a, b, 0.42, across, self.rng)
+    A, B = np.array(a, float), np.array(b, float)
+    for t in (0, 0.25, 0.5, 0.75):                                         # it leans: a tier for every quarter
+        p, q = A + (B - A) * t, A + (B - A) * (t + 0.25)
+        self.hit(LineString([p[:2] - np.array(across) * 0.2, q[:2] - np.array(across) * 0.2, q[:2] + np.array(across) * 0.2, p[:2] + np.array(across) * 0.2]).convex_hull.buffer(0.03), p[2], q[2], "ladder")
+
+
+def f_woven(b, line, h):
+    P.woven(b.m["fittings"], line, h, b.rng, gap=0.34)
+
+
+# ------------------------------------------------------------- arches and gates
+
+def on_wall(m, a, u, t):
+    """A mesh drawn flat, as (along the wall, height, depth), stood up on a wall."""
+    a, u = np.asarray(a, float), np.asarray(u, float)
+    n = np.array([u[1], -u[0]])
+    return Warp(m, lambda V: np.column_stack([a + u * V[:, :1] + n * (V[:, 2:3] - t / 2), V[:, 1]]))
+
+
+def courses(b, m, q, t, h=0.32, w=0.55, mat="basalt", joint=0.006):
+    """Squared stones laid in level courses over an outline drawn on a wall."""
+    x0, z0, x1, z1 = q.bounds
+    n = max(1, round((z1 - z0) / h))
+    for i in range(n):
+        a, c = z0 + (z1 - z0) * i / n, z0 + (z1 - z0) * (i + 1) / n
+        x = x0 - b.rng.uniform(0, w)
+        while x < x1:
+            e = x + w * b.rng.uniform(0.75, 1.3)
+            for g in polys(box(x + joint, a + joint, e - joint, c - joint).intersection(q)):
+                if g.area > 0.004:
+                    prism(m, g, 0, t, mat, (0.5 * b.rng.uniform(0.88, 1.14),) * 3, ease=0.012)
+            x = e
+    prism(m, q.buffer(-0.02), 0.03, t - 0.03, "mud_joint")
+
+
+def arch(b, p0, p1, spring, top, t, rise=None, ring=0.4, mat="basalt", clear=None, name="arch"):
+    """A round arch between two piers, with the wall above it built up to a level top."""
+    p0, p1 = np.array(p0, float), np.array(p1, float)
+    L = np.linalg.norm(p1 - p0)
+    u = (p1 - p0) / L
+    r = rise or L / 2
+    m = on_wall(b.m["stone"], p0, u, t)
+    A = np.linspace(math.pi, 0, 49)
+    curve = lambda k: [(L / 2 + (L / 2 + k) * math.cos(a), spring + (r + k) * math.sin(a)) for a in A]
+    n = max(7, int((L / 2 + r) * 1.57 / 0.42) | 1)
+    I, O = curve(0.0), curve(ring)
+    for i in range(n):
+        a, c = i / n * 48, (i + 1) / n * 48
+        f = lambda C, k: tuple(np.array(C[int(k)]) + (np.array(C[min(48, int(k) + 1)]) - np.array(C[int(k)])) * (k - int(k)))
+        mid = [k for k in range(49) if a < k < c]
+        q = Polygon([f(I, a), *[I[k] for k in mid], f(I, c), f(O, c), *[O[k] for k in mid[::-1]], f(O, a)]).buffer(-0.004)
+        prism(m, q, -0.01, t + 0.01, mat, (0.5 * b.rng.uniform(0.9, 1.15),) * 3, ease=0.012)
+    body = Polygon([(0, spring), *I[1:-1], (L, spring), (L, top), (0, top)]).buffer(0)
+    over = body.difference(Polygon([*O, (L + ring, spring - 1), (-ring, spring - 1)]).buffer(0))
+    if not over.is_empty:
+        for g in polys(over):
+            courses(b, m, g, t, mat=mat)
+    N = 12
+    for i in range(N):
+        x = L * (i + 0.5) / N
+        z = spring + r * math.sqrt(max(0, 1 - ((x - L / 2) / (L / 2)) ** 2))
+        a, c = p0 + u * L * i / N, p0 + u * L * (i + 1) / N
+        if top > z:
+            b.hit(LineString([a, c]).buffer(t / 2, cap_style="flat"), z, top, name)
+
+
+def leaves(b, a, c, h, open_=95, thick=0.06, inward=1):
+    """Two gate leaves hung on the ends a and c of an opening."""
+
+    a, c = np.array(a, float), np.array(c, float)
+    u, w = (c - a) / np.linalg.norm(c - a), np.linalg.norm(c - a)
+    for hinge, v, s in ((a + u * 0.03, u, 1), (c - u * 0.03, -u, -1)):
+        r = math.radians(open_ * s * inward)
+        e = np.array([v[0] * math.cos(r) - v[1] * math.sin(r), v[0] * math.sin(r) + v[1] * math.cos(r)])
+        m = Mesh()
+        P.lattice_door(m, hinge, hinge + e * (w / 2 - 0.05), h, b.rng, thick=thick)
+        b.leaves.append((m, hinge, open_ * s * inward))
+        b.hit(LineString([hinge, hinge + e * (w / 2 - 0.05)]).buffer(thick / 2 + 0.02, cap_style="flat"), 0, h, "gate leaf")
+
+
+def guard(b, line, z, h=0.95):
+    """A rail on posts along the edge of a deck."""
+    for p, q in zip(line, line[1:]):
+        for zz in (h * 0.5, h):
+            P.bar(b.m["wood"], [(*p, z + zz), (*q, z + zz)], 0.032, b.rng, P.WOOD, "wood", 7)
+        n = max(1, round(math.dist(p, q) / 1.3))
+        for i in range(n + 1):
+            x, y = p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n
+            P.bar(b.m["wood"], [(x, y, z - 0.08), (x, y, z + h + 0.03)], 0.04, b.rng, P.WOOD, "wood", 8)
+        b.hit(LineString([p, q]).buffer(0.04, cap_style="flat"), z, z + h, "rail")
+
+
+def cutrock(b, outline, holes, H, mat="limestone", round_=0.17, step=0.15, rough=0.05, bottom=-0.05, soft=0.4):
+    """A low shelf of living rock with open pits or rooms cut down into it."""
+    q = Polygon(outline).buffer(0) if not hasattr(outline, "area") else outline
+    q = q.buffer(-soft).buffer(soft, quad_segs=4)
+    hs = unary_union([h if hasattr(h, "area") else Polygon(h) for h in holes]) if holes else Polygon()
+    w = wobble(q.area, rough)
+    E = q.exterior
+
+    def z(x, y):
+        d = E.distance(Point(x, y))
+        return -0.14 + (H + 0.14) * (1 - math.exp(-d / round_)) + w(x, y) * (min(1, hs.distance(Point(x, y)) * 1.2) if holes else 1)
+    m = b.m["stone"]
+    surface(m, q, [hs] if holes else [], z, step, mat)
+    for g in polys(hs) if holes else ():
+        for k in polys(g.intersection(q)):
+            wall_down(m, k, z, bottom, mat, (0.46,) * 3)
+    n = max(1, round(H / 0.6))
+    for i in range(n):
+        b.hit(q.buffer(-0.07 - 0.12 * i).difference(hs), H * i / n if i else -0.1, H * (i + 1) / n - (0.03 if i == n - 1 else 0), "rock")
+    return z
+
+
+def limeblocks(b, q, z0, z1, mat="limestone", w=0.95, ease=0.018):
+    """One course of big smooth blocks filling a long outline."""
+    u, _, L, W = P._axes(q)
+    c = np.array(q.minimum_rotated_rectangle.centroid.coords[0])
+    v = np.array([-u[1], u[0]])
+    n = max(1, round(L / w))
+    for i in range(n):
+        a, e = -L / 2 + L * i / n + 0.004, -L / 2 + L * (i + 1) / n - 0.004
+        k = Polygon([c + u * x + v * y for x, y in ((a, -W), (e, -W), (e, W), (a, W))]).intersection(q)
+        for g in polys(k):
+            prism(b.m["stone"], g, z0, z1, mat, (0.5 * b.rng.uniform(0.92, 1.08),) * 3, ease=ease)
+    b.hit(q, z0, z1, "bench")
+
+
+def handrail2(b, a, c, z0, z1):
+    from .catalog_water import handrail
+    handrail(b, a, c, z0, z1)
+
+
+# ------------------------------------------------------------ Greek and Roman
+
+def vault(b, p0, p1, spring, top, depth, **kw):
+    """A deep arch: rings of stones one behind another. p0-p1: across its middle."""
+    p0, p1 = np.array(p0, float), np.array(p1, float)
+    u = (p1 - p0) / np.linalg.norm(p1 - p0)
+    v = np.array([-u[1], u[0]])
+    n = max(1, round(depth / 0.9))
+    for i in range(n):
+        o = v * depth * ((i + 0.5) / n - 0.5)
+        arch(b, p0 + o, p1 + o, spring, top, depth / n - 0.004, **kw)
+
+
+def merlons(b, line, z, t=0.45, w=0.9, gap=0.8, h=0.6, foot=0.55, mat="basalt"):
+    """A parapet with teeth along a line."""
+    L = LineString(line)
+    b.lay([(L.buffer(t / 2, cap_style="square", join_style="mitre"), z, z + foot)], style="roman", cap=0.45, name="parapet")
+    n = max(1, round(L.length / (w + gap)))
+    for i in range(n):
+        s = (i + 0.5) / n * L.length
+        a, c = np.array(L.interpolate(s - w / 2).coords[0]), np.array(L.interpolate(s + w / 2).coords[0])
+        q = LineString([a, c]).buffer(t / 2, cap_style="flat")
+        prism(b.m["stone"], q, z + foot, z + foot + h, mat, (0.5 * b.rng.uniform(0.9, 1.1),) * 3, ease=0.02)
+        b.hit(q, z + foot, z + foot + h, "merlon")
+
+
+def gable(b, x0, y0, x1, y1, z, rise, along="y", over=0.45, mat="limestone", tympanum=True, t=0.16):
+    """A low pitched roof of stone slabs on timbers, with a pediment at each end."""
+    if along == "x":
+        A, B, L0, L1 = y0, y1, x0, x1
+        P3 = lambda s, l, h: (l, s, h)
+    else:
+        A, B, L0, L1 = x0, x1, y0, y1
+        P3 = lambda s, l, h: (s, l, h)
+    M, W = (A + B) / 2, (B - A) / 2
+    m = b.m["stone"]
+    k = lambda s: z + rise * (1 - abs(s - M) / (W + over))
+    ny = max(2, round((L1 - L0 + 2 * over) / 0.95))
+    nx = max(2, round((W + over) / 0.8))
+    for side in (-1, 1):
+        for i in range(ny):
+            l0, l1 = [L0 - over + (L1 - L0 + 2 * over) * (i + q) / ny for q in (0, 1)]
+            for j in range(nx):
+                s0, s1 = [M + side * (W + over) * (j + q) / nx for q in (0, 1)]
+                s1 += side * 0.05 if j < nx - 1 else 0
+                up = 0.035 * (nx - j) / nx
+                c = (0.5 * b.rng.uniform(0.88, 1.1),) * 3
+                V = [P3(s, l, k(s) + d + up) for d in (0, t * 0.55) for s, l in ((s0, l0 + 0.004), (s1, l0 + 0.004), (s1, l1 - 0.004), (s0, l1 - 0.004))]
+                F = [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+                flip = (side < 0) != (along == "x")
+                m.add(V, [f[::-1] for f in F] if flip else F, mat, c)
+    for l in np.arange(L0, L1 + 0.01, (L1 - L0) / max(2, round((L1 - L0) / 1.4))):  # rafters and ties
+        for side in (-1, 1):
+            P.plank(b.m["wood"], P3(M, l, k(M) - 0.08), P3(M + side * W, l, k(M + W) - 0.08), 0.16, 0.14, b.rng, P.WOOD, "timber")
+        P.plank(b.m["wood"], P3(A, l, z - 0.0), P3(B, l, z - 0.0), 0.2, 0.2, b.rng, P.WOOD, "timber")
+    if tympanum:
+        for l, d in ((L0, 1), (L1, -1)):
+            q = Polygon([(A, z - 0.1), (B, z - 0.1), (B, k(B) + 0.02), (M, k(M) + 0.0), (A, k(A) + 0.02)])
+            f = Warp(m, lambda V, l=l, d=d: np.array([P3(v[0], l + d * v[2], v[1]) for v in V]))
+            prism(f, q, 0.12, 0.4, mat, ease=0.0)
+            for side in (-1, 1):                                           # the raking edge, standing out from it
+                e = Polygon([(M, k(M) - 0.02), (M + side * (W + over), k(M + W + over) - 0.02), (M + side * (W + over), k(M + W + over) - 0.17), (M, k(M) - 0.2)]).buffer(0)
+                prism(f, e, -over + 0.05, 0.3, mat, ease=0.0)
+    n = 5
+    for i in range(n):
+        s = (W + over) * (1 - i / n)
+        q = box(M - s, L0 - over, M + s, L1 + over) if along == "y" else box(L0 - over, M - s, L1 + over, M + s)
+        b.hit(q, z + rise * i / n - 0.05, z + rise * (i + 1) / n + 0.1, "roof")
+
+
+def entablature(b, q, z0, z1, mat="limestone", out=0.12):
+    """The beam of stone that lies on a row of columns, with a lip along its top."""
+    h = z1 - z0
+    prism(b.m["stone"], q, z0, z0 + h * 0.72, mat, ease=0.015)
+    prism(b.m["stone"], q.buffer(out, join_style="mitre"), z0 + h * 0.72, z1, mat, ease=0.02)
+    b.hit(q, z0, z1, "architrave")
+
+
+def tiles(b, q, z, size=0.6, colors=None, mat="chalkstone", border=0.5):
+    """A floor of cut colored stone: squares set cornerwise, inside a dark border."""
+    from shapely.affinity import rotate
+    colors = colors or ((0.62, 0.58, 0.5), (0.3, 0.08, 0.06), (0.5, 0.35, 0.16), (0.11, 0.17, 0.13))
+    f = b.m["fittings"]
+    prism(f, q, z - 0.04, z - 0.004, mat, (0.3, 0.27, 0.23))
+    I = q.buffer(-border, join_style="mitre")
+    ring = q.difference(I.buffer(0.02, join_style="mitre"))
+    for g in polys(ring):
+        prism(f, g, z - 0.03, z, mat, (0.1, 0.1, 0.11))
+    x0, y0, x1, y1 = I.bounds
+    nx, ny = max(1, round((x1 - x0) / size)), max(1, round((y1 - y0) / size))
+    sx, sy = (x1 - x0) / nx, (y1 - y0) / ny
+    for i in range(nx):
+        for j in range(ny):
+            c = box(x0 + sx * i, y0 + sy * j, x0 + sx * (i + 1), y0 + sy * (j + 1)).buffer(-0.004, join_style="mitre")
+            if not I.buffer(0.01).contains(c):
+                continue
+            k = lambda v: tuple(q * b.rng.uniform(0.88, 1.12) for q in v)
+            m = c.centroid
+            d = Polygon([(m.x - sx / 2 + 0.008, m.y), (m.x, m.y - sy / 2 + 0.008), (m.x + sx / 2 - 0.008, m.y), (m.x, m.y + sy / 2 - 0.008)])
+            prism(f, d, z - 0.03, z, mat, k(colors[1 + (i + j) % 3]))
+            for g in polys(c.difference(d.buffer(0.004, join_style="mitre"))):
+                prism(f, g, z - 0.03, z, mat, k(colors[0]))
+
+
+def shrub(b, x, y, h=0.6, n=70, green=(0.09, 0.15, 0.05), z=0.0):
+    """A garden bush: leaves on short stems."""
+    r = b.rng
+    for _ in range(n):
+        a, e = r.uniform(0, 6.3), r.uniform(0.15, 1.35)
+        d = np.array([math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)]) * h * r.uniform(0.6, 1.0)
+        p = np.array([x, y, z])
+        P.bar(b.m["plants"], [p + d * 0.1, p + d * 0.6, p + d], [0.004, 0.002], r, (0.2, 0.15, 0.08), "stick", 4)
+        for t in (0.55, 0.75, 0.95):
+            c = p + d * t
+            u = np.array([r.gauss(0, 1) for _ in range(3)])
+            u *= 0.055 / np.linalg.norm(u)
+            v = np.cross(u, [r.gauss(0, 1) for _ in range(3)])
+            v *= 0.024 / max(np.linalg.norm(v), 1e-6)
+            g = r.uniform(0.7, 1.4)
+            b.m["plants"].add([c - u, c + v, c + u, c - v], [(0, 1, 2, 3), (3, 2, 1, 0)], "leaf", tuple(q * g for q in green))

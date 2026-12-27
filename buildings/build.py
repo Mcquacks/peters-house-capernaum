@@ -528,7 +528,7 @@ def ground(b, scene, spec):
 def make(plan, params, seed=7, with_land=True, mirror=False):
     """Build one plan into an empty scene. Returns the Build."""
     from .catalog import CATALOG
-    from . import catalog_farm, catalog_kit, catalog_town, catalog_trade, catalog_water  # noqa: F401
+    from . import catalog_faith, catalog_farm, catalog_kit, catalog_roman, catalog_town, catalog_trade, catalog_water, catalog_work  # noqa: F401
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     b = Build(plan, params, seed + 1 if mirror else seed).run()
