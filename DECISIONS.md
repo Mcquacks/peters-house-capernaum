@@ -1421,6 +1421,7 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 - *Type T* (`export/village_t`): 12 models, two for each house, 530 FBX files and 200 textures, zip 988 MB. The manifest names the other level and the height between them (299.4 cm).
 - *Type E* (`export/village_e`): 8 models, 318 FBX files and 144 textures, zip 453 MB.
 - Both folders passed the script's checks and the walk through the collision. Not tested in Unreal.
+- *Published* on 2026-12-27 with Matt's go-ahead, as `village-houses-t.zip` and `village-houses-e.zip` in a release of their own (`export-2026-12-27-terraced`). The other releases did not change.
 
 ## Buildings other than houses
 
