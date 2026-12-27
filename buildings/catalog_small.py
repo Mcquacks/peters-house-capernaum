@@ -125,8 +125,8 @@ def f_heap(b, at, r, h, kind):
         for dx, dy, t in ((0.35, -0.2, 40), (-0.3, 0.15, 200)):
             b.prop("mended_bowl", x + dx, y + dy, h * 0.75, t, 1, solid=False)
     elif kind == "dung":
-        P.heap(b.m["fittings"], at, r, h, "earth", (0.2, 0.14, 0.08), g, 90, (0.04, 0.13))
-        P.heap(b.m["fittings"], at, r * 0.98, h * 0.96, "earth", (0.2, 0.14, 0.08), g, 240, (0.06, 0.16), bit_mat="straw")
+        P.heap(b.m["fittings"], at, r, h, "dung", (0.2, 0.14, 0.08), g, 90, (0.04, 0.13))
+        P.heap(b.m["fittings"], at, r * 0.98, h * 0.96, "dung", (0.2, 0.14, 0.08), g, 240, (0.06, 0.16), bit_mat="straw")
     else:                                                                  # dung cakes, in a round stack
         k = 0
         for lay in range(11):
@@ -138,7 +138,7 @@ def f_heap(b, at, r, h, kind):
                 for i in range(n):
                     a = 2 * math.pi * (i + 0.5 * (lay % 2)) / n
                     q = g.uniform(0.105, 0.125)
-                    P.turned(b.m["fittings"], [(0, 0), (q * 0.85, 0), (q, 0.03), (q * 0.8, 0.058), (0, 0.066)], (x + ring * math.cos(a), y + ring * math.sin(a), 0.068 * lay), 11, "earth", tuple(c * g.uniform(0.85, 1.15) for c in (0.3, 0.22, 0.13)), g, 0.09)
+                    P.turned(b.m["fittings"], [(0, 0), (q * 0.85, 0), (q, 0.03), (q * 0.8, 0.058), (0, 0.066)], (x + ring * math.cos(a), y + ring * math.sin(a), 0.068 * lay), 11, "dung", tuple(c * g.uniform(0.85, 1.15) for c in (0.3, 0.22, 0.13)), g, 0.09)
                     k += 1
     b.heap_hit(x, y, r, h, kind)
 
@@ -264,4 +264,4 @@ def latrine_more(b):
     put(b, (0.95, 1.2, "bucket"),)
 
 
-item("latrine", latrine_more, default=dict(CITY, stone=lambda b, s: k_seats(b, s) if s.w > 2 else k_rim(b, s, style="roman"), hole=k_skip, water=k_skip), roman=True, views=[((-4, -6, 3.2), (3.3, 2.7, 1.2), 24), ((1.0, 1.0, 1.75), (4.8, 4.0, 0.6), 14, 90)])
+item("latrine", latrine_more, default=dict(CITY, stone=lambda b, s: k_seats(b, s) if s.w > 2 else k_rim(b, s, style="roman"), hole=k_skip, water=k_skip), roman=True, views=[((-4, -6, 3.2), (3.3, 2.7, 1.2), 24), ((2.9, 1.0, 1.75), (4.2, 4.4, 0.6), 13, 90)])

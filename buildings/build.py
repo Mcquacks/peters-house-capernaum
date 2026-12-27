@@ -41,6 +41,7 @@ RECIPES = {
     "clay_wet": {"base": {"scale": 5.0, "colors": [[0.16, 0.1, 0.065], [0.25, 0.165, 0.11]]}, "fibre": [40.0, 0.25], "rough": 0.42, "bump": 0.003},
     "oil": {"vertex": 1.0, "base": {"scale": 2.0, "colors": [[0.1, 0.085, 0.02], [0.17, 0.14, 0.03]]}, "rough": 0.08, "bump": 0.0005},
     "liquid": {"vertex": 1.0, "base": {"scale": 2.0, "colors": [[0.05, 0.03, 0.02], [0.08, 0.05, 0.03]]}, "rough": 0.12, "bump": 0.001},
+    "dung": {"base": {"scale": 9.0, "detail": 8.0, "colors": [[0.075, 0.05, 0.028], [0.17, 0.118, 0.066]]}, "fibre": [90.0, 0.85], "rough": 0.97, "bump": 0.012},
     "grain": {"vertex": 0.6, "base": {"scale": 60.0, "colors": [[0.42, 0.29, 0.13], [0.6, 0.45, 0.23]]}, "fibre": [220.0, 0.9], "rough": 0.9, "bump": 0.004},
     "straw": {"vertex": 0.5, "base": {"scale": 30.0, "colors": [[0.4, 0.31, 0.14], [0.58, 0.47, 0.24]]}, "fibre": [120.0, 0.9], "rough": 0.95, "bump": 0.008},
     "hull_wood": {"vertex": 0.82, "grain": 9.0, "base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.05, 0.036, 0.024], [0.2, 0.15, 0.1]]}, "patches": [{"scale": 2.4, "threshold": 0.56, "soft": 0.16, "amount": 0.45, "color": [0.085, 0.066, 0.048]}], "fibre": [60.0, 0.95], "rough": 0.88, "bump": 0.004},
