@@ -1411,6 +1411,12 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 - Doors between two rooms have neither mat nor curtain.
 - Each house has its own shade of mud and wood; each mirror is built with its own seed. A roof roller lies on T1 and E3.
 
+**D253. What the photo round changed on the terraced houses.**
+- E2, E3 and T3: the high yard walls start 27 cm out from the corner of the house, so their stones no longer come through the roof's mud edge.
+- E4: the roof edge is open round the pier of the gate, up to the corner.
+- All: the clay under the ceilings ends in an uneven, hand-smeared line over the top stones (`bed_wander`, `mud_bed_drop`); a straight line made the stones look cut off. The houses published before keep the old line.
+- After the repairs all fourteen houses (20 levels) were built, walked and photographed again.
+
 ## Buildings other than houses
 
 The harbor, wells, ovens, shops, workshops, tombs and field buildings are made by the package `buildings/`. What the sources give for each, and what is a guess, is in [buildings/SOURCES.md](buildings/SOURCES.md). Numbered B, apart from the houses' D.
