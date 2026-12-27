@@ -39,7 +39,7 @@ def inn1_more(b):
     U, H = 1.4, 4.2
     b.floors = (U,)
     b.lift(2.8, 2.9)
-    for y in (4.7, 15.7, 17.95, 20.85, 24.45):                             # doors off the upper yard
+    for y in (4.7, 15.7, 17.95, 20.85, 23.55):                             # doors off the upper yard
         b.door((5.95, y), head=U + 1.95, leaf=(0, 80) if y > 15 else None)
     b.door((8.7, 6.2), head=U + 1.95)
     b.door((13.1, 6.2), leaf=(0, 90))

@@ -119,7 +119,7 @@ def baths():
 
 def palace():
     p = new("palace", "63. Palace of Antipas", "60 x 40 m on two terraces, a columned court, a great hall, and a garden toward the lake. Tiberias", (-1, -3, 61, 41), 5.6); U = 1.8; H = 4.4; T = U + 4.6
-    p.poly([(.4, .4), (30, .4), (30, 39.6), (.4, 39.6)], 0, U, "pave", False); walls(p, .8, T, (.4, .4, 30, .4), (30, 39.6, .4, 39.6), (.4, 39.6, .4, .4, [(18.2, 21.0)])); walls(p, .8, H, (30, .4, 59.6, .4, [(13.6, 16.4)]), (59.6, 39.6, 30, 39.6)); wall(p, (30, .4), (30, 39.6), .8, T, [(18.2, 21.0)], (False, False)); steps(p, 32.2, 18.2, 30.4, 21.0, 6, 0, U, "x")
+    p.poly([(.4, .4), (30.4, .4), (30.4, 39.6), (.4, 39.6)], 0, U, "pave", False); walls(p, .8, T, (.4, .4, 30, .4), (30, 39.6, .4, 39.6), (.4, 39.6, .4, .4, [(18.2, 21.0)])); walls(p, .8, H, (30, .4, 59.6, .4, [(13.6, 16.4)]), (59.6, 39.6, 30, 39.6)); wall(p, (30, .4), (30, 39.6), .8, T, [(18.2, 21.0)], (False, False)); steps(p, 32.2, 18.2, 30.4, 21.0, 6, 0, U, "x")
     # upper terrace: great hall north, rooms south, a small columned court between
     wall(p, (.4, 26.4), (30, 26.4), .7, T, [(3.0, 4.2), (13.8, 16.2), (25.8, 27.0)], (False, False)); wall(p, (.4, 12.6), (30, 12.6), .7, T, [(3.4, 4.6), (11.2, 12.4), (18.6, 19.8), (25.6, 26.8)], (False, False)); [wall(p, (x, .4), (x, 12.6), .6, T, (), (False, False)) for x in (7.8, 15.2, 22.6)]
     for y in (15.4, 23.6): cols(p, 5.2, y, 25.2, y, 6, .32, U + 3.8)

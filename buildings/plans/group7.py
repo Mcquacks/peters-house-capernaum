@@ -17,8 +17,8 @@ def inn_road():
     """The plan on the Inns tab: a west side 1.4 m higher than the east, gate in the north wall."""
     p = Plan("inn1", "47a. Inn on the Tiberias road", "22 x 26 m round a yard on two levels, as on the Inns tab", (-.8, -.8, 23.2, 28)); p.cut = 3.0; g = ground(p); U = 1.4; H = 4.2
     p.poly([(.3, .3), (11.4, .35), (11.2, 14.0), (11.4, 25.7), (.35, 25.9)], 0, U, "pave", False); steps(p, 12.9, 12.0, 11.3, 15.0, 7, 0, U, "x")
-    A, B, C, D = (.3, .3), (22.1, .4), (22.0, 25.8), (.35, 25.9); wall(p, A, B, .6, H); wall(p, B, C, .6, 2.9); wall(p, C, D, .6, 2.9, [(2.7, 4.9)]); wall(p, D, A, .6, H)
-    wall(p, (6.0, .4), (5.9, 25.8), .6, H, [(4.0, 4.95), (15.2, 16.15), (17.5, 18.4), (20.4, 21.3), (24.0, 24.9)], (False, False))        # common room (two doors), four guest rooms
+    A, B, C, D = (.3, .3), (22.1, .4), (22.0, 25.8), (.35, 25.9); wall(p, A, B, .6, H); wall(p, B, C, .6, 2.9); wall(p, C, (11.3, 25.85), .6, 2.9, [(2.7, 4.9)]); wall(p, (11.3, 25.85), D, .6, 5.25); wall(p, D, A, .6, H)
+    wall(p, (6.0, .4), (5.9, 25.8), .6, H, [(4.0, 4.95), (15.2, 16.15), (17.5, 18.4), (20.4, 21.3), (22.7, 23.6)], (False, False))        # common room (two doors), four guest rooms
     for y in (13.2, 16.3, 19.4, 22.5): wall(p, (.35, y), (5.95, y + .05), .55, H, (), (False, False))
     for y in (4.4, 8.6): p.rect(.9, y, .6, .6, 0, H, "wall"); p.rect(5.35, y, .6, .6, 0, H, "wall")
     p.label("COMMON ROOM\n5 x 12.5 m, arches", 3.2, 6.6, 8); [p.label("guest room", 3.2, 14.8 + 3.1 * i, 7) for i in range(4)]
@@ -28,7 +28,7 @@ def inn_road():
     wall(p, (16.6, 6.3), (16.6, 18.4), .55, 2.8, [(9.2, 10.9)], (False, True)); wall(p, (16.6, 18.4), (22.0, 18.4), .55, 2.8, (), (False, False)); p.label("STABLE\neight stalls", 18.7, 14.2, 8)
     for i in range(8): p.rect(21.35, 7.4 + 1.35 * i, .5, 1.0, 0, .7, "trough", 0)
     p.ring(9.9, 8.0, .6, U, U + .95, "fire", n=20); p.ring(8.6, 11.6, .5, U, U + .12, "ash", False, 14); p.rect(8.2, 14.4, .45, 1.9, U, U + .42, "bench", 4); p.rect(9.6, 16.8, 1.9, .45, U, U + .42, "bench", -3); p.label("UPPER YARD", 8.8, 18.4, 8); p.label("LOWER YARD\nloading", 14.2, 20.6, 8)
-    p.rect(14.0, 9.6, 1.5, 1.0, 0, .6, "goods", 8); steps(p, 6.3, 25.45, 10.2, 24.45, 10, U, H, "x"); p.label("roof stair", 8.4, 23.8, 6.5); p.label("gate 2.2 m", 18.3, 26.9, 7.5)
+    p.rect(14.0, 9.6, 1.5, 1.0, 0, .6, "goods", 8); steps(p, 10.2, 24.45, 6.3, 25.45, 10, U, H, "x"); p.label("roof stair", 8.4, 23.8, 6.5); p.label("gate 2.2 m", 18.3, 26.9, 7.5)
     p.walk = ((18.2, 27.3), {"lower yard": (14.2, 20), "stable": (19.2, 13), "keeper": (18.4, 3), "store": (13.0, 3), "foot of the steps": (13.6, 13.5)}, [g]); return p
 
 

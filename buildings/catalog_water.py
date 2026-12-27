@@ -421,10 +421,45 @@ def handrail(b, a, c, z0, z1):
         b.hit(LineString([p, q]).buffer(0.035, cap_style="flat"), z0 + (z1 - z0) * t, z0 + (z1 - z0) * u + 0.95, "rail")
 
 
+def round_stair(b, at, r, w, top, start=-52, rise=0.22):
+    """Stone steps let into the wall of a round tower, up to a wooden floor with a way through."""
+    c, n = np.array(at, float), round(top / rise)
+    R0, R1 = r - w / 2 + 0.25, r + w / 2 + 0.25
+    d = math.degrees(0.33 / ((R0 + R1) / 2))
+    P2 = lambda a, k: tuple(c + k * np.array([math.cos(math.radians(a)), math.sin(math.radians(a))]))
+    for i in range(n):
+        a, z = start + d * i, top * (i + 1) / n
+        q = Polygon([P2(a - 1, R0), P2(a - 1, R1 + 0.12), P2(a + d + 1, R1 + 0.12), P2(a + d + 1, R0)])
+        prism(b.m["stone"], q, max(0, z - 0.27), z, "basalt_worn", (0.5 * b.rng.uniform(0.9, 1.1),) * 3, ease=0.015)
+        b.hit(q, max(0, z - 0.27), z, "step")
+    rail = [(*P2(start + d * i, R0 + 0.06), top * (i + 1) / n) for i in range(3, n)]
+    for h in (0.5, 0.95):
+        P.bar(b.m["wood"], [(x, y, z + h) for x, y, z in rail], 0.028, b.rng, P.WOOD, "wood", 7)
+    for i, (x, y, z) in enumerate(rail):
+        if i % 4 == 0 or i == len(rail) - 1:
+            P.bar(b.m["wood"], [(x, y, z - 0.1), (x, y, z + 1.0)], 0.032, b.rng, P.WOOD, "wood", 7)
+        if i:
+            b.hit(LineString([rail[i - 1][:2], (x, y)]).buffer(0.03, cap_style="flat"), z, z + 1.0, "rail")
+    e = start + d * n
+    A = np.linspace(e - 88, e, 14)
+    hole = Polygon([P2(a, R0 - 0.02) for a in A] + [P2(a, R1 + 0.3) for a in A[::-1]])
+    floor = Point(*c).buffer(R1 + 0.05, 16).difference(hole)
+    for t in np.arange(-R1 + 0.3, R1, 0.62):
+        g = LineString([c + (-R1 - 0.2, t), c + (R1 + 0.2, t)]).difference(hole.buffer(0.02))
+        for k in getattr(g, "geoms", [g]):
+            if k.length > 0.4:
+                P.bar(b.m["wood"], [(*k.coords[0], top - 0.15), (*k.coords[-1], top - 0.15)], 0.085, b.rng, P.WOOD, "timber", 9)
+    for g in polys(floor):
+        boards(b, g, top, along=(0, 1), t=0.06, w=0.26, name="floor")
+    edge = [P2(a, R0 - 0.06) for a in A[::-1]][1:] + [P2(A[0] - 1, R1)]
+    from .catalog_kit import guard
+    guard(b, edge, top)
+
+
 def f_towerstair(b, x0=None, y0=None, x1=None, y1=None, w=0.95, z=(), at=None, r=None):
     """Stairs round the inside of a square tower, storey by storey, and the floors they come up through."""
     if at is not None:
-        return b.round_stair(at, r, w, z)
+        return round_stair(b, at, r, w, z)
     e, rise = w / 2, z[0]
     room = box(x0, y0, x1, y1)
     k = 2.2 / 3.4

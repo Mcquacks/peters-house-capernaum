@@ -74,7 +74,7 @@ def temple1_more(b):
     gable(b, 6.2, 13.7, 17.8, 33.2, 7.95, 1.9, "y", 0.5)
     b.coat(box(5.5, 18.5, 18.5, 34).difference(box(6.75, 19.75, 17.25, 32.65)), [(1.2, 7.85, *W)])
     b.coat(box(6.75, 19.75, 17.25, 32.65), [(1.2, 2.9, *R), (2.9, 2.96, *W), (2.96, 3.0, *R), (3.0, 7.85, *W)])
-    limed(b, box(0.0, 0.0, 24.0, 36.3), 3.4)
+    limed(b, box(0.0, 0.0, 24.0, 36.3), 3.4, box(0.12, 0.12, 23.88, 36.18).difference(box(5.5, 18.5, 18.5, 34)))
     tiles(b, box(7.05, 20.05, 16.95, 32.35), 1.215, 0.9)
     figure(b, 12, 30.6, 2.2, 1.35)
     for i in range(3):                                                     # steps between the big ones at the front
@@ -138,6 +138,10 @@ def temple2_more(b):
 
 item("temple2", temple2_more, default=dict(CITY, stone=on(0.6, "limestone")), roman=True, what=[(16.2, 3, "statuebase@stone"), (3.0, -2, "smallaltar@block")], goals={"porch floor": (1.9, 3, 0.6), "main room": (12, 3, 0.6)},
      views=[((-9, -11, 5), (9, 3, 2.6), 24), ((-3.5, 3.0, 1.8), (6, 3, 3.0), 18), ((8.4, 1.6, 2.3), (15.8, 3.6, 2.4), 14, 200)])
+
+
+def f_niche(b, at):
+    """The hollow in the first shrine; shrine1_more cuts it."""
 
 
 def k_smallaltar(b, s):

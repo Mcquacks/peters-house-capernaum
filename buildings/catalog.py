@@ -270,8 +270,8 @@ CATALOG = {}
 
 def kinds(name, prefix="k_"):
     """The builder for a named shape (k_) or a fixture (f_), from any group."""
-    from . import catalog_faith, catalog_farm, catalog_kit, catalog_roman, catalog_town, catalog_trade, catalog_water, catalog_work
-    for m in (globals(), *map(vars, (catalog_town, catalog_trade, catalog_farm, catalog_kit, catalog_water, catalog_work, catalog_faith, catalog_roman))):
+    from . import catalog_faith, catalog_farm, catalog_hidden, catalog_kit, catalog_roman, catalog_small, catalog_town, catalog_trade, catalog_water, catalog_work
+    for m in (globals(), *map(vars, (catalog_town, catalog_trade, catalog_farm, catalog_hidden, catalog_kit, catalog_water, catalog_work, catalog_faith, catalog_roman, catalog_hidden, catalog_small))):
         if prefix + name in m:
             return m[prefix + name]
     raise KeyError(name)

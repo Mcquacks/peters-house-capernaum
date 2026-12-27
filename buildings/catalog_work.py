@@ -107,10 +107,10 @@ def wine_ruin_more(b):
     weeds(b, (3.6, 7.4, 20), (6.2, 6.8, 24), (5.7, 5.6, 14), (3.1, 5.0, 18), (7.6, 2.8, 20), (1.6, 3.4, 26), (9.0, 6.0, 26))
 
 
-def weeds(b, *spots, h=0.32):
+def weeds(b, *spots, h=0.32, top=0.6):
     r = b.rng
     for x, y, n in spots:
-        z = next((k[2] for k in b.solid[::-1] if k[0].contains(Point(x, y)) and k[2] < 0.6), 0)
+        z = next((k[2] for k in b.solid[::-1] if k[0].contains(Point(x, y)) and k[2] < top), 0)
         for _ in range(n):
             a, q = r.uniform(0, 6.3), 0.2 * math.sqrt(r.random())
             p = np.array([x + q * math.cos(a), y + q * math.sin(a), z - 0.03])

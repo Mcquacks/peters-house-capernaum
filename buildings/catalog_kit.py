@@ -243,7 +243,7 @@ def rock_of(b):
     return out
 
 
-def cave(b, outer, rooms, H, mat="limestone", inside=0.05, fine=0.1, floor="limestone", mouths=None):
+def cave(b, outer, rooms, H, mat="limestone", inside=0.05, fine=0.1, floor="limestone", mouths=None, pits=()):
     """Rooms cut or worn in rock. rooms: [(outline, how high)], open to the
     outside wherever they cross the outer line."""
     m = b.m["stone"]
@@ -265,7 +265,8 @@ def cave(b, outer, rooms, H, mat="limestone", inside=0.05, fine=0.1, floor="lime
     b.edge = list(out.exterior.coords[:-1])
     rockface(b)
     zs = sorted({0.0, *[h for _, h in rooms]})
-    bands = [(-0.3, 0.0, out)] + [(a, c, out.difference(unary_union([q for q, h in rooms if h > a + 1e-6]))) for a, c in zip(zs, zs[1:])]
+    pits = unary_union(list(pits)) if pits else Polygon()
+    bands = [(-0.3, 0.0, out.difference(pits))] + [(a, c, out.difference(unary_union([q for q, h in rooms if h > a + 1e-6]))) for a, c in zip(zs, zs[1:])]
     for i, (z0, z1, q) in enumerate(bands):
         b.rockface(m, q, z0, z1, bands[i - 1][2] if i else q, bands[i + 1][2] if i + 1 < len(bands) else out)
         if z0 >= 0:
@@ -275,7 +276,7 @@ def cave(b, outer, rooms, H, mat="limestone", inside=0.05, fine=0.1, floor="lime
     b.hit(out, top, H, "rock")
     b.hit(O.exterior.buffer(0.15).difference(b.mouth.buffer(0.4)), 0, H, "rock")
     for q, _ in rooms:
-        for g in polys(q.intersection(O.buffer(0.1))):
+        for g in polys(q.intersection(O.buffer(0.1)).difference(pits)):
             prism(m, g.buffer(0.03), -0.1, 0.004, floor, (0.42,) * 3)
 
 
