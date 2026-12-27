@@ -10,7 +10,7 @@ from . import parts as P
 from .build import Warp
 from .catalog import CATALOG, DEFAULT, fish_on, k_block, k_dry, k_firewood, k_lid, k_ringstone, k_skip, k_wall
 from .catalog_farm import LIME, PAINTED, tall
-from .catalog_kit import KIT, WATER, boards, cave, cords, inner, k_boulder, k_channel, k_rim, k_rocks, k_sacks, k_tub, k_vat, k_woodw, paving_body, pierced, pile, rock_of, water
+from .catalog_kit import KIT, WATER, boards, cave, cords, crags, inner, k_boulder, k_channel, k_rim, k_rocks, k_sacks, k_tub, k_vat, k_woodw, paving_body, pierced, pile, rock_of, water
 from .catalog_town import k_shelf
 from .masonry import polys, prism
 
@@ -122,6 +122,7 @@ def dam_more(b):
         k = len(prof)
         V = np.array([(x, mid(x) + p[0] * (1 + 0.03 * math.sin(2.1 * x + j)), p[1] + (0.05 * math.sin(1.7 * x + 0.8 * j) - 0.04 if 0 < j < k - 1 else 0)) for x in X for j, p in enumerate(prof)])
         F = [(i * k + j, (i + 1) * k + j, (i + 1) * k + j + 1, i * k + j + 1) for i in range(len(X) - 1) for j in range(k - 1)]
+        F += [tuple(range(k)), tuple(range(len(V) - 1, len(V) - k - 1, -1))]      # the two ends
         b.m["fittings"].add(V, F, "field", (0.5,) * 3, True)
         zs = np.arange(0.12, 1.62, 0.3)                                    # rows of pitching, each stone over the joint below
         for side in (-1, 1):
@@ -153,7 +154,7 @@ def k_gatebeam(b, s):
     b.hit(s.q, s.z0, s.z1, "gate beam")
 
 
-valley = lambda x, y: np.maximum(0, np.abs(x - 9.5) - 9.0) * np.where(y > 4, 0.42, 0.16) + np.maximum(0, y - 13) * 0.25
+valley = lambda x, y: np.maximum(0, np.abs(x - 9.5) - 9.0) * np.where(y > 4, 0.42, 0.16) + np.maximum(0, y - 10.3) * 0.36
 CATALOG["dam"] = dict(default=dict(KIT, earth=k_skip, stone=k_dry), more=dam_more, what=[(9.15, 6.6, "gatebeam@wood"), (9.15, 6.6, "board@wood")], drystone=dict(style="dry", cap=0.45),
                       land=dict(height=valley, mat="field"), views=[((3.0, -5.0, 2.6), (9.6, 6, 0.9), 24), ((12.6, 1.4, 1.65), (8.6, 6.4, 0.9), 24), ((16.0, 15.0, 5.0), (8, 6, 0.8), 26)])
 
@@ -553,6 +554,7 @@ def cove_more(b):
         n = len(b.m["stone"].V)                                            # fallen and hanging rock breaks the line of the mouth
         b.mason.stone(b.m["stone"], (x, y, z), (0.15 * (x - 6.6), -1), (w, d, h), "basalt", 22, pool=b.mason.boulders)
         b.hit(MultiPoint(np.concatenate(b.m["stone"].V[n:])[:, :2]).convex_hull.buffer(-0.08), max(0, z - h * 0.42), z + h * 0.42, "rock")
+    crags(b, (0.6, 3.0, 2.6, 2.6), (3.3, 1.9, 2.2, 1.7), (10.4, 2.2, 2.4, 2.3), (13.4, 2.0, 2.4, 3.2), (0.2, 6.6, 2.2, 3.4), (0.5, 10.4, 3.0, 2.4), (13.8, 6.2, 2.2, 2.6), (13.4, 10.4, 3.0, 3.4), (5.0, 11.0, 3.2, 2.8), (9.4, 10.9, 2.6, 2.0), mat="basalt")
     put(b, (5.9, 5.0, "rope_coil", 0, 1.2), (8.0, 7.2, "sack_b"), (4.7, 5.4, "jar_c"), (9.2, 5.9, "small_basket"))
 
 
