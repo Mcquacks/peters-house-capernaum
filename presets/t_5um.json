@@ -1,0 +1,42 @@
+{
+  "_comment": "The mirror of t_5u: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "t_5u",
+  "preset": {"title": "Herakleides, the architect of Tiberias, upper level", "blend": "house_t_5um", "seed": 834},
+  "level": {"over": "t_5m"},
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "colors": {"mud": [0.46, 0.405, 0.322]},
+        "plaster": {
+          "bands": [
+            {"rooms": ["hall"], "z": [-1, 0.6], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+            {"rooms": ["hall"], "z": [0.66, 0.69], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["hall"], "z": [1.95, 1.99], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["dine"], "z": [-1, 0.28], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+            {"rooms": ["dine"], "z": [0.28, 0.95], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["dine"], "z": [1.0, 1.03], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+            {"rooms": ["dine"], "z": [2.0, 2.12], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]}
+          ],
+          "outside": {"color": [0.77, 0.73, 0.63]}
+        }
+      },
+      "fittings": {"wood_color": [0.257, 0.19, 0.126]},
+      "roofs": {
+        "colors": {"mud": [0.437, 0.372, 0.279], "parapet": [0.77, 0.73, 0.63]},
+        "roller": {
+          "roof": "bed",
+          "at": [11.5, 13.4],
+          "angle_deg": 20,
+          "length": 0.56,
+          "diameter": 0.25,
+          "sides": 28,
+          "socket_radius": 0.03,
+          "socket_depth": 0.05,
+          "round": true,
+          "tone": 0.95
+        }
+      }
+    },
+    "things": {"stool_1": {"turn": 150}}
+  }
+}

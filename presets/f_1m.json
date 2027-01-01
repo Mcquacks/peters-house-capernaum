@@ -1,0 +1,28 @@
+{
+  "_comment": "The mirror of f_1: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "f_1",
+  "preset": {"title": "The salt merchant's house, mirrored", "blend": "house_f_1m", "seed": 801},
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "colors": {"mud": [0.445, 0.35, 0.233]},
+        "plaster": {
+          "bands": [
+            {"rooms": ["hall"], "z": [-1, 0.6], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+            {"rooms": ["hall"], "z": [0.66, 0.69], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["hall"], "z": [1.95, 1.99], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["office"], "z": [-1, 0.6], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+            {"rooms": ["office"], "z": [0.66, 0.7], "mat": "paint_green", "color": [0.1, 0.17, 0.12]},
+            {"rooms": ["office"], "z": [1.95, 2.02], "mat": "paint_green", "color": [0.1, 0.17, 0.12]},
+            {"rooms": ["couple"], "z": [-1, 0.6], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+            {"rooms": ["couple"], "z": [0.66, 0.69], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["couple"], "z": [1.95, 1.99], "mat": "paint_red", "color": [0.36, 0.07, 0.04]}
+          ]
+        }
+      },
+      "fittings": {"wood_color": [0.257, 0.19, 0.126]},
+      "roofs": {"colors": {"mud": [0.462, 0.378, 0.263], "parapet": [0.43, 0.347, 0.231]}, "roller": null}
+    },
+    "things": {"stool_1": {"turn": 35}, "stool_2": {"turn": 285}, "wool_basket_1": {"turn": 175}, "stool_3": {"turn": 200}, "stool_4": {"turn": 285}}
+  }
+}

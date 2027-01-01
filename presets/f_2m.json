@@ -1,0 +1,43 @@
+{
+  "_comment": "The mirror of f_2: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "f_2",
+  "preset": {"title": "Mariam's house, mirrored", "blend": "house_f_2m", "seed": 802},
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "colors": {"mud": [0.386, 0.304, 0.202]},
+        "plaster": {
+          "bands": [
+            {"rooms": ["hall"], "z": [-1, 0.6], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+            {"rooms": ["hall"], "z": [0.66, 0.7], "mat": "paint_green", "color": [0.1, 0.17, 0.12]},
+            {"rooms": ["hall"], "z": [1.95, 2.02], "mat": "paint_green", "color": [0.1, 0.17, 0.12]},
+            {"rooms": ["mariam"], "z": [-1, 0.28], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+            {"rooms": ["mariam"], "z": [0.28, 0.95], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["mariam"], "z": [1.0, 1.03], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+            {"rooms": ["mariam"], "z": [2.0, 2.12], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+            {"rooms": ["guest"], "z": [-1, 0.6], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+            {"rooms": ["guest"], "z": [0.66, 0.69], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["guest"], "z": [1.95, 1.99], "mat": "paint_red", "color": [0.36, 0.07, 0.04]}
+          ]
+        }
+      },
+      "fittings": {"wood_color": [0.27, 0.19, 0.12]},
+      "roofs": {
+        "colors": {"mud": [0.409, 0.335, 0.233], "parapet": [0.381, 0.307, 0.205]},
+        "roller": {
+          "roof": "guest",
+          "at": [2.6, 12.6],
+          "angle_deg": 80,
+          "length": 0.56,
+          "diameter": 0.25,
+          "sides": 28,
+          "socket_radius": 0.03,
+          "socket_depth": 0.05,
+          "round": true,
+          "tone": 0.95
+        }
+      }
+    },
+    "things": {"stool_1": {"turn": 75}, "wool_basket_1": {"turn": 350}, "small_basket_1": {"turn": 15}, "stool_2": {"turn": 40}, "stool_3": {"turn": 265}}
+  }
+}

@@ -155,7 +155,7 @@
   "roofs": {
     "colors": {"mud": [0.47, 0.4, 0.3], "parapet": [0.8, 0.77, 0.69]},
     "parapet_bend_round": 3.0,
-    "roller": {"at": [4.5, 16.6], "turn": 15},
+    "roller": {"roof": "hall", "at": [4.5, 16.6], "angle_deg": 15, "length": 0.58, "diameter": 0.26, "sides": 28, "round": true, "tone": 0.9},
     "slumps": {"spacing": [6.0, 9.0], "depth": [0.0, 0.004]},
     "rooms": [
       {
@@ -485,7 +485,7 @@
     "sharp_deg": 30,
     "lintel": {"window_height": 0.3, "door_height": 0.3},
     "plaster": {
-      "rooms": ["hall", "andron", "couple", "sons"],
+      "rooms": ["hall", "andron", "couple", "sons", "walk_s", "walk_w", "walk_e", "porch_b", "porch_d"],
       "step": 0.12,
       "smooth": 30,
       "thick": 0.012,

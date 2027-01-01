@@ -1,0 +1,23 @@
+{
+  "_comment": "The mirror of t_4: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "t_4",
+  "preset": {"title": "Theron's house, street level, mirrored", "blend": "house_t_4m", "seed": 831},
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "colors": {"mud": [0.53, 0.466, 0.371]},
+        "plaster": {
+          "bands": [
+            {"rooms": ["office"], "z": [-1, 0.6], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+            {"rooms": ["office"], "z": [0.66, 0.69], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["office"], "z": [1.95, 1.99], "mat": "paint_red", "color": [0.36, 0.07, 0.04]}
+          ],
+          "outside": {"color": [0.77, 0.73, 0.63]}
+        }
+      },
+      "fittings": {"wood_color": [0.257, 0.19, 0.126]},
+      "roofs": {"colors": {"mud": [0.493, 0.42, 0.315], "parapet": [0.77, 0.73, 0.63]}, "roller": null}
+    },
+    "things": {"stool_1": {"turn": 345}}
+  }
+}

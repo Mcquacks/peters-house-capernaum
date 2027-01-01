@@ -1,0 +1,60 @@
+{
+  "_comment": "The mirror of g_3: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "g_3",
+  "preset": {"title": "Menandros, the wine merchant of Tiberias", "blend": "house_g_3m", "seed": 813},
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "colors": {"mud": [0.53, 0.466, 0.371]},
+        "plaster": {
+          "bands": [
+            {"rooms": ["hall"], "z": [-1, 0.6], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+            {"rooms": ["hall"], "z": [0.66, 0.69], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["hall"], "z": [1.95, 1.99], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["couple"], "z": [-1, 0.6], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+            {"rooms": ["couple"], "z": [0.66, 0.7], "mat": "paint_green", "color": [0.1, 0.17, 0.12]},
+            {"rooms": ["couple"], "z": [1.95, 2.02], "mat": "paint_green", "color": [0.1, 0.17, 0.12]}
+          ],
+          "outside": {"color": [0.8, 0.76, 0.68]}
+        }
+      },
+      "fittings": {"wood_color": [0.27, 0.19, 0.12]},
+      "roofs": {
+        "colors": {"mud": [0.493, 0.42, 0.315], "parapet": [0.8, 0.76, 0.68]},
+        "roller": {
+          "roof": "st2",
+          "at": [12.2, 9.0],
+          "angle_deg": 85,
+          "length": 0.56,
+          "diameter": 0.25,
+          "sides": 28,
+          "socket_radius": 0.03,
+          "socket_depth": 0.05,
+          "round": true,
+          "tone": 0.95
+        }
+      },
+      "home": {"models": {"amphora_row": {"height": 0.98, "radius": 0.15, "count": 3, "clay": [0.56, 0.4, 0.27], "wood": [0.27, 0.19, 0.115]}}}
+    },
+    "things": {
+      "wool_basket_1": {"turn": 280},
+      "stool_1": {"turn": 355},
+      "sack_1": {"model": "amphora_row", "at": [13.63, 1.4], "turn": 0, "jitter": 0},
+      "sack_b_2": null,
+      "sack_big_1": null,
+      "sack_3": {"model": "amphora_row", "at": [13.63, 2.95], "turn": 0, "jitter": 0},
+      "sack_b_4": null,
+      "sack_big_2": null,
+      "sack_b_1": {"model": "amphora_row", "at": [10.67, 1.4], "turn": 0, "jitter": 0},
+      "sack_2": null,
+      "sack_b_3": null,
+      "sack_4": {"model": "amphora_row", "at": [10.67, 2.95], "turn": 0, "jitter": 0},
+      "sack_b_5": null,
+      "sack_5": null,
+      "bucket_1": {"at": [3.02, 6.42]},
+      "sack_big_3": null,
+      "sack_6": null,
+      "sack_b_6": null
+    }
+  }
+}
