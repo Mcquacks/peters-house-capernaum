@@ -528,7 +528,7 @@ def k_cofflid(b, s):
 
 def oldtombs_more(b):
     A = [(.4, 6.0), (6.0, 5.2), (6.4, 11.4), (.5, 11.6)]
-    cave(b, A, [(box(2.75, 4.6, 3.65, 6.85), 1.45), (box(1.9, 6.7, 4.5, 9.9), 1.7)], 2.3, "limestone", inside=0.03, floor="limestone")
+    cave(b, A, [(box(2.75, 4.6, 3.65, 6.85), 1.45), (box(1.9, 6.7, 4.5, 9.9), 1.7)], 2.3, "limestone", inside=0.03, floor="limestone", skin=0.05)
     B = [(11.6, 5.0), (17.5, 5.6), (17.4, 11.6), (11.4, 11.5)]
     cutrock(b, B, [box(13.85, 4.5, 14.75, 7.0), box(13.2, 6.9, 15.6, 9.5)], 1.2, bottom=-0.02)
     r = b.rng

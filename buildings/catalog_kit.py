@@ -243,7 +243,7 @@ def rock_of(b):
     return out
 
 
-def cave(b, outer, rooms, H, mat="limestone", inside=0.05, fine=0.1, floor="limestone", mouths=None, pits=()):
+def cave(b, outer, rooms, H, mat="limestone", inside=0.05, fine=0.1, floor="limestone", mouths=None, pits=(), skin=0.15):
     """Rooms cut or worn in rock. rooms: [(outline, how high)], open to the
     outside wherever they cross the outer line."""
     m = b.m["stone"]
@@ -274,7 +274,7 @@ def cave(b, outer, rooms, H, mat="limestone", inside=0.05, fine=0.1, floor="lime
     top = zs[-1]
     b.crown(m, out, top, H)
     b.hit(out, top, H, "rock")
-    b.hit(O.exterior.buffer(0.15).difference(b.mouth.buffer(0.4)), 0, H, "rock")
+    b.hit(O.exterior.buffer(skin).difference(b.mouth.buffer(0.4)), 0, H, "rock")
     for g in polys(unary_union([q.buffer(0.002) for q, _ in rooms]).intersection(O.buffer(0.1)).difference(pits)):
         prism(m, g.buffer(0.03), -0.1, 0.028, floor, (0.42,) * 3)
         b.hit(g, -0.1, 0.028, "cave floor")
