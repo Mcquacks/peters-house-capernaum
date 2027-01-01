@@ -15,7 +15,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import delaunay_2d_cdt
 
-from . import checks, floors, hollows, household, objects, callings, crafts, roman, trades  # noqa: F401 (callings, crafts and trades add their models to household.MODELS)
+from . import checks, floors, hollows, household, objects, callings, crafts, greek, pool, roman, trades  # noqa: F401 (callings, crafts, greek, roman and trades add their models to household.MODELS)
 from .layout import _merge
 from .roofs import _Mesh, _ccw, _inside, _shade, _wave, heights, tube
 from .yard_checks import _Say, _nearest, _points, mesh_of, tree_of

@@ -1,0 +1,83 @@
+{
+ "_comment": "The two large town houses of Magdala (build_house.py --sheet type_f --stage 7).",
+ "renders": "type_f",
+ "houses": [
+  "f_1",
+  "f_2"
+ ],
+ "titles": {
+  "f_1": "Shealtiel, salt merchant",
+  "f_2": "Mariam of Magdala"
+ },
+ "numbers": false,
+ "tiles": {
+  "_comment": "Pictures of the built houses: each house alone from the same camera, set side by side. 'target' is from the middle of its plot.",
+  "columns": 2,
+  "gap": 12,
+  "label_size": 0.042,
+  "heading_size": 0.036
+ },
+ "stage3": {
+  "roofs": {
+   "kind": "iso",
+   "distance": 70.0,
+   "ortho_scale": 31,
+   "resolution": [
+    1300,
+    1100
+   ],
+   "tilt_deg": 48,
+   "heading_deg": 30,
+   "target": [
+    0,
+    0,
+    1.5
+   ],
+   "heading": "The two large town houses of Magdala: walls and roofs",
+   "exposure": 0.2
+  }
+ },
+ "stage7": {
+  "finished": {
+   "kind": "iso",
+   "distance": 70.0,
+   "ortho_scale": 31,
+   "resolution": [
+    1300,
+    1100
+   ],
+   "tilt_deg": 48,
+   "heading_deg": 30,
+   "target": [
+    0,
+    0,
+    1.5
+   ],
+   "heading": "The two large town houses of Magdala, finished",
+   "exposure": 0.2
+  },
+  "rooms": {
+   "kind": "iso",
+   "distance": 70.0,
+   "ortho_scale": 31,
+   "resolution": [
+    1300,
+    1100
+   ],
+   "tilt_deg": 36,
+   "heading_deg": 14,
+   "target": [
+    0,
+    0,
+    1.5
+   ],
+   "heading": "The two large town houses of Magdala (roofs taken off)",
+   "exposure": 0.6,
+   "hide": [
+    "roof",
+    "parapet",
+    "ladder"
+   ]
+  }
+ }
+}

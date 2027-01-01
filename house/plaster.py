@@ -99,6 +99,8 @@ def _coat(params, segs, collection, seed, c, outside):
             u = (b - a) / L
             n = np.array([-u[1], u[0]])                        # into the room
             w = min((q for q in segs if q.kind != "court" and abs(np.array(q.u) @ u) > 0.9) if outside else segs, key=lambda q: abs(q.project((a + b) / 2)[1]) + max(0, -q.project((a + b) / 2)[0], q.project((a + b) / 2)[0] - q.length))
+            if "front_beams" in params and abs(w.project((a + b) / 2)[1]) > 0.06:    # a porch's open side: no wall
+                continue
             half, edge = w.thickness / 2, (a, u, n, L)
 
             def turn(p, q):                                    # where the two inner faces meet

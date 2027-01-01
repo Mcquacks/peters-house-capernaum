@@ -139,6 +139,13 @@ def in_beams(collection, SV, margin=0.004):
     return n
 
 
+def _alone(V, F):
+    """A tree of these faces only, without the other stones' points (the
+    same answers, far sooner)."""
+    ids, at = np.unique(F, return_inverse=True)
+    return BVHTree.FromPolygons(V[ids].tolist(), at.reshape(F.shape).tolist())
+
+
 def floating(SV, SF, lab, mud):
     """Stones that touch neither the mud, the ground nor another stone."""
     n = lab.max() + 1
@@ -154,7 +161,7 @@ def floating(SV, SF, lab, mud):
     first = lab[SF[:, 0]]
     for k in loose:
         sub = SF[first == k]
-        t = BVHTree.FromPolygons(SV.tolist(), sub.tolist())
+        t = _alone(SV, sub)
         if not any(ok[lab[SF[j][0]]] for _, j in t.overlap(stones) if lab[SF[j][0]] != k):
             left.append((int(k), SV[lab == k].mean(0).round(2).tolist()))
     return len(loose), left
@@ -178,7 +185,7 @@ def seat_loose(collection, step, most):
         while f < most:
             f *= step
             V[me] = c + (SV[me] - c) * f
-            t = BVHTree.FromPolygons(V.tolist(), F.tolist())
+            t = _alone(V, F)
             if any(lab[SF[j][0]] != k for _, j in t.overlap(stones)) or t.overlap(mud):
                 break
         i = int(np.searchsorted(cut, idx[0], side="right")) - 1

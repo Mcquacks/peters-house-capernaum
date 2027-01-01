@@ -158,6 +158,8 @@ def mirrored(params, lengths):
     if c.get("roof_post"):
         move(c["roof_post"], "at")
         aim(c["roof_post"], "along_deg")
+    if "columns" in c:
+        c["columns"]["at"] = pts(c["columns"]["at"])[::-1]
     for b in c.get("front_beams", []):
         b["a"], b["b"] = pt(b["b"]), pt(b["a"])
     if c.get("fallen_roof"):
