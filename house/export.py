@@ -410,6 +410,8 @@ def _roof_ucx(me, outline, rc, ex, z_bot, hole=None, gaps=(), guards=(), shift=0
     edges = [(P[i], P[(i + 1) % len(P)]) for i in range(len(P))]
     dist = np.min([_seg_dist(co[:, :2], a, b)[0] for a, b in edges], axis=0)
     inner = co[inside & (dist > ex["roof_inner"])]
+    if not len(inner):                                     # a strip beside a stairwell, narrower than that
+        inner = co[inside & (dist > dist[inside].max() * 0.6)]
     cell = np.floor(inner[:, :2] / ex["roof_cell"]).astype(int)
     tops = {}
     for (i, j), z in zip(map(tuple, cell), inner[:, 2]):

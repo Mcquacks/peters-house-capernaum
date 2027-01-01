@@ -19,7 +19,7 @@ def _holes(edge, segs):
     for w in segs:
         for op in w.openings:
             p = np.array(w.point(op.s)) - a
-            if abs(p @ n) < 0.3 and -0.1 < p @ u < L + 0.1 and abs(np.array(w.u) @ u) > 0.9:
+            if abs(p @ n) < 0.3 and -0.1 - op.width / 2 < p @ u < L + 0.1 + op.width / 2 and abs(np.array(w.u) @ u) > 0.9:   # one that spans two edges too
                 out.append((p @ u - op.width / 2, p @ u + op.width / 2, op.sill, op.sill + op.height))
     return out
 

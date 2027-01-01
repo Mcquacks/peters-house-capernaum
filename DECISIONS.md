@@ -1437,6 +1437,23 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 
 *Guessed:* every plan; that Greek families there lived in houses like those of Delos; the porch on three columns; who has which room. Flat roofs as in D248.
 
+**D256. Columns, porches and open courts.** Matt approved the plans of D255 on 2027-01-01 and asked for mirrors of all.
+- **Columns** (`house/columns.py`): stuccoed stone with a plain Doric head on a square block, 29 to 40 cm thick; painted red at the foot in G2; plain basalt ones at the sculptor's. Heights, thickness and the red foot are guesses after the look of Delos.
+- **Porch roofs** lie on one thick timber beam from column to column (`front_beams`). They are flat mud roofs like the rest and a little lower at the eaves.
+- **The steps** go up inside the ring of porches, in a slot between two roofs with a parapet on each side. In S3 the court is too short for steps, so a ladder stands on the kitchen wall.
+- **Walls** of the Greek houses are straight and square, of basalt in level courses, white lime outside above a bare foot. The two F houses stand slightly out of square (D255).
+
+**D257. The ritual bath** (`house/pool.py`) has the size of the one in D255: 2.2 x 2.3 m, 2.0 m deep, seven steps over the whole width, unplastered stone. The water stands 72 cm below the floor; that height is a guess. The level above needs nothing; the ground under it needs a hole.
+
+**D258. Who lives there and what they own.** The families are those of the plan doc. All placing of things is a guess, and so are these models in `house/greek.py`: cistern mouth with a wooden lid, racked shipping jars, store jars sunk in the floor, a draped statue, a grave slab with an empty field, a column head waiting for its cart, a knee-high court altar, the physician's case, the architect's whitened board. The statues and altars stand only in the Greek houses, none at Magdala.
+
+**D259. The mirrors** have a seed, mud and paint of their own. Two belong to other families: G3's to Menandros, wine merchant (shipping jars instead of grain sacks), T5's to Herakleides, architect (drawing board and chest instead of the physician's things).
+
+**D260. What the walk test found.** A player 1.8 m tall and 60 cm wide reaches every room and roof of all 32 models, after these corrections:
+- Plaster hung into a doorway where the door spans the corner of two rooms' outlines; now cut clean.
+- A slit of up to 30 cm in the collision between the top step and the roof; the top step's collision now runs on under the roof's edge.
+- The upper floor of T4 was closed over the steps in the collision; now open.
+
 ## Buildings other than houses
 
 The harbor, wells, ovens, shops, workshops, tombs and field buildings are made by the package `buildings/`. What the sources give for each, and what is a guess, is in [buildings/SOURCES.md](buildings/SOURCES.md). Numbered B, apart from the houses' D.
