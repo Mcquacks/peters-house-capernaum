@@ -1,0 +1,1544 @@
+{
+ "building": "market4",
+ "title": "Earth market",
+ "about": "stalls round a trodden open space, no paving. Capernaum, villages",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   237.1,
+   -1373.6,
+   -25.1
+  ],
+  "max": [
+   1786.3,
+   -480.0,
+   217.9
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   1000.0,
+   -100.0,
+   0.0
+  ],
+  "middle": [
+   1000.0,
+   -500.0,
+   0.0
+  ],
+  "back": [
+   660.0,
+   -1100.0,
+   0.0
+  ],
+  "side": [
+   1460.0,
+   -800.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 17086,
+  "things": 33028
+ },
+ "parts": [
+  {
+   "name": "SM_Market4_Stone",
+   "file": "SM_Market4_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 6126,
+   "materials": [
+    "M_basalt",
+    "M_D3_mud_joint"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "8b82fb5e7c09"
+  },
+  {
+   "name": "SM_Market4_Wood",
+   "file": "SM_Market4_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1464,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 17,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "c0839ae41d9c"
+  },
+  {
+   "name": "SM_Market4_Roof",
+   "file": "SM_Market4_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 9496,
+   "materials": [
+    "M_linen_undyed",
+    "M_reed",
+    "M_twine",
+    "M_D3_wood_grey"
+   ],
+   "collision": 8,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "2562e518e995"
+  },
+  {
+   "name": "SM_T_eating_mat",
+   "file": "SM_T_eating_mat.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 792,
+   "materials": [
+    "M_palm_rope",
+    "M_rush_mat"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "06c9a7cf8abf"
+  },
+  {
+   "name": "SM_T_basket_lentils",
+   "file": "SM_T_basket_lentils.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3922,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_produce"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "7b2684b83678"
+  },
+  {
+   "name": "SM_T_small_basket",
+   "file": "SM_T_small_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1682,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5dfc36d60ac7"
+  },
+  {
+   "name": "SM_T_basket_figs",
+   "file": "SM_T_basket_figs.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3278,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_produce"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "a5724124329d"
+  },
+  {
+   "name": "SM_T_jar_b",
+   "file": "SM_T_jar_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b8cb9b066307"
+  },
+  {
+   "name": "SM_T_rough_0_ecbb",
+   "file": "SM_T_rough_0_ecbb.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1172,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "240379288a19"
+  },
+  {
+   "name": "SM_T_rough_1_eee6",
+   "file": "SM_T_rough_1_eee6.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1172,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "316183466a54"
+  },
+  {
+   "name": "SM_T_jar_c",
+   "file": "SM_T_jar_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "6db918899c66"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_grape_basket",
+   "file": "SM_T_grape_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 9990,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_produce"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "0f6ea6f44890"
+  },
+  {
+   "name": "SM_T_fish_basket_a",
+   "file": "SM_T_fish_basket_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2852,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "23dec3320dd1"
+  },
+  {
+   "name": "SM_T_cut_2_0e2c",
+   "file": "SM_T_cut_2_0e2c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1172,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "13f8ce9ee3b2"
+  },
+  {
+   "name": "SM_T_slab_22e6",
+   "file": "SM_T_slab_22e6.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1768,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "140f0664d117"
+  },
+  {
+   "name": "SM_T_carry_basket",
+   "file": "SM_T_carry_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2554,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5247ec99eac4"
+  },
+  {
+   "name": "SM_T_sack_b",
+   "file": "SM_T_sack_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "7365750d5740"
+  }
+ ],
+ "placements": [
+  {
+   "name": "eating_mat_000",
+   "mesh": "SM_T_eating_mat",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    403.05,
+    -1225.13,
+    0.8
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -5.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.2222,
+    0.7273,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.2175699472427368,
+     -0.06339000165462494,
+     0.0,
+     4.0304999351501465
+    ],
+    [
+     0.10651999711990356,
+     0.7245100140571594,
+     0.0,
+     12.251330375671387
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.00800000037997961
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "basket_lentils_001",
+   "mesh": "SM_T_basket_lentils",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    320.1,
+    -1226.62,
+    2.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 78.668,
+    "roll": 0.0
+   },
+   "scale": [
+    1.25,
+    1.25,
+    1.25
+   ],
+   "matrix_world_m": [
+    [
+     0.24560999870300293,
+     1.2256300449371338,
+     0.0,
+     3.201050043106079
+    ],
+    [
+     -1.2256300449371338,
+     0.24560999870300293,
+     0.0,
+     12.266249656677246
+    ],
+    [
+     0.0,
+     0.0,
+     1.25,
+     0.019999999552965164
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "small_basket_002",
+   "mesh": "SM_T_small_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    375.13,
+    -1228.7,
+    2.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 177.821,
+    "roll": 0.0
+   },
+   "scale": [
+    1.25,
+    1.25,
+    1.25
+   ],
+   "matrix_world_m": [
+    [
+     -1.2490999698638916,
+     0.047529999166727066,
+     0.0,
+     3.751339912414551
+    ],
+    [
+     -0.047529999166727066,
+     -1.2490999698638916,
+     0.0,
+     12.286959648132324
+    ],
+    [
+     0.0,
+     0.0,
+     1.25,
+     0.019999999552965164
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "basket_figs_003",
+   "mesh": "SM_T_basket_figs",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    430.08,
+    -1231.72,
+    2.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 103.444,
+    "roll": 0.0
+   },
+   "scale": [
+    1.25,
+    1.25,
+    1.25
+   ],
+   "matrix_world_m": [
+    [
+     -0.29061999917030334,
+     1.215749979019165,
+     0.0,
+     4.30079984664917
+    ],
+    [
+     -1.215749979019165,
+     -0.29061999917030334,
+     0.0,
+     12.317150115966797
+    ],
+    [
+     0.0,
+     0.0,
+     1.25,
+     0.019999999552965164
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_b_004",
+   "mesh": "SM_T_jar_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    486.07,
+    -1222.85,
+    2.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -130.607,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.6508700251579285,
+     -0.759190022945404,
+     0.0,
+     4.860650062561035
+    ],
+    [
+     0.759190022945404,
+     -0.6508700251579285,
+     0.0,
+     12.228489875793457
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.019999999552965164
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "rough_0_005",
+   "mesh": "SM_T_rough_0_ecbb",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    989.19,
+    -1315.8,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 2.05,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1875,
+    1.32,
+    0.8333
+   ],
+   "matrix_world_m": [
+    [
+     1.1867400407791138,
+     0.04723000153899193,
+     0.0,
+     9.891900062561035
+    ],
+    [
+     -0.042490001767873764,
+     1.3191499710083008,
+     0.0,
+     13.157990455627441
+    ],
+    [
+     0.0,
+     0.0,
+     0.833329975605011,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "rough_0_006",
+   "mesh": "SM_T_rough_0_ecbb",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    890.18,
+    -1322.61,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -176.761,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1875,
+    1.32,
+    0.8333
+   ],
+   "matrix_world_m": [
+    [
+     -1.1856000423431396,
+     -0.07457999885082245,
+     0.0,
+     8.901800155639648
+    ],
+    [
+     0.06710000336170197,
+     -1.3178900480270386,
+     0.0,
+     13.226149559020996
+    ],
+    [
+     0.0,
+     0.0,
+     0.833329975605011,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "rough_1_007",
+   "mesh": "SM_T_rough_1_eee6",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    895.96,
+    -1321.35,
+    35.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 2.057,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1875,
+    1.32,
+    0.8333
+   ],
+   "matrix_world_m": [
+    [
+     1.1867300271987915,
+     0.0473800003528595,
+     0.0,
+     8.959650039672852
+    ],
+    [
+     -0.04261999949812889,
+     1.3191499710083008,
+     0.0,
+     13.213489532470703
+    ],
+    [
+     0.0,
+     0.0,
+     0.833329975605011,
+     0.3499999940395355
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_c_008",
+   "mesh": "SM_T_jar_c",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    804.63,
+    -1319.44,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -176.131,
+    "roll": 0.0
+   },
+   "scale": [
+    0.5368,
+    0.5368,
+    0.5368
+   ],
+   "matrix_world_m": [
+    [
+     -0.5356199741363525,
+     -0.03623000159859657,
+     0.0,
+     8.046310424804688
+    ],
+    [
+     0.03623000159859657,
+     -0.5356199741363525,
+     0.0,
+     13.194419860839844
+    ],
+    [
+     0.0,
+     0.0,
+     0.53684002161026,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_009",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1073.97,
+    -1300.61,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 133.553,
+    "roll": 0.0
+   },
+   "scale": [
+    0.5383,
+    0.5383,
+    0.5383
+   ],
+   "matrix_world_m": [
+    [
+     -0.37092000246047974,
+     0.3901599943637848,
+     0.0,
+     10.739740371704102
+    ],
+    [
+     -0.3901599943637848,
+     -0.37092000246047974,
+     0.0,
+     13.006070137023926
+    ],
+    [
+     0.0,
+     0.0,
+     0.5383399724960327,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "eating_mat_010",
+   "mesh": "SM_T_eating_mat",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    1714.98,
+    -641.22,
+    0.8
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -92.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.2222,
+    0.7273,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.042649999260902405,
+     -0.726830005645752,
+     0.0,
+     17.149789810180664
+    ],
+    [
+     1.2214800119400024,
+     -0.025380000472068787,
+     0.0,
+     6.412220001220703
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.00800000037997961
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "basket_figs_011",
+   "mesh": "SM_T_basket_figs",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    1722.12,
+    -558.92,
+    2.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -165.816,
+    "roll": 0.0
+   },
+   "scale": [
+    1.25,
+    1.25,
+    1.25
+   ],
+   "matrix_world_m": [
+    [
+     -1.2118899822235107,
+     -0.30629000067710876,
+     0.0,
+     17.221220016479492
+    ],
+    [
+     0.30629000067710876,
+     -1.2118899822235107,
+     0.0,
+     5.589210033416748
+    ],
+    [
+     0.0,
+     0.0,
+     1.25,
+     0.019999999552965164
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "grape_basket_012",
+   "mesh": "SM_T_grape_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1722.34,
+    -613.96,
+    2.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 20.848,
+    "roll": 0.0
+   },
+   "scale": [
+    1.25,
+    1.25,
+    1.25
+   ],
+   "matrix_world_m": [
+    [
+     1.1681599617004395,
+     0.4448699951171875,
+     0.0,
+     17.223369598388672
+    ],
+    [
+     -0.4448699951171875,
+     1.1681599617004395,
+     0.0,
+     6.139619827270508
+    ],
+    [
+     0.0,
+     0.0,
+     1.25,
+     0.019999999552965164
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "basket_lentils_013",
+   "mesh": "SM_T_basket_lentils",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    1722.89,
+    -669.01,
+    2.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 147.02,
+    "roll": 0.0
+   },
+   "scale": [
+    1.25,
+    1.25,
+    1.25
+   ],
+   "matrix_world_m": [
+    [
+     -1.0485700368881226,
+     0.6804400086402893,
+     0.0,
+     17.228900909423828
+    ],
+    [
+     -0.6804400086402893,
+     -1.0485700368881226,
+     0.0,
+     6.6901397705078125
+    ],
+    [
+     0.0,
+     0.0,
+     1.25,
+     0.019999999552965164
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fish_basket_a_014",
+   "mesh": "SM_T_fish_basket_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1707.52,
+    -723.51,
+    2.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -12.417,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.976610004901886,
+     -0.21502000093460083,
+     0.0,
+     17.075170516967773
+    ],
+    [
+     0.21502000093460083,
+     0.976610004901886,
+     0.0,
+     7.235109806060791
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.019999999552965164
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "rough_1_015",
+   "mesh": "SM_T_rough_1_eee6",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    336.07,
+    -570.55,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -87.296,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1875,
+    1.32,
+    0.8333
+   ],
+   "matrix_world_m": [
+    [
+     0.05601000040769577,
+     -1.3185299634933472,
+     0.0,
+     3.3606998920440674
+    ],
+    [
+     1.1861799955368042,
+     0.06225999817252159,
+     0.0,
+     5.705470085144043
+    ],
+    [
+     0.0,
+     0.0,
+     0.833329975605011,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "rough_0_016",
+   "mesh": "SM_T_rough_0_ecbb",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    344.13,
+    -669.12,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 97.315,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1875,
+    1.32,
+    0.8333
+   ],
+   "matrix_world_m": [
+    [
+     -0.15119999647140503,
+     1.3092600107192993,
+     0.0,
+     3.4412600994110107
+    ],
+    [
+     -1.1778299808502197,
+     -0.16808000206947327,
+     0.0,
+     6.691199779510498
+    ],
+    [
+     0.0,
+     0.0,
+     0.833329975605011,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cut_2_017",
+   "mesh": "SM_T_cut_2_0e2c",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    335.35,
+    -576.17,
+    35.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -84.822,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1875,
+    1.32,
+    0.8333
+   ],
+   "matrix_world_m": [
+    [
+     0.10717999935150146,
+     -1.3146100044250488,
+     0.0,
+     3.353450059890747
+    ],
+    [
+     1.1826499700546265,
+     0.11913999915122986,
+     0.0,
+     5.7616801261901855
+    ],
+    [
+     0.0,
+     0.0,
+     0.833329975605011,
+     0.3499999940395355
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_018",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    338.2,
+    -484.64,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -167.137,
+    "roll": 0.0
+   },
+   "scale": [
+    0.5578,
+    0.5578,
+    0.5578
+   ],
+   "matrix_world_m": [
+    [
+     -0.5437800288200378,
+     -0.12416999787092209,
+     0.0,
+     3.381959915161133
+    ],
+    [
+     0.12416999787092209,
+     -0.5437800288200378,
+     0.0,
+     4.846419811248779
+    ],
+    [
+     0.0,
+     0.0,
+     0.5577800273895264,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_b_019",
+   "mesh": "SM_T_jar_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    361.73,
+    -753.61,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 143.924,
+    "roll": 0.0
+   },
+   "scale": [
+    0.5949,
+    0.5949,
+    0.5949
+   ],
+   "matrix_world_m": [
+    [
+     -0.4808399975299835,
+     0.3503299951553345,
+     0.0,
+     3.6172800064086914
+    ],
+    [
+     -0.3503299951553345,
+     -0.4808399975299835,
+     0.0,
+     7.536149978637695
+    ],
+    [
+     0.0,
+     0.0,
+     0.5949199795722961,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "slab_market4_8.0_4.0_020",
+   "mesh": "SM_T_slab_22e6",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    798.33,
+    -399.78,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -41.757,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.7459700107574463,
+     -0.6659799814224243,
+     0.0,
+     7.983280181884766
+    ],
+    [
+     0.6659799814224243,
+     0.7459700107574463,
+     0.0,
+     3.997809886932373
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "carry_basket_021",
+   "mesh": "SM_T_carry_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1260.0,
+    -900.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "matrix_world_m": [
+    [
+     1.2000000476837158,
+     0.0,
+     0.0,
+     12.600000381469727
+    ],
+    [
+     0.0,
+     1.2000000476837158,
+     0.0,
+     9.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.2000000476837158,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "sack_b_022",
+   "mesh": "SM_T_sack_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    720.0,
+    -840.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     7.199999809265137
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     8.399999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_023",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1300.0,
+    -340.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     13.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.4000000953674316
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Flat open space. It is only stalls and seats, so lanes can cross it.",
+ "lake_level_ue_cm": null
+}

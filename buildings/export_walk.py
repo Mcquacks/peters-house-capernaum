@@ -17,7 +17,10 @@ from .plans import find
 
 
 def walk(key, params):
-    from . import catalog_farm, catalog_town, catalog_trade  # noqa: F401
+    from . import catalog_all  # noqa: F401
+    if not find(key.removesuffix("_m")).walk:
+        print(f"walk {key}: nowhere to walk to", flush=True)
+        return
     bpy.ops.wm.read_factory_settings(use_empty=True)
     with open(os.path.join(LISTS, key + ".json"), encoding="utf-8") as f:
         man = json.load(f)

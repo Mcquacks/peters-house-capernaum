@@ -1,0 +1,424 @@
+{
+ "building": "cistern2",
+ "title": "House cistern",
+ "about": "a flat slab with a hole, under a courtyard. Hippos",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   371.6,
+   -896.4,
+   -301.3
+  ],
+  "max": [
+   528.4,
+   -406.2,
+   16.1
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   780.0,
+   -120.0,
+   0.0
+  ],
+  "mouth": [
+   450.0,
+   -370.0,
+   0.0
+  ],
+  "lid": [
+   670.0,
+   -440.0,
+   0.0
+  ],
+  "gutter": [
+   380.0,
+   -720.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [
+  [
+   [
+    500.93,
+    -481.47
+   ],
+   [
+    497.12,
+    -460.48
+   ],
+   [
+    486.06,
+    -443.94
+   ],
+   [
+    469.52,
+    -432.88
+   ],
+   [
+    450.0,
+    -429.0
+   ],
+   [
+    430.48,
+    -432.88
+   ],
+   [
+    413.94,
+    -443.94
+   ],
+   [
+    402.88,
+    -460.48
+   ],
+   [
+    399.0,
+    -480.0
+   ],
+   [
+    402.88,
+    -499.52
+   ],
+   [
+    413.94,
+    -516.06
+   ],
+   [
+    430.48,
+    -527.12
+   ],
+   [
+    450.0,
+    -531.0
+   ],
+   [
+    469.52,
+    -527.12
+   ],
+   [
+    486.06,
+    -516.06
+   ],
+   [
+    497.12,
+    -499.52
+   ]
+  ]
+ ],
+ "triangles": {
+  "building": 30747,
+  "things": 4930
+ },
+ "parts": [
+  {
+   "name": "SM_Cistern2_Stone",
+   "file": "SM_Cistern2_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 30367,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "82fb95ceec62"
+  },
+  {
+   "name": "SM_Cistern2_Liquid",
+   "file": "SM_Cistern2_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 380,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "e3273b4de643"
+  },
+  {
+   "name": "SM_T_slab_2a0f",
+   "file": "SM_T_slab_2a0f.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1092,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "d1c1b7b715bd"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_jar_c",
+   "file": "SM_T_jar_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "6db918899c66"
+  },
+  {
+   "name": "SM_T_carry_basket",
+   "file": "SM_T_carry_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2554,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5247ec99eac4"
+  }
+ ],
+ "placements": [
+  {
+   "name": "slab_cistern2_5.8_4.3_000",
+   "mesh": "SM_T_slab_2a0f",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    575.0,
+    -430.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -18.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9510599970817566,
+     -0.3090200126171112,
+     0.0,
+     5.75
+    ],
+    [
+     0.3090200126171112,
+     0.9510599970817566,
+     0.0,
+     4.300000190734863
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_001",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    290.0,
+    -560.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -120.271,
+    "roll": 0.0
+   },
+   "scale": [
+    1.025,
+    1.025,
+    1.025
+   ],
+   "matrix_world_m": [
+    [
+     -0.5166800022125244,
+     -0.8852300047874451,
+     0.0,
+     2.9000000953674316
+    ],
+    [
+     0.8852300047874451,
+     -0.5166800022125244,
+     0.0,
+     5.599999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0249799489974976,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_c_002",
+   "mesh": "SM_T_jar_c",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    280.0,
+    -500.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 92.541,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9489,
+    0.9489,
+    0.9489
+   ],
+   "matrix_world_m": [
+    [
+     -0.04207000136375427,
+     0.9479900002479553,
+     0.0,
+     2.799999952316284
+    ],
+    [
+     -0.9479900002479553,
+     -0.04207000136375427,
+     0.0,
+     5.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.9489200115203857,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "carry_basket_003",
+   "mesh": "SM_T_carry_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    640.0,
+    -660.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     6.400000095367432
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     6.599999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Needs a hole in the landscape (holes_in_the_land_ue_cm).",
+ "lake_level_ue_cm": null
+}

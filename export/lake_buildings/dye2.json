@@ -1,0 +1,702 @@
+{
+ "building": "dye2",
+ "title": "Small dye yard",
+ "about": "a narrow yard off a lane, 7 x 10 m. Tiberias",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   7.6,
+   -992.4,
+   -30.0
+  ],
+  "max": [
+   712.4,
+   -7.6,
+   251.3
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   380.0,
+   120.0,
+   0.0
+  ],
+  "vats": [
+   260.0,
+   -390.0,
+   0.0
+  ],
+  "lines": [
+   430.0,
+   -700.0,
+   0.0
+  ],
+  "back door": [
+   500.0,
+   -900.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 64917,
+  "things": 20724
+ },
+ "parts": [
+  {
+   "name": "SM_Dye2_Stone",
+   "file": "SM_Dye2_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 55775,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 16,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "a5e29038b1a4"
+  },
+  {
+   "name": "SM_Dye2_Wood",
+   "file": "SM_Dye2_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1240,
+   "materials": [
+    "M_D3_timber_grey",
+    "M_D3_wood_grey"
+   ],
+   "collision": 12,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "ec7296b4e98e"
+  },
+  {
+   "name": "SM_Dye2_Roof",
+   "file": "SM_Dye2_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 4928,
+   "materials": [
+    "M_reed",
+    "M_twine",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "5c9408e92b97"
+  },
+  {
+   "name": "SM_Dye2_Fittings",
+   "file": "SM_Dye2_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2048,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": 6,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "dd47503c3714"
+  },
+  {
+   "name": "SM_Dye2_Liquid",
+   "file": "SM_Dye2_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 752,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "aa1f268b5a60"
+  },
+  {
+   "name": "SM_Dye2_Plaster",
+   "file": "SM_Dye2_Plaster.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 174,
+   "materials": [
+    "M_Town_whitewash"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "lime plaster on the walls, and the straight parapets, of the Roman post and bath",
+   "digest": "7176a92241dd"
+  },
+  {
+   "name": "SM_T_hank_blue",
+   "file": "SM_T_hank_blue.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3942,
+   "materials": [
+    "M_twine",
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "86e62b02e8a5"
+  },
+  {
+   "name": "SM_T_hank_red",
+   "file": "SM_T_hank_red.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3942,
+   "materials": [
+    "M_twine",
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "7c5af3f6cc27"
+  },
+  {
+   "name": "SM_T_hank_gold",
+   "file": "SM_T_hank_gold.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3942,
+   "materials": [
+    "M_twine",
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "39f45c306543"
+  },
+  {
+   "name": "SM_T_hank_white",
+   "file": "SM_T_hank_white.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3942,
+   "materials": [
+    "M_twine",
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "52b5c9cfd255"
+  },
+  {
+   "name": "SM_T_wool_basket",
+   "file": "SM_T_wool_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2926,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "e9de2b4851a3"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_firewood",
+   "file": "SM_T_firewood.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 384,
+   "materials": [
+    "M_Village_stick"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "ca7e55109093"
+  },
+  {
+   "name": "SM_T_bucket",
+   "file": "SM_T_bucket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1004,
+   "materials": [
+    "M_palm_rope",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "67423356d47f"
+  }
+ ],
+ "placements": [
+  {
+   "name": "hank_blue_000",
+   "mesh": "SM_T_hank_blue",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    610.0,
+    -180.0,
+    80.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     6.099999904632568
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.7999999523162842
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "hank_red_001",
+   "mesh": "SM_T_hank_red",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    610.0,
+    -215.0,
+    80.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -40.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.766040027141571,
+     -0.6427900195121765,
+     0.0,
+     6.099999904632568
+    ],
+    [
+     0.6427900195121765,
+     0.766040027141571,
+     0.0,
+     2.1500000953674316
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "hank_gold_002",
+   "mesh": "SM_T_hank_gold",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    610.0,
+    -250.0,
+    80.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -80.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.17364999651908875,
+     -0.9848099946975708,
+     0.0,
+     6.099999904632568
+    ],
+    [
+     0.9848099946975708,
+     0.17364999651908875,
+     0.0,
+     2.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "hank_white_003",
+   "mesh": "SM_T_hank_white",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    610.0,
+    -285.0,
+    80.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -120.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.5,
+     -0.8660299777984619,
+     0.0,
+     6.099999904632568
+    ],
+    [
+     0.8660299777984619,
+     -0.5,
+     0.0,
+     2.8499999046325684
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "wool_basket_004",
+   "mesh": "SM_T_wool_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    610.0,
+    -400.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     6.099999904632568
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_005",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    620.0,
+    -95.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     6.199999809265137
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.949999988079071
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "firewood_006",
+   "mesh": "SM_T_firewood",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    360.0,
+    -900.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.5999999046325684
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     9.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bucket_007",
+   "mesh": "SM_T_bucket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    400.0,
+    -100.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

@@ -1,0 +1,185 @@
+{
+ "building": "mikveh3",
+ "title": "Open ritual bath",
+ "about": "smaller, unroofed, fed by rain. Chorazin",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -82.8,
+   -511.2,
+   -200.0
+  ],
+  "max": [
+   576.0,
+   62.0,
+   104.2
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   125.0,
+   160.0,
+   0.0
+  ],
+  "top of the steps": [
+   125.0,
+   50.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [
+  [
+   [
+    259.6,
+    9.6
+   ],
+   [
+    -9.6,
+    9.6
+   ],
+   [
+    -9.6,
+    -389.6
+   ],
+   [
+    259.6,
+    -389.6
+   ]
+  ]
+ ],
+ "triangles": {
+  "building": 13579,
+  "things": 2496
+ },
+ "parts": [
+  {
+   "name": "SM_Mikveh3_Stone",
+   "file": "SM_Mikveh3_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 12771,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 14,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "59ef395d43af"
+  },
+  {
+   "name": "SM_Mikveh3_Fittings",
+   "file": "SM_Mikveh3_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 468,
+   "materials": [
+    "M_plaster"
+   ],
+   "collision": 7,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "0057428655e2"
+  },
+  {
+   "name": "SM_Mikveh3_Liquid",
+   "file": "SM_Mikveh3_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 340,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "d80199c05088"
+  },
+  {
+   "name": "SM_T_fold_nat",
+   "file": "SM_T_fold_nat.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2496,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "1fcd6d8a4727"
+  }
+ ],
+ "placements": [
+  {
+   "name": "fold_nat_000",
+   "mesh": "SM_T_fold_nat",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    -60.0,
+    -120.0,
+    42.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     -0.6000000238418579
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.2000000476837158
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.41999998688697815
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Needs a hole in the landscape (holes_in_the_land_ue_cm).",
+ "lake_level_ue_cm": null
+}

@@ -1,0 +1,384 @@
+{
+ "building": "cupcave",
+ "title": "Stone cup workshop",
+ "about": "a cave cut in white chalk, full of cores. The road to Sepphoris",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -49.4,
+   -1289.3,
+   -30.0
+  ],
+  "max": [
+   1283.4,
+   -36.2,
+   416.3
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   600.0,
+   -80.0,
+   0.0
+  ],
+  "cave": [
+   600.0,
+   -600.0,
+   0.0
+  ],
+  "lathe": [
+   820.0,
+   -560.0,
+   0.0
+  ],
+  "cores": [
+   410.0,
+   -640.0,
+   0.0
+  ],
+  "back": [
+   600.0,
+   -860.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 32122,
+  "things": 3054
+ },
+ "parts": [
+  {
+   "name": "SM_Cupcave_Stone",
+   "file": "SM_Cupcave_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 10350,
+   "materials": [
+    "M_chalkstone"
+   ],
+   "collision": 46,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "0a74bf1d578b"
+  },
+  {
+   "name": "SM_Cupcave_Wood",
+   "file": "SM_Cupcave_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 580,
+   "materials": [
+    "M_D3_timber_grey",
+    "M_D3_wood_grey"
+   ],
+   "collision": 11,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "fa8787c7eb1e"
+  },
+  {
+   "name": "SM_Cupcave_Fittings",
+   "file": "SM_Cupcave_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 21192,
+   "materials": [
+    "M_chalkstone",
+    "M_iron",
+    "M_Town_straw",
+    "M_terracotta"
+   ],
+   "collision": 10,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "01ccb4f693ed"
+  },
+  {
+   "name": "SM_T_bow_drill",
+   "file": "SM_T_bow_drill.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 288,
+   "materials": [
+    "M_twine",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "4e8cd3f2c005"
+  },
+  {
+   "name": "SM_T_chisel",
+   "file": "SM_T_chisel.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 92,
+   "materials": [
+    "M_iron",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "1f383cf86566"
+  },
+  {
+   "name": "SM_T_stool",
+   "file": "SM_T_stool.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 120,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "e43f3f778337"
+  },
+  {
+   "name": "SM_T_carry_basket",
+   "file": "SM_T_carry_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2554,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5247ec99eac4"
+  }
+ ],
+ "placements": [
+  {
+   "name": "bow_drill_000",
+   "mesh": "SM_T_bow_drill",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    900.0,
+    -670.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     9.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     6.699999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "chisel_001",
+   "mesh": "SM_T_chisel",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    860.0,
+    -500.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     8.600000381469727
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     5.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "stool_002",
+   "mesh": "SM_T_stool",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    830.0,
+    -660.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     8.300000190734863
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     6.599999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "carry_basket_003",
+   "mesh": "SM_T_carry_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    240.0,
+    -790.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.4000000953674316
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     7.900000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Set the back into a hillside.",
+ "lake_level_ue_cm": null
+}

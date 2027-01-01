@@ -1,0 +1,119 @@
+{
+ "building": "mikveh5",
+ "title": "Dry ritual bath",
+ "about": "cracked, half full of earth. The empty quarter of Gamla",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -112.7,
+   -442.3,
+   -170.0
+  ],
+  "max": [
+   414.4,
+   62.0,
+   37.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   150.0,
+   160.0,
+   0.0
+  ],
+  "top of the steps": [
+   150.0,
+   50.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [
+  [
+   [
+    309.6,
+    9.6
+   ],
+   [
+    -9.6,
+    9.6
+   ],
+   [
+    -9.6,
+    -389.6
+   ],
+   [
+    309.6,
+    -389.6
+   ]
+  ]
+ ],
+ "triangles": {
+  "building": 11903,
+  "things": 0
+ },
+ "parts": [
+  {
+   "name": "SM_Mikveh5_Stone",
+   "file": "SM_Mikveh5_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 8543,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 10,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "9486a56a69d1"
+  },
+  {
+   "name": "SM_Mikveh5_Fittings",
+   "file": "SM_Mikveh5_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1600,
+   "materials": [
+    "M_earth",
+    "M_plaster"
+   ],
+   "collision": 9,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "ddde0ecb0d77"
+  },
+  {
+   "name": "SM_Mikveh5_Plants",
+   "file": "SM_Mikveh5_Plants.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1760,
+   "materials": [
+    "M_leaf"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "reeds and weeds, no collision, for your own plants to replace",
+   "digest": "2683d296928e"
+  }
+ ],
+ "placements": [],
+ "ground": "Needs a hole in the landscape (holes_in_the_land_ue_cm).",
+ "lake_level_ue_cm": null
+}

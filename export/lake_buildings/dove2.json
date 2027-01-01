@@ -1,0 +1,602 @@
+{
+ "building": "dove2",
+ "title": "Dovecote cave",
+ "about": "square nest holes cut in the walls of a cave",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -92.0,
+   -913.6,
+   -30.1
+  ],
+  "max": [
+   866.2,
+   -122.1,
+   378.6
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   680.0,
+   -70.0,
+   0.0
+  ],
+  "inside": [
+   400.0,
+   -400.0,
+   0.0
+  ],
+  "back": [
+   460.0,
+   -600.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 15357,
+  "things": 11478
+ },
+ "parts": [
+  {
+   "name": "SM_Dove2_Stone",
+   "file": "SM_Dove2_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 7517,
+   "materials": [
+    "M_Town_limestone"
+   ],
+   "collision": 36,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "a67753719606"
+  },
+  {
+   "name": "SM_Dove2_Fittings",
+   "file": "SM_Dove2_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 4992,
+   "materials": [
+    "M_Town_straw"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "a0fd274be2d9"
+  },
+  {
+   "name": "SM_Dove2_Plaster",
+   "file": "SM_Dove2_Plaster.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2848,
+   "materials": [
+    "M_Town_limestone"
+   ],
+   "collision": 11,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "lime plaster on the walls, and the straight parapets, of the Roman post and bath",
+   "digest": "a8844709f4ab"
+  },
+  {
+   "name": "SM_T_eating_mat",
+   "file": "SM_T_eating_mat.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 792,
+   "materials": [
+    "M_palm_rope",
+    "M_rush_mat"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "06c9a7cf8abf"
+  },
+  {
+   "name": "SM_T_basket_figs",
+   "file": "SM_T_basket_figs.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3278,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_produce"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "a5724124329d"
+  },
+  {
+   "name": "SM_T_fish_basket_a",
+   "file": "SM_T_fish_basket_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2852,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "23dec3320dd1"
+  },
+  {
+   "name": "SM_T_small_basket",
+   "file": "SM_T_small_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1682,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5dfc36d60ac7"
+  },
+  {
+   "name": "SM_T_salt_bowl",
+   "file": "SM_T_salt_bowl.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 320,
+   "materials": [
+    "M_salt",
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "7df70ff38a47"
+  },
+  {
+   "name": "SM_T_carry_basket",
+   "file": "SM_T_carry_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2554,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5247ec99eac4"
+  }
+ ],
+ "placements": [
+  {
+   "name": "eating_mat_000",
+   "mesh": "SM_T_eating_mat",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    230.0,
+    -610.0,
+    0.8
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -5.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.3889,
+    0.6364,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.3874100148677826,
+     -0.05545999854803085,
+     0.0,
+     2.299999952316284
+    ],
+    [
+     0.033890001475811005,
+     0.6339399814605713,
+     0.0,
+     6.099999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.00800000037997961
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "basket_figs_001",
+   "mesh": "SM_T_basket_figs",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    203.87,
+    -607.48,
+    2.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -53.502,
+    "roll": 0.0
+   },
+   "scale": [
+    1.25,
+    1.25,
+    1.25
+   ],
+   "matrix_world_m": [
+    [
+     0.7434999942779541,
+     -1.0048500299453735,
+     0.0,
+     2.0387001037597656
+    ],
+    [
+     1.0048500299453735,
+     0.7434999942779541,
+     0.0,
+     6.07480001449585
+    ],
+    [
+     0.0,
+     0.0,
+     1.25,
+     0.019999999552965164
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "basket_figs_002",
+   "mesh": "SM_T_basket_figs",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    222.29,
+    -597.69,
+    2.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -35.737,
+    "roll": 0.0
+   },
+   "scale": [
+    1.25,
+    1.25,
+    1.25
+   ],
+   "matrix_world_m": [
+    [
+     1.0146299600601196,
+     -0.7300900220870972,
+     0.0,
+     2.222939968109131
+    ],
+    [
+     0.7300900220870972,
+     1.0146299600601196,
+     0.0,
+     5.976870059967041
+    ],
+    [
+     0.0,
+     0.0,
+     1.25,
+     0.019999999552965164
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fish_basket_a_003",
+   "mesh": "SM_T_fish_basket_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    239.15,
+    -605.85,
+    2.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 150.038,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.866349995136261,
+     0.49943000078201294,
+     0.0,
+     2.3914599418640137
+    ],
+    [
+     -0.49943000078201294,
+     -0.866349995136261,
+     0.0,
+     6.0585198402404785
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.019999999552965164
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "small_basket_004",
+   "mesh": "SM_T_small_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    256.97,
+    -602.87,
+    2.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 129.135,
+    "roll": 0.0
+   },
+   "scale": [
+    1.25,
+    1.25,
+    1.25
+   ],
+   "matrix_world_m": [
+    [
+     -0.7889400124549866,
+     0.969569981098175,
+     0.0,
+     2.569740056991577
+    ],
+    [
+     -0.969569981098175,
+     -0.7889400124549866,
+     0.0,
+     6.028669834136963
+    ],
+    [
+     0.0,
+     0.0,
+     1.25,
+     0.019999999552965164
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "small_basket_005",
+   "mesh": "SM_T_small_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    300.0,
+    -560.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     5.599999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "salt_bowl_006",
+   "mesh": "SM_T_salt_bowl",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    540.0,
+    -590.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     5.400000095367432
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     5.900000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "carry_basket_007",
+   "mesh": "SM_T_carry_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    550.0,
+    -100.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "matrix_world_m": [
+    [
+     1.100000023841858,
+     0.0,
+     0.0,
+     5.5
+    ],
+    [
+     0.0,
+     1.100000023841858,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.100000023841858,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Set the back into a hillside.",
+ "lake_level_ue_cm": null
+}

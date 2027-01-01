@@ -1,0 +1,313 @@
+{
+ "building": "wine_c_m",
+ "title": "Old round winepress, mirrored",
+ "about": "a rounded floor worn smooth, one round vat",
+ "mirror_of": "wine_c",
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   174.7,
+   -935.0,
+   -110.0
+  ],
+  "max": [
+   957.9,
+   -126.2,
+   50.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   120.0,
+   -80.0,
+   0.0
+  ],
+  "floor": [
+   580.0,
+   -640.0,
+   0.0
+  ],
+  "vat": [
+   480.0,
+   -220.0,
+   0.0
+  ],
+  "bench": [
+   290.0,
+   -200.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [
+  [
+   [
+    552.52,
+    -280.49
+   ],
+   [
+    557.64,
+    -254.17
+   ],
+   [
+    572.27,
+    -232.27
+   ],
+   [
+    594.17,
+    -217.64
+   ],
+   [
+    620.0,
+    -212.5
+   ],
+   [
+    645.83,
+    -217.64
+   ],
+   [
+    667.73,
+    -232.27
+   ],
+   [
+    682.36,
+    -254.17
+   ],
+   [
+    687.5,
+    -280.0
+   ],
+   [
+    682.36,
+    -305.83
+   ],
+   [
+    667.73,
+    -327.73
+   ],
+   [
+    645.83,
+    -342.36
+   ],
+   [
+    620.0,
+    -347.5
+   ],
+   [
+    594.17,
+    -342.36
+   ],
+   [
+    572.27,
+    -327.73
+   ],
+   [
+    557.64,
+    -305.83
+   ]
+  ]
+ ],
+ "triangles": {
+  "building": 18821,
+  "things": 10632
+ },
+ "parts": [
+  {
+   "name": "SM_Wine_cM_Stone",
+   "file": "SM_Wine_cM_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 9389,
+   "materials": [
+    "M_basalt",
+    "M_Town_limestone",
+    "M_D3_mud_joint"
+   ],
+   "collision": 35,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "5b9faeb92b9a"
+  },
+  {
+   "name": "SM_Wine_cM_Fittings",
+   "file": "SM_Wine_cM_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 9052,
+   "materials": [
+    "M_plaster",
+    "M_produce",
+    "M_Village_stick"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "46a4c9cfbf5d"
+  },
+  {
+   "name": "SM_Wine_cM_Liquid",
+   "file": "SM_Wine_cM_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 380,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "1a9a68371d5f"
+  },
+  {
+   "name": "SM_T_jar_b",
+   "file": "SM_T_jar_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b8cb9b066307"
+  },
+  {
+   "name": "SM_T_grape_basket",
+   "file": "SM_T_grape_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 9990,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_produce"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "0f6ea6f44890"
+  }
+ ],
+ "placements": [
+  {
+   "name": "jar_b_000",
+   "mesh": "SM_T_jar_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    170.0,
+    -520.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.7000000476837158
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     5.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "grape_basket_001",
+   "mesh": "SM_T_grape_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1010.0,
+    -720.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "matrix_world_m": [
+    [
+     1.2999999523162842,
+     0.0,
+     0.0,
+     10.100000381469727
+    ],
+    [
+     0.0,
+     1.2999999523162842,
+     0.0,
+     7.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.2999999523162842,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Needs a hole in the landscape (holes_in_the_land_ue_cm).",
+ "lake_level_ue_cm": null
+}

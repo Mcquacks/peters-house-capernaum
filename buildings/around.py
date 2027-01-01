@@ -23,6 +23,8 @@ def main(key, out, width=300):
     b, scene = make(find(key), settings(), mirror=whole != key)
     dress(b, scene)
     U = unary_union([q for q, z0, z1, _ in b.solid if z1 > 0.3])
+    if U.is_empty:                                                         # a breakwater lies almost level with the water
+        U = unary_union([q for q, *_ in b.solid])
     x0, y0, x1, y1 = U.bounds
     c, R = ((x0 + x1) / 2, (y0 + y1) / 2), max(x1 - x0, y1 - y0) / 2
     V = [((c[0] + math.cos(a) * (R + 3.5) * 1.25, c[1] + math.sin(a) * (R + 3.5) * 1.25, 1.7), (*c, 1.0), 22, None) for a in [math.pi * k / 4 for k in range(8)]]

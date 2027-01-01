@@ -1,0 +1,197 @@
+{
+ "building": "gate_a",
+ "title": "Field gate",
+ "about": "a wooden leaf between two posts",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -7.8,
+   -233.4,
+   -18.4
+  ],
+  "max": [
+   607.0,
+   -168.2,
+   114.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   35.0,
+   -35.0,
+   0.0
+  ],
+  "beside": [
+   560.0,
+   -50.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 13030,
+  "things": 0
+ },
+ "parts": [
+  {
+   "name": "SM_Gate_a_Stone",
+   "file": "SM_Gate_a_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 10258,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 2,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "cd114a448521"
+  },
+  {
+   "name": "SM_Gate_a_Door_1",
+   "file": "SM_Gate_a_Door_1.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 924,
+   "materials": [
+    "M_palm_rope",
+    "M_D3_timber_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    213.0,
+    -200.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "a932038d64b1"
+  },
+  {
+   "name": "SM_Gate_a_Door_2",
+   "file": "SM_Gate_a_Door_2.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 924,
+   "materials": [
+    "M_palm_rope",
+    "M_D3_timber_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    213.0,
+    -200.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "e142e6866fb7"
+  },
+  {
+   "name": "SM_Gate_a_Door_3",
+   "file": "SM_Gate_a_Door_3.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 924,
+   "materials": [
+    "M_palm_rope",
+    "M_D3_timber_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    213.0,
+    -200.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "a3483a5e9e04"
+  }
+ ],
+ "placements": [
+  {
+   "name": "door_1",
+   "mesh": "SM_Gate_a_Door_1",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    213.0,
+    -200.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "closed",
+    "closes_yaw_ue_deg": 0.0
+   }
+  },
+  {
+   "name": "door_2",
+   "mesh": "SM_Gate_a_Door_2",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    213.0,
+    -200.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "closed",
+    "closes_yaw_ue_deg": 0.0
+   }
+  },
+  {
+   "name": "door_3",
+   "mesh": "SM_Gate_a_Door_3",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    213.0,
+    -200.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "closed",
+    "closes_yaw_ue_deg": 0.0
+   }
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

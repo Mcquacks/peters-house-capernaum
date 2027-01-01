@@ -1,0 +1,657 @@
+{
+ "building": "cove_m",
+ "title": "Smugglers' cove, mirrored",
+ "about": "a dry cave 6 m deep above a pebble beach. Below Hippos",
+ "mirror_of": "cove",
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -86.5,
+   -1246.6,
+   -30.2
+  ],
+  "max": [
+   1495.7,
+   211.7,
+   486.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   700.0,
+   240.0,
+   0.0
+  ],
+  "mouth": [
+   720.0,
+   -140.0,
+   0.0
+  ],
+  "cave": [
+   700.0,
+   -460.0,
+   0.0
+  ],
+  "goods": [
+   740.0,
+   -670.0,
+   0.0
+  ],
+  "chest": [
+   580.0,
+   -600.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 18635,
+  "things": 6604
+ },
+ "parts": [
+  {
+   "name": "SM_CoveM_Stone",
+   "file": "SM_CoveM_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 12851,
+   "materials": [
+    "M_basalt",
+    "M_shore"
+   ],
+   "collision": 76,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "a256f3668702"
+  },
+  {
+   "name": "SM_CoveM_Fittings",
+   "file": "SM_CoveM_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 5784,
+   "materials": [
+    "M_ash",
+    "M_bark",
+    "M_Town_straw"
+   ],
+   "collision": 7,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "b8c3acfd0f53"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_jar_c",
+   "file": "SM_T_jar_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "6db918899c66"
+  },
+  {
+   "name": "SM_T_jar_b",
+   "file": "SM_T_jar_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b8cb9b066307"
+  },
+  {
+   "name": "SM_T_chest",
+   "file": "SM_T_chest.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 484,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5c0032b60c57"
+  },
+  {
+   "name": "SM_T_sack_b",
+   "file": "SM_T_sack_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "7365750d5740"
+  },
+  {
+   "name": "SM_T_rope_coil",
+   "file": "SM_T_rope_coil.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1764,
+   "materials": [
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "03d856e611e8"
+  },
+  {
+   "name": "SM_T_small_basket",
+   "file": "SM_T_small_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1682,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5dfc36d60ac7"
+  }
+ ],
+ "placements": [
+  {
+   "name": "jar_a_000",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    900.0,
+    -660.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 128.032,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0154,
+    1.0154,
+    1.0154
+   ],
+   "matrix_world_m": [
+    [
+     -0.6255599856376648,
+     0.7997699975967407,
+     0.0,
+     9.0
+    ],
+    [
+     -0.7997699975967407,
+     -0.6255599856376648,
+     0.0,
+     6.599999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0153700113296509,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_c_001",
+   "mesh": "SM_T_jar_c",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    850.0,
+    -720.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 48.311,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0119,
+    1.0119,
+    1.0119
+   ],
+   "matrix_world_m": [
+    [
+     0.673009991645813,
+     0.7556700110435486,
+     0.0,
+     8.5
+    ],
+    [
+     -0.7556700110435486,
+     0.673009991645813,
+     0.0,
+     7.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.0119099617004395,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_b_002",
+   "mesh": "SM_T_jar_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    790.0,
+    -740.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 43.325,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0449,
+    1.0449,
+    1.0449
+   ],
+   "matrix_world_m": [
+    [
+     0.760129988193512,
+     0.7169299721717834,
+     0.0,
+     7.900000095367432
+    ],
+    [
+     -0.7169299721717834,
+     0.760129988193512,
+     0.0,
+     7.400000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0448800325393677,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "chest_003",
+   "mesh": "SM_T_chest",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    510.0,
+    -660.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 40.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1429,
+    1.6176,
+    1.3889
+   ],
+   "matrix_world_m": [
+    [
+     0.8754799962043762,
+     1.0398000478744507,
+     0.0,
+     5.099999904632568
+    ],
+    [
+     -0.7346100211143494,
+     1.2391899824142456,
+     0.0,
+     6.599999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.388890027999878,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "sack_b_004",
+   "mesh": "SM_T_sack_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    510.0,
+    -540.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 24.99,
+    "roll": 0.0
+   },
+   "scale": [
+    1.5217,
+    1.1905,
+    0.9783
+   ],
+   "matrix_world_m": [
+    [
+     1.3792799711227417,
+     0.5029299855232239,
+     0.0,
+     5.099999904632568
+    ],
+    [
+     -0.6428700089454651,
+     1.0790300369262695,
+     0.0,
+     5.400000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     0.9782599806785583,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "rope_coil_005",
+   "mesh": "SM_T_rope_coil",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    810.0,
+    -500.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "matrix_world_m": [
+    [
+     1.2000000476837158,
+     0.0,
+     0.0,
+     8.100000381469727
+    ],
+    [
+     0.0,
+     1.2000000476837158,
+     0.0,
+     5.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.2000000476837158,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "sack_b_006",
+   "mesh": "SM_T_sack_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    600.0,
+    -720.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     6.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     7.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_c_007",
+   "mesh": "SM_T_jar_c",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    930.0,
+    -540.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     9.300000190734863
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     5.400000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "small_basket_008",
+   "mesh": "SM_T_small_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    480.0,
+    -590.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     4.800000190734863
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     5.900000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Stands on the beach under Hippos; the back goes into the slope. Lake level is 0.35 m below its ground. Shore piece: the lake's surface is 0.35 m below its ground level.",
+ "lake_level_ue_cm": -35.0
+}

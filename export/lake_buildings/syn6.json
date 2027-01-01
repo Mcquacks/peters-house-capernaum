@@ -1,0 +1,656 @@
+{
+ "building": "syn6",
+ "title": "Great prayer house of Tiberias",
+ "about": "20 x 30 m, two rows of tall columns, a gallery of benches, a porch of six columns",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -40.0,
+   -3047.4,
+   -30.0
+  ],
+  "max": [
+   2080.0,
+   505.7,
+   869.5
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   1000.0,
+   560.0,
+   0.0
+  ],
+  "porch": [
+   1020.0,
+   200.0,
+   0.0
+  ],
+  "hall": [
+   1020.0,
+   -1200.0,
+   0.0
+  ],
+  "platform": [
+   1020.0,
+   -2240.0,
+   0.0
+  ],
+  "aisle": [
+   360.0,
+   -1490.0,
+   0.0
+  ],
+  "side door": [
+   2090.0,
+   -1500.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 567160,
+  "things": 762
+ },
+ "parts": [
+  {
+   "name": "SM_Syn6_Stone",
+   "file": "SM_Syn6_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 500502,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_Town_limestone",
+    "M_D3_mud_joint"
+   ],
+   "collision": 211,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "20bd5629fae8"
+  },
+  {
+   "name": "SM_Syn6_Wood",
+   "file": "SM_Syn6_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2692,
+   "materials": [
+    "M_D3_timber_grey",
+    "M_D3_wood_grey"
+   ],
+   "collision": 16,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "6dc6ea6df264"
+  },
+  {
+   "name": "SM_Syn6_Roof",
+   "file": "SM_Syn6_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 46066,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_D3_mud_joint",
+    "M_reed",
+    "M_D3_timber_grey"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "08ffcf66f318"
+  },
+  {
+   "name": "SM_Syn6_Fittings",
+   "file": "SM_Syn6_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 13240,
+   "materials": [
+    "M_chalkstone",
+    "M_iron",
+    "M_linen_undyed"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "bc4d6b4e78bd"
+  },
+  {
+   "name": "SM_Syn6_Plaster",
+   "file": "SM_Syn6_Plaster.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2484,
+   "materials": [
+    "M_plaster",
+    "M_Town_whitewash"
+   ],
+   "collision": 7,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "lime plaster on the walls, and the straight parapets, of the Roman post and bath",
+   "digest": "2308c9eca569"
+  },
+  {
+   "name": "SM_Syn6_Door_1",
+   "file": "SM_Syn6_Door_1.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 312,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    303.0,
+    -92.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "094923f9f083"
+  },
+  {
+   "name": "SM_Syn6_Door_2",
+   "file": "SM_Syn6_Door_2.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 312,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    427.0,
+    -92.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "9acbaa738312"
+  },
+  {
+   "name": "SM_Syn6_Door_3",
+   "file": "SM_Syn6_Door_3.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 464,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    873.0,
+    -92.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "b81e0bfcd9c9"
+  },
+  {
+   "name": "SM_Syn6_Door_4",
+   "file": "SM_Syn6_Door_4.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 464,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    1067.0,
+    -92.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "b0bfa4b3da1c"
+  },
+  {
+   "name": "SM_Syn6_Door_5",
+   "file": "SM_Syn6_Door_5.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 312,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    1513.0,
+    -92.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "4a6cd9564c09"
+  },
+  {
+   "name": "SM_Syn6_Door_6",
+   "file": "SM_Syn6_Door_6.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 312,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    1637.0,
+    -92.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "f3225a3362fb"
+  },
+  {
+   "name": "SM_T_stool",
+   "file": "SM_T_stool.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 120,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "e43f3f778337"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  }
+ ],
+ "placements": [
+  {
+   "name": "door_1",
+   "mesh": "SM_Syn6_Door_1",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    303.0,
+    -92.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": 93.0
+   }
+  },
+  {
+   "name": "door_2",
+   "mesh": "SM_Syn6_Door_2",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    427.0,
+    -92.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": -93.0
+   }
+  },
+  {
+   "name": "door_3",
+   "mesh": "SM_Syn6_Door_3",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    873.0,
+    -92.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": 93.0
+   }
+  },
+  {
+   "name": "door_4",
+   "mesh": "SM_Syn6_Door_4",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    1067.0,
+    -92.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": -93.0
+   }
+  },
+  {
+   "name": "door_5",
+   "mesh": "SM_Syn6_Door_5",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    1513.0,
+    -92.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": 93.0
+   }
+  },
+  {
+   "name": "door_6",
+   "mesh": "SM_Syn6_Door_6",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    1637.0,
+    -92.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": -93.0
+   }
+  },
+  {
+   "name": "stool_000",
+   "mesh": "SM_T_stool",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    890.0,
+    -2440.0,
+    40.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     8.899999618530273
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     24.399999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.4000000059604645
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "stool_001",
+   "mesh": "SM_T_stool",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    1150.0,
+    -2440.0,
+    40.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     11.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     24.399999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.4000000059604645
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_002",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    260.0,
+    -160.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.5999999046325684
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.600000023841858
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_003",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1760.0,
+    -160.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     17.600000381469727
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.600000023841858
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

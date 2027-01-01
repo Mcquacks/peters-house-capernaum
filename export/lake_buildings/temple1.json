@@ -1,0 +1,550 @@
+{
+ "building": "temple1",
+ "title": "Greek temple of Hippos",
+ "about": "12 x 20 m on a stepped base, four columns in front, an altar, a walled court of 24 x 36 m",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -2.4,
+   -3632.4,
+   -30.1
+  ],
+  "max": [
+   2402.4,
+   2.4,
+   997.3
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   1200.0,
+   140.0,
+   0.0
+  ],
+  "court": [
+   1200.0,
+   -300.0,
+   0.0
+  ],
+  "altar": [
+   960.0,
+   -660.0,
+   0.0
+  ],
+  "behind": [
+   300.0,
+   -3460.0,
+   0.0
+  ],
+  "side": [
+   2150.0,
+   -2000.0,
+   0.0
+  ],
+  "porch": [
+   1200.0,
+   -1600.0,
+   120.0
+  ],
+  "inner room": [
+   1200.0,
+   -2600.0,
+   120.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 535821,
+  "things": 1026
+ },
+ "parts": [
+  {
+   "name": "SM_Temple1_Stone",
+   "file": "SM_Temple1_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 514669,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_Town_limestone",
+    "M_D3_mud_joint"
+   ],
+   "collision": 49,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "2e04869ba7ad"
+  },
+  {
+   "name": "SM_Temple1_Wood",
+   "file": "SM_Temple1_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 10480,
+   "materials": [
+    "M_D3_timber_grey"
+   ],
+   "collision": 10,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "0ff3a1359bc5"
+  },
+  {
+   "name": "SM_Temple1_Fittings",
+   "file": "SM_Temple1_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 6924,
+   "materials": [
+    "M_ash",
+    "M_chalkstone"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "ef90cf06c4d3"
+  },
+  {
+   "name": "SM_Temple1_Plaster",
+   "file": "SM_Temple1_Plaster.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1260,
+   "materials": [
+    "M_plaster",
+    "M_Town_whitewash"
+   ],
+   "collision": 2,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "lime plaster on the walls, and the straight parapets, of the Roman post and bath",
+   "digest": "4fdcbb7c1398"
+  },
+  {
+   "name": "SM_Temple1_Door_1",
+   "file": "SM_Temple1_Door_1.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 540,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    1073.0,
+    -62.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "d50632409d24"
+  },
+  {
+   "name": "SM_Temple1_Door_2",
+   "file": "SM_Temple1_Door_2.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 540,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    1327.0,
+    -62.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "59ad26537397"
+  },
+  {
+   "name": "SM_Temple1_Door_3",
+   "file": "SM_Temple1_Door_3.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 704,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    1103.0,
+    -2005.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "8b0367f65280"
+  },
+  {
+   "name": "SM_Temple1_Door_4",
+   "file": "SM_Temple1_Door_4.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 704,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    1297.0,
+    -2005.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "e54838e0493e"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_firewood",
+   "file": "SM_T_firewood.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 384,
+   "materials": [
+    "M_Village_stick"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "ca7e55109093"
+  }
+ ],
+ "placements": [
+  {
+   "name": "door_1",
+   "mesh": "SM_Temple1_Door_1",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    1073.0,
+    -62.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": 92.0
+   }
+  },
+  {
+   "name": "door_2",
+   "mesh": "SM_Temple1_Door_2",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    1327.0,
+    -62.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": -92.0
+   }
+  },
+  {
+   "name": "door_3",
+   "mesh": "SM_Temple1_Door_3",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    1103.0,
+    -2005.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": 92.0
+   }
+  },
+  {
+   "name": "door_4",
+   "mesh": "SM_Temple1_Door_4",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    1297.0,
+    -2005.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": -92.0
+   }
+  },
+  {
+   "name": "jar_a_000",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    920.0,
+    -560.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     9.199999809265137
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     5.599999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "firewood_001",
+   "mesh": "SM_T_firewood",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    1460.0,
+    -540.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     14.600000381469727
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     5.400000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_002",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    2260.0,
+    -200.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     22.600000381469727
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_003",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    2260.0,
+    -270.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     22.600000381469727
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.700000047683716
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

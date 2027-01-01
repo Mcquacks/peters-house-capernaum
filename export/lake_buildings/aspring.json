@@ -1,0 +1,340 @@
+{
+ "building": "aspring",
+ "title": "Spring basin of Arbel village",
+ "about": "a square basin with steps the whole way round",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   64.0,
+   -661.1,
+   -100.0
+  ],
+  "max": [
+   749.1,
+   -111.5,
+   111.9
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   400.0,
+   -60.0,
+   0.0
+  ],
+  "edge": [
+   400.0,
+   -140.0,
+   0.0
+  ],
+  "trough": [
+   660.0,
+   -190.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [
+  [
+   [
+    638.91,
+    -186.22
+   ],
+   [
+    175.19,
+    -170.03
+   ],
+   [
+    161.09,
+    -573.78
+   ],
+   [
+    624.81,
+    -589.97
+   ]
+  ]
+ ],
+ "triangles": {
+  "building": 25105,
+  "things": 2000
+ },
+ "parts": [
+  {
+   "name": "SM_Aspring_Stone",
+   "file": "SM_Aspring_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 23343,
+   "materials": [
+    "M_basalt",
+    "M_Town_limestone",
+    "M_D3_mud_joint"
+   ],
+   "collision": 6,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "c0b54df9d3c7"
+  },
+  {
+   "name": "SM_Aspring_Fittings",
+   "file": "SM_Aspring_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 492,
+   "materials": [
+    "M_Town_limestone"
+   ],
+   "collision": 13,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "4ad2e0d55237"
+  },
+  {
+   "name": "SM_Aspring_Liquid",
+   "file": "SM_Aspring_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 270,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "053cffd5ad1e"
+  },
+  {
+   "name": "SM_Aspring_Plants",
+   "file": "SM_Aspring_Plants.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1000,
+   "materials": [
+    "M_leaf"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "reeds and weeds, no collision, for your own plants to replace",
+   "digest": "51a64d99a260"
+  },
+  {
+   "name": "SM_T_trough_1266",
+   "file": "SM_T_trough_1266.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "3d84bd2db7dc"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_jar_b",
+   "file": "SM_T_jar_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b8cb9b066307"
+  }
+ ],
+ "placements": [
+  {
+   "name": "trough_aspring_7_0_000",
+   "mesh": "SM_T_trough_1266",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    700.0,
+    -360.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -93.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.05234000086784363,
+     -0.9986299872398376,
+     0.0,
+     7.0
+    ],
+    [
+     0.9986299872398376,
+     -0.05234000086784363,
+     0.0,
+     3.5999999046325684
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_001",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    200.0,
+    -100.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_b_002",
+   "mesh": "SM_T_jar_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    590.0,
+    -110.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     5.900000095367432
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.100000023841858
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Needs a hole in the landscape (holes_in_the_land_ue_cm).",
+ "lake_level_ue_cm": null
+}

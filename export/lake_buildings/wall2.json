@@ -1,0 +1,79 @@
+{
+ "building": "wall2",
+ "title": "Low terrace wall",
+ "about": "60 cm, wider and bent",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -2.8,
+   -281.6,
+   -16.4
+  ],
+  "max": [
+   599.1,
+   -120.8,
+   62.8
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   35.0,
+   -35.0,
+   0.0
+  ],
+  "beside": [
+   560.0,
+   -50.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 12921,
+  "things": 0
+ },
+ "parts": [
+  {
+   "name": "SM_Wall2_Stone",
+   "file": "SM_Wall2_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 11721,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 2,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "f2e4ed7eb4ca"
+  },
+  {
+   "name": "SM_Wall2_Plants",
+   "file": "SM_Wall2_Plants.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1200,
+   "materials": [
+    "M_leaf"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "reeds and weeds, no collision, for your own plants to replace",
+   "digest": "8b3b7dfb6b73"
+  }
+ ],
+ "placements": [],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

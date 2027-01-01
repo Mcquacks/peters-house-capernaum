@@ -1,0 +1,360 @@
+{
+ "building": "temple2",
+ "title": "Temple to the emperor's family, open",
+ "about": "20 x 6 m, porch, two rooms and a back porch. Bethsaida, from AD 30",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -59.7,
+   -659.7,
+   -30.0
+  ],
+  "max": [
+   2059.7,
+   240.0,
+   792.3
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   -200.0,
+   260.0,
+   0.0
+  ],
+  "porch": [
+   -140.0,
+   -300.0,
+   0.0
+  ],
+  "north side": [
+   1000.0,
+   -760.0,
+   0.0
+  ],
+  "south side": [
+   1000.0,
+   180.0,
+   0.0
+  ],
+  "porch floor": [
+   190.0,
+   -300.0,
+   60.0
+  ],
+  "main room": [
+   1200.0,
+   -300.0,
+   60.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 191842,
+  "things": 914
+ },
+ "parts": [
+  {
+   "name": "SM_Temple2_Stone",
+   "file": "SM_Temple2_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 181178,
+   "materials": [
+    "M_basalt",
+    "M_Town_limestone",
+    "M_D3_mud_joint"
+   ],
+   "collision": 31,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "c82a95fac5d1"
+  },
+  {
+   "name": "SM_Temple2_Wood",
+   "file": "SM_Temple2_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 5516,
+   "materials": [
+    "M_D3_timber_grey"
+   ],
+   "collision": 9,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "b9444e7061a3"
+  },
+  {
+   "name": "SM_Temple2_Fittings",
+   "file": "SM_Temple2_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 3028,
+   "materials": [
+    "M_ash",
+    "M_chalkstone"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "e910f22e83de"
+  },
+  {
+   "name": "SM_Temple2_Plaster",
+   "file": "SM_Temple2_Plaster.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1216,
+   "materials": [
+    "M_plaster",
+    "M_Town_whitewash"
+   ],
+   "collision": 6,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "lime plaster on the walls, and the straight parapets, of the Roman post and bath",
+   "digest": "782845cc940e"
+  },
+  {
+   "name": "SM_Temple2_Door_1",
+   "file": "SM_Temple2_Door_1.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 452,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 2,
+   "location_ue_cm": [
+    362.0,
+    -228.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "185508f3ef66"
+  },
+  {
+   "name": "SM_Temple2_Door_2",
+   "file": "SM_Temple2_Door_2.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 452,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 2,
+   "location_ue_cm": [
+    362.0,
+    -372.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "9e391bd2a362"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_bowl_wide",
+   "file": "SM_T_bowl_wide.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "bf2de809930e"
+  }
+ ],
+ "placements": [
+  {
+   "name": "door_1",
+   "mesh": "SM_Temple2_Door_1",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    362.0,
+    -228.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": 92.0
+   }
+  },
+  {
+   "name": "door_2",
+   "mesh": "SM_Temple2_Door_2",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    362.0,
+    -372.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": -92.0
+   }
+  },
+  {
+   "name": "jar_a_000",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    840.0,
+    -130.0,
+    60.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     8.399999618530273
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.2999999523162842
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.6000000238418579
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bowl_wide_001",
+   "mesh": "SM_T_bowl_wide",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    300.0,
+    200.0,
+    90.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -2.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8999999761581421
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

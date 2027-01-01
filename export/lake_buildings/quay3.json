@@ -1,0 +1,371 @@
+{
+ "building": "quay3",
+ "title": "Quay piece with a slipway",
+ "about": "for hauling boats out, 5 m wide",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -0.4,
+   -800.6,
+   -353.2
+  ],
+  "max": [
+   1500.7,
+   460.0,
+   51.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   100.0,
+   -600.0,
+   0.0
+  ],
+  "beside the slip": [
+   400.0,
+   -140.0,
+   0.0
+  ],
+  "far end": [
+   1400.0,
+   -600.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 59260,
+  "things": 13222
+ },
+ "parts": [
+  {
+   "name": "SM_Quay3_Stone",
+   "file": "SM_Quay3_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 57980,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 26,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "9faad026d56b"
+  },
+  {
+   "name": "SM_Quay3_Wood",
+   "file": "SM_Quay3_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 112,
+   "materials": [
+    "M_D3_timber_grey"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "1669f97659c3"
+  },
+  {
+   "name": "SM_Quay3_Fittings",
+   "file": "SM_Quay3_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1168,
+   "materials": [
+    "M_palm_rope"
+   ],
+   "collision": 2,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "4a6556a6d7c0"
+  },
+  {
+   "name": "SM_T_fish_basket_a",
+   "file": "SM_T_fish_basket_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2852,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "23dec3320dd1"
+  },
+  {
+   "name": "SM_T_fish_basket_b",
+   "file": "SM_T_fish_basket_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2312,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "05034faaa1cd"
+  },
+  {
+   "name": "SM_T_net_heap",
+   "file": "SM_T_net_heap.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 8050,
+   "materials": [
+    "M_twine"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "33e59119c78c"
+  },
+  {
+   "name": "SM_T_roller_wedge",
+   "file": "SM_T_roller_wedge.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 8,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "207effeb4904"
+  }
+ ],
+ "placements": [
+  {
+   "name": "fish_basket_a_000",
+   "mesh": "SM_T_fish_basket_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1180.0,
+    -440.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     11.800000190734863
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.400000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fish_basket_b_001",
+   "mesh": "SM_T_fish_basket_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1240.0,
+    -400.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     12.399999618530273
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "net_heap_002",
+   "mesh": "SM_T_net_heap",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    240.0,
+    -480.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "matrix_world_m": [
+    [
+     1.399999976158142,
+     0.0,
+     0.0,
+     2.4000000953674316
+    ],
+    [
+     0.0,
+     1.399999976158142,
+     0.0,
+     4.800000190734863
+    ],
+    [
+     0.0,
+     0.0,
+     1.399999976158142,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "roller_wedge_003",
+   "mesh": "SM_T_roller_wedge",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    340.0,
+    -240.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.4000000953674316
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.4000000953674316
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Shore piece: the lake's surface is 0.95 m below its ground level.",
+ "lake_level_ue_cm": -95.0
+}

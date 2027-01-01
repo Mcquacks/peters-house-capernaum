@@ -1,0 +1,506 @@
+{
+ "building": "oldtombs",
+ "title": "Old graves of Tiberias",
+ "about": "three broken tombs among building rubble; mirrored for six",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   31.8,
+   -1171.0,
+   -30.1
+  ],
+  "max": [
+   1749.4,
+   -63.8,
+   274.3
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   660.0,
+   -60.0,
+   0.0
+  ],
+  "west tomb": [
+   320.0,
+   -800.0,
+   0.0
+  ],
+  "east tomb": [
+   1440.0,
+   -800.0,
+   0.0
+  ],
+  "coffin": [
+   760.0,
+   -660.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 25766,
+  "things": 9208
+ },
+ "parts": [
+  {
+   "name": "SM_Oldtombs_Stone",
+   "file": "SM_Oldtombs_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 18494,
+   "materials": [
+    "M_basalt",
+    "M_Town_limestone",
+    "M_D3_mud_joint"
+   ],
+   "collision": 40,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "009925fecb39"
+  },
+  {
+   "name": "SM_Oldtombs_Fittings",
+   "file": "SM_Oldtombs_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 4992,
+   "materials": [
+    "M_Town_straw"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "907ac4073009"
+  },
+  {
+   "name": "SM_Oldtombs_Plants",
+   "file": "SM_Oldtombs_Plants.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2280,
+   "materials": [
+    "M_leaf"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "reeds and weeds, no collision, for your own plants to replace",
+   "digest": "864e6cab8154"
+  },
+  {
+   "name": "SM_T_slab_a71f",
+   "file": "SM_T_slab_a71f.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1484,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "d3b9a40c671e"
+  },
+  {
+   "name": "SM_T_slab_59f2",
+   "file": "SM_T_slab_59f2.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3036,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "552a204c79e9"
+  },
+  {
+   "name": "SM_T_rough_2_ee39",
+   "file": "SM_T_rough_2_ee39.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1172,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "77126dec5836"
+  },
+  {
+   "name": "SM_T_cut_2_0e2c",
+   "file": "SM_T_cut_2_0e2c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1172,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "13f8ce9ee3b2"
+  },
+  {
+   "name": "SM_T_cut_1_d393",
+   "file": "SM_T_cut_1_d393.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1172,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "fcbb652d4e2c"
+  },
+  {
+   "name": "SM_T_cut_0_d213",
+   "file": "SM_T_cut_0_d213.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1172,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "d2586369edb6"
+  }
+ ],
+ "placements": [
+  {
+   "name": "slab_oldtombs_4.9_3.8_000",
+   "mesh": "SM_T_slab_a71f",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    490.0,
+    -380.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -30.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.8660299777984619,
+     -0.5,
+     0.0,
+     4.900000095367432
+    ],
+    [
+     0.5,
+     0.8660299777984619,
+     0.0,
+     3.799999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "slab_oldtombs_2.2_1.8_001",
+   "mesh": "SM_T_slab_59f2",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    220.0,
+    -180.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -10.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9848099946975708,
+     -0.17364999651908875,
+     0.0,
+     2.200000047683716
+    ],
+    [
+     0.17364999651908875,
+     0.9848099946975708,
+     0.0,
+     1.7999999523162842
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "rough_2_002",
+   "mesh": "SM_T_rough_2_ee39",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    1573.64,
+    -213.24,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -165.815,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1875,
+    1.02,
+    1.4286
+   ],
+   "matrix_world_m": [
+    [
+     -1.1512900590896606,
+     -0.2499600052833557,
+     0.0,
+     15.736419677734375
+    ],
+    [
+     0.2910099923610687,
+     -0.9889000058174133,
+     0.0,
+     2.1324100494384766
+    ],
+    [
+     0.0,
+     0.0,
+     1.428570032119751,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cut_2_003",
+   "mesh": "SM_T_cut_2_0e2c",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    1563.57,
+    -161.14,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 11.781,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1875,
+    1.02,
+    1.4286
+   ],
+   "matrix_world_m": [
+    [
+     1.1624900102615356,
+     0.2082500010728836,
+     0.0,
+     15.635740280151367
+    ],
+    [
+     -0.24244999885559082,
+     0.998520016670227,
+     0.0,
+     1.6114000082015991
+    ],
+    [
+     0.0,
+     0.0,
+     1.428570032119751,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cut_1_004",
+   "mesh": "SM_T_cut_1_d393",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    1476.89,
+    -241.14,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -165.214,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1875,
+    1.02,
+    1.4286
+   ],
+   "matrix_world_m": [
+    [
+     -1.1481800079345703,
+     -0.2603200078010559,
+     0.0,
+     14.768939971923828
+    ],
+    [
+     0.30305999517440796,
+     -0.9862200021743774,
+     0.0,
+     2.4113900661468506
+    ],
+    [
+     0.0,
+     0.0,
+     1.428570032119751,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cut_0_005",
+   "mesh": "SM_T_cut_0_d213",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    1463.38,
+    -187.03,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 15.758,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1875,
+    1.02,
+    1.4286
+   ],
+   "matrix_world_m": [
+    [
+     1.1428699493408203,
+     0.2770099937915802,
+     0.0,
+     14.633790016174316
+    ],
+    [
+     -0.32249999046325684,
+     0.981660008430481,
+     0.0,
+     1.8703399896621704
+    ],
+    [
+     0.0,
+     0.0,
+     1.428570032119751,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Set the back into a slope.",
+ "lake_level_ue_cm": null
+}

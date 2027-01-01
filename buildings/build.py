@@ -41,6 +41,7 @@ RECIPES = {
     "clay_wet": {"base": {"scale": 5.0, "colors": [[0.16, 0.1, 0.065], [0.25, 0.165, 0.11]]}, "fibre": [40.0, 0.25], "rough": 0.42, "bump": 0.003},
     "oil": {"vertex": 1.0, "base": {"scale": 2.0, "colors": [[0.1, 0.085, 0.02], [0.17, 0.14, 0.03]]}, "rough": 0.08, "bump": 0.0005},
     "liquid": {"vertex": 1.0, "base": {"scale": 2.0, "colors": [[0.05, 0.03, 0.02], [0.08, 0.05, 0.03]]}, "rough": 0.12, "bump": 0.001},
+    "dung": {"base": {"scale": 9.0, "detail": 8.0, "colors": [[0.075, 0.05, 0.028], [0.17, 0.118, 0.066]]}, "fibre": [90.0, 0.85], "rough": 0.97, "bump": 0.012},
     "grain": {"vertex": 0.6, "base": {"scale": 60.0, "colors": [[0.42, 0.29, 0.13], [0.6, 0.45, 0.23]]}, "fibre": [220.0, 0.9], "rough": 0.9, "bump": 0.004},
     "straw": {"vertex": 0.5, "base": {"scale": 30.0, "colors": [[0.4, 0.31, 0.14], [0.58, 0.47, 0.24]]}, "fibre": [120.0, 0.9], "rough": 0.95, "bump": 0.008},
     "hull_wood": {"vertex": 0.82, "grain": 9.0, "base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.05, 0.036, 0.024], [0.2, 0.15, 0.1]]}, "patches": [{"scale": 2.4, "threshold": 0.56, "soft": 0.16, "amount": 0.45, "color": [0.085, 0.066, 0.048]}], "fibre": [60.0, 0.95], "rough": 0.88, "bump": 0.004},
@@ -85,7 +86,7 @@ class Build:
         self.p, self.params, self.key = plan, params, plan.key
         self.rng = random.Random(f"{seed}:{plan.key}")
         self.mason = Mason(params, f"{seed}:{plan.key}")
-        self.m = {k: Mesh() for k in ("stone", "wood", "roof", "fittings", "ground", "water", "plaster")}
+        self.m = {k: Mesh() for k in ("stone", "wood", "roof", "fittings", "ground", "water", "plaster", "plants")}
         self.solid = []                                                    # collision: (outline, z0, z1, name)
         self.of_things = set()                                             # which of them belong to the houses' things
         self.walls, self.openings = [], []                                 # mud-built walls, laid together at the end
@@ -448,11 +449,13 @@ class Build:
                 self.of_things.update(range(n, len(self.solid)))
                 o["solid"] = True
 
-    def objects(self, scene):
+    def objects(self, scene, split=None):
         col = bpy.data.collections.new(self.key)
         scene.collection.children.link(col)
         for k, m in self.m.items():
-            if m.V:
+            if m.V and split and len(m.F) > split:                         # too much for one mesh to be thinned in one go
+                self.things += [p.object(f"{self.key}_{k}~{i}", col) for i, p in enumerate(m.split(split))]
+            elif m.V:
                 self.things.append(m.object(f"{self.key}_{k}", col))
         for k, m in self.extra:
             self.things.append(m.to_object(f"{self.key}_{k}", col))
@@ -525,14 +528,14 @@ def ground(b, scene, spec):
     return m.object("land", scene.collection)
 
 
-def make(plan, params, seed=7, with_land=True, mirror=False):
+def make(plan, params, seed=7, with_land=True, mirror=False, split=None):
     """Build one plan into an empty scene. Returns the Build."""
     from .catalog import CATALOG
-    from . import catalog_farm, catalog_town, catalog_trade  # noqa: F401
+    from . import catalog_faith, catalog_farm, catalog_hidden, catalog_kit, catalog_roman, catalog_small, catalog_town, catalog_trade, catalog_water, catalog_work  # noqa: F401
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     b = Build(plan, params, seed + 1 if mirror else seed).run()
-    b.objects(scene)
+    b.objects(scene, split)
     if mirror:
         b.mirror()
     spec = CATALOG.get(plan.key, {})

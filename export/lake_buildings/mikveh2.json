@@ -1,0 +1,437 @@
+{
+ "building": "mikveh2",
+ "title": "Ritual bath with a divider",
+ "about": "a changing bench beside it. Magdala",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -66.5,
+   -506.6,
+   -210.0
+  ],
+  "max": [
+   515.3,
+   145.9,
+   384.4
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   160.0,
+   200.0,
+   0.0
+  ],
+  "top of the steps": [
+   160.0,
+   50.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [
+  [
+   [
+    329.6,
+    9.6
+   ],
+   [
+    -9.6,
+    9.6
+   ],
+   [
+    -9.6,
+    -449.6
+   ],
+   [
+    329.6,
+    -449.6
+   ]
+  ]
+ ],
+ "triangles": {
+  "building": 193132,
+  "things": 5672
+ },
+ "parts": [
+  {
+   "name": "SM_Mikveh2_Stone",
+   "file": "SM_Mikveh2_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 168038,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 21,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "393e86abbf4a"
+  },
+  {
+   "name": "SM_Mikveh2_Wood",
+   "file": "SM_Mikveh2_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 132,
+   "materials": [
+    "M_D3_timber_grey"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "f410a3692e02"
+  },
+  {
+   "name": "SM_Mikveh2_Roof",
+   "file": "SM_Mikveh2_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 3434,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_D3_mud_joint",
+    "M_reed",
+    "M_D3_timber_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "952b19826b01"
+  },
+  {
+   "name": "SM_Mikveh2_Fittings",
+   "file": "SM_Mikveh2_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 496,
+   "materials": [
+    "M_plaster"
+   ],
+   "collision": 12,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "4409149ae82e"
+  },
+  {
+   "name": "SM_Mikveh2_Liquid",
+   "file": "SM_Mikveh2_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 268,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "1bc50fc9a024"
+  },
+  {
+   "name": "SM_Mikveh2_Plaster",
+   "file": "SM_Mikveh2_Plaster.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 276,
+   "materials": [
+    "M_Town_whitewash"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "lime plaster on the walls, and the straight parapets, of the Roman post and bath",
+   "digest": "583cd6e48bd6"
+  },
+  {
+   "name": "SM_Mikveh2_Parapet",
+   "file": "SM_Mikveh2_Parapet.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 20164,
+   "materials": [
+    "M_basalt",
+    "M_D3_mud_roof"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "mud parapet round the roof",
+   "digest": "3c8f45fe8f84"
+  },
+  {
+   "name": "SM_Mikveh2_Door_1",
+   "file": "SM_Mikveh2_Door_1.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 324,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    118.0,
+    82.5,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "78ec6016071c"
+  },
+  {
+   "name": "SM_T_fold_nat",
+   "file": "SM_T_fold_nat.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2496,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "1fcd6d8a4727"
+  },
+  {
+   "name": "SM_T_fold_blue",
+   "file": "SM_T_fold_blue.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2496,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "96aa815acb47"
+  },
+  {
+   "name": "SM_T_sandals",
+   "file": "SM_T_sandals.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 680,
+   "materials": [
+    "M_leather"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "a8c288a9e697"
+  }
+ ],
+ "placements": [
+  {
+   "name": "door_1",
+   "mesh": "SM_Mikveh2_Door_1",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    118.0,
+    82.5,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": 92.0
+   }
+  },
+  {
+   "name": "fold_nat_000",
+   "mesh": "SM_T_fold_nat",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    490.0,
+    -160.0,
+    42.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     4.900000095367432
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.600000023841858
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.41999998688697815
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_blue_001",
+   "mesh": "SM_T_fold_blue",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    490.0,
+    -260.0,
+    42.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     4.900000095367432
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.5999999046325684
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.41999998688697815
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "sandals_002",
+   "mesh": "SM_T_sandals",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    440.0,
+    -220.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     4.400000095367432
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.200000047683716
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Needs a hole in the landscape (holes_in_the_land_ue_cm).",
+ "lake_level_ue_cm": null
+}

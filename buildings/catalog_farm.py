@@ -57,6 +57,11 @@ LIME = [(0.6, 3.1, *WHITE)]
 PAINTED = [(0.0, 0.6, *RED), (0.6, 0.66, *WHITE), (0.66, 0.69, *RED), (0.69, 1.95, *WHITE), (1.95, 2.03, *RED), (2.03, 3.0, *WHITE)]
 
 
+def tall(bands, top):
+    """The same coat of lime on a higher wall."""
+    return [*bands[:-1], (bands[-1][0], top, *bands[-1][2:])]
+
+
 def post_more(b):
     b.door((2.9, 6.5), head=2.1, beam=0.3, leaf=(0, 95))
     b.door((8.7, 6.5), head=2.1, beam=0.3, leaf=(0, 95))
@@ -202,6 +207,7 @@ def tomb(b, outer, chamber, slots, door, court=(), benches=(), blocker=None, whi
 
 def rockface(b):
     """The sides of a slab of rock: rough and craggy outside, tool-marked within."""
+    stuff, inside = getattr(b, "rock_mat", "limestone"), getattr(b, "inside", 0.012)      # what it is, and how rough it is within
     k = np.random.default_rng(int(sum(map(ord, b.key))))
     W = [(np.append(k.normal(0, 1, 2), k.normal(0, 0.8)) * f, k.uniform(0, 6.3), 1 / f ** 0.9) for f in (0.7, 1.6, 3.4, 7.0) for _ in range(3)]
     noise = lambda V: sum(np.sin(V @ a + p) * s for a, p, s in W) / 2.6
@@ -219,7 +225,7 @@ def rockface(b):
             for g in polys(ledge):
                 if g.area > 1e-3:
                     V, F = fill(orient(g))
-                    m.add(np.column_stack([V, np.full(len(V), z)]), F if up else [f[::-1] for f in F], "limestone", (0.45,) * 3)
+                    m.add(np.column_stack([V, np.full(len(V), z)]), F if up else [f[::-1] for f in F], stuff, (0.45,) * 3)
 
     def shell_ring(m, ring, z0, z1):
         from .masonry import _tight
@@ -235,7 +241,7 @@ def rockface(b):
         rim = Polygon(b.edge).exterior
         edge = np.array([rim.distance(Point(p)) for p in R])
         cut = np.array([b.mouth.distance(Point(p)) if not b.mouth.is_empty else 9.0 for p in R])
-        amp = np.where(edge < 0.02, 0.15 * np.clip((cut - 0.12) / 0.6, 0.06, 1), 0.012)
+        amp = np.where(edge < 0.02, 0.15 * np.clip((cut - 0.12) / 0.6, 0.06, 1), inside)
         V = []
         for i in range(rows + 1):
             P0 = np.column_stack([R, np.full(n, z0 + (z1 - z0) * i / rows)])
@@ -243,7 +249,7 @@ def rockface(b):
         V = np.concatenate(V)
         F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(rows) for j in range(n)]
         t = 0.5 * (1 + 0.3 * noise(V * 1.6))
-        m.add(V, F, "limestone", np.repeat(t[:, None], 3, 1), True)
+        m.add(V, F, stuff, np.repeat(t[:, None], 3, 1), True)
 
     def crown(m, q, z0, z1):
         """The top of the hill, rounded over and rising to the back."""
@@ -264,7 +270,7 @@ def rockface(b):
         rim = V[-1]
         F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(rows) for j in range(n)]
         V = np.concatenate(V)
-        m.add(V, F, "limestone", np.repeat((0.5 * (1 + 0.3 * noise(V * 1.6)))[:, None], 3, 1), True)
+        m.add(V, F, stuff, np.repeat((0.5 * (1 + 0.3 * noise(V * 1.6)))[:, None], 3, 1), True)
         # the lid: a grid inside the rim, sewn to it by a triangulation
         inner = Polygon(rim[:, :2]).buffer(-0.12)
         x0, y0, x1, y1 = inner.bounds
@@ -281,7 +287,7 @@ def rockface(b):
             a, c, e2 = (A[i] for i in f[:3])
             s = (c[0] - a[0]) * (e2[1] - a[1]) - (e2[0] - a[0]) * (c[1] - a[1])
             F.append(tuple(f) if s > 0 else tuple(f[::-1]))
-        m.add(A, F, "limestone", np.repeat((0.5 * (1 + 0.3 * noise(A * 1.6)))[:, None], 3, 1), True)
+        m.add(A, F, stuff, np.repeat((0.5 * (1 + 0.3 * noise(A * 1.6)))[:, None], 3, 1), True)
         r = b.rng
         for _ in range(26):                                                # dry tufts on the hill
             i = r.randrange(len(A))

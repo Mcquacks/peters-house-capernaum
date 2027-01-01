@@ -122,6 +122,7 @@ def k_pile(b, s):
                 q = f(x + r.uniform(-0.02, 0.02), y + r.uniform(-0.02, 0.02))
                 sx, sy = s.w / nx - 0.05, s.d / ny - 0.04
                 v = r.randrange(3)
+                b.lib.c["models"].update(BLOCKS)
                 b.prop(f"rough_{v}" if r.random() < 0.45 else f"cut_{v}", q[0], q[1], k * h, s.turn + r.uniform(-3, 3) + 180 * r.randrange(2), (sx / 0.8, sy / 0.5, h / 0.42), solid=False)
     b.hit(s.q, 0, s.z1, "block pile")
 
@@ -269,8 +270,8 @@ CATALOG = {}
 
 def kinds(name, prefix="k_"):
     """The builder for a named shape (k_) or a fixture (f_), from any group."""
-    from . import catalog_farm, catalog_town, catalog_trade
-    for m in (globals(), vars(catalog_town), vars(catalog_trade), vars(catalog_farm)):
+    from . import catalog_faith, catalog_farm, catalog_hidden, catalog_kit, catalog_roman, catalog_small, catalog_town, catalog_trade, catalog_water, catalog_work
+    for m in (globals(), *map(vars, (catalog_town, catalog_trade, catalog_farm, catalog_hidden, catalog_kit, catalog_water, catalog_work, catalog_faith, catalog_roman, catalog_hidden, catalog_small))):
         if prefix + name in m:
             return m[prefix + name]
     raise KeyError(name)

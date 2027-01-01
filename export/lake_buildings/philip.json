@@ -1,0 +1,285 @@
+{
+ "building": "philip",
+ "title": "Philip's tomb",
+ "about": "a cut rock front 9 m wide with two columns and a plain door. Bethsaida",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   24.1,
+   -1192.1,
+   -30.1
+  ],
+  "max": [
+   1290.1,
+   44.7,
+   568.1
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   650.0,
+   240.0,
+   0.0
+  ],
+  "porch": [
+   650.0,
+   -220.0,
+   0.0
+  ],
+  "chamber": [
+   650.0,
+   -600.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 19748,
+  "things": 3434
+ },
+ "parts": [
+  {
+   "name": "SM_Philip_Stone",
+   "file": "SM_Philip_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 14756,
+   "materials": [
+    "M_basalt",
+    "M_chalkstone",
+    "M_Town_limestone"
+   ],
+   "collision": 65,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "47c0bf9ab833"
+  },
+  {
+   "name": "SM_Philip_Fittings",
+   "file": "SM_Philip_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 4992,
+   "materials": [
+    "M_Town_straw"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "9882a416c23e"
+  },
+  {
+   "name": "SM_T_slab_7306",
+   "file": "SM_T_slab_7306.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2744,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "9fd77e10962b"
+  },
+  {
+   "name": "SM_T_juglet",
+   "file": "SM_T_juglet.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 418,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "e813abe93b6c"
+  },
+  {
+   "name": "SM_T_bowl_small",
+   "file": "SM_T_bowl_small.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "26a7a86b71c9"
+  }
+ ],
+ "placements": [
+  {
+   "name": "slab_philip_8.6_3.0_000",
+   "mesh": "SM_T_slab_7306",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    860.0,
+    -300.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     8.600000381469727
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "juglet_001",
+   "mesh": "SM_T_juglet",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    790.0,
+    -740.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     7.900000095367432
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     7.400000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bowl_small_002",
+   "mesh": "SM_T_bowl_small",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    770.0,
+    -750.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     7.699999809265137
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     7.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "A rock front: set it into a slope.",
+ "lake_level_ue_cm": null
+}

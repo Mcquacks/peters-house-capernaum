@@ -1,0 +1,705 @@
+{
+ "building": "smithy2",
+ "title": "Small smithy",
+ "about": "5 x 4.8 m, the hearth on the other side. Capernaum",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   1.4,
+   -498.3,
+   -25.2
+  ],
+  "max": [
+   544.0,
+   33.2,
+   394.8
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   400.0,
+   160.0,
+   0.0
+  ],
+  "anvil": [
+   230.0,
+   -230.0,
+   0.0
+  ],
+  "hearth": [
+   380.0,
+   -280.0,
+   0.0
+  ],
+  "water": [
+   380.0,
+   -160.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 140416,
+  "things": 4994
+ },
+ "parts": [
+  {
+   "name": "SM_Smithy2_Stone",
+   "file": "SM_Smithy2_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 113034,
+   "materials": [
+    "M_basalt",
+    "M_D3_mud_joint"
+   ],
+   "collision": 14,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "92647712c57f"
+  },
+  {
+   "name": "SM_Smithy2_Wood",
+   "file": "SM_Smithy2_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 918,
+   "materials": [
+    "M_bark",
+    "M_D3_timber_grey",
+    "M_D3_wood_grey"
+   ],
+   "collision": 9,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "b16c2725fa48"
+  },
+  {
+   "name": "SM_Smithy2_Roof",
+   "file": "SM_Smithy2_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 3682,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_D3_mud_joint",
+    "M_reed",
+    "M_D3_timber_grey"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "8f1f3145319d"
+  },
+  {
+   "name": "SM_Smithy2_Fittings",
+   "file": "SM_Smithy2_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 3760,
+   "materials": [
+    "M_ash",
+    "M_clay_tabun",
+    "M_iron",
+    "M_leather"
+   ],
+   "collision": 2,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "051650767e1b"
+  },
+  {
+   "name": "SM_Smithy2_Liquid",
+   "file": "SM_Smithy2_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "e45a68881790"
+  },
+  {
+   "name": "SM_Smithy2_Parapet",
+   "file": "SM_Smithy2_Parapet.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 19020,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_terracotta"
+   ],
+   "collision": 5,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "mud parapet round the roof",
+   "digest": "d10de9279627"
+  },
+  {
+   "name": "SM_T_trough_cc64",
+   "file": "SM_T_trough_cc64.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5e0033c21245"
+  },
+  {
+   "name": "SM_T_sickle",
+   "file": "SM_T_sickle.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 132,
+   "materials": [
+    "M_iron",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "f4948a8017f7"
+  },
+  {
+   "name": "SM_T_mattock",
+   "file": "SM_T_mattock.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 326,
+   "materials": [
+    "M_iron",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "fe6f35e5a6ae"
+  },
+  {
+   "name": "SM_T_iron_point",
+   "file": "SM_T_iron_point.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 60,
+   "materials": [
+    "M_iron"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "d2d741b7c544"
+  },
+  {
+   "name": "SM_T_mallet",
+   "file": "SM_T_mallet.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 152,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "4a72865cda1a"
+  },
+  {
+   "name": "SM_T_plough",
+   "file": "SM_T_plough.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 934,
+   "materials": [
+    "M_iron",
+    "M_twine",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "13355c05d05b"
+  },
+  {
+   "name": "SM_T_carry_basket",
+   "file": "SM_T_carry_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2554,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5247ec99eac4"
+  },
+  {
+   "name": "SM_T_stool",
+   "file": "SM_T_stool.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 120,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "e43f3f778337"
+  }
+ ],
+ "placements": [
+  {
+   "name": "trough_smithy2_4_0_000",
+   "mesh": "SM_T_trough_cc64",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    445.0,
+    -180.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     4.449999809265137
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.7999999523162842
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "sickle_001",
+   "mesh": "SM_T_sickle",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    180.0,
+    -410.0,
+    80.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -30.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.8660299777984619,
+     -0.5,
+     0.0,
+     1.7999999523162842
+    ],
+    [
+     0.5,
+     0.8660299777984619,
+     0.0,
+     4.099999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "mattock_002",
+   "mesh": "SM_T_mattock",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    200.0,
+    -415.0,
+    80.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     2.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     4.150000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "iron_point_003",
+   "mesh": "SM_T_iron_point",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    150.0,
+    -408.0,
+    80.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.079999923706055
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "mallet_004",
+   "mesh": "SM_T_mallet",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    240.0,
+    -200.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.4000000953674316
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "plough_005",
+   "mesh": "SM_T_plough",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    250.0,
+    -100.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -10.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9848099946975708,
+     -0.17364999651908875,
+     0.0,
+     2.5
+    ],
+    [
+     0.17364999651908875,
+     0.9848099946975708,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "carry_basket_006",
+   "mesh": "SM_T_carry_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    420.0,
+    -90.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "matrix_world_m": [
+    [
+     1.100000023841858,
+     0.0,
+     0.0,
+     4.199999809265137
+    ],
+    [
+     0.0,
+     1.100000023841858,
+     0.0,
+     0.8999999761581421
+    ],
+    [
+     0.0,
+     0.0,
+     1.100000023841858,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "stool_007",
+   "mesh": "SM_T_stool",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    100.0,
+    -140.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.399999976158142
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

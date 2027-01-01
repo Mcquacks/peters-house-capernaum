@@ -1,0 +1,196 @@
+{
+ "building": "shrine3",
+ "title": "Harbor shrine",
+ "about": "a little temple front on a base, a carved figure inside. Hippos",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   125.0,
+   -318.0,
+   -30.0
+  ],
+  "max": [
+   275.0,
+   -202.0,
+   234.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   70.0,
+   -50.0,
+   0.0
+  ],
+  "front": [
+   200.0,
+   -100.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 8414,
+  "things": 914
+ },
+ "parts": [
+  {
+   "name": "SM_Shrine3_Stone",
+   "file": "SM_Shrine3_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 8414,
+   "materials": [
+    "M_basalt",
+    "M_Town_limestone",
+    "M_D3_mud_joint"
+   ],
+   "collision": 10,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "c31ef8acc142"
+  },
+  {
+   "name": "SM_T_bowl_small",
+   "file": "SM_T_bowl_small.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "26a7a86b71c9"
+  },
+  {
+   "name": "SM_T_jar_c",
+   "file": "SM_T_jar_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "6db918899c66"
+  }
+ ],
+ "placements": [
+  {
+   "name": "bowl_small_000",
+   "mesh": "SM_T_bowl_small",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    172.0,
+    -212.0,
+    86.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.7200000286102295
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.119999885559082
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8600000143051147
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_c_001",
+   "mesh": "SM_T_jar_c",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    275.0,
+    -170.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.75
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.7000000476837158
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

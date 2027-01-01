@@ -1,0 +1,79 @@
+{
+ "building": "cairn2",
+ "title": "Tall cairn",
+ "about": "1.4 m, seen from far off",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   44.0,
+   -233.4,
+   -8.6
+  ],
+  "max": [
+   258.3,
+   -69.5,
+   139.6
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   35.0,
+   -35.0,
+   0.0
+  ],
+  "beside": [
+   260.0,
+   -40.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 17128,
+  "things": 0
+ },
+ "parts": [
+  {
+   "name": "SM_Cairn2_Stone",
+   "file": "SM_Cairn2_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 16328,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "28f645300f38"
+  },
+  {
+   "name": "SM_Cairn2_Plants",
+   "file": "SM_Cairn2_Plants.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 800,
+   "materials": [
+    "M_leaf"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "reeds and weeds, no collision, for your own plants to replace",
+   "digest": "21ac76596f0e"
+  }
+ ],
+ "placements": [],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

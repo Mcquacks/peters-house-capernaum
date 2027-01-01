@@ -120,7 +120,7 @@ def seen_points(b, step=1):
     import bpy
     out = []
     for o in b.things:
-        if o.name.endswith(("_ground", "_water")):
+        if o.name.endswith(("_ground", "_water", "_plants")):
             continue
         me = o.data
         V = np.empty(len(me.vertices) * 3, np.float32)
@@ -148,6 +148,9 @@ def check(key, params, verbose=True):
     b, scene = make(find(key), params, with_land=False, mirror=label != key)
     spec = CATALOG[key]
     w = Walk(b, b.land_height(spec.get("land", {})), spec.get("tall", TALL))
+    if not b.p.walk:                                                       # a breakwater: nobody walks there
+        print(f"{label:10s} OK  no walk on this plan")
+        return [], {}, {}, {}
     start, goals, _ = b.p.walk
     start = b.place(start)
     seen = w.flood(start)

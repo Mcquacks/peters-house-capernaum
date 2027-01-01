@@ -1,0 +1,1341 @@
+{
+ "building": "shop1",
+ "title": "Cloth shop",
+ "about": "one room, 3.5 x 4.6 m, for rows. Magdala",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -12.2,
+   -525.5,
+   -15.6
+  ],
+  "max": [
+   407.8,
+   30.0,
+   414.4
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   290.0,
+   130.0,
+   0.0
+  ],
+  "counter": [
+   290.0,
+   -30.0,
+   0.0
+  ],
+  "inside": [
+   240.0,
+   -260.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 153194,
+  "things": 12910
+ },
+ "parts": [
+  {
+   "name": "SM_Shop1_Stone",
+   "file": "SM_Shop1_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 127184,
+   "materials": [
+    "M_basalt",
+    "M_D3_mud_joint"
+   ],
+   "collision": 18,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "8a2220e72a93"
+  },
+  {
+   "name": "SM_Shop1_Wood",
+   "file": "SM_Shop1_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1760,
+   "materials": [
+    "M_D3_timber_grey",
+    "M_D3_wood_grey"
+   ],
+   "collision": 13,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "9477ae1017d2"
+  },
+  {
+   "name": "SM_Shop1_Roof",
+   "file": "SM_Shop1_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2932,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_D3_mud_joint",
+    "M_reed",
+    "M_D3_timber_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "78618b84d135"
+  },
+  {
+   "name": "SM_Shop1_Fittings",
+   "file": "SM_Shop1_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 4224,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "42eab8d5b4ce"
+  },
+  {
+   "name": "SM_Shop1_Parapet",
+   "file": "SM_Shop1_Parapet.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 17094,
+   "materials": [
+    "M_basalt",
+    "M_D3_mud_roof"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "mud parapet round the roof",
+   "digest": "0c79d1190c5f"
+  },
+  {
+   "name": "SM_T_fold_blue",
+   "file": "SM_T_fold_blue.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2496,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "96aa815acb47"
+  },
+  {
+   "name": "SM_T_fold_red",
+   "file": "SM_T_fold_red.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2496,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "1c03e84ab6ec"
+  },
+  {
+   "name": "SM_T_fold_nat",
+   "file": "SM_T_fold_nat.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2496,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "1fcd6d8a4727"
+  },
+  {
+   "name": "SM_T_fold_gold",
+   "file": "SM_T_fold_gold.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2496,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "4bba17704d8c"
+  },
+  {
+   "name": "SM_T_wool_basket",
+   "file": "SM_T_wool_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2926,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "e9de2b4851a3"
+  }
+ ],
+ "placements": [
+  {
+   "name": "fold_blue_000",
+   "mesh": "SM_T_fold_blue",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -195.0,
+    10.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     1.9500000476837158
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.10000000149011612
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_red_001",
+   "mesh": "SM_T_fold_red",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -237.0,
+    10.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     2.369999885559082
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.10000000149011612
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_blue_002",
+   "mesh": "SM_T_fold_blue",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -279.0,
+    10.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     2.7899999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.10000000149011612
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_nat_003",
+   "mesh": "SM_T_fold_nat",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -321.0,
+    10.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     3.2100000381469727
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.10000000149011612
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_red_004",
+   "mesh": "SM_T_fold_red",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -363.0,
+    10.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     3.630000114440918
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.10000000149011612
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_gold_005",
+   "mesh": "SM_T_fold_gold",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -405.0,
+    10.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     4.050000190734863
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.10000000149011612
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_nat_006",
+   "mesh": "SM_T_fold_nat",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -195.0,
+    55.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     1.9500000476837158
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.550000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_nat_007",
+   "mesh": "SM_T_fold_nat",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -237.0,
+    55.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     2.369999885559082
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.550000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_blue_008",
+   "mesh": "SM_T_fold_blue",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -279.0,
+    55.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     2.7899999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.550000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_gold_009",
+   "mesh": "SM_T_fold_gold",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -321.0,
+    55.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     3.2100000381469727
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.550000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_nat_010",
+   "mesh": "SM_T_fold_nat",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -363.0,
+    55.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     3.630000114440918
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.550000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_blue_011",
+   "mesh": "SM_T_fold_blue",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -405.0,
+    55.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     4.050000190734863
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     0.550000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_nat_012",
+   "mesh": "SM_T_fold_nat",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -195.0,
+    100.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     1.9500000476837158
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_nat_013",
+   "mesh": "SM_T_fold_nat",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -237.0,
+    100.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     2.369999885559082
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_blue_014",
+   "mesh": "SM_T_fold_blue",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -279.0,
+    100.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     2.7899999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_blue_015",
+   "mesh": "SM_T_fold_blue",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -321.0,
+    100.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     3.2100000381469727
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_nat_016",
+   "mesh": "SM_T_fold_nat",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -363.0,
+    100.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     3.630000114440918
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_gold_017",
+   "mesh": "SM_T_fold_gold",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    85.0,
+    -405.0,
+    100.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -0.8999999761581421,
+     0.0,
+     0.8500000238418579
+    ],
+    [
+     0.8999999761581421,
+     0.0,
+     0.0,
+     4.050000190734863
+    ],
+    [
+     0.0,
+     0.0,
+     0.8999999761581421,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_red_018",
+   "mesh": "SM_T_fold_red",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    105.0,
+    -90.0,
+    85.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.0499999523162842
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.8999999761581421
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8500000238418579
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_blue_019",
+   "mesh": "SM_T_fold_blue",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    160.0,
+    -90.0,
+    85.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.600000023841858
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.8999999761581421
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.8500000238418579
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_gold_020",
+   "mesh": "SM_T_fold_gold",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    240.0,
+    -430.0,
+    80.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.4000000953674316
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.300000190734863
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fold_nat_021",
+   "mesh": "SM_T_fold_nat",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    290.0,
+    -430.0,
+    80.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.9000000953674316
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.300000190734863
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "wool_basket_022",
+   "mesh": "SM_T_wool_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    320.0,
+    -200.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.200000047683716
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

@@ -1,0 +1,313 @@
+{
+ "building": "limekiln",
+ "title": "Lime kiln",
+ "about": "a stone-lined pit, 3 m across, in a slope. Outside Tiberias",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   30.0,
+   -1080.0,
+   -17.1
+  ],
+  "max": [
+   970.0,
+   -87.2,
+   296.2
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   500.0,
+   -70.0,
+   0.0
+  ],
+  "stoke hole": [
+   480.0,
+   -340.0,
+   0.0
+  ],
+  "wood": [
+   660.0,
+   -220.0,
+   0.0
+  ],
+  "lime": [
+   320.0,
+   -120.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 69476,
+  "things": 3196
+ },
+ "parts": [
+  {
+   "name": "SM_Limekiln_Stone",
+   "file": "SM_Limekiln_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 53636,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_Town_limestone",
+    "M_D3_mud_joint"
+   ],
+   "collision": 277,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "d4a8f803a4dc"
+  },
+  {
+   "name": "SM_Limekiln_Wood",
+   "file": "SM_Limekiln_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 8000,
+   "materials": [
+    "M_bark"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "a574a833f9d8"
+  },
+  {
+   "name": "SM_Limekiln_Fittings",
+   "file": "SM_Limekiln_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 7840,
+   "materials": [
+    "M_ash",
+    "M_bark",
+    "M_field",
+    "M_Town_limestone"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "ce7b3a130da6"
+  },
+  {
+   "name": "SM_T_wooden_fork",
+   "file": "SM_T_wooden_fork.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 424,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "fbb8c56125e1"
+  },
+  {
+   "name": "SM_T_carry_basket",
+   "file": "SM_T_carry_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2554,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5247ec99eac4"
+  },
+  {
+   "name": "SM_T_winnowing_shovel",
+   "file": "SM_T_winnowing_shovel.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 218,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "f94169e02cab"
+  }
+ ],
+ "placements": [
+  {
+   "name": "wooden_fork_000",
+   "mesh": "SM_T_wooden_fork",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    640.0,
+    -140.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -20.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9396899938583374,
+     -0.3420200049877167,
+     0.0,
+     6.400000095367432
+    ],
+    [
+     0.3420200049877167,
+     0.9396899938583374,
+     0.0,
+     1.399999976158142
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "carry_basket_001",
+   "mesh": "SM_T_carry_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    320.0,
+    -220.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "matrix_world_m": [
+    [
+     1.2000000476837158,
+     0.0,
+     0.0,
+     3.200000047683716
+    ],
+    [
+     0.0,
+     1.2000000476837158,
+     0.0,
+     2.200000047683716
+    ],
+    [
+     0.0,
+     0.0,
+     1.2000000476837158,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "winnowing_shovel_002",
+   "mesh": "SM_T_winnowing_shovel",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    290.0,
+    -140.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -10.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9848099946975708,
+     -0.17364999651908875,
+     0.0,
+     2.9000000953674316
+    ],
+    [
+     0.17364999651908875,
+     0.9848099946975708,
+     0.0,
+     1.399999976158142
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Has its own earth mound; a slope behind it is good.",
+ "lake_level_ue_cm": null
+}

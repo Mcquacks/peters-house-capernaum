@@ -1,0 +1,194 @@
+{
+ "building": "bench1",
+ "title": "Slab bench",
+ "about": "a long stone on two blocks",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   84.8,
+   -205.8,
+   34.0
+  ],
+  "max": [
+   316.1,
+   -153.5,
+   46.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   35.0,
+   -35.0,
+   0.0
+  ],
+  "beside": [
+   360.0,
+   -40.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 188,
+  "things": 1288
+ },
+ "parts": [
+  {
+   "name": "SM_Bench1_Stone",
+   "file": "SM_Bench1_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 188,
+   "materials": [
+    "M_basalt_worn"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "66ab4cd418be"
+  },
+  {
+   "name": "SM_T_slab_05ec",
+   "file": "SM_T_slab_05ec.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 644,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "d0615d6c820d"
+  },
+  {
+   "name": "SM_T_slab_414b",
+   "file": "SM_T_slab_414b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 644,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "ccfb3c42e2b6"
+  }
+ ],
+ "placements": [
+  {
+   "name": "slab_bench1_1.1_1.8_000",
+   "mesh": "SM_T_slab_05ec",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    110.0,
+    -180.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     1.100000023841858
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.7999999523162842
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "slab_bench1_2.9_1.8_001",
+   "mesh": "SM_T_slab_414b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    290.0,
+    -180.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     2.9000000953674316
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.7999999523162842
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

@@ -1,0 +1,328 @@
+{
+ "building": "shop5",
+ "title": "Shut shop",
+ "about": "empty, for rent or closed for the Sabbath",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -11.2,
+   -521.5,
+   -15.6
+  ],
+  "max": [
+   412.8,
+   30.2,
+   412.7
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   290.0,
+   130.0,
+   0.0
+  ],
+  "counter": [
+   290.0,
+   -30.0,
+   0.0
+  ],
+  "inside": [
+   240.0,
+   -260.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 145948,
+  "things": 2178
+ },
+ "parts": [
+  {
+   "name": "SM_Shop5_Stone",
+   "file": "SM_Shop5_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 125186,
+   "materials": [
+    "M_basalt",
+    "M_D3_mud_joint"
+   ],
+   "collision": 16,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "1aafeb4b4ce5"
+  },
+  {
+   "name": "SM_Shop5_Wood",
+   "file": "SM_Shop5_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 600,
+   "materials": [
+    "M_D3_timber_grey",
+    "M_D3_wood_grey"
+   ],
+   "collision": 9,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "041999d44eb3"
+  },
+  {
+   "name": "SM_Shop5_Roof",
+   "file": "SM_Shop5_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2980,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_D3_mud_joint",
+    "M_reed",
+    "M_D3_timber_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "1345c30cf511"
+  },
+  {
+   "name": "SM_Shop5_Parapet",
+   "file": "SM_Shop5_Parapet.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 17182,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_terracotta"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "mud parapet round the roof",
+   "digest": "486a4af43820"
+  },
+  {
+   "name": "SM_T_jar_b",
+   "file": "SM_T_jar_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b8cb9b066307"
+  },
+  {
+   "name": "SM_T_broom",
+   "file": "SM_T_broom.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1028,
+   "materials": [
+    "M_reed",
+    "M_twine",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "fe540782812e"
+  },
+  {
+   "name": "SM_T_mended_bowl",
+   "file": "SM_T_mended_bowl.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 508,
+   "materials": [
+    "M_produce",
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5349dba73816"
+  }
+ ],
+ "placements": [
+  {
+   "name": "jar_b_000",
+   "mesh": "SM_T_jar_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    90.0,
+    -420.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 37.757,
+    "roll": 0.0
+   },
+   "scale": [
+    0.9458,
+    0.9458,
+    0.9458
+   ],
+   "matrix_world_m": [
+    [
+     0.7477800250053406,
+     0.5791299939155579,
+     0.0,
+     0.8999999761581421
+    ],
+    [
+     -0.5791299939155579,
+     0.7477800250053406,
+     0.0,
+     4.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     0.9458199739456177,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "broom_001",
+   "mesh": "SM_T_broom",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    240.0,
+    -300.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.4000000953674316
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "mended_bowl_002",
+   "mesh": "SM_T_mended_bowl",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    160.0,
+    -400.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.600000023841858
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

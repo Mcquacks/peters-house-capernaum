@@ -1,0 +1,260 @@
+{
+ "building": "trough2",
+ "title": "Long trough",
+ "about": "2.6 m, for a flock",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   79.1,
+   -217.3,
+   39.0
+  ],
+  "max": [
+   320.9,
+   -162.7,
+   39.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   35.0,
+   -35.0,
+   0.0
+  ],
+  "beside": [
+   360.0,
+   -40.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 4,
+  "things": 2004
+ },
+ "parts": [
+  {
+   "name": "SM_Trough2_Liquid",
+   "file": "SM_Trough2_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 4,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "8b27cdb1990e"
+  },
+  {
+   "name": "SM_T_trough_5786",
+   "file": "SM_T_trough_5786.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "d42ce486acf2"
+  },
+  {
+   "name": "SM_T_trough_2342",
+   "file": "SM_T_trough_2342.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "92ba2613589b"
+  },
+  {
+   "name": "SM_T_slab_a7fd",
+   "file": "SM_T_slab_a7fd.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 572,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "a0a17db32ff5"
+  }
+ ],
+ "placements": [
+  {
+   "name": "trough_trough2_2_0_000",
+   "mesh": "SM_T_trough_5786",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    135.09,
+    -186.6,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -3.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9986299872398376,
+     -0.05234000086784363,
+     0.0,
+     1.350890040397644
+    ],
+    [
+     0.05234000086784363,
+     0.9986299872398376,
+     0.0,
+     1.8659800291061401
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "trough_trough2_2_1_001",
+   "mesh": "SM_T_trough_2342",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    264.91,
+    -193.4,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -3.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9986299872398376,
+     -0.05234000086784363,
+     0.0,
+     2.6491100788116455
+    ],
+    [
+     0.05234000086784363,
+     0.9986299872398376,
+     0.0,
+     1.9340200424194336
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "slab_trough2_2.0_1.2_002",
+   "mesh": "SM_T_slab_a7fd",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    200.0,
+    -120.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.2000000476837158
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

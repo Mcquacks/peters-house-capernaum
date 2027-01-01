@@ -1,0 +1,167 @@
+{
+ "building": "press5",
+ "title": "Dead olive press",
+ "about": "roof gone, beam broken, walls half fallen, 8 x 5.5 m. The empty quarter",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -9.1,
+   -618.6,
+   -16.5
+  ],
+  "max": [
+   826.8,
+   73.3,
+   194.2
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   380.0,
+   140.0,
+   0.0
+  ],
+  "inside": [
+   360.0,
+   -260.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 268824,
+  "things": 508
+ },
+ "parts": [
+  {
+   "name": "SM_Press5_Stone",
+   "file": "SM_Press5_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 262172,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 42,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "3f65f0b64a0b"
+  },
+  {
+   "name": "SM_Press5_Wood",
+   "file": "SM_Press5_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 92,
+   "materials": [
+    "M_D3_timber_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "42a213bf4bdd"
+  },
+  {
+   "name": "SM_Press5_Plants",
+   "file": "SM_Press5_Plants.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 6560,
+   "materials": [
+    "M_leaf"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "reeds and weeds, no collision, for your own plants to replace",
+   "digest": "a1bd0b68ec1a"
+  },
+  {
+   "name": "SM_T_mended_bowl",
+   "file": "SM_T_mended_bowl.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 508,
+   "materials": [
+    "M_produce",
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5349dba73816"
+  }
+ ],
+ "placements": [
+  {
+   "name": "mended_bowl_000",
+   "mesh": "SM_T_mended_bowl",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    690.0,
+    -140.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     6.900000095367432
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.399999976158142
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}
