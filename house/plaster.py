@@ -32,22 +32,26 @@ def _lines(lo, hi, step, cuts):
     return np.array(sorted([*keep, *cuts]))
 
 
-def _reach(tree, edge, hole, half, side, deep=0.03):
+def _reach(tree, edge, hole, half, side, deep=0.03, clear=False):
     """The hole as it really is at the wall's inner face, where a window's
     sides are splayed: feel outward from its middle for the stones.
-    deep: how far behind the face to feel."""
+    deep: how far behind the face to feel. clear: keep off every stone there,
+    also one that stands a little into the opening (not just off most), felt
+    round the middle of the wall, so that the coats of both sides meet."""
     a, u, n, L = edge
     s0, s1, z0, z1 = hole
     mid = np.array([(s0 + s1) / 2, (z0 + z1) / 2])
-    face = lambda s, z: Vector((*(a + u * s + n * (half - deep)), z))
+    face = lambda s, z, d: Vector((*(a + u * s + n * (half - d)), z))
     def feel(ds, dz, far, near):
         ray = Vector((*(u * ds), dz))
         hits = []
-        for q in (-0.3, 0.0, 0.3):
+        for q, d in [(q, d) for q in np.linspace(-0.47, 0.47, 15) for d in (half - 0.06, half - 0.03, half, half + 0.03, half + 0.06)] if clear else [(q, deep) for q in (-0.3, 0.0, 0.3)]:
             s = mid[0] + (q * (s1 - s0) if dz else 0)
             z = mid[1] + (q * (z1 - z0) if ds else 0)
-            hit = tree.ray_cast(face(s, z), ray, far)
+            hit = tree.ray_cast(face(s, z, d), ray, far)
             hits.append(hit[3] if hit[0] else near)
+        if clear:
+            return min(max(min(hits), near - (0.025 if z0 > 0.05 else 0.0)), near + side)
         return min(max(np.median(hits), near), near + side)
     w, h = (s1 - s0) / 2, (z1 - z0) / 2
     return (mid[0] - feel(-1, 0, w + side, w), mid[0] + feel(1, 0, w + side, w),
@@ -94,7 +98,7 @@ def _wall_of(a, b, u, segs, outside):
 
 
 def _coat(params, segs, collection, seed, c, outside):
-    tree = tree_of([o for o in collection.objects if o.name.startswith("wall_")])
+    tree = tree_of([o for o in collection.objects if o.name.startswith("wall_") and not o.name.startswith("wall_plaster")])    # the stones, not the other side's coat
     rooms = {r["id"]: r["outline"] for r in params["roofs"]["rooms"]}
     m, step = _Mesh(), c["step"]
     m.mat, m.wound = "plaster", True
@@ -104,6 +108,28 @@ def _coat(params, segs, collection, seed, c, outside):
     else:
         polys = {k: rooms[k] for k in c["rooms"]}
     coated = [rooms[k] for k in params["stone_walls"]["plaster"]["rooms"]]
+    own = tree_of([o for o in collection.objects if o.name.startswith("wall_stones") and "yard" not in o.name])
+
+    def past(p, u, n, w):
+        """How far the stones of a house wall stand out past its end p (along
+        u) beside an open side; 0 where a wall of the house carries on."""
+        for q in segs:
+            if q.kind != "court":
+                for d in (u, n, -n):
+                    t, off = q.project(p + d * 0.5)[:2]
+                    if abs(off) < 0.1 and 0 < t < q.length:
+                        return 0.0
+        e = 0.0
+        while e < 0.4 and own.ray_cast(Vector((*(p + u * (e + 0.02) + n * (w.thickness / 2 + 0.3)), w.height - 0.15)), Vector((*-n, 0)), 0.4)[0]:
+            e += 0.02
+        if e <= 0.05:
+            return 0.0
+        for off in np.linspace(-0.9, 0.9, 7) * w.thickness / 2:    # the stone of the end that stands out most
+            for z in np.arange(0.1, w.height, 0.05):
+                hit = own.ray_cast(Vector((*(p + u * (e + 0.15) + n * off), z)), Vector((*-u, 0)), 0.3)
+                if hit[0] is not None:
+                    e = max(e, e + 0.15 - hit[3])
+        return e + 0.012
 
     def open_side(a, b):                           # a porch's open side: no wall
         v = (b - a) / np.linalg.norm(b - a)
@@ -138,15 +164,17 @@ def _coat(params, segs, collection, seed, c, outside):
                 return (half + c["corner"]) * (1 - v @ u) / s if abs(s) > 0.2 else 0.0
             s0, s1 = ((turn(P[i - 1], a), L - far(b, P[(i + 2) % len(P)])) if outside else
                       (turn(P[i - 1], a) - 0.05, L - turn(b, P[(i + 2) % len(P)]) + 0.05))
-            s0 = 0.0 if open_side(P[i - 1], a) else s0         # past an open side the wall runs straight on, or ends
-            s1 = L if open_side(b, P[(i + 2) % len(P)]) else s1
+            # Past an open side the wall runs straight on, or ends: then the coat covers its end.
+            ends = [past(a, -u, n, w) if open_side(P[i - 1], a) else False, past(b, u, n, w) if open_side(b, P[(i + 2) % len(P)]) else False]
+            s0 = s0 if ends[0] is False else -ends[0]
+            s1 = s1 if ends[1] is False else L + ends[1]
             real = _holes(edge, segs)
             # where the far side is coated too, the two coats meet in the middle of the jamb
             across = [a + u * (h[0] + h[1]) / 2 - n * (half + 0.15) for h in real]
             depth = [half if any(_within(p, R) for R in coated) or
                      (not outside and "outside" in c and not any(_within(p, R) for R in rooms.values())) else c["edge"] for p in across]
             holes = [_reach(tree, edge, h, half, c["splay"]) for h in real]
-            backs = [_reach(tree, edge, h, half, c["splay"], e - 0.03) for h, e in zip(real, depth)]
+            backs = [_reach(tree, edge, h, half, c["splay"], e - 0.03, e == half) for h, e in zip(real, depth)]
             if "reveal" in c:                                  # the coat turns the corner over the jamb stones
                 r = c["reveal"]
                 holes, backs = ([(h[0] + r, h[1] - r, h[2] + r if h[2] > 0 else h[2], h[3] - r) for h in H] for H in (holes, backs))
@@ -197,6 +225,11 @@ def _coat(params, segs, collection, seed, c, outside):
                     t = tone * (1 + c["uneven"] * wave((S[x] + 7 * i, Z[y] * 1.7)))
                     store[key] = m.vert((*p, z), [k * t for k in (c["color"] if band is None else bands[band]["color"])])
                 return store[key]
+            for x, end in ((0, ends[0]), (len(S) - 1, ends[1])):
+                for y in range(len(Z) - 1) if end else ():     # the end of the wall, to its middle
+                    m.mat = "plaster"
+                    f, g = ([m.vert((*(a + u * S[x] + n * o), Z[j]), [k * tone for k in c["color"]]) for j in (y, y + 1)] for o in (M[x, y], 0.0))
+                    m.face([f[0], f[1], g[1], g[0]] if x else [g[0], g[1], f[1], f[0]])
             for x in range(len(S) - 1):
                 for y in range(len(Z) - 1):
                     if not cell[x, y]:

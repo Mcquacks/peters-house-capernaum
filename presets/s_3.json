@@ -31,7 +31,17 @@
     {"id": "win_hall", "wall": "v023_30", "kind": "window", "at": [0.225, 6.2], "width": 0.4, "height": 0.5, "sill": 1.5, "fit": {"shutter": "open", "bars": true}},
     {"id": "win_bed", "wall": "v697_02", "kind": "window", "at": [6.975, 6.2], "width": 0.4, "height": 0.5, "sill": 1.5, "fit": {"shutter": "open", "bars": true}},
     {"id": "win_kitchen", "wall": "v697_02", "kind": "window", "at": [6.975, 2.2], "width": 0.4, "height": 0.5, "sill": 1.5, "fit": {"shutter": "open", "bars": true}},
-    {"id": "win_hall_4", "wall": "h462_02", "kind": "window", "at": [1.0, 4.625], "width": 0.5, "height": 0.5, "sill": 1.5, "fit": {"shutter": "open", "bars": true}}
+    {
+      "id": "win_hall_4",
+      "wall": "h462_02",
+      "kind": "window",
+      "at": [1.0, 4.625],
+      "width": 0.5,
+      "height": 0.5,
+      "sill": 1.5,
+      "fit": {"shutter": "open", "bars": true},
+      "inside": "hall"
+    }
   ],
   "labels": [],
   "courtyards": [{"id": "court", "label": "Court", "outline": [[0.225, 0.225], [4.725, 0.225], [4.725, 2.95], [0.225, 2.95]]}],
@@ -187,7 +197,8 @@
         "dome": 0.015,
         "smooth": 0.0,
         "symmetric": true
-      }
+      },
+      "pack": true
     },
     "stone_length": [0.24, 0.6],
     "course_height": [0.2, 0.3],
@@ -218,6 +229,7 @@
     },
     "sharp_deg": 30,
     "lintel": {"window_height": 0.3, "door_height": 0.3},
+    "seat_loose": {"step": 1.06, "most": 1.8},
     "plaster": {
       "rooms": ["hall", "bed", "porch"],
       "step": 0.12,
@@ -422,5 +434,6 @@
     },
     "grime": {"make": {"soot_stays_in": 1.6}}
   },
+  "stair_stones": {"large_share": 1.0, "tread_large": [0.4, 0.6], "tread_height": [0.94, 0.99], "joint_chink": 0.0},
   "furnish": {"floor": {"rooms": {"kitchen": "cobbles", "porch": "cobbles"}}}
 }

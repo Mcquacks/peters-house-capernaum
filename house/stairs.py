@@ -295,6 +295,15 @@ def build_stairs(params, collection, rng):
                         a = None
                     if j < n and not full and body_top[j] - z0 >= sw["min_course"]:
                         lay(max(j * tread, lim[0]), min((j + 1) * tread if j < n - 1 else L, lim[1]), z0, body_top[j])
+                if sw["quoins"].get("pack"):        # flat stones in the notches beside shorter corner stones
+                    cuts = sorted({z0, z1, *(z for _, zc, _, hh in marks for z in (zc - hh, zc + hh) if z0 < z < z1)})
+                    for q0, q1 in zip(cuts, cuts[1:]):
+                        near = [m for m in marks if min(m[1] + m[3], q1) - max(m[1] - m[3], q0) > 0.01]
+                        lo = max([sc + hl for sc, _, hl, _ in near if sc - hl < 0.05], default=0.0)
+                        hi = min([sc - hl for sc, _, hl, _ in near if sc + hl > L - 0.05], default=L)
+                        for c0, c1 in ((lo, lim[0]), (lim[1], hi)):
+                            if c1 - c0 > 0.08 and q1 - q0 > 0.03 and q1 <= top_at((c0 + c1) / 2) + 1e-6:
+                                place(c0, c1, q0, q1)
 
             # Fill pass: pack the face still showing mud, as on the walls.
             res, g = f["cell"], f["gap"]

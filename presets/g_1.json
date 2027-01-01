@@ -54,7 +54,8 @@
       "width": 0.7,
       "height": 0.9,
       "sill": 1.35,
-      "fit": {"shutter": "open", "leaves": 2, "bars": true}
+      "fit": {"shutter": "open", "leaves": 2, "bars": true},
+      "inside": "hall"
     },
     {
       "id": "win_hall_2",
@@ -64,7 +65,8 @@
       "width": 0.7,
       "height": 0.9,
       "sill": 1.35,
-      "fit": {"shutter": "open", "leaves": 2, "bars": true}
+      "fit": {"shutter": "open", "leaves": 2, "bars": true},
+      "inside": "hall"
     },
     {
       "id": "win_couple",
@@ -335,8 +337,8 @@
       "loom room": [3.0, 16.3],
       "great hall painted stucco": [7.5, 16.0],
       "dining room with couches": [13.2, 15.9],
-      "walk_w_a": [6.1, 7.7],
-      "walk_w_d": [6.1, 10.2]
+      "walk_w_a": [6.6, 7.9],
+      "walk_w_d": [7.4, 10.4]
     },
     "min_crooked_deg": 0.0,
     "home": {
@@ -436,7 +438,8 @@
         "dome": 0.015,
         "smooth": 0.0,
         "symmetric": true
-      }
+      },
+      "pack": true
     },
     "stone_length": [0.24, 0.6],
     "course_height": [0.2, 0.3],
@@ -467,6 +470,7 @@
     },
     "sharp_deg": 30,
     "lintel": {"window_height": 0.3, "door_height": 0.3},
+    "seat_loose": {"step": 1.06, "most": 1.8},
     "plaster": {
       "rooms": ["hall", "andron", "couple", "kleon", "women", "estate", "walk_s", "walk_e", "walk_n", "walk_w_a", "walk_w_d"],
       "step": 0.12,
@@ -767,6 +771,7 @@
     },
     "grime": {"make": {"soot_stays_in": 1.6}}
   },
+  "stair_stones": {"large_share": 1.0, "tread_large": [0.4, 0.6], "tread_height": [0.94, 0.99], "joint_chink": 0.0},
   "furnish": {
     "floor": {
       "rooms": {

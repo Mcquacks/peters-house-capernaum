@@ -108,7 +108,8 @@
         "dome": 0.015,
         "smooth": 0.0,
         "symmetric": true
-      }
+      },
+      "pack": true
     },
     "stone_length": [0.24, 0.6],
     "course_height": [0.2, 0.3],
@@ -139,6 +140,7 @@
     },
     "sharp_deg": 30,
     "lintel": {"window_height": 0.3, "door_height": 0.3},
+    "seat_loose": {"step": 1.06, "most": 1.8},
     "plaster": {
       "rooms": ["upper"],
       "step": 0.12,
@@ -301,5 +303,6 @@
       "water": {"vertex": 1.0, "base": {"scale": 2.0, "colors": [[0.05, 0.09, 0.09], [0.06, 0.1, 0.1]]}, "rough": 0.06, "bump": 0.002}
     },
     "grime": {"make": {"soot_stays_in": 1.6}}
-  }
+  },
+  "stair_stones": {"large_share": 1.0, "tread_large": [0.4, 0.6], "tread_height": [0.94, 0.99], "joint_chink": 0.0}
 }

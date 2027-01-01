@@ -175,6 +175,7 @@
       "risers": 13,
       "tread": 0.25,
       "parapet_gap": [0.06, 0.06],
+      "both_faces": true,
       "wall": "h2310_52"
     }
   ],
@@ -456,7 +457,8 @@
         "dome": 0.015,
         "smooth": 0.0,
         "symmetric": true
-      }
+      },
+      "pack": true
     },
     "stone_length": [0.22, 0.62],
     "course_height": [0.2, 0.32],
@@ -487,6 +489,7 @@
     },
     "sharp_deg": 30,
     "lintel": {"window_height": 0.3, "door_height": 0.3},
+    "seat_loose": {"step": 1.06, "most": 1.8},
     "plaster": {
       "rooms": ["hall", "office", "couple", "change"],
       "step": 0.12,
@@ -882,6 +885,7 @@
     },
     "grime": {"make": {"soot_stays_in": 1.6}}
   },
+  "stair_stones": {"large_share": 1.0, "tread_large": [0.4, 0.6], "tread_height": [0.94, 0.99], "joint_chink": 0.0},
   "pool": {"room": "bath", "corners": [[16.4006, 9.2731], [18.6894, 9.2986], [18.7412, 11.4835], [16.4433, 11.4619]], "depth": 2.0, "steps": 7, "bottom": 0.58, "water": 0.72},
   "furnish": {"floor": {"rooms": {"bath": "cobbles", "wc": "cobbles", "kitchen": "cobbles", "store": "cobbles"}}}
 }

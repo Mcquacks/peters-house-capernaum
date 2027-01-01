@@ -47,7 +47,8 @@
       "width": 0.6,
       "height": 0.84,
       "sill": 1.35,
-      "fit": {"shutter": "open", "leaves": 2, "bars": true}
+      "fit": {"shutter": "open", "leaves": 2, "bars": true},
+      "inside": "hall"
     },
     {
       "id": "win_hall_2",
@@ -57,7 +58,8 @@
       "width": 0.6,
       "height": 0.84,
       "sill": 1.35,
-      "fit": {"shutter": "open", "leaves": 2, "bars": true}
+      "fit": {"shutter": "open", "leaves": 2, "bars": true},
+      "inside": "hall"
     },
     {
       "id": "win_mariam",
@@ -381,7 +383,8 @@
         "dome": 0.015,
         "smooth": 0.0,
         "symmetric": true
-      }
+      },
+      "pack": true
     },
     "stone_length": [0.22, 0.62],
     "course_height": [0.2, 0.32],
@@ -412,6 +415,7 @@
     },
     "sharp_deg": 30,
     "lintel": {"window_height": 0.3, "door_height": 0.3},
+    "seat_loose": {"step": 1.06, "most": 1.8},
     "plaster": {
       "rooms": ["hall", "mariam", "guest"],
       "step": 0.12,
@@ -804,5 +808,6 @@
     },
     "grime": {"make": {"soot_stays_in": 1.6}}
   },
+  "stair_stones": {"large_share": 1.0, "tread_large": [0.4, 0.6], "tread_height": [0.94, 0.99], "joint_chink": 0.0},
   "furnish": {"floor": {"rooms": {"kitchen": "cobbles", "wood": "cobbles", "store": "cobbles", "porch": "cobbles"}}}
 }
