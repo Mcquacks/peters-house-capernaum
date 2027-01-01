@@ -1423,6 +1423,20 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 - Both folders passed the script's checks and the walk through the collision. Not tested in Unreal.
 - *Published* on 2026-12-27 with Matt's go-ahead, as `village-houses-t.zip` and `village-houses-e.zip` in a release of their own (`export-2026-12-27-terraced`). The other releases did not change.
 
+**D255. Plans of the large town houses (F) and the Greek homes.** Drawn for Matt's approval on 2027-01-01 with `presets/sheets/type_fg_plans.py`: two for Magdala, four large and five small Greek houses, two Greek houses on two levels for Tiberias, a mirror of each.
+
+*Found:*
+- *Magdala:* building E1 had a courtyard of about 50 m² with a basalt floor and a ritual bath in its north-east corner. Read only in search extracts of the report ('Atiqot 90, 2018); the pages themselves could not be opened. Our two paved courts are 51 to 52 m².
+- *Ritual bath:* a pool in a house at Magdala measures 2.2 x 2.3 m and is 2.0 m deep, with seven steps down from the south over its whole width, unplastered, in a small flagstone-paved room, filled by ground water. [Bonnie, catalogue of stepped pools, no. 30](https://zenodo.org/records/1482679/files/Being%20Jewish%20in%20Galilee_app_B_SteppedPools.pdf). Shealtiel's bath takes this size.
+- *Gamla's mansion* (Area K): a front of squared stone, almost no right angles, doorways of 1.5 and 1.65 m, no plaster found. [New Encyclopedia](https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/gamala/). So the two F houses stand slightly out of square.
+- *Delos, House on the Hill:* 18.6 x 18.9 m; north rooms 5.1 m deep and 8.15, 5.06 and 3.08 m long; an open court of 4.2 x 4.45 m with three columns a side about 2.4 to 2.5 m apart; a cistern under the court; red and black painted stucco. [Martienssen](https://wiredspace.wits.ac.za/server/api/core/bitstreams/247315ae-f494-4812-9031-4ee7735063fa/content). G2 follows it.
+- *Delos in general:* blank walls to the street, shops opening on it, columns only in the richest houses, most houses of one storey. [French School at Athens](https://www.efa.gr/delos-la-ville-et-l-habitat-3/). The smallest ordinary houses cover about 65 m² (Trümper 1998, as quoted in search extracts); our small ones cover 58. Upper rooms could be let separately. [Zarmakoupi](https://research-bulletin.chs.harvard.edu/2013/10/25/the-city-of-late-hellenistic-delos/)
+- *Near the lake:* a villa with columns and painted stucco at Tel Anafa, late 2nd century BC. [Image caption](https://library.biblicalarchaeology.org/images/bsba250605000ljpg/)
+
+*Not found:* any first-century house at Hippos or a private one at Tiberias.
+
+*Guessed:* every plan; that Greek families there lived in houses like those of Delos; the porch on three columns; who has which room. Flat roofs as in D248.
+
 ## Buildings other than houses
 
 The harbor, wells, ovens, shops, workshops, tombs and field buildings are made by the package `buildings/`. What the sources give for each, and what is a guess, is in [buildings/SOURCES.md](buildings/SOURCES.md). Numbered B, apart from the houses' D.
