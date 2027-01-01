@@ -146,7 +146,23 @@
     "to": {"patients or plans": [2.7, 2.4], "entry": [6.3, 2.4], "store": [8.95, 2.4], "servant": [12.0, 2.4], "steps": [6.3, 4.1]},
     "min_crooked_deg": 0.0,
     "home": {
-      "ways": [],
+      "ways": [
+        {
+          "from": [6.3, 0.25],
+          "to": {
+            "entry by street_door": [6.3, 1.0],
+            "cons by door_cons": [2.0, 1.0],
+            "cons by door_cons_entry": [4.4, 1.5],
+            "entry by door_cons_entry": [5.9, 1.5],
+            "entry by door_med": [6.7, 1.5],
+            "med by door_med": [8.2, 1.5],
+            "med by door_slave": [9.7, 2.4],
+            "slave by door_slave": [11.2, 2.4],
+            "entry by door_steps": [6.3, 3.8]
+          },
+          "reach": 0.14
+        }
+      ],
       "fires": [],
       "touching": [
         ["peg_", "walls"],
@@ -226,7 +242,26 @@
       "medium_shape": {"kinds": {"block": 1, "rect": 0, "trapezoid": 0, "polygon": 0}, "jitter": 0.018, "face_inset": 0.05, "back_scale": 0.95, "dome": 0.015, "smooth": 0.05}
     },
     "sharp_deg": 30,
-    "lintel": {"window_height": 0.3, "door_height": 0.3}
+    "lintel": {"window_height": 0.3, "door_height": 0.3},
+    "plaster": {
+      "rooms": ["cons"],
+      "step": 0.12,
+      "smooth": 30,
+      "thick": 0.012,
+      "edge": 0.3,
+      "splay": 0.22,
+      "below_top": 0.003,
+      "tone": [0.98, 1.02],
+      "uneven": 0.02,
+      "color": [0.82, 0.79, 0.71],
+      "bands": [
+        {"rooms": ["cons"], "z": [-1, 0.6], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+        {"rooms": ["cons"], "z": [0.66, 0.69], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+        {"rooms": ["cons"], "z": [1.95, 1.99], "mat": "paint_red", "color": [0.36, 0.07, 0.04]}
+      ],
+      "outside": {"foot": 0.6, "corner": 0.03, "thick": 0.014, "smooth": 14, "splay": 0.02, "color": [0.8, 0.77, 0.69], "below_top": 0.003, "reveal": 0.018, "edge": 0.3},
+      "reveal": 0.018
+    }
   },
   "fittings": {
     "wood_color": [0.27, 0.2, 0.13],
@@ -244,8 +279,103 @@
     "curtain": {"colors": [[0.36, 0.07, 0.045], [0.5, 0.42, 0.3], [0.36, 0.28, 0.18]], "side_gap": 0.035, "tie_gap": 0.045},
     "window_bars": {"behind": 0.12, "gap": [0.17, 0.2], "radius": 0.009, "flat": [0.024, 0.007], "jitter": 0.007, "into_stone": 0.03, "color": [0.1, 0.09, 0.085]}
   },
-  "hollows": {"items": []},
-  "home": {"models": {}, "pegs": [], "items": []},
+  "hollows": {
+    "items": [
+      {"id": "niche_1", "wall": "h455_02", "at": [4.4, 4.3], "z": 1.3, "size": [0.25, 0.26, 0.2], "lamp": {"turn": 12, "back": 0.1, "color": [0.5, 0.34, 0.22]}},
+      {"id": "niche_2", "wall": "h455_02", "at": [11.3, 4.3], "z": 1.3, "size": [0.25, 0.26, 0.2], "lamp": {"turn": 12, "back": 0.1, "color": [0.5, 0.34, 0.22]}}
+    ]
+  },
+  "home": {
+    "models": {
+      "chest": {"size": [0.74, 0.35, 0.37], "board": 0.024, "foot": 0.05, "color": [0.284, 0.21, 0.137]},
+      "cloak_pale": {"folds": 7, "hem": 0.03, "askew": 0.05, "width": 0.5, "length": 0.95, "depth": 0.07, "thickness": 0.007, "color": [0.34, 0.27, 0.18], "as": "cloak"},
+      "couch_s": {"as": "couch", "size": [1.7, 0.72, 0.42], "wood": [0.24, 0.165, 0.1], "cloth": [0.55, 0.48, 0.36], "cushion": [0.36, 0.07, 0.045], "cover": [0.36, 0.07, 0.045]},
+      "medicine_case": {"size": [0.36, 0.22, 0.07], "wood": [0.24, 0.15, 0.09]},
+      "plain_table": {"size": [0.8, 0.42, 0.74], "top": 0.032, "wood": [0.25, 0.175, 0.11]},
+      "side_table": {"as": "stone_table", "size": [0.8, 0.42, 0.74], "top": 0.075, "color": [0.72, 0.67, 0.56]},
+      "stone_bench_s": {"as": "cut_block", "size": [1.2, 0.38, 0.42], "bevel": 0.03, "rough": 0.01},
+      "stool": {"radius": 0.145, "height": 0.27, "top": 0.04, "leg": 0.017, "color": [0.284, 0.21, 0.137]}
+    },
+    "pegs": [
+      {
+        "id": "row_cons",
+        "room": "cons",
+        "wall": "v515_02",
+        "at": [4.88, 2.9],
+        "along": [-0.28, 0.28],
+        "z": 1.6,
+        "loose": true,
+        "iron": true,
+        "color": [0.1, 0.09, 0.085],
+        "radius": 0.008,
+        "deep": 0.06,
+        "out": 0.19,
+        "rise": 14,
+        "hang": 0.62
+      },
+      {
+        "id": "row_med",
+        "room": "med",
+        "wall": "h025_02",
+        "at": [8.9, 0.52],
+        "along": [-0.28, 0.28],
+        "z": 1.6,
+        "loose": true,
+        "iron": true,
+        "color": [0.1, 0.09, 0.085],
+        "radius": 0.008,
+        "deep": 0.06,
+        "out": 0.19,
+        "rise": 14,
+        "hang": 0.62
+      },
+      {
+        "id": "row_slave",
+        "room": "slave",
+        "wall": "v1045_02",
+        "at": [10.72, 1.2],
+        "along": [0.0],
+        "z": 1.6,
+        "loose": true,
+        "iron": true,
+        "color": [0.1, 0.09, 0.085],
+        "radius": 0.008,
+        "deep": 0.06,
+        "out": 0.19,
+        "rise": 14,
+        "hang": 0.62
+      }
+    ],
+    "items": [
+      {"id": "couch_s_1", "model": "couch_s", "room": "cons", "at": [0.92, 2.0], "wall": "v025_02", "jitter": 0, "on_floor": true},
+      {"id": "plain_table_1", "model": "plain_table", "room": "cons", "at": [1.7, 4.0], "wall": "h455_02", "jitter": 0, "on_floor": true},
+      {"id": "medicine_case_1", "model": "medicine_case", "room": "cons", "at": [-0.14, 0.0], "over": "plain_table_1", "turn": 0},
+      {"id": "bowl_small_1", "model": "bowl_small", "room": "cons", "at": [0.14, 0.0], "over": "plain_table_1", "turn": 20},
+      {"id": "stool_1", "model": "stool", "room": "cons", "at": [1.7, 3.2], "turn": 0, "on_floor": true},
+      {"id": "stone_bench_s_1", "model": "stone_bench_s", "room": "cons", "at": [3.4, 4.06], "wall": "h455_02", "jitter": 0, "on_floor": true},
+      {"id": "jar_b_1", "model": "jar_b", "room": "cons", "at": [3.2, 0.74], "wall": "h025_02", "sink": 0.035, "on_floor": true},
+      {"id": "cloak_1", "model": "cloak", "room": "cons", "at": [4.88, 2.9], "wall": "v515_02", "hook": "peg_row_cons_1"},
+      {"id": "cloak_pale_1", "model": "cloak_pale", "room": "cons", "at": [4.88, 2.9], "wall": "v515_02", "hook": "peg_row_cons_2"},
+      {"id": "side_table_1", "model": "side_table", "room": "med", "at": [8.5, 4.0], "wall": "h455_02", "jitter": 0, "on_floor": true},
+      {"id": "juglet_1", "model": "juglet", "room": "med", "at": [-0.25, 0], "over": "side_table_1", "turn": 0},
+      {"id": "juglet_2", "model": "juglet", "room": "med", "at": [-0.1, 0.03], "over": "side_table_1", "turn": 40},
+      {"id": "cup_b_1", "model": "cup_b", "room": "med", "at": [0.08, 0], "over": "side_table_1", "turn": 0},
+      {"id": "bowl_small_2", "model": "bowl_small", "room": "med", "at": [0.26, 0], "over": "side_table_1", "turn": 0},
+      {"id": "jar_a_1", "model": "jar_a", "room": "med", "at": [8.3, 0.74], "wall": "h025_02", "turn": 20, "sink": 0.035, "on_floor": true},
+      {"id": "jar_lid_1", "model": "jar_lid", "room": "med", "at": [0, 0], "over": "jar_a_1", "turn": 0},
+      {"id": "jar_b_2", "model": "jar_b", "room": "med", "at": [8.8, 0.74], "wall": "h025_02", "turn": 47, "sink": 0.035, "on_floor": true},
+      {"id": "jar_lid_2", "model": "jar_lid", "room": "med", "at": [0, 0], "over": "jar_b_2", "turn": 31},
+      {"id": "jar_a_2", "model": "jar_a", "room": "med", "at": [9.3, 0.74], "wall": "h025_02", "turn": 74, "sink": 0.035, "on_floor": true},
+      {"id": "jar_lid_3", "model": "jar_lid", "room": "med", "at": [0, 0], "over": "jar_a_2", "turn": 62},
+      {"id": "jar_b_3", "model": "jar_b", "room": "med", "at": [9.8, 0.74], "wall": "h025_02", "turn": 101, "sink": 0.035, "on_floor": true},
+      {"id": "chest_1", "model": "chest", "room": "med", "at": [9.6, 4.05], "wall": "h455_02", "jitter": 0, "on_floor": true},
+      {"id": "onions_1", "model": "onions", "room": "med", "at": [8.9, 0.52], "wall": "h025_02", "hook": "peg_row_med_1"},
+      {"id": "bed_mat_1", "model": "bed_mat", "room": "slave", "at": [12.1, 3.7], "turn": 0, "on_floor": true},
+      {"id": "blanket_a_1", "model": "blanket_a", "room": "slave", "at": [11.65, 3.7], "turn": 2, "from": 0.4},
+      {"id": "chest_2", "model": "chest", "room": "slave", "at": [13.05, 1.4], "wall": "v1355_02", "jitter": 0, "on_floor": true},
+      {"id": "cloak_2", "model": "cloak", "room": "slave", "at": [10.72, 1.2], "wall": "v1045_02", "hook": "peg_row_slave"}
+    ]
+  },
   "materials": {
     "recipes": {
       "plaster": {
@@ -298,8 +428,43 @@
         "rough": 0.34,
         "bump": 0.0004,
         "bsdf": {"Metallic": 0.8}
-      }
+      },
+      "paint_ochre": {
+        "vertex": 0.45,
+        "warp": [2.0, 0.1],
+        "base": {"scale": 5.0, "colors": [[0.4, 0.24, 0.07], [0.55, 0.35, 0.11]]},
+        "patches": [{"scale": 4.0, "threshold": 0.66, "soft": 0.1, "amount": 0.35, "color": [0.62, 0.46, 0.24]}],
+        "cracks": [{"scale": 5.0, "width": 0.004, "amount": 0.3, "color": [0.24, 0.144, 0.042], "depth": 0.3}],
+        "specks": [{"scale": 80.0, "share": 0.05, "radius": 0.22, "color": [0.6, 0.42, 0.34], "depth": 0.1}],
+        "fibre": [40.0, 0.25],
+        "rough": 0.85,
+        "bump": 0.003
+      },
+      "paint_black": {
+        "vertex": 0.45,
+        "warp": [2.0, 0.1],
+        "base": {"scale": 5.0, "colors": [[0.035, 0.032, 0.032], [0.07, 0.063, 0.06]]},
+        "patches": [{"scale": 4.0, "threshold": 0.66, "soft": 0.1, "amount": 0.35, "color": [0.2, 0.18, 0.16]}],
+        "cracks": [{"scale": 5.0, "width": 0.004, "amount": 0.3, "color": [0.021, 0.0192, 0.0192], "depth": 0.3}],
+        "specks": [{"scale": 80.0, "share": 0.05, "radius": 0.22, "color": [0.6, 0.42, 0.34], "depth": 0.1}],
+        "fibre": [40.0, 0.25],
+        "rough": 0.85,
+        "bump": 0.003
+      },
+      "paint_green": {
+        "vertex": 0.45,
+        "warp": [2.0, 0.1],
+        "base": {"scale": 5.0, "colors": [[0.07, 0.13, 0.09], [0.13, 0.2, 0.14]]},
+        "patches": [{"scale": 4.0, "threshold": 0.66, "soft": 0.1, "amount": 0.35, "color": [0.3, 0.34, 0.26]}],
+        "cracks": [{"scale": 5.0, "width": 0.004, "amount": 0.3, "color": [0.042, 0.078, 0.054], "depth": 0.3}],
+        "specks": [{"scale": 80.0, "share": 0.05, "radius": 0.22, "color": [0.6, 0.42, 0.34], "depth": 0.1}],
+        "fibre": [40.0, 0.25],
+        "rough": 0.85,
+        "bump": 0.003
+      },
+      "water": {"vertex": 1.0, "base": {"scale": 2.0, "colors": [[0.05, 0.09, 0.09], [0.06, 0.1, 0.1]]}, "rough": 0.06, "bump": 0.002}
     },
     "grime": {"make": {"soot_stays_in": 1.6}}
-  }
+  },
+  "furnish": {"floor": {"rooms": {"entry": "cobbles", "med": "cobbles"}}}
 }

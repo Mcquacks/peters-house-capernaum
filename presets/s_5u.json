@@ -57,7 +57,7 @@
     "to": {"upper room": [2.425, 5.6], "ladder": [3.5, 1.6]},
     "min_crooked_deg": 0.0,
     "home": {
-      "ways": [],
+      "ways": [{"from": [2.4, 1.8], "to": {"upper by door_upper": [1.5, 4.175]}, "reach": 0.14}],
       "fires": [],
       "touching": [
         ["peg_", "walls"],
@@ -138,7 +138,26 @@
       "medium_shape": {"kinds": {"block": 1, "rect": 0, "trapezoid": 0, "polygon": 0}, "jitter": 0.018, "face_inset": 0.05, "back_scale": 0.95, "dome": 0.015, "smooth": 0.05}
     },
     "sharp_deg": 30,
-    "lintel": {"window_height": 0.3, "door_height": 0.3}
+    "lintel": {"window_height": 0.3, "door_height": 0.3},
+    "plaster": {
+      "rooms": ["upper"],
+      "step": 0.12,
+      "smooth": 30,
+      "thick": 0.012,
+      "edge": 0.3,
+      "splay": 0.22,
+      "below_top": 0.003,
+      "tone": [0.98, 1.02],
+      "uneven": 0.02,
+      "color": [0.82, 0.79, 0.71],
+      "bands": [
+        {"rooms": ["upper"], "z": [-1, 0.6], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+        {"rooms": ["upper"], "z": [0.66, 0.69], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+        {"rooms": ["upper"], "z": [1.95, 1.99], "mat": "paint_red", "color": [0.36, 0.07, 0.04]}
+      ],
+      "outside": {"foot": 0.6, "corner": 0.03, "thick": 0.014, "smooth": 14, "splay": 0.02, "color": [0.8, 0.77, 0.69], "below_top": 0.003, "reveal": 0.018, "edge": 0.3},
+      "reveal": 0.018
+    }
   },
   "fittings": {
     "wood_color": [0.27, 0.2, 0.13],
@@ -156,8 +175,43 @@
     "curtain": {"colors": [[0.36, 0.07, 0.045], [0.5, 0.42, 0.3], [0.36, 0.28, 0.18]], "side_gap": 0.035, "tie_gap": 0.045},
     "window_bars": {"behind": 0.12, "gap": [0.17, 0.2], "radius": 0.009, "flat": [0.024, 0.007], "jitter": 0.007, "into_stone": 0.03, "color": [0.1, 0.09, 0.085]}
   },
-  "hollows": {"items": []},
-  "home": {"models": {}, "pegs": [], "items": []},
+  "hollows": {"items": [{"id": "niche_1", "wall": "v462_34", "at": [4.4, 4.4], "z": 1.3, "size": [0.25, 0.26, 0.2], "lamp": {"turn": 12, "back": 0.1, "color": [0.5, 0.34, 0.22]}}]},
+  "home": {
+    "models": {
+      "bed_green": {"as": "couch", "size": [1.95, 0.9, 0.46], "wood": [0.24, 0.165, 0.1], "cloth": [0.55, 0.48, 0.36], "cushion": [0.36, 0.07, 0.045], "cover": [0.1, 0.17, 0.11]},
+      "chest": {"size": [0.74, 0.35, 0.37], "board": 0.024, "foot": 0.05, "color": [0.284, 0.21, 0.137]},
+      "lampstand": {"height": 1.05, "wood": [0.24, 0.165, 0.1]},
+      "round_table": {"radius": 0.27, "height": 0.48, "top": 0.04, "color": [0.72, 0.67, 0.56], "wood": [0.24, 0.165, 0.1]},
+      "stool": {"radius": 0.145, "height": 0.27, "top": 0.04, "leg": 0.017, "color": [0.284, 0.21, 0.137]}
+    },
+    "pegs": [
+      {
+        "id": "row_upper",
+        "room": "upper",
+        "wall": "h342_02",
+        "at": [3.0, 3.67],
+        "along": [-0.28, 0.28],
+        "z": 1.6,
+        "loose": true,
+        "iron": true,
+        "color": [0.1, 0.09, 0.085],
+        "radius": 0.008,
+        "deep": 0.06,
+        "out": 0.19,
+        "rise": 14,
+        "hang": 0.62
+      }
+    ],
+    "items": [
+      {"id": "bed_green_1", "model": "bed_green", "room": "upper", "at": [1.6, 7.1], "wall": "h778_02", "jitter": 0, "on_floor": true},
+      {"id": "chest_1", "model": "chest", "room": "upper", "at": [3.3, 7.3], "wall": "h778_02", "jitter": 0, "on_floor": true},
+      {"id": "round_table_1", "model": "round_table", "room": "upper", "at": [2.6, 5.6], "turn": 0, "on_floor": true, "jitter": 0},
+      {"id": "stool_1", "model": "stool", "room": "upper", "at": [3.3, 5.6], "turn": 0, "on_floor": true},
+      {"id": "lampstand_1", "model": "lampstand", "room": "upper", "at": [0.7, 4.6], "wall": "v023_34", "on_floor": true},
+      {"id": "cloak_1", "model": "cloak", "room": "upper", "at": [3.0, 3.67], "wall": "h342_02", "hook": "peg_row_upper_1"},
+      {"id": "cloak_2", "model": "cloak", "room": "upper", "at": [3.0, 3.67], "wall": "h342_02", "hook": "peg_row_upper_2"}
+    ]
+  },
   "materials": {
     "recipes": {
       "plaster": {
@@ -210,7 +264,41 @@
         "rough": 0.34,
         "bump": 0.0004,
         "bsdf": {"Metallic": 0.8}
-      }
+      },
+      "paint_ochre": {
+        "vertex": 0.45,
+        "warp": [2.0, 0.1],
+        "base": {"scale": 5.0, "colors": [[0.4, 0.24, 0.07], [0.55, 0.35, 0.11]]},
+        "patches": [{"scale": 4.0, "threshold": 0.66, "soft": 0.1, "amount": 0.35, "color": [0.62, 0.46, 0.24]}],
+        "cracks": [{"scale": 5.0, "width": 0.004, "amount": 0.3, "color": [0.24, 0.144, 0.042], "depth": 0.3}],
+        "specks": [{"scale": 80.0, "share": 0.05, "radius": 0.22, "color": [0.6, 0.42, 0.34], "depth": 0.1}],
+        "fibre": [40.0, 0.25],
+        "rough": 0.85,
+        "bump": 0.003
+      },
+      "paint_black": {
+        "vertex": 0.45,
+        "warp": [2.0, 0.1],
+        "base": {"scale": 5.0, "colors": [[0.035, 0.032, 0.032], [0.07, 0.063, 0.06]]},
+        "patches": [{"scale": 4.0, "threshold": 0.66, "soft": 0.1, "amount": 0.35, "color": [0.2, 0.18, 0.16]}],
+        "cracks": [{"scale": 5.0, "width": 0.004, "amount": 0.3, "color": [0.021, 0.0192, 0.0192], "depth": 0.3}],
+        "specks": [{"scale": 80.0, "share": 0.05, "radius": 0.22, "color": [0.6, 0.42, 0.34], "depth": 0.1}],
+        "fibre": [40.0, 0.25],
+        "rough": 0.85,
+        "bump": 0.003
+      },
+      "paint_green": {
+        "vertex": 0.45,
+        "warp": [2.0, 0.1],
+        "base": {"scale": 5.0, "colors": [[0.07, 0.13, 0.09], [0.13, 0.2, 0.14]]},
+        "patches": [{"scale": 4.0, "threshold": 0.66, "soft": 0.1, "amount": 0.35, "color": [0.3, 0.34, 0.26]}],
+        "cracks": [{"scale": 5.0, "width": 0.004, "amount": 0.3, "color": [0.042, 0.078, 0.054], "depth": 0.3}],
+        "specks": [{"scale": 80.0, "share": 0.05, "radius": 0.22, "color": [0.6, 0.42, 0.34], "depth": 0.1}],
+        "fibre": [40.0, 0.25],
+        "rough": 0.85,
+        "bump": 0.003
+      },
+      "water": {"vertex": 1.0, "base": {"scale": 2.0, "colors": [[0.05, 0.09, 0.09], [0.06, 0.1, 0.1]]}, "rough": 0.06, "bump": 0.002}
     },
     "grime": {"make": {"soot_stays_in": 1.6}}
   }
