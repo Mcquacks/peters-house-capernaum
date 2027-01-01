@@ -5,6 +5,9 @@
     python -m buildings.export build KEY ...           write a building's files and read them back ("tomb1_m": the mirrored one)
     python -m buildings.export finish                  join the lists and write the README
 
+With BUILDING_SET=rest in the environment all of this (and export_walk, export_view) is about the
+162 later buildings, in export/lake_buildings.
+
 Each step can run side by side with others of its kind. The conventions are
 those of the houses (house/export.py): centimetres, one FBX for each part,
 UCX_ collision in the same file, props written once and placed by a list.
@@ -37,14 +40,17 @@ from .catalog import CATALOG
 from .masonry import polys
 from .plans import every, find
 
-OUT = os.path.join(ROOT, "export", "buildings")
+# Two sets, each a folder that works alone: the 15 first buildings (groups 1 to 4), and the rest (5 to 10).
+REST = os.environ.get("BUILDING_SET", "first") == "rest"
+OUT = os.path.join(ROOT, "export", "lake_buildings" if REST else "buildings")
 TEX = os.path.join(OUT, "textures")
 LISTS = os.path.join(ROOT, "textures", "work_buildings")                    # each run's own notes, joined by finish()
 
 # Built more than once in the game, so a mirrored one is worth having.
 MIRRORED = ("oven2", "oven3", "wine3", "press2", "post", "tomb1", "tomb2", "tomb3", "floor2", "tower1", "tower2", "fold1", "fold2",
             "shop1", "shop2", "shop3", "shop4", "shop5", "fieldhut1", "fieldhut2", "wine_a", "wine_b", "wine_c", "oldtombs", "dove1", "cove", "cistern2", "pen1", "pen2", "pen3")
-DETAIL = {"stone": 0.2}                                                    # share of the triangles kept
+DETAIL = {"stone": 0.2}                                                    # share of the triangles kept...
+MOST = 1_500_000                                                           # ...and no more triangles than this in one mesh
 GROUPS = {"stone": "Stone", "wood": "Wood", "roof": "Roof", "fittings": "Fittings", "ground": "Ground", "water": "Liquid", "parapet": "Parapet", "plaster": "Plaster", "plants": "Plants"}
 NOTES = {"plants": "reeds and weeds, no collision, for your own plants to replace", "stone": "walls and stonework", "wood": "beams, posts, lintels, benches", "roof": "flat roofs, reed roofs, awnings", "fittings": "things fixed in place",
          "ground": "earth floors laid by the builders", "water": "water, oil or dye standing in basins; use your own liquid material if you like",
@@ -52,7 +58,8 @@ NOTES = {"plants": "reeds and weeds, no collision, for your own plants to replac
 
 
 def keys():
-    return [k for p in every() for k in ([p.key, p.key + "_m"] if p.key in MIRRORED else [p.key])]
+    from .plans import first
+    return [k for p in every() if (p.key in first()) != REST for k in ([p.key, p.key + "_m"] if p.key in MIRRORED else [p.key])]
 
 
 def tag(key):
@@ -190,7 +197,7 @@ def finished_mesh(o, params, share=1.0, rings=()):
             me.attributes.remove(me.attributes[a])
     for i, n in enumerate(names):
         me.materials[i] = material(n)
-    me["two_sided"] = bool(me.validate())                                  # drops the back of what was given two faces
+    me["two_sided"] = bool(me.validate()) and not o.get("thinned")                                  # drops the back of what was given two faces
     return me
 
 
@@ -225,6 +232,8 @@ def shapes(b, parts):
     """Every collision solid of the building as convex pieces, each given to
     the part that is seen there. parts: {name: points in the building}."""
     out = {n: [] for n in parts}
+    if not parts:                                                          # a trough: nothing but a placed thing
+        return out
     main = max(parts, key=lambda n: len(parts[n]))
     for i, (q, z0, z1, _) in enumerate(b.solid):
         if i in b.of_things or z1 - z0 < 0.005 or q.area < 1e-5:
@@ -250,7 +259,7 @@ def _digest(me, mats):
 
 def built(key, params):
     whole, key = key, key.removesuffix("_m")
-    return make(find(key), params, with_land=False, mirror=whole != key)
+    return make(find(key), params, with_land=False, mirror=whole != key, split=1_500_000)
 
 
 def parts_of(b, scene, key, params):
@@ -258,20 +267,32 @@ def parts_of(b, scene, key, params):
     P = hx.Parts(scene)
     static, placed, made = [], [], {}
     plain = settings()["home"]["models"]
+    for g in sorted({o.name.split("~")[0] for o in b.things if "~" in o.name}):
+        some = [o for o in b.things if o.name.startswith(g + "~")]
+        share = min(DETAIL.get(g.removeprefix(b.key + "_"), 1.0), MOST / 2 / sum(len(o.data.polygons) for o in some))
+        for o in some:
+            full = o.data
+            thin(o, share)
+            bpy.data.meshes.remove(full)
+        with bpy.context.temp_override(active_object=some[0], object=some[0], selected_objects=some, selected_editable_objects=some):
+            bpy.ops.object.join()
+        b.things = [o for o in b.things if o not in some[1:]]
+        some[0].name, some[0]["thinned"] = g, True
     for o in b.things:
         if "model" in o:
             continue
-        g = o.name.removeprefix(b.key + "_")
-        me = finished_mesh(o, params, DETAIL.get(g, 1.0) if len(o.data.polygons) > 20000 else 1.0, b.rings if g == "parapet" else ())
+        g, _, again = o.name.removeprefix(b.key + "_").partition(".")      # "parapet.001": the parapet of a second roof
+        g += str(int(again) + 1) if again else ""
+        me = finished_mesh(o, params, DETAIL.get(g, 1.0) if len(o.data.polygons) > 20000 and not o.get("thinned") else 1.0, b.rings if g.startswith("parapet") else ())
         static.append((o, g, me))
     pts = {g: hx._co(me) for o, g, me in static}
     ucx = {"water": [], **shapes(b, {g: P for g, P in pts.items() if g != "water"})}
     for o, g, me in static:
         door, lid = "hinge" in o, "closed_at" in o
         at = np.array([*o["hinge"], 0.0] if door else o["pivot"] if lid else (0.0, 0.0, 0.0))
-        name = f"SM_{tag(key)}_{GROUPS.get(g) or g.capitalize()}"
+        name = f"SM_{tag(key)}_{GROUPS.get(g) or g[0].upper() + g[1:]}"
         P.add(name, me, "door" if door else "lid" if lid else "building", "movable" if door or lid else "static", ucx[g],
-              "door leaf, pivot at its hinge; built standing open" if door else "stone lid of the well" if lid else NOTES[g], pivot=at)
+              "door leaf, pivot at its hinge; built standing open" if door else "stone lid of the well" if lid else NOTES[g.rstrip("0123456789")], pivot=at)
         P.list[-1]["paint"] = "tint"
         if lid:
             placed.append({"name": g, "mesh": name, "kind": "lid", "physics": "movable", "location_ue_cm": ue_point(at), "rotation_ue_deg": {"pitch": 0.0, "yaw": 0.0, "roll": 0.0}, "scale": [1.0, 1.0, 1.0],
@@ -332,14 +353,15 @@ def build(key):
         if wrong:
             bad.append((p["name"], wrong))
     k = key.removesuffix("_m")
-    spec, V = CATALOG[k], np.concatenate([hx._co(p["obj"].data) + np.array(p["obj"].location) for p in P.list if p["category"] != "things"])
-    start, goals, _ = b.p.walk
+    spec, V = CATALOG[k], np.concatenate([hx._co(p["obj"].data) + np.array(p["obj"].location) for p in P.list if p["category"] != "things"] or
+                                              [hx._co(o.data) @ np.array(o.matrix_world)[:3, :3].T + np.array(o.matrix_world)[:3, 3] for o in b.things])
+    start, goals, _ = b.p.walk or (None, {}, None)                         # nobody walks on loose boulders
     at = lambda p: ue_point((*b.place(p)[:2], p[2] if len(p) > 2 else 0.0))
     lo, hi = V.min(0), V.max(0)
     man = {"building": key, "title": b.p.title.split(". ", 1)[1] + (", mirrored" if k != key else ""), "about": b.p.sub, "mirror_of": k if k != key else None, "units": "cm", "up": "Z",
            "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
            "covers_ue_cm": {"min": [round(lo[0] * 100, 1), round(-hi[1] * 100, 1), round(lo[2] * 100, 1)], "max": [round(hi[0] * 100, 1), round(-lo[1] * 100, 1), round(hi[2] * 100, 1)]},
-           "places_ue_cm": {"way in": at(start), **{n: at(p) for n, p in {**goals, **spec.get("goals", {})}.items()}},
+           "places_ue_cm": {**({"way in": at(start)} if start else {}), **{n: at(p) for n, p in {**goals, **spec.get("goals", {})}.items()}},
            "holes_in_the_land_ue_cm": [[ue_point((*p, 0))[:2] for p in list(q.simplify(0.02).exterior.coords)[:-1]] for h in b.holes for q in polys(h)],
            "triangles": {"building": sum(r["triangles"] for r in rows if r["category"] != "things"), "things": sum(r["triangles"] for r in rows if r["category"] == "things")},
            "parts": rows, "placements": placed}

@@ -1,0 +1,359 @@
+{
+ "building": "rubbish1",
+ "title": "Rubbish heap",
+ "about": "broken pots, ash and bones",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   54.9,
+   -348.2,
+   -5.4
+  ],
+  "max": [
+   342.4,
+   -55.6,
+   70.2
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   35.0,
+   -35.0,
+   0.0
+  ],
+  "beside": [
+   360.0,
+   -40.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 7604,
+  "things": 1556
+ },
+ "parts": [
+  {
+   "name": "SM_Rubbish1_Fittings",
+   "file": "SM_Rubbish1_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 7604,
+   "materials": [
+    "M_ash",
+    "M_earth",
+    "M_plaster",
+    "M_terracotta"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "155149d1ceeb"
+  },
+  {
+   "name": "SM_T_jar_b",
+   "file": "SM_T_jar_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b8cb9b066307"
+  },
+  {
+   "name": "SM_T_pot_b",
+   "file": "SM_T_pot_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 496,
+   "materials": [
+    "M_cookware"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "9af951c59bb4"
+  },
+  {
+   "name": "SM_T_jug",
+   "file": "SM_T_jug.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 418,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "eb296426b759"
+  }
+ ],
+ "placements": [
+  {
+   "name": "jar_b_000",
+   "mesh": "SM_T_jar_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    166.35,
+    -271.04,
+    30.16
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -103.188,
+    "roll": 82.218
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     -0.2053299993276596,
+     -0.11864999681711197,
+     0.8681899905204773,
+     1.6635099649429321
+    ],
+    [
+     0.876259982585907,
+     -0.027799999341368675,
+     0.20343999564647675,
+     2.7104299068450928
+    ],
+    [
+     0.0,
+     0.8917099833488464,
+     0.12185999751091003,
+     0.3016299903392792
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "pot_b_001",
+   "mesh": "SM_T_pot_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    171.83,
+    -288.65,
+    20.94
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 141.352,
+    "roll": 77.255
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     -0.7028999924659729,
+     0.12399999797344208,
+     -0.548229992389679,
+     1.7182799577713013
+    ],
+    [
+     -0.5620800256729126,
+     -0.15505999326705933,
+     0.6855800151824951,
+     2.886470079421997
+    ],
+    [
+     -0.0,
+     0.8778300285339355,
+     0.19854000210762024,
+     0.20942999422550201
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jug_002",
+   "mesh": "SM_T_jug",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    216.21,
+    -164.16,
+    49.42
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 132.72,
+    "roll": 88.897
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     -0.6105800271034241,
+     0.012719999998807907,
+     -0.661080002784729,
+     2.162130117416382
+    ],
+    [
+     -0.6612100005149841,
+     -0.011749999597668648,
+     0.6104699969291687,
+     1.6416200399398804
+    ],
+    [
+     -0.0,
+     0.8998299837112427,
+     0.017319999635219574,
+     0.49421000480651855
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_b_003",
+   "mesh": "SM_T_jar_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    155.01,
+    -143.79,
+    34.02
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -131.25,
+    "roll": 70.285
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     -0.5934100151062012,
+     -0.22825999557971954,
+     0.6369900107383728,
+     1.5500999689102173
+    ],
+    [
+     0.6766499876976013,
+     -0.20017999410629272,
+     0.5586299896240234,
+     1.4378999471664429
+    ],
+    [
+     0.0,
+     0.8472499847412109,
+     0.303600013256073,
+     0.3402499854564667
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "pot_b_004",
+   "mesh": "SM_T_pot_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    151.47,
+    -154.51,
+    37.04
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -136.781,
+    "roll": 87.79
+   },
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "matrix_world_m": [
+    [
+     -0.6558600068092346,
+     -0.023770000785589218,
+     0.6158599853515625,
+     1.5146600008010864
+    ],
+    [
+     0.6163100004196167,
+     -0.025299999862909317,
+     0.6553699970245361,
+     1.545140027999878
+    ],
+    [
+     0.0,
+     0.8993300199508667,
+     0.034710001200437546,
+     0.3704400062561035
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

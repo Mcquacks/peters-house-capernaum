@@ -1,0 +1,424 @@
+{
+ "building": "jetty6",
+ "title": "Harbor jetty of Hippos",
+ "about": "squared basalt with an elbow at the end, 3.2 m wide, 20 m long",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -0.3,
+   -300.6,
+   -340.0
+  ],
+  "max": [
+   1400.5,
+   1940.6,
+   51.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   460.0,
+   -240.0,
+   0.0
+  ],
+  "middle": [
+   460.0,
+   900.0,
+   0.0
+  ],
+  "elbow": [
+   460.0,
+   1800.0,
+   0.0
+  ],
+  "end": [
+   1140.0,
+   1790.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 82014,
+  "things": 14498
+ },
+ "parts": [
+  {
+   "name": "SM_Jetty6_Stone",
+   "file": "SM_Jetty6_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 79678,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 5,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "7740859f583e"
+  },
+  {
+   "name": "SM_Jetty6_Fittings",
+   "file": "SM_Jetty6_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2336,
+   "materials": [
+    "M_palm_rope"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "785eb5dde5cc"
+  },
+  {
+   "name": "SM_T_fish_basket_a",
+   "file": "SM_T_fish_basket_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2852,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "23dec3320dd1"
+  },
+  {
+   "name": "SM_T_fish_basket_b",
+   "file": "SM_T_fish_basket_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2312,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "05034faaa1cd"
+  },
+  {
+   "name": "SM_T_net_heap",
+   "file": "SM_T_net_heap.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 8050,
+   "materials": [
+    "M_twine"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "33e59119c78c"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_jar_b",
+   "file": "SM_T_jar_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b8cb9b066307"
+  }
+ ],
+ "placements": [
+  {
+   "name": "fish_basket_a_000",
+   "mesh": "SM_T_fish_basket_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1060.0,
+    1840.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     10.600000381469727
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -18.399999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fish_basket_b_001",
+   "mesh": "SM_T_fish_basket_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1000.0,
+    1880.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     10.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -18.799999237060547
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "net_heap_002",
+   "mesh": "SM_T_net_heap",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    370.0,
+    1100.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "matrix_world_m": [
+    [
+     1.2999999523162842,
+     0.0,
+     0.0,
+     3.700000047683716
+    ],
+    [
+     0.0,
+     1.2999999523162842,
+     0.0,
+     -11.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.2999999523162842,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_003",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    560.0,
+    100.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     5.599999904632568
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_b_004",
+   "mesh": "SM_T_jar_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    550.0,
+    160.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     5.5
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -1.600000023841858
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Shore piece: the lake's surface is 0.95 m below its ground level.",
+ "lake_level_ue_cm": -95.0
+}

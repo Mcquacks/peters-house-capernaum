@@ -1,0 +1,526 @@
+{
+ "building": "pen2",
+ "title": "Stone pen",
+ "about": "a low dry wall with a corner shelter. Donkeys, the toll post, inns",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   33.7,
+   -750.0,
+   -25.1
+  ],
+  "max": [
+   964.5,
+   -39.3,
+   206.9
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   460.0,
+   -30.0,
+   0.0
+  ],
+  "inside": [
+   460.0,
+   -300.0,
+   0.0
+  ],
+  "trough": [
+   260.0,
+   -570.0,
+   0.0
+  ],
+  "shelter": [
+   730.0,
+   -520.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 93645,
+  "things": 5990
+ },
+ "parts": [
+  {
+   "name": "SM_Pen2_Stone",
+   "file": "SM_Pen2_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 88265,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 8,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "4f54691334c7"
+  },
+  {
+   "name": "SM_Pen2_Wood",
+   "file": "SM_Pen2_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 152,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 2,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "e8ad1cde37b6"
+  },
+  {
+   "name": "SM_Pen2_Roof",
+   "file": "SM_Pen2_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 5224,
+   "materials": [
+    "M_reed",
+    "M_twine",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "70b2b322bbef"
+  },
+  {
+   "name": "SM_Pen2_Liquid",
+   "file": "SM_Pen2_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 4,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "9251b119427f"
+  },
+  {
+   "name": "SM_T_trough_2a99",
+   "file": "SM_T_trough_2a99.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "a285ef8013fa"
+  },
+  {
+   "name": "SM_T_trough_51fb",
+   "file": "SM_T_trough_51fb.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b5fb3e476285"
+  },
+  {
+   "name": "SM_T_straw_heap_low",
+   "file": "SM_T_straw_heap_low.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2144,
+   "materials": [
+    "M_twine"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "f747177e8c8b"
+  },
+  {
+   "name": "SM_T_pack_saddle",
+   "file": "SM_T_pack_saddle.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1248,
+   "materials": [
+    "M_sacking",
+    "M_twine",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "94f6ac5c1e62"
+  },
+  {
+   "name": "SM_T_tether",
+   "file": "SM_T_tether.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 948,
+   "materials": [
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "c3cb4a4e50cd"
+  },
+  {
+   "name": "SM_T_winnowing_shovel",
+   "file": "SM_T_winnowing_shovel.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 218,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "f94169e02cab"
+  }
+ ],
+ "placements": [
+  {
+   "name": "trough_pen2_3_0_000",
+   "mesh": "SM_T_trough_2a99",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    260.0,
+    -640.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -1.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9998499751091003,
+     -0.01744999922811985,
+     0.0,
+     2.5999999046325684
+    ],
+    [
+     0.01744999922811985,
+     0.9998499751091003,
+     0.0,
+     6.400000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "trough_pen2_9_0_001",
+   "mesh": "SM_T_trough_51fb",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    875.0,
+    -260.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -90.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.0,
+     -1.0,
+     0.0,
+     8.75
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.5999999046325684
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "straw_heap_low_002",
+   "mesh": "SM_T_straw_heap_low",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    700.0,
+    -660.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     7.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     6.599999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "pack_saddle_003",
+   "mesh": "SM_T_pack_saddle",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    860.0,
+    -640.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     8.600000381469727
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     6.400000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "tether_004",
+   "mesh": "SM_T_tether",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    380.0,
+    -130.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.799999952316284
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.2999999523162842
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "winnowing_shovel_005",
+   "mesh": "SM_T_winnowing_shovel",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    140.0,
+    -160.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.399999976158142
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.600000023841858
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

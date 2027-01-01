@@ -1,0 +1,420 @@
+{
+ "building": "syn2",
+ "title": "First synagogue of Magdala",
+ "about": "11 x 11 m, painted walls, mosaic edge, a carved stone in the middle",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -16.2,
+   -1214.3,
+   -14.2
+  ],
+  "max": [
+   1195.8,
+   405.0,
+   574.6
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   580.0,
+   420.0,
+   0.0
+  ],
+  "entry": [
+   590.0,
+   200.0,
+   0.0
+  ],
+  "hall": [
+   590.0,
+   -400.0,
+   0.0
+  ],
+  "back": [
+   590.0,
+   -920.0,
+   0.0
+  ],
+  "west": [
+   260.0,
+   -580.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 396924,
+  "things": 1322
+ },
+ "parts": [
+  {
+   "name": "SM_Syn2_Stone",
+   "file": "SM_Syn2_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 307984,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_Town_limestone",
+    "M_D3_mud_joint"
+   ],
+   "collision": 90,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "cc4c60975b63"
+  },
+  {
+   "name": "SM_Syn2_Wood",
+   "file": "SM_Syn2_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1032,
+   "materials": [
+    "M_D3_timber_grey",
+    "M_D3_wood_grey"
+   ],
+   "collision": 5,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "19c3a2fc431f"
+  },
+  {
+   "name": "SM_Syn2_Roof",
+   "file": "SM_Syn2_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 15788,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_D3_mud_joint",
+    "M_reed",
+    "M_D3_timber_grey"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "13af39fa6589"
+  },
+  {
+   "name": "SM_Syn2_Fittings",
+   "file": "SM_Syn2_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 6660,
+   "materials": [
+    "M_chalkstone",
+    "M_linen_undyed"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "95e1c8dbaaa4"
+  },
+  {
+   "name": "SM_Syn2_Plaster",
+   "file": "SM_Syn2_Plaster.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1786,
+   "materials": [
+    "M_plaster",
+    "M_Town_whitewash"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "lime plaster on the walls, and the straight parapets, of the Roman post and bath",
+   "digest": "c2ba1b3e8be2"
+  },
+  {
+   "name": "SM_Syn2_Parapet",
+   "file": "SM_Syn2_Parapet.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 43144,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_terracotta"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "mud parapet round the roof",
+   "digest": "ca8b764a1ff3"
+  },
+  {
+   "name": "SM_Syn2_Parapet2",
+   "file": "SM_Syn2_Parapet2.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 20086,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_terracotta"
+   ],
+   "collision": 6,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "mud parapet round the roof",
+   "digest": "089cd696ebe3"
+  },
+  {
+   "name": "SM_Syn2_Door_1",
+   "file": "SM_Syn2_Door_1.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 444,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    523.0,
+    310.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "104b4c8f586d"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_sandals",
+   "file": "SM_T_sandals.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 680,
+   "materials": [
+    "M_leather"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "a8c288a9e697"
+  }
+ ],
+ "placements": [
+  {
+   "name": "door_1",
+   "mesh": "SM_Syn2_Door_1",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    523.0,
+    310.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": 92.0
+   }
+  },
+  {
+   "name": "jar_a_000",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    400.0,
+    260.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -2.5999999046325684
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "sandals_001",
+   "mesh": "SM_T_sandals",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    360.0,
+    60.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.5999999046325684
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     -0.6000000238418579
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "sandals_002",
+   "mesh": "SM_T_sandals",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    390.0,
+    30.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -20.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9396899938583374,
+     -0.3420200049877167,
+     0.0,
+     3.9000000953674316
+    ],
+    [
+     0.3420200049877167,
+     0.9396899938583374,
+     0.0,
+     -0.30000001192092896
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

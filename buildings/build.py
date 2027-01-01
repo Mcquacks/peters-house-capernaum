@@ -449,11 +449,13 @@ class Build:
                 self.of_things.update(range(n, len(self.solid)))
                 o["solid"] = True
 
-    def objects(self, scene):
+    def objects(self, scene, split=None):
         col = bpy.data.collections.new(self.key)
         scene.collection.children.link(col)
         for k, m in self.m.items():
-            if m.V:
+            if m.V and split and len(m.F) > split:                         # too much for one mesh to be thinned in one go
+                self.things += [p.object(f"{self.key}_{k}~{i}", col) for i, p in enumerate(m.split(split))]
+            elif m.V:
                 self.things.append(m.object(f"{self.key}_{k}", col))
         for k, m in self.extra:
             self.things.append(m.to_object(f"{self.key}_{k}", col))
@@ -526,14 +528,14 @@ def ground(b, scene, spec):
     return m.object("land", scene.collection)
 
 
-def make(plan, params, seed=7, with_land=True, mirror=False):
+def make(plan, params, seed=7, with_land=True, mirror=False, split=None):
     """Build one plan into an empty scene. Returns the Build."""
     from .catalog import CATALOG
     from . import catalog_faith, catalog_farm, catalog_hidden, catalog_kit, catalog_roman, catalog_small, catalog_town, catalog_trade, catalog_water, catalog_work  # noqa: F401
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     b = Build(plan, params, seed + 1 if mirror else seed).run()
-    b.objects(scene)
+    b.objects(scene, split)
     if mirror:
         b.mirror()
     spec = CATALOG.get(plan.key, {})

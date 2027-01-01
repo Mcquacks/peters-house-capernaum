@@ -46,7 +46,7 @@ def painted(recipe, weight):
 
 
 def main(key, out, views=None, samples=12, width=720):
-    from . import catalog_farm, catalog_town, catalog_trade  # noqa: F401
+    from . import catalog_all  # noqa: F401
     from .build import Build
     params = settings()
     bpy.ops.wm.read_factory_settings(use_empty=True)

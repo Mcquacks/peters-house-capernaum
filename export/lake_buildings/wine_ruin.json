@@ -1,0 +1,232 @@
+{
+ "building": "wine_ruin",
+ "title": "Ruined winepress",
+ "about": "cracked and overgrown, with a cistern under the floor. The Chorazin road",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   56.1,
+   -953.9,
+   -365.5
+  ],
+  "max": [
+   1023.4,
+   -141.8,
+   63.5
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   1000.0,
+   -80.0,
+   0.0
+  ],
+  "floor": [
+   400.0,
+   -660.0,
+   0.0
+  ],
+  "vat": [
+   620.0,
+   -220.0,
+   0.0
+  ],
+  "hole": [
+   620.0,
+   -520.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [
+  [
+   [
+    707.18,
+    -228.04
+   ],
+   [
+    694.68,
+    -361.0
+   ],
+   [
+    831.0,
+    -375.32
+   ],
+   [
+    845.32,
+    -239.0
+   ],
+   [
+    712.67,
+    -223.59
+   ]
+  ],
+  [
+   [
+    576.88,
+    -521.56
+   ],
+   [
+    574.36,
+    -502.89
+   ],
+   [
+    565.09,
+    -485.3
+   ],
+   [
+    553.07,
+    -473.59
+   ],
+   [
+    539.06,
+    -466.39
+   ],
+   [
+    520.52,
+    -463.01
+   ],
+   [
+    501.89,
+    -465.96
+   ],
+   [
+    485.3,
+    -474.91
+   ],
+   [
+    473.59,
+    -486.93
+   ],
+   [
+    466.39,
+    -500.94
+   ],
+   [
+    463.01,
+    -519.48
+   ],
+   [
+    465.96,
+    -538.11
+   ],
+   [
+    474.91,
+    -554.7
+   ],
+   [
+    486.93,
+    -566.41
+   ],
+   [
+    500.94,
+    -573.61
+   ],
+   [
+    519.48,
+    -576.99
+   ],
+   [
+    538.11,
+    -574.04
+   ],
+   [
+    554.7,
+    -565.09
+   ],
+   [
+    566.93,
+    -552.17
+   ],
+   [
+    574.36,
+    -537.11
+   ]
+  ]
+ ],
+ "triangles": {
+  "building": 10816,
+  "things": 0
+ },
+ "parts": [
+  {
+   "name": "SM_Wine_ruin_Stone",
+   "file": "SM_Wine_ruin_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 5162,
+   "materials": [
+    "M_basalt",
+    "M_Town_limestone"
+   ],
+   "collision": 13,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "85d8fb22a9e7"
+  },
+  {
+   "name": "SM_Wine_ruin_Wood",
+   "file": "SM_Wine_ruin_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 592,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 13,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "285f85e6507e"
+  },
+  {
+   "name": "SM_Wine_ruin_Fittings",
+   "file": "SM_Wine_ruin_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2102,
+   "materials": [
+    "M_earth",
+    "M_Town_limestone"
+   ],
+   "collision": 12,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "23f6bbfd9cc4"
+  },
+  {
+   "name": "SM_Wine_ruin_Plants",
+   "file": "SM_Wine_ruin_Plants.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2960,
+   "materials": [
+    "M_leaf"
+   ],
+   "collision": 36,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "reeds and weeds, no collision, for your own plants to replace",
+   "digest": "aa4a2418e5ca"
+  }
+ ],
+ "placements": [],
+ "ground": "Needs a hole in the landscape (holes_in_the_land_ue_cm).",
+ "lake_level_ue_cm": null
+}

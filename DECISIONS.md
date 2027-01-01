@@ -1467,3 +1467,10 @@ The harbor, wells, ovens, shops, workshops, tombs and field buildings are made b
 - **Ruins** have broken tops that slope, not steps like battlements.
 - **Checked:** in every piece that can be entered, a player reaches every named place. Two harbor breakwaters have no walk.
 - Sources, and what is a guess: `buildings/SOURCES.md`, groups 5 to 10.
+
+**B11. The export of the 162.** Made on 2027-01-01, in a folder of its own (`export/lake_buildings`), by the same scripts with `BUILDING_SET=rest` set; the first 15 buildings' files did not change.
+- **Mirrored versions** of the 17 pieces that stand in rows or more than once near each other on the map: shops, field huts, field presses, sheep pens, house cistern, pigeon cave, old tombs, smugglers' cove.
+- **The two stoniest models** (`inn1`, `oldgate`: about 70,000 stones each) are thinned in portions and further than the rest, to under 1 million triangles each.
+- **The round tower of Hippos's gate:** its inner doorway is now 185 cm high. At exactly 180 cm a rounding in the file shut a player out.
+- **Each list says what the ground needs** (`ground`, `holes_in_the_land_ue_cm`, `lake_level_ue_cm`). Where each piece stands is in witness-terrain.
+- All 887 files read back the same, and a player walked through the collision read from the files reaches every place in all 177 that can be walked. 14 of them were pictured again from the exported files. Not tested in Unreal.

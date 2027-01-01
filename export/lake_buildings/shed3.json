@@ -1,0 +1,845 @@
+{
+ "building": "shed3",
+ "title": "Salt shed, workroom",
+ "about": "tables for gutting and packing",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -6.7,
+   -657.6,
+   -25.2
+  ],
+  "max": [
+   1526.7,
+   31.3,
+   394.6
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   270.0,
+   80.0,
+   0.0
+  ],
+  "inside": [
+   270.0,
+   -200.0,
+   0.0
+  ],
+  "middle": [
+   740.0,
+   -200.0,
+   0.0
+  ],
+  "far door": [
+   1170.0,
+   -160.0,
+   0.0
+  ],
+  "far end": [
+   1340.0,
+   -320.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 405958,
+  "things": 7994
+ },
+ "parts": [
+  {
+   "name": "SM_Shed3_Stone",
+   "file": "SM_Shed3_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 356042,
+   "materials": [
+    "M_basalt",
+    "M_D3_mud_joint"
+   ],
+   "collision": 57,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "0e39061b1fd6"
+  },
+  {
+   "name": "SM_Shed3_Wood",
+   "file": "SM_Shed3_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2252,
+   "materials": [
+    "M_D3_timber_grey",
+    "M_D3_wood_grey"
+   ],
+   "collision": 18,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "bd9ac3193c3d"
+  },
+  {
+   "name": "SM_Shed3_Roof",
+   "file": "SM_Shed3_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 8258,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_D3_mud_joint",
+    "M_reed",
+    "M_D3_timber_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "73cc44182ada"
+  },
+  {
+   "name": "SM_Shed3_Liquid",
+   "file": "SM_Shed3_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "a256f7f9c8b4"
+  },
+  {
+   "name": "SM_Shed3_Parapet",
+   "file": "SM_Shed3_Parapet.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 38852,
+   "materials": [
+    "M_basalt",
+    "M_D3_mud_roof"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "mud parapet round the roof",
+   "digest": "5d99ff1f8fe9"
+  },
+  {
+   "name": "SM_Shed3_Door_1",
+   "file": "SM_Shed3_Door_1.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 552,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    203.2,
+    -68.87,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "050531978823"
+  },
+  {
+   "name": "SM_T_sack_b",
+   "file": "SM_T_sack_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "7365750d5740"
+  },
+  {
+   "name": "SM_T_trough_0ce5",
+   "file": "SM_T_trough_0ce5.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "4a5d705db087"
+  },
+  {
+   "name": "SM_T_gutting_board",
+   "file": "SM_T_gutting_board.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 68,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "0a71a7064bbd"
+  },
+  {
+   "name": "SM_T_gutting_knife",
+   "file": "SM_T_gutting_knife.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 64,
+   "materials": [
+    "M_iron",
+    "M_produce"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "2a48d97b7d7f"
+  },
+  {
+   "name": "SM_T_fish_basket_a",
+   "file": "SM_T_fish_basket_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2852,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "23dec3320dd1"
+  },
+  {
+   "name": "SM_T_salt_bowl",
+   "file": "SM_T_salt_bowl.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 320,
+   "materials": [
+    "M_salt",
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "7df70ff38a47"
+  },
+  {
+   "name": "SM_T_bowl_wide",
+   "file": "SM_T_bowl_wide.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "bf2de809930e"
+  },
+  {
+   "name": "SM_T_fish_basket_b",
+   "file": "SM_T_fish_basket_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2312,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "05034faaa1cd"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  }
+ ],
+ "placements": [
+  {
+   "name": "door_1",
+   "mesh": "SM_Shed3_Door_1",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    203.2,
+    -68.87,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": 100.0
+   }
+  },
+  {
+   "name": "sack_b_000",
+   "mesh": "SM_T_sack_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    990.0,
+    -530.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 8.185,
+    "roll": 0.0
+   },
+   "scale": [
+    2.1739,
+    1.9048,
+    1.087
+   ],
+   "matrix_world_m": [
+    [
+     2.1517701148986816,
+     0.27118998765945435,
+     0.0,
+     9.899999618530273
+    ],
+    [
+     -0.3095099925994873,
+     1.8853600025177002,
+     0.0,
+     5.300000190734863
+    ],
+    [
+     0.0,
+     0.0,
+     1.086959958076477,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "trough_shed3_5_0_001",
+   "mesh": "SM_T_trough_0ce5",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    540.0,
+    -545.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     5.400000095367432
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     5.449999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "gutting_board_002",
+   "mesh": "SM_T_gutting_board",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    300.0,
+    -460.0,
+    80.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.599999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "gutting_knife_003",
+   "mesh": "SM_T_gutting_knife",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    380.0,
+    -470.0,
+    80.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.799999952316284
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.699999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fish_basket_a_004",
+   "mesh": "SM_T_fish_basket_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    720.0,
+    -460.0,
+    80.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     7.199999809265137
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.599999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "salt_bowl_005",
+   "mesh": "SM_T_salt_bowl",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    1240.0,
+    -460.0,
+    80.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     12.399999618530273
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.599999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "bowl_wide_006",
+   "mesh": "SM_T_bowl_wide",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    1340.0,
+    -450.0,
+    80.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     13.399999618530273
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.5
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "fish_basket_b_007",
+   "mesh": "SM_T_fish_basket_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    120.0,
+    -520.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.2000000476837158
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     5.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_008",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1400.0,
+    -140.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     14.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.399999976158142
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_009",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    1410.0,
+    -200.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     14.100000381469727
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

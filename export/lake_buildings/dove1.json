@@ -1,0 +1,320 @@
+{
+ "building": "dove1",
+ "title": "Dovecote tower",
+ "about": "round, 4.2 m across and 5 m high, rows of nest holes inside",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   67.7,
+   -471.6,
+   -16.5
+  ],
+  "max": [
+   490.1,
+   -42.0,
+   560.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   280.0,
+   100.0,
+   0.0
+  ],
+  "inside": [
+   280.0,
+   -190.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 170871,
+  "things": 3014
+ },
+ "parts": [
+  {
+   "name": "SM_Dove1_Stone",
+   "file": "SM_Dove1_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 161377,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 26,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "dd5274d69b25"
+  },
+  {
+   "name": "SM_Dove1_Wood",
+   "file": "SM_Dove1_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 604,
+   "materials": [
+    "M_D3_timber_grey",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "d52ce9845fa0"
+  },
+  {
+   "name": "SM_Dove1_Roof",
+   "file": "SM_Dove1_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1262,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_D3_timber_grey"
+   ],
+   "collision": 16,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "fef78538ca6e"
+  },
+  {
+   "name": "SM_Dove1_Plaster",
+   "file": "SM_Dove1_Plaster.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 7628,
+   "materials": [
+    "M_plaster"
+   ],
+   "collision": 26,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "lime plaster on the walls, and the straight parapets, of the Roman post and bath",
+   "digest": "a2ffb003aba8"
+  },
+  {
+   "name": "SM_T_slab_13bf",
+   "file": "SM_T_slab_13bf.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1012,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "8c4be281565f"
+  },
+  {
+   "name": "SM_T_salt_bowl",
+   "file": "SM_T_salt_bowl.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 320,
+   "materials": [
+    "M_salt",
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "7df70ff38a47"
+  },
+  {
+   "name": "SM_T_small_basket",
+   "file": "SM_T_small_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1682,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5dfc36d60ac7"
+  }
+ ],
+ "placements": [
+  {
+   "name": "slab_dove1_2.8_2.6_000",
+   "mesh": "SM_T_slab_13bf",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    280.0,
+    -260.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -135.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.7071099877357483,
+     -0.7071099877357483,
+     0.0,
+     2.799999952316284
+    ],
+    [
+     0.7071099877357483,
+     -0.7071099877357483,
+     0.0,
+     2.5999999046325684
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "salt_bowl_001",
+   "mesh": "SM_T_salt_bowl",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    200.0,
+    -300.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "small_basket_002",
+   "mesh": "SM_T_small_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    230.0,
+    -330.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.299999952316284
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.299999952316284
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

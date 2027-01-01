@@ -1,0 +1,283 @@
+{
+ "building": "fieldhut2",
+ "title": "Raised hut",
+ "about": "a sleeping deck 1.5 m up, with a ladder, for the watchman",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   83.0,
+   -430.2,
+   -25.2
+  ],
+  "max": [
+   425.3,
+   -51.8,
+   336.9
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   70.0,
+   -60.0,
+   0.0
+  ],
+  "ladder": [
+   320.0,
+   -60.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 7564,
+  "things": 2602
+ },
+ "parts": [
+  {
+   "name": "SM_Fieldhut2_Wood",
+   "file": "SM_Fieldhut2_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2108,
+   "materials": [
+    "M_D3_timber_grey",
+    "M_D3_wood_grey"
+   ],
+   "collision": 9,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "dc8cce6a6bee"
+  },
+  {
+   "name": "SM_Fieldhut2_Roof",
+   "file": "SM_Fieldhut2_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 5456,
+   "materials": [
+    "M_reed",
+    "M_twine",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "89de9e5c5dc0"
+  },
+  {
+   "name": "SM_T_bed_mat_a",
+   "file": "SM_T_bed_mat_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 792,
+   "materials": [
+    "M_palm_rope",
+    "M_rush_mat"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "160a45ac1a32"
+  },
+  {
+   "name": "SM_T_water_skin",
+   "file": "SM_T_water_skin.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1544,
+   "materials": [
+    "M_leather",
+    "M_twine"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "84a29252fc9f"
+  },
+  {
+   "name": "SM_T_staff",
+   "file": "SM_T_staff.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 266,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b2a7673b41a3"
+  }
+ ],
+ "placements": [
+  {
+   "name": "bed_mat_a_000",
+   "mesh": "SM_T_bed_mat_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    270.0,
+    -320.0,
+    155.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -3.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9986299872398376,
+     -0.05234000086784363,
+     0.0,
+     2.700000047683716
+    ],
+    [
+     0.05234000086784363,
+     0.9986299872398376,
+     0.0,
+     3.200000047683716
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1.5499999523162842
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "water_skin_001",
+   "mesh": "SM_T_water_skin",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    160.0,
+    -220.0,
+    155.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.600000023841858
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.200000047683716
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1.5499999523162842
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "staff_002",
+   "mesh": "SM_T_staff",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    330.0,
+    -80.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.299999952316284
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.800000011920929
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

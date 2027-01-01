@@ -1,0 +1,419 @@
+{
+ "building": "fieldhut1",
+ "title": "Field hut",
+ "about": "four poles and a roof of branches, 2 x 2 m",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   107.0,
+   -405.5,
+   -25.1
+  ],
+  "max": [
+   399.6,
+   -94.2,
+   216.9
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   70.0,
+   -60.0,
+   0.0
+  ],
+  "shade": [
+   240.0,
+   -190.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 5292,
+  "things": 9196
+ },
+ "parts": [
+  {
+   "name": "SM_Fieldhut1_Wood",
+   "file": "SM_Fieldhut1_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 384,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "77c08e7d9d0c"
+  },
+  {
+   "name": "SM_Fieldhut1_Roof",
+   "file": "SM_Fieldhut1_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 4908,
+   "materials": [
+    "M_reed",
+    "M_twine",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "63d23708a201"
+  },
+  {
+   "name": "SM_T_patched_mat",
+   "file": "SM_T_patched_mat.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2832,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_rush_mat",
+    "M_sackcloth",
+    "M_sacking",
+    "M_twine"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "7240976de191"
+  },
+  {
+   "name": "SM_T_blanket_c",
+   "file": "SM_T_blanket_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2496,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "c36ee8115401"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_water_skin",
+   "file": "SM_T_water_skin.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1544,
+   "materials": [
+    "M_leather",
+    "M_twine"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "84a29252fc9f"
+  },
+  {
+   "name": "SM_T_small_basket",
+   "file": "SM_T_small_basket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1682,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5dfc36d60ac7"
+  }
+ ],
+ "placements": [
+  {
+   "name": "patched_mat_000",
+   "mesh": "SM_T_patched_mat",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    240.0,
+    -290.0,
+    0.4
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -3.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9986299872398376,
+     -0.05234000086784363,
+     0.0,
+     2.4000000953674316
+    ],
+    [
+     0.05234000086784363,
+     0.9986299872398376,
+     0.0,
+     2.9000000953674316
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.004000000189989805
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "blanket_c_001",
+   "mesh": "SM_T_blanket_c",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    297.67,
+    -293.02,
+    2.2
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -93.0,
+    "roll": 0.0
+   },
+   "scale": [
+    0.85,
+    0.85,
+    0.85
+   ],
+   "matrix_world_m": [
+    [
+     -0.04448999837040901,
+     -0.8488399982452393,
+     0.0,
+     2.976710081100464
+    ],
+    [
+     0.8488399982452393,
+     -0.04448999837040901,
+     0.0,
+     2.930219888687134
+    ],
+    [
+     0.0,
+     0.0,
+     0.8500000238418579,
+     0.02199999988079071
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_002",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    320.0,
+    -190.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 92.549,
+    "roll": 0.0
+   },
+   "scale": [
+    0.6992,
+    0.6992,
+    0.6992
+   ],
+   "matrix_world_m": [
+    [
+     -0.031099999323487282,
+     0.6985200047492981,
+     0.0,
+     3.200000047683716
+    ],
+    [
+     -0.6985200047492981,
+     -0.031099999323487282,
+     0.0,
+     1.899999976158142
+    ],
+    [
+     0.0,
+     0.0,
+     0.699209988117218,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "water_skin_003",
+   "mesh": "SM_T_water_skin",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    170.0,
+    -320.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.7000000476837158
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.200000047683716
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "small_basket_004",
+   "mesh": "SM_T_small_basket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    320.0,
+    -290.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.200000047683716
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.9000000953674316
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

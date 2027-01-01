@@ -1,0 +1,276 @@
+{
+ "building": "latrine",
+ "title": "Public latrine",
+ "about": "a bench of twelve seats over a running drain, 6.5 x 5 m. Tiberias",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -2.4,
+   -542.4,
+   -30.0
+  ],
+  "max": [
+   705.0,
+   2.4,
+   409.5
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   150.0,
+   130.0,
+   0.0
+  ],
+  "inside": [
+   320.0,
+   -240.0,
+   0.0
+  ],
+  "seats": [
+   300.0,
+   -340.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 56398,
+  "things": 1004
+ },
+ "parts": [
+  {
+   "name": "SM_Latrine_Stone",
+   "file": "SM_Latrine_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 49600,
+   "materials": [
+    "M_ash",
+    "M_basalt",
+    "M_basalt_worn",
+    "M_Town_limestone",
+    "M_D3_mud_joint"
+   ],
+   "collision": 48,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "c858bffbeacd"
+  },
+  {
+   "name": "SM_Latrine_Wood",
+   "file": "SM_Latrine_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 132,
+   "materials": [
+    "M_D3_timber_grey"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "4ea45929a670"
+  },
+  {
+   "name": "SM_Latrine_Roof",
+   "file": "SM_Latrine_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 4214,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_D3_mud_joint",
+    "M_reed",
+    "M_D3_timber_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "25c49d79fd63"
+  },
+  {
+   "name": "SM_Latrine_Fittings",
+   "file": "SM_Latrine_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 560,
+   "materials": [
+    "M_iron"
+   ],
+   "collision": 5,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "c5de0e7d35a9"
+  },
+  {
+   "name": "SM_Latrine_Liquid",
+   "file": "SM_Latrine_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 20,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "58c295ccae79"
+  },
+  {
+   "name": "SM_Latrine_Plaster",
+   "file": "SM_Latrine_Plaster.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1548,
+   "materials": [
+    "M_plaster",
+    "M_Town_whitewash"
+   ],
+   "collision": 11,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "lime plaster on the walls, and the straight parapets, of the Roman post and bath",
+   "digest": "d27328b21cc0"
+  },
+  {
+   "name": "SM_Latrine_Door_1",
+   "file": "SM_Latrine_Door_1.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 324,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    113.0,
+    -60.0,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "d50b80509c68"
+  },
+  {
+   "name": "SM_T_bucket",
+   "file": "SM_T_bucket.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1004,
+   "materials": [
+    "M_palm_rope",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "67423356d47f"
+  }
+ ],
+ "placements": [
+  {
+   "name": "door_1",
+   "mesh": "SM_Latrine_Door_1",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    113.0,
+    -60.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": 92.0
+   }
+  },
+  {
+   "name": "bucket_000",
+   "mesh": "SM_T_bucket",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    95.0,
+    -120.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.949999988079071
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.2000000476837158
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

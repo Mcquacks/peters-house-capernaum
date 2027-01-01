@@ -1,0 +1,98 @@
+{
+ "building": "drain2",
+ "title": "Covered drain",
+ "about": "slabs the whole way",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -2.0,
+   -248.5,
+   -45.0
+  ],
+  "max": [
+   502.0,
+   -141.4,
+   10.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   35.0,
+   -35.0,
+   0.0
+  ],
+  "beside": [
+   460.0,
+   -50.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [
+  [
+   [
+    0.0,
+    -160.0
+   ],
+   [
+    0.0,
+    -230.0
+   ],
+   [
+    500.0,
+    -230.0
+   ],
+   [
+    500.0,
+    -160.0
+   ]
+  ]
+ ],
+ "triangles": {
+  "building": 2932,
+  "things": 0
+ },
+ "parts": [
+  {
+   "name": "SM_Drain2_Stone",
+   "file": "SM_Drain2_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2920,
+   "materials": [
+    "M_basalt_worn"
+   ],
+   "collision": 10,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "13be4503bfc7"
+  },
+  {
+   "name": "SM_Drain2_Liquid",
+   "file": "SM_Drain2_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 12,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "00d7a30ff764"
+  }
+ ],
+ "placements": [],
+ "ground": "Needs a hole in the landscape (holes_in_the_land_ue_cm).",
+ "lake_level_ue_cm": null
+}

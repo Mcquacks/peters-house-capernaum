@@ -38,7 +38,7 @@ def k_fieldgate(b, s):
         P.plank(m, (x, 1.965, 0.12), (x, 1.965, 1.14), 0.075, 0.03, r, P.GREYWOOD, "timber_grey", up=(0, 1, 0))
     P.plank(m, (2.2, 2.035, 0.2), (3.8, 2.035, 1.05), 0.07, 0.03, r, P.GREYWOOD, "timber_grey", up=(0, 1, 0))
     for z in (0.3, 0.95):                                                  # rope hinges round the post
-        P.bar(m, [(2.05 + 0.115 * math.cos(t) + (0.05 if abs(t - math.pi) > 2.6 else 0), 2 + 0.115 * math.sin(t), z + 0.004 * t) for t in np.linspace(0, 12.5, 25)], 0.011, r, (0.42, 0.34, 0.22), "rope", 6)
+        P.bar(m, [(2.05 + 0.115 * math.cos(t) + (0.05 if abs(t - math.pi) > 2.6 else 0), 2 + 0.115 * math.sin(t), z + 0.004 * t) for t in np.linspace(0, 12.5, 25)], 0.011, r, (0.42, 0.34, 0.22), "palm_rope", 6)
     b.leaves.append((m, a, 0))
     b.hit(s.q, 0.1, s.z1, "gate")
 
@@ -91,7 +91,7 @@ def k_railbar(b, s):
         return DEFAULT["wood"](b, s)
     P.bar(b.m["wood"], [(s.x - s.w / 2, s.y, 1.04), (s.x, s.y + 0.01, 1.03), (s.x + s.w / 2, s.y, 1.045)], [0.055, 0.045], b.rng, P.GREYWOOD, "wood", 10, 0.01)
     for x in (-1.5, 1.5):
-        P.bar(b.m["wood"], [(s.x + x + 0.075 * math.cos(t), s.y + 0.09 * math.sin(t) * 0.6 + 0.003 * t, 1.03 + 0.085 * math.sin(t * 1.0 + 0.8)) for t in np.linspace(0, 18, 32)], 0.009, b.rng, (0.42, 0.34, 0.22), "rope", 5)
+        P.bar(b.m["wood"], [(s.x + x + 0.075 * math.cos(t), s.y + 0.09 * math.sin(t) * 0.6 + 0.003 * t, 1.03 + 0.085 * math.sin(t * 1.0 + 0.8)) for t in np.linspace(0, 18, 32)], 0.009, b.rng, (0.42, 0.34, 0.22), "palm_rope", 5)
     b.hit(s.q, 0.96, 1.1, "rail")
 
 
@@ -161,7 +161,7 @@ def f_woodpile(b, at, l, w, h, kind):
                     a, q = g.uniform(0, 6.3), math.sqrt(g.random())
                     e = [(u + q * k * math.cos(a) + g.uniform(-0.03, 0.03), s, max(0.01, z + q * k * 0.85 * math.sin(a) + g.uniform(-0.03, 0.03))) for s, k in ((-w / 2 * g.uniform(0.9, 1.2), 0.32), (0, 0.17), (w / 2 * g.uniform(0.9, 1.3), 0.36))]
                     P.bar(b.m["fittings"], [f(*p) for p in e], [0.009, 0.004], g, g.choice(((0.22, 0.16, 0.1), (0.3, 0.23, 0.15), (0.17, 0.13, 0.09))), "stick", 5)
-                P.bar(b.m["fittings"], [f(u + 0.185 * math.cos(t), 0, z + 0.165 * math.sin(t)) for t in np.linspace(0, 6.2832, 15)], 0.012, g, (0.42, 0.34, 0.22), "rope", 6)
+                P.bar(b.m["fittings"], [f(u + 0.185 * math.cos(t), 0, z + 0.165 * math.sin(t)) for t in np.linspace(0, 6.2832, 15)], 0.012, g, (0.42, 0.34, 0.22), "palm_rope", 6)
     else:
         for lay, n in ((0, 6), (1, 4), (2, 2)):
             for i in range(n):

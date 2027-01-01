@@ -1,0 +1,99 @@
+{
+ "building": "shade3",
+ "title": "Awning from a wall",
+ "about": "two poles, tied to the wall behind",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   42.1,
+   -402.2,
+   -25.2
+  ],
+  "max": [
+   457.7,
+   -70.0,
+   272.1
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   35.0,
+   -35.0,
+   0.0
+  ],
+  "beside": [
+   460.0,
+   -40.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 35552,
+  "things": 0
+ },
+ "parts": [
+  {
+   "name": "SM_Shade3_Stone",
+   "file": "SM_Shade3_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 33020,
+   "materials": [
+    "M_basalt",
+    "M_D3_mud_joint"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "bfc01c9a5d86"
+  },
+  {
+   "name": "SM_Shade3_Wood",
+   "file": "SM_Shade3_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 232,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 2,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "8f757c46bc0f"
+  },
+  {
+   "name": "SM_Shade3_Roof",
+   "file": "SM_Shade3_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2300,
+   "materials": [
+    "M_sackcloth",
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "a6e0232dc06a"
+  }
+ ],
+ "placements": [],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

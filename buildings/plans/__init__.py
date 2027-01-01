@@ -8,3 +8,9 @@ def every():
 
 def find(key):
     return next(p for p in every() if p.key == key)
+
+
+def first():
+    """The keys of the 15 buildings that were made, and published, first."""
+    from . import group1, group2, group3, group4
+    return {f().key for g in (group1, group2, group3, group4) for f in g.ALL}

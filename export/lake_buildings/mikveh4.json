@@ -1,0 +1,185 @@
+{
+ "building": "mikveh4",
+ "title": "Ritual bath of Gamla",
+ "about": "4.5 x 4 m, beside the synagogue",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -62.0,
+   -557.7,
+   -210.0
+  ],
+  "max": [
+   674.5,
+   62.0,
+   12.7
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   225.0,
+   160.0,
+   0.0
+  ],
+  "top of the steps": [
+   225.0,
+   50.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [
+  [
+   [
+    459.6,
+    9.6
+   ],
+   [
+    -9.6,
+    9.6
+   ],
+   [
+    -9.6,
+    -409.6
+   ],
+   [
+    459.6,
+    -409.6
+   ]
+  ]
+ ],
+ "triangles": {
+  "building": 17961,
+  "things": 680
+ },
+ "parts": [
+  {
+   "name": "SM_Mikveh4_Stone",
+   "file": "SM_Mikveh4_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 17173,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 12,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "e2391510f934"
+  },
+  {
+   "name": "SM_Mikveh4_Fittings",
+   "file": "SM_Mikveh4_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 468,
+   "materials": [
+    "M_plaster"
+   ],
+   "collision": 7,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "5cb55be19475"
+  },
+  {
+   "name": "SM_Mikveh4_Liquid",
+   "file": "SM_Mikveh4_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 320,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "b228f8ae478a"
+  },
+  {
+   "name": "SM_T_sandals",
+   "file": "SM_T_sandals.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 680,
+   "materials": [
+    "M_leather"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "a8c288a9e697"
+  }
+ ],
+ "placements": [
+  {
+   "name": "sandals_000",
+   "mesh": "SM_T_sandals",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    -90.0,
+    -60.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.8999999761581421
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.6000000238418579
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Needs a hole in the landscape (holes_in_the_land_ue_cm).",
+ "lake_level_ue_cm": null
+}

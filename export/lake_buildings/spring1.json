@@ -1,0 +1,378 @@
+{
+ "building": "spring1",
+ "title": "Spring basin",
+ "about": "rock behind, a low wall round a pool of 3 x 2 m. Tabgha",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   64.3,
+   -900.0,
+   -16.6
+  ],
+  "max": [
+   984.2,
+   -126.0,
+   169.8
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   100.0,
+   -80.0,
+   0.0
+  ],
+  "pool": [
+   520.0,
+   -250.0,
+   0.0
+  ],
+  "bench": [
+   230.0,
+   -340.0,
+   0.0
+  ],
+  "trough": [
+   510.0,
+   -120.0,
+   0.0
+  ],
+  "overflow": [
+   800.0,
+   -260.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 17792,
+  "things": 2716
+ },
+ "parts": [
+  {
+   "name": "SM_Spring1_Stone",
+   "file": "SM_Spring1_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 15732,
+   "materials": [
+    "M_basalt",
+    "M_D3_mud_joint"
+   ],
+   "collision": 17,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "50e02b41eb90"
+  },
+  {
+   "name": "SM_Spring1_Liquid",
+   "file": "SM_Spring1_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 340,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "315731514a21"
+  },
+  {
+   "name": "SM_Spring1_Plants",
+   "file": "SM_Spring1_Plants.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1720,
+   "materials": [
+    "M_leaf"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "reeds and weeds, no collision, for your own plants to replace",
+   "digest": "1d59377db343"
+  },
+  {
+   "name": "SM_T_trough_a872",
+   "file": "SM_T_trough_a872.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "6e302a7887aa"
+  },
+  {
+   "name": "SM_T_trough_36f3",
+   "file": "SM_T_trough_36f3.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "03d0dac08af9"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_jar_b",
+   "file": "SM_T_jar_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b8cb9b066307"
+  }
+ ],
+ "placements": [
+  {
+   "name": "trough_spring1_5_0_000",
+   "mesh": "SM_T_trough_a872",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    455.03,
+    -188.08,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -2.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9993900060653687,
+     -0.0348999984562397,
+     0.0,
+     4.550340175628662
+    ],
+    [
+     0.0348999984562397,
+     0.9993900060653687,
+     0.0,
+     1.880810022354126
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "trough_spring1_5_1_001",
+   "mesh": "SM_T_trough_36f3",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    564.97,
+    -191.92,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -2.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9993900060653687,
+     -0.0348999984562397,
+     0.0,
+     5.649660110473633
+    ],
+    [
+     0.0348999984562397,
+     0.9993900060653687,
+     0.0,
+     1.9191900491714478
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_002",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    670.0,
+    -240.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     6.699999809265137
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     2.4000000953674316
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_b_003",
+   "mesh": "SM_T_jar_b",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    420.0,
+    -120.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     4.199999809265137
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.2000000476837158
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

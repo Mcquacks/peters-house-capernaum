@@ -1,0 +1,144 @@
+{
+ "building": "theater",
+ "title": "Theater of Tiberias",
+ "about": "30 m across, half the size of the first real one, two blocks of seats against the hill",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -1609.9,
+   -1609.7,
+   -30.0
+  ],
+  "max": [
+   1609.8,
+   866.0,
+   621.2
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   -1260.0,
+   340.0,
+   0.0
+  ],
+  "orchestra": [
+   0.0,
+   -140.0,
+   0.0
+  ],
+  "foot of the seats": [
+   300.0,
+   -340.0,
+   0.0
+  ],
+  "behind the stage": [
+   0.0,
+   880.0,
+   0.0
+  ],
+  "walk between": [
+   60.0,
+   -1120.0,
+   294.0
+  ],
+  "top row": [
+   60.0,
+   -1520.0,
+   504.0
+  ],
+  "stage": [
+   0.0,
+   420.0,
+   110.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 281729,
+  "things": 0
+ },
+ "parts": [
+  {
+   "name": "SM_Theater_Stone",
+   "file": "SM_Theater_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 271441,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_Town_limestone",
+    "M_D3_mud_joint"
+   ],
+   "collision": 708,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "590861a24efa"
+  },
+  {
+   "name": "SM_Theater_Wood",
+   "file": "SM_Theater_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 7952,
+   "materials": [
+    "M_D3_timber_grey"
+   ],
+   "collision": 12,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "4958d9cfcfd8"
+  },
+  {
+   "name": "SM_Theater_Fittings",
+   "file": "SM_Theater_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1712,
+   "materials": [
+    "M_chalkstone"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "be0740309b52"
+  },
+  {
+   "name": "SM_Theater_Plaster",
+   "file": "SM_Theater_Plaster.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 624,
+   "materials": [
+    "M_plaster",
+    "M_Town_whitewash"
+   ],
+   "collision": 2,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "lime plaster on the walls, and the straight parapets, of the Roman post and bath",
+   "digest": "4e536c75c296"
+  }
+ ],
+ "placements": [],
+ "ground": "The seats stand on their own fill; put the back against the hill.",
+ "lake_level_ue_cm": null
+}

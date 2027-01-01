@@ -1,0 +1,128 @@
+{
+ "building": "trough1",
+ "title": "Stone trough",
+ "about": "one hollowed basalt block, 1.6 m",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   129.0,
+   -214.6,
+   39.0
+  ],
+  "max": [
+   271.0,
+   -165.4,
+   39.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   35.0,
+   -35.0,
+   0.0
+  ],
+  "beside": [
+   360.0,
+   -40.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 2,
+  "things": 716
+ },
+ "parts": [
+  {
+   "name": "SM_Trough1_Liquid",
+   "file": "SM_Trough1_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "58a3d81150be"
+  },
+  {
+   "name": "SM_T_trough_dae9",
+   "file": "SM_T_trough_dae9.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "f525f60f60c5"
+  }
+ ],
+ "placements": [
+  {
+   "name": "trough_trough1_2_0_000",
+   "mesh": "SM_T_trough_dae9",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    200.0,
+    -190.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -3.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.9986299872398376,
+     -0.05234000086784363,
+     0.0,
+     2.0
+    ],
+    [
+     0.05234000086784363,
+     0.9986299872398376,
+     0.0,
+     1.899999976158142
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

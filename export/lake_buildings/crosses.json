@@ -1,0 +1,187 @@
+{
+ "building": "crosses",
+ "title": "Hill of the crucified",
+ "about": "a bare hilltop with standing posts. The Tiberias road",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   170.5,
+   -1023.0,
+   -40.1
+  ],
+  "max": [
+   1464.2,
+   -294.4,
+   296.3
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   800.0,
+   -80.0,
+   0.0
+  ],
+  "posts": [
+   600.0,
+   -600.0,
+   0.0
+  ],
+  "behind": [
+   900.0,
+   -960.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 5122,
+  "things": 1764
+ },
+ "parts": [
+  {
+   "name": "SM_Crosses_Stone",
+   "file": "SM_Crosses_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2362,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 13,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "a43b840105ac"
+  },
+  {
+   "name": "SM_Crosses_Wood",
+   "file": "SM_Crosses_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 296,
+   "materials": [
+    "M_D3_timber_grey"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "e2e5751768ce"
+  },
+  {
+   "name": "SM_Crosses_Fittings",
+   "file": "SM_Crosses_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 64,
+   "materials": [
+    "M_iron"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "6216fc3aaec2"
+  },
+  {
+   "name": "SM_Crosses_Plants",
+   "file": "SM_Crosses_Plants.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2400,
+   "materials": [
+    "M_leaf"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "reeds and weeds, no collision, for your own plants to replace",
+   "digest": "5ef11125be80"
+  },
+  {
+   "name": "SM_T_rope_coil",
+   "file": "SM_T_rope_coil.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1764,
+   "materials": [
+    "M_palm_rope"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "03d856e611e8"
+  }
+ ],
+ "placements": [
+  {
+   "name": "rope_coil_000",
+   "mesh": "SM_T_rope_coil",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    990.0,
+    -420.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     9.899999618530273
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     4.199999809265137
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

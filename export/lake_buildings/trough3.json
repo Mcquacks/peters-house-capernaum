@@ -1,0 +1,97 @@
+{
+ "building": "trough3",
+ "title": "Wooden trough",
+ "about": "a hollowed log",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   108.8,
+   -219.2,
+   -3.3
+  ],
+  "max": [
+   291.2,
+   -160.8,
+   50.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   35.0,
+   -35.0,
+   0.0
+  ],
+  "beside": [
+   360.0,
+   -40.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 552,
+  "things": 0
+ },
+ "parts": [
+  {
+   "name": "SM_Trough3_Stone",
+   "file": "SM_Trough3_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 216,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "54c673438098"
+  },
+  {
+   "name": "SM_Trough3_Wood",
+   "file": "SM_Trough3_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 324,
+   "materials": [
+    "M_D3_timber_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "3d30b8ff88c4"
+  },
+  {
+   "name": "SM_Trough3_Liquid",
+   "file": "SM_Trough3_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 12,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "1e64ca277ce9"
+  }
+ ],
+ "placements": [],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

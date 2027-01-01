@@ -39,6 +39,27 @@ class Mesh:
         self.M, self.S, self.U = self.M + other.M, self.S + other.S, self.U + other.U
         self.n += other.n
 
+    def split(self, limit):
+        """Hands over what is in it as meshes of about limit faces each; no piece is cut in two."""
+        ends = np.cumsum([len(V) for V in self.V])
+        first = np.fromiter((f[0] for f in self.F), np.int64, len(self.F))
+        owner = np.searchsorted(ends, first, side="right")                 # the piece each face belongs to
+        assert (np.diff(owner) >= 0).all()
+        out, a = [], 0
+        while a < len(self.F):
+            b = min(a + limit, len(self.F))
+            b = len(self.F) if b == len(self.F) else int(np.searchsorted(owner, owner[b - 1], side="right"))
+            p, q = int(owner[a]), int(owner[b - 1]) + 1
+            base = int(ends[p - 1]) if p else 0
+            m = Mesh()
+            m.V, m.C = self.V[p:q], self.C[p:q]
+            m.F = [tuple(i - base for i in f) for f in self.F[a:b]]
+            m.M, m.S, m.U, m.n = self.M[a:b], self.S[a:b], self.U[a:b], int(ends[q - 1]) - base
+            out.append(m)
+            a = b
+        self.__init__()
+        return out
+
     def object(self, name, collection):
         me = bpy.data.meshes.new(name)
         V = np.concatenate(self.V)

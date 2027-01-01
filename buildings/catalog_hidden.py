@@ -61,7 +61,7 @@ def k_tent(b, s):
     G = [(i * nv + j, (i + 1) * nv + j, (i + 1) * nv + j + 1, i * nv + j + 1) for i in range(nu - 1) for j in range(nv - 1)]
     k = nu * nv
     b.m["fittings"].add(np.array(V), [q[::-1] for q in G] + [tuple(a + k for a in q) for q in G], "wool", c, True)
-    P.bar(b.m["wood"], [f(-L - 0.5, 0, 0.05), f(-1.2, 0, H), f(0, 0, H - 0.06), f(1.2, 0, H), f(L + 0.5, 0, 0.05)], 0.011, r, (0.42, 0.34, 0.22), "rope", 6)
+    P.bar(b.m["wood"], [f(-L - 0.5, 0, 0.05), f(-1.2, 0, H), f(0, 0, H - 0.06), f(1.2, 0, H), f(L + 0.5, 0, 0.05)], 0.011, r, (0.42, 0.34, 0.22), "palm_rope", 6)
     for u in (-0.95, 0, 0.95):
         for v in (-1, 1):
             P.bar(b.m["wood"], [f(L * u, v * (W + 0.02), 0.14), f(L * u, v * (W + 0.12), -0.1)], 0.018, r, P.WOOD, "wood", 6)
@@ -86,7 +86,7 @@ def k_seatlog(b, s):
 def bandits_more(b):
     P.fire(b.m["fittings"], b.mason, (8.0, 6.6), 0.45, b.rng, lit=True)
     put(b, (7.0, 7.6, "pot_b"), (9.2, 7.5, "bowl_a"), (6.2, 3.2, "chest", 20), (5.0, 3.2, "sack_b"), (7.6, 1.8, "fold_red"), (2.6, 11.0, "tether"), (3.6, 11.4, "pack_saddle"), (1.6, 10.6, "straw_heap_low"), (9.6, 6.8, "water_skin"), (5.8, 4.4, "pannier", 30))
-    P.bar(b.m["wood"], [(2.0, 11.3, 1.0), (2.6, 11.75, 0.94), (3.2, 12.2, 1.0)], 0.012, b.rng, (0.42, 0.34, 0.22), "rope", 6)
+    P.bar(b.m["wood"], [(2.0, 11.3, 1.0), (2.6, 11.75, 0.94), (3.2, 12.2, 1.0)], 0.012, b.rng, (0.42, 0.34, 0.22), "palm_rope", 6)
     for x, y, q in ((10.95, 5.9, 0.1), (5.0, 5.9, -0.12)):
         P.spear(b.m["fittings"], (x, y, 0.02), (x + q, y + 0.35, 1.9), b.rng) if False else None
     weeds(b, (3.4, 5.4, 22), (12.6, 5.2, 22), (10.4, 12.8, 26), (6.2, 13.0, 22), (14.8, 10.2, 26), (1.2, 8.8, 24))
@@ -413,7 +413,7 @@ def k_flaxstook(b, s):
         d = np.array([math.cos(a), math.sin(a), 0])
         p = np.array([s.x, s.y, 0])
         P.bar(b.m["fittings"], [p + d * q * s.r * 0.9, p + d * q * s.r * 0.32 + [0, 0, s.z1 * 0.62], p + d * q * s.r * 0.75 + [0, 0, s.z1 * r.uniform(0.92, 1.08)]], [0.005, 0.003], r, r.choice(((0.45, 0.38, 0.2), (0.5, 0.44, 0.26), (0.38, 0.34, 0.17))), "straw", 4)
-    P.bar(b.m["fittings"], [(s.x + s.r * 0.36 * math.cos(t), s.y + s.r * 0.36 * math.sin(t), s.z1 * 0.62) for t in np.linspace(0, 6.2832, 15)], 0.012, r, (0.4, 0.32, 0.18), "rope", 5)
+    P.bar(b.m["fittings"], [(s.x + s.r * 0.36 * math.cos(t), s.y + s.r * 0.36 * math.sin(t), s.z1 * 0.62) for t in np.linspace(0, 6.2832, 15)], 0.012, r, (0.4, 0.32, 0.18), "palm_rope", 5)
     b.hit(s.q.buffer(-0.08), 0, s.z1 * 0.95, "flax")
 
 

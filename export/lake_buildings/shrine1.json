@@ -1,0 +1,194 @@
+{
+ "building": "shrine1",
+ "title": "Shrine by the stair",
+ "about": "a niche in a small pillar, a shelf for gifts. Hippos",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   148.0,
+   -292.0,
+   -5.0
+  ],
+  "max": [
+   252.0,
+   -184.0,
+   168.0
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   70.0,
+   -50.0,
+   0.0
+  ],
+  "front": [
+   200.0,
+   -100.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 1936,
+  "things": 428
+ },
+ "parts": [
+  {
+   "name": "SM_Shrine1_Stone",
+   "file": "SM_Shrine1_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1936,
+   "materials": [
+    "M_Town_limestone"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "f3efb55fac6b"
+  },
+  {
+   "name": "SM_T_bowl_small",
+   "file": "SM_T_bowl_small.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "26a7a86b71c9"
+  },
+  {
+   "name": "SM_T_cup_a",
+   "file": "SM_T_cup_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 156,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "f420e67021bf"
+  }
+ ],
+ "placements": [
+  {
+   "name": "bowl_small_000",
+   "mesh": "SM_T_bowl_small",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    182.0,
+    -198.0,
+    74.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     1.8200000524520874
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.9800000190734863
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.7400000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "cup_a_001",
+   "mesh": "SM_T_cup_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    216.0,
+    -198.0,
+    74.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.1600000858306885
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.9800000190734863
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.7400000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

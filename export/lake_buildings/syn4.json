@@ -1,0 +1,483 @@
+{
+ "building": "syn4",
+ "title": "Synagogue of Arbel village",
+ "about": "11 x 13 m, fluted columns, plastered walls, two side rooms with benches",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -500.0,
+   -1396.8,
+   -14.3
+  ],
+  "max": [
+   1177.4,
+   42.3,
+   574.5
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   580.0,
+   140.0,
+   0.0
+  ],
+  "hall": [
+   570.0,
+   -500.0,
+   0.0
+  ],
+  "side room": [
+   -200.0,
+   -1020.0,
+   0.0
+  ],
+  "second side room": [
+   -200.0,
+   -340.0,
+   0.0
+  ],
+  "back": [
+   570.0,
+   -1140.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 474960,
+  "things": 1126
+ },
+ "parts": [
+  {
+   "name": "SM_Syn4_Stone",
+   "file": "SM_Syn4_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 358364,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_Town_limestone",
+    "M_D3_mud_joint"
+   ],
+   "collision": 95,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "118bf63cb34b"
+  },
+  {
+   "name": "SM_Syn4_Wood",
+   "file": "SM_Syn4_Wood.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 1412,
+   "materials": [
+    "M_D3_timber_grey",
+    "M_D3_wood_grey"
+   ],
+   "collision": 7,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "beams, posts, lintels, benches",
+   "digest": "27dec1834bcb"
+  },
+  {
+   "name": "SM_Syn4_Roof",
+   "file": "SM_Syn4_Roof.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 22000,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_D3_mud_joint",
+    "M_reed",
+    "M_D3_timber_grey"
+   ],
+   "collision": 5,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "flat roofs, reed roofs, awnings",
+   "digest": "fd915ed476ac"
+  },
+  {
+   "name": "SM_Syn4_Fittings",
+   "file": "SM_Syn4_Fittings.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 116,
+   "materials": [
+    "M_linen_undyed"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "things fixed in place",
+   "digest": "b221ad71e3c6"
+  },
+  {
+   "name": "SM_Syn4_Plaster",
+   "file": "SM_Syn4_Plaster.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 2448,
+   "materials": [
+    "M_plaster",
+    "M_Town_whitewash"
+   ],
+   "collision": 3,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "lime plaster on the walls, and the straight parapets, of the Roman post and bath",
+   "digest": "1407fad21a1d"
+  },
+  {
+   "name": "SM_Syn4_Parapet",
+   "file": "SM_Syn4_Parapet.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 45804,
+   "materials": [
+    "M_basalt",
+    "M_D3_mud_roof",
+    "M_terracotta"
+   ],
+   "collision": 4,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "mud parapet round the roof",
+   "digest": "3fc608a92e45"
+  },
+  {
+   "name": "SM_Syn4_Parapet2",
+   "file": "SM_Syn4_Parapet2.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 21132,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_terracotta"
+   ],
+   "collision": 5,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "mud parapet round the roof",
+   "digest": "56cb7b9daa0c"
+  },
+  {
+   "name": "SM_Syn4_Parapet3",
+   "file": "SM_Syn4_Parapet3.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 23156,
+   "materials": [
+    "M_D3_mud_roof",
+    "M_terracotta"
+   ],
+   "collision": 8,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "mud parapet round the roof",
+   "digest": "1e260f4367bf"
+  },
+  {
+   "name": "SM_Syn4_Door_1",
+   "file": "SM_Syn4_Door_1.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 264,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    523.0,
+    -72.04,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "01ebddf41e5c"
+  },
+  {
+   "name": "SM_Syn4_Door_2",
+   "file": "SM_Syn4_Door_2.fbx",
+   "category": "door",
+   "physics": "movable",
+   "triangles": 264,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    657.0,
+    -73.96,
+    0.0
+   ],
+   "note": "door leaf, pivot at its hinge; built standing open",
+   "digest": "63b5bcb7a76c"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_chest",
+   "file": "SM_T_chest.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 484,
+   "materials": [
+    "M_D3_wood_grey"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "5c0032b60c57"
+  }
+ ],
+ "placements": [
+  {
+   "name": "door_1",
+   "mesh": "SM_Syn4_Door_1",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    523.0,
+    -72.04,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": 92.0
+   }
+  },
+  {
+   "name": "door_2",
+   "mesh": "SM_Syn4_Door_2",
+   "kind": "door",
+   "physics": "movable",
+   "location_ue_cm": [
+    657.0,
+    -73.96,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hinge": {
+    "axis": "Z, through the pivot",
+    "default_state": "open",
+    "closes_yaw_ue_deg": -92.0
+   }
+  },
+  {
+   "name": "jar_a_000",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    -80.0,
+    -120.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.800000011920929
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.2000000476837158
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "chest_001",
+   "mesh": "SM_T_chest",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    -90.0,
+    -1240.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.8999999761581421
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     12.399999618530273
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_002",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    -90.0,
+    -740.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.8999999761581421
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     7.400000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

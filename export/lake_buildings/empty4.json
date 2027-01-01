@@ -1,0 +1,147 @@
+{
+ "building": "empty4",
+ "title": "Empty house 4",
+ "about": "roofless, 7.5 x 7 m. The empty quarter of Gamla",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   -61.4,
+   -812.1,
+   -16.1
+  ],
+  "max": [
+   850.9,
+   47.4,
+   229.7
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   555.0,
+   120.0,
+   0.0
+  ],
+  "inside": [
+   555.0,
+   -300.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [],
+ "triangles": {
+  "building": 319248,
+  "things": 2144
+ },
+ "parts": [
+  {
+   "name": "SM_Empty4_Stone",
+   "file": "SM_Empty4_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 311868,
+   "materials": [
+    "M_basalt",
+    "M_D3_mud_joint"
+   ],
+   "collision": 51,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "3e967170fedd"
+  },
+  {
+   "name": "SM_Empty4_Plants",
+   "file": "SM_Empty4_Plants.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 7380,
+   "materials": [
+    "M_leaf"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "reeds and weeds, no collision, for your own plants to replace",
+   "digest": "a7b8dca9f09a"
+  },
+  {
+   "name": "SM_T_straw_heap_low",
+   "file": "SM_T_straw_heap_low.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2144,
+   "materials": [
+    "M_twine"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "f747177e8c8b"
+  }
+ ],
+ "placements": [
+  {
+   "name": "straw_heap_low_000",
+   "mesh": "SM_T_straw_heap_low",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    590.0,
+    -540.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "matrix_world_m": [
+    [
+     1.2000000476837158,
+     0.0,
+     0.0,
+     5.900000095367432
+    ],
+    [
+     0.0,
+     1.2000000476837158,
+     0.0,
+     5.400000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.2000000476837158,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Level ground.",
+ "lake_level_ue_cm": null
+}

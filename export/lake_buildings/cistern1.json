@@ -1,0 +1,480 @@
+{
+ "building": "cistern1",
+ "title": "Village cistern",
+ "about": "a stone mouth over a bell-shaped pit, fed by rain. Chorazin",
+ "mirror_of": null,
+ "units": "cm",
+ "up": "Z",
+ "origin": "the same point for every part, at ground level; Unreal X = east, Y = south",
+ "covers_ue_cm": {
+  "min": [
+   100.2,
+   -839.2,
+   -302.3
+  ],
+  "max": [
+   875.7,
+   -408.4,
+   50.2
+  ]
+ },
+ "places_ue_cm": {
+  "way in": [
+   780.0,
+   -120.0,
+   0.0
+  ],
+  "mouth": [
+   450.0,
+   -370.0,
+   0.0
+  ],
+  "far side": [
+   400.0,
+   -620.0,
+   0.0
+  ],
+  "bench": [
+   200.0,
+   -520.0,
+   0.0
+  ],
+  "trough": [
+   410.0,
+   -720.0,
+   0.0
+  ],
+  "lid": [
+   690.0,
+   -540.0,
+   0.0
+  ]
+ },
+ "holes_in_the_land_ue_cm": [
+  [
+   [
+    500.61,
+    -481.31
+   ],
+   [
+    496.8,
+    -460.32
+   ],
+   [
+    485.75,
+    -443.78
+   ],
+   [
+    469.2,
+    -432.72
+   ],
+   [
+    449.68,
+    -428.84
+   ],
+   [
+    430.17,
+    -432.72
+   ],
+   [
+    413.62,
+    -443.78
+   ],
+   [
+    402.57,
+    -460.32
+   ],
+   [
+    398.68,
+    -479.84
+   ],
+   [
+    402.57,
+    -499.35
+   ],
+   [
+    413.62,
+    -515.9
+   ],
+   [
+    430.17,
+    -526.96
+   ],
+   [
+    449.68,
+    -530.84
+   ],
+   [
+    469.2,
+    -526.96
+   ],
+   [
+    485.75,
+    -515.9
+   ],
+   [
+    496.8,
+    -499.35
+   ]
+  ]
+ ],
+ "triangles": {
+  "building": 37445,
+  "things": 2716
+ },
+ "parts": [
+  {
+   "name": "SM_Cistern1_Stone",
+   "file": "SM_Cistern1_Stone.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 36697,
+   "materials": [
+    "M_basalt",
+    "M_basalt_worn",
+    "M_D3_mud_joint"
+   ],
+   "collision": 26,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "walls and stonework",
+   "digest": "b1a6a175f39f"
+  },
+  {
+   "name": "SM_Cistern1_Liquid",
+   "file": "SM_Cistern1_Liquid.fbx",
+   "category": "building",
+   "physics": "static",
+   "triangles": 428,
+   "materials": [
+    "M_Town_liquid"
+   ],
+   "collision": 0,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "water, oil or dye standing in basins; use your own liquid material if you like",
+   "digest": "ada5ad0fc086"
+  },
+  {
+   "name": "SM_Cistern1_Lid_1",
+   "file": "SM_Cistern1_Lid_1.fbx",
+   "category": "lid",
+   "physics": "movable",
+   "triangles": 320,
+   "materials": [
+    "M_basalt_worn"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    600.17,
+    -600.27,
+    0.0
+   ],
+   "note": "stone lid of the well",
+   "digest": "aaba6d605fe5"
+  },
+  {
+   "name": "SM_T_trough_7529",
+   "file": "SM_T_trough_7529.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "c118e202f35b"
+  },
+  {
+   "name": "SM_T_trough_944f",
+   "file": "SM_T_trough_944f.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "95e71124d0e9"
+  },
+  {
+   "name": "SM_T_jar_a",
+   "file": "SM_T_jar_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "b07c8cd1806a"
+  },
+  {
+   "name": "SM_T_jar_c",
+   "file": "SM_T_jar_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": 1,
+   "location_ue_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "digest": "6db918899c66"
+  }
+ ],
+ "placements": [
+  {
+   "name": "lid_1",
+   "mesh": "SM_Cistern1_Lid_1",
+   "kind": "lid",
+   "physics": "movable",
+   "location_ue_cm": [
+    600.17,
+    -600.27,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lid": {
+    "default_state": "open",
+    "closed_location_ue_cm": [
+     450.0,
+     -480.0,
+     50.0
+    ]
+   }
+  },
+  {
+   "name": "trough_cistern1_7_0_000",
+   "mesh": "SM_T_trough_7529",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    730.0,
+    -735.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -42.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     0.7431399822235107,
+     -0.6691300272941589,
+     0.0,
+     7.300000190734863
+    ],
+    [
+     0.6691300272941589,
+     0.7431399822235107,
+     0.0,
+     7.349999904632568
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "trough_cistern1_4_0_001",
+   "mesh": "SM_T_trough_944f",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": false,
+   "location_ue_cm": [
+    410.0,
+    -790.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": -178.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     -0.9993900060653687,
+     -0.0348999984562397,
+     0.0,
+     4.099999904632568
+    ],
+    [
+     0.0348999984562397,
+     -0.9993900060653687,
+     0.0,
+     7.900000095367432
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_a_002",
+   "mesh": "SM_T_jar_a",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    300.0,
+    -360.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     3.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.5999999046325684
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "jar_c_003",
+   "mesh": "SM_T_jar_c",
+   "kind": "thing",
+   "physics": "movable",
+   "blocks_the_player": true,
+   "location_ue_cm": [
+    260.0,
+    -390.0,
+    0.0
+   ],
+   "rotation_ue_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+   },
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_m": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     2.5999999046325684
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     3.9000000953674316
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "ground": "Needs a hole in the landscape (holes_in_the_land_ue_cm).",
+ "lake_level_ue_cm": null
+}
