@@ -42,7 +42,8 @@ TEX = os.path.join(OUT, "textures")
 LISTS = os.path.join(ROOT, "textures", "work_buildings")                    # each run's own notes, joined by finish()
 
 # Built more than once in the game, so a mirrored one is worth having.
-MIRRORED = ("oven2", "oven3", "wine3", "press2", "post", "tomb1", "tomb2", "tomb3", "floor2", "tower1", "tower2", "fold1", "fold2")
+MIRRORED = ("oven2", "oven3", "wine3", "press2", "post", "tomb1", "tomb2", "tomb3", "floor2", "tower1", "tower2", "fold1", "fold2",
+            "shop1", "shop2", "shop3", "shop4", "shop5", "fieldhut1", "fieldhut2", "wine_a", "wine_b", "wine_c", "oldtombs", "dove1", "cove", "cistern2", "pen1", "pen2", "pen3")
 DETAIL = {"stone": 0.2}                                                    # share of the triangles kept
 GROUPS = {"stone": "Stone", "wood": "Wood", "roof": "Roof", "fittings": "Fittings", "ground": "Ground", "water": "Liquid", "parapet": "Parapet", "plaster": "Plaster", "plants": "Plants"}
 NOTES = {"plants": "reeds and weeds, no collision, for your own plants to replace", "stone": "walls and stonework", "wood": "beams, posts, lintels, benches", "roof": "flat roofs, reed roofs, awnings", "fittings": "things fixed in place",
