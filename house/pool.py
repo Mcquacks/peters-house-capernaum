@@ -15,8 +15,22 @@ import numpy as np
 from .roofs import _Mesh, _shade
 
 
+KERB = 0.24                                             # how wide the stones round the edge are
+
+
 def outline(c):
     return np.array(c["corners"], float)
+
+
+def grown(c, by):
+    """The pool's outline with every side moved out by so much."""
+    P = outline(c)
+    mid, L = P.mean(0), []
+    for a, b in zip(P, np.roll(P, -1, 0)):
+        n = np.array([b[1] - a[1], a[0] - b[0]]) / np.linalg.norm(b - a)
+        n = n if (a - mid) @ n > 0 else -n
+        L.append((n, a @ n + by))
+    return np.array([np.linalg.solve([L[i - 1][0], L[i][0]], [L[i - 1][1], L[i][1]]) for i in range(len(L))])
 
 
 def build(c, collection, seed):
@@ -25,6 +39,7 @@ def build(c, collection, seed):
     at = lambda u, v: (A * (1 - u) + B * u) * (1 - v) + (D * (1 - u) + C * u) * v
     wide, long = np.linalg.norm(B - A), np.linalg.norm(D - A)
     m, stone, deep, n = _Mesh(), c.get("color", (0.33, 0.33, 0.34)), c["depth"], c["steps"]
+    m.mat = "basalt_worn"
     rim, run = 0.04, (long - c["bottom"]) / n
 
     def block(P, Q, out, z0, z1, proud=0.0):
@@ -43,16 +58,21 @@ def build(c, collection, seed):
                 m.face((a[i], a[(i + 1) % 4], b[(i + 1) % 4], b[i]))
         m.face(rings[-1])
 
+    def bedding(P, Q, out):
+        """The mud behind a face: past its ends and up behind the kerb, so no light comes in at the joints."""
+        u = (Q - P) / np.linalg.norm(Q - P) * 0.06
+        k = [m.vert((*(p - out * 0.03), z), (0.14, 0.13, 0.11)) for p, z in ((P - u, 0.02), (Q + u, 0.02), (Q + u, -deep - 0.1), (P - u, -deep - 0.1))]
+        m.mat, m.wound = "mud", True
+        m.face(k if u[0] * out[1] - u[1] * out[0] > 0 else k[::-1])
+        m.mat, m.wound = "basalt_worn", False
+
     def wall(P, Q, lows):
         """A face in courses; lows(t): how deep it goes at the share t along it."""
         L, u = np.linalg.norm(Q - P), (Q - P) / np.linalg.norm(Q - P)
         mid = (A + B + C + D) / 4
         out = np.array([-u[1], u[0]])
         out = out if (mid - P) @ out > 0 else -out
-        k = [m.vert((*(p - out * 0.03), z), (0.14, 0.13, 0.11)) for p, z in ((P, 0.0), (Q, 0.0), (Q, -deep), (P, -deep))]
-        m.mat = "mud"
-        m.face(k)
-        m.mat = "basalt_worn"
+        bedding(P, Q, out)
         z, top = -0.0, rim
         while z > -deep + 0.02:
             h = min(rng.uniform(0.24, 0.32), z + deep)
@@ -71,6 +91,7 @@ def build(c, collection, seed):
     wall(A, D, down)
     wall(B, C, down)
     wall(D, C, lambda t: -deep)
+    bedding(A, B, (D - A) / long)
 
     def slab(u0, u1, v0, v1, z0, z1, rgb, wear=0.0):
         """A tread stone with an eased and trodden front edge."""
@@ -106,7 +127,7 @@ def build(c, collection, seed):
     def rim_stone(p, q, out):
         u = (q - p) / np.linalg.norm(q - p)
         p, q, rgb, e = p + u * 0.003, q - u * 0.003, _shade(stone, 0.2, rng), 0.012
-        W = 0.24
+        W = KERB
         loops = []
         for o0, o1, z, s in ((0.0, W, -0.05, 0.0), (0.0, W, rim - e, 0.0), (e, W - e, rim, e)):
             loops.append([m.vert((*x, z), _shade(rgb, 0.04, rng)) for x in (p + u * s + out * o0, q - u * s + out * o0, q - u * s + out * o1, p + u * s + out * o1)])
@@ -118,20 +139,22 @@ def build(c, collection, seed):
         L, u = np.linalg.norm(Q - P), (Q - P) / np.linalg.norm(Q - P)
         out = np.array([u[1], -u[0]])
         out = out if (P - (A + C) / 2) @ out > 0 else -out
-        P0, L0 = P, L + 0.24                               # each side runs on past its end, round the corner
+        P0, L0 = P, L + KERB                               # each side runs on past its end, round the corner
         k = max(2, round(L0 / 0.55))
         for i in range(k):
             rim_stone(P0 + u * L0 * i / k, P0 + u * L0 * (i + 1) / k, out)
     o = m.to_object("pool_stone", collection)
     o["room"] = c["room"]
     w = _Mesh()
-    w.mat = "water"
+    w.mat, w.wound = "water", True
     G = 10
     z = -c["water"]
     v0 = (math.floor(c["water"] / (deep / n))) * run / long
+    e, f = B - A, D - A
+    up = (lambda q: q) if e[0] * f[1] - e[1] * f[0] > 0 else (lambda q: q[::-1])          # a mirrored pool runs the other way round
     ids = [[w.vert((*at(i / G, v0 + (1 - v0) * j / G), z), (0.05, 0.09, 0.09)) for i in range(G + 1)] for j in range(G + 1)]
     for j in range(G):
         for i in range(G):
-            w.face((ids[j][i], ids[j][i + 1], ids[j + 1][i + 1], ids[j + 1][i]), True)
+            w.face(up((ids[j][i], ids[j][i + 1], ids[j + 1][i + 1], ids[j + 1][i])), True)
     w.to_object("pool_water", collection)["room"] = c["room"]
     return o

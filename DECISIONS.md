@@ -1443,7 +1443,7 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 - **The steps** go up inside the ring of porches, in a slot between two roofs with a parapet on each side. In S3 the court is too short for steps, so a ladder stands on the kitchen wall.
 - **Walls** of the Greek houses are straight and square, of basalt in level courses, white lime outside above a bare foot. The two F houses stand slightly out of square (D255).
 
-**D257. The ritual bath** (`house/pool.py`) has the size of the one in D255: 2.2 x 2.3 m, 2.0 m deep, seven steps over the whole width, unplastered stone. The water stands 72 cm below the floor; that height is a guess. The level above needs nothing; the ground under it needs a hole.
+**D257. The ritual bath** (`house/pool.py`) has the size of the one in D255: 2.2 x 2.3 m, 2.0 m deep, seven steps over the whole width, unplastered stone. The water stands 72 cm below the floor; that height is a guess. The pool lies 50 cm further from the door than on the plan, so one can walk round to the rest of the room without stepping into it. The level above needs nothing; the ground under it needs a hole.
 
 **D258. Who lives there and what they own.** The families are those of the plan doc. All placing of things is a guess, and so are these models in `house/greek.py`: cistern mouth with a wooden lid, racked shipping jars, store jars sunk in the floor, a draped statue, a grave slab with an empty field, a column head waiting for its cart, a knee-high court altar, the physician's case, the architect's whitened board. The statues and altars stand only in the Greek houses, none at Magdala.
 
@@ -1453,6 +1453,14 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 - Plaster hung into a doorway where the door spans the corner of two rooms' outlines; now cut clean.
 - A slit of up to 30 cm in the collision between the top step and the roof; the top step's collision now runs on under the roof's edge.
 - The upper floor of T4 was closed over the steps in the collision; now open.
+
+**D261. What the look from all sides found** in these houses, corrected in the builder, so every later house gets it too:
+- **Lime coats:** two coats meet exactly in the middle of a doorway; the outer coat covers the free end of a wall and has a top, so no dark slit shows between two storeys or under a ladder's way in; the narrow stairwells stay bare stone.
+- **Stones:** corner stones, step sides and the free back of a stair have faces of their own instead of bare mud.
+- **Roofs:** round a corner with no parapet on either side none stands on the corner either; the mud roofs of the two F houses cover the corner stones.
+- **Porch windows** have shutters and bars like the others.
+- **Floors:** paving stones stop at the edge of a stairwell and of the ritual bath. The bath itself was missing from its room until then.
+- Left as they are: the thin slot between a stair landing's parapet and the house's, and the bare basalt walls of the yards.
 
 ## Buildings other than houses
 

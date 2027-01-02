@@ -200,7 +200,7 @@ def build_preset_stage2(params, scene, segs, rng, seed, splay=False, hollow=Fals
         print(f"[stage2] {village.flatten_party(params, col.objects)} points pressed flat against the neighbour's wall")
     cuts = hollows.cut(params, plan, col, seed) if hollow and "hollows" in params else {}
     if cuts and "seat_loose" in sw:                  # a niche can leave a chip of a stone hanging free
-        print(f"[stage2] {stone_checks.seat_loose(col, **sw['seat_loose'])} chips beside the niches made to fit")
+        print(f"[stage2] {stone_checks.seat_loose(col, sw['seat_loose']['step'], 4.0)} chips beside the niches made to fit")
     if "prop" in sw:
         crooked.build_post(params, col, seed)
     low = bpy.data.collections["walls_lowpoly"]

@@ -274,7 +274,18 @@
         {"rooms": ["office"], "z": [0.78, 0.81], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
         {"rooms": ["office"], "z": [2.05, 2.1], "mat": "paint_red", "color": [0.36, 0.07, 0.04]}
       ],
-      "outside": {"foot": 0.6, "corner": 0.03, "thick": 0.014, "smooth": 14, "splay": 0.02, "color": [0.8, 0.77, 0.69], "below_top": 0.003, "reveal": 0.018, "edge": 0.3},
+      "outside": {
+        "foot": 0.6,
+        "corner": 0.03,
+        "thick": 0.014,
+        "smooth": 14,
+        "splay": 0.02,
+        "color": [0.8, 0.77, 0.69],
+        "below_top": -0.004,
+        "reveal": 0.018,
+        "edge": 0.3,
+        "skip": ["shaft"]
+      },
       "reveal": 0.018
     }
   },

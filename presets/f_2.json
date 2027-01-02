@@ -131,6 +131,7 @@
       "risers": 13,
       "tread": 0.25,
       "parapet_gap": [0.06, 0.06],
+      "end_face": true,
       "wall": "v1315_03"
     }
   ],
@@ -253,6 +254,8 @@
       }
     ],
     "outline_min_edge": 0.12,
+    "parapet_corner_round": [0.02, 0.08],
+    "face_proud": 0.03,
     "mud_bed_drop": 0.05
   },
   "marks": [
@@ -561,7 +564,7 @@
         "id": "row_mariam",
         "room": "mariam",
         "wall": "h1910_03",
-        "at": [4.0496, 18.977],
+        "at": [3.9478, 18.9769],
         "along": [-0.28, 0.28],
         "z": 1.6,
         "loose": true,
@@ -650,8 +653,8 @@
       {"id": "scroll_basket_1", "model": "scroll_basket", "room": "mariam", "at": [-0.14, 0.0], "over": "side_table_1", "turn": 0},
       {"id": "juglet_1", "model": "juglet", "room": "mariam", "at": [0.14, 0.0], "over": "side_table_1", "turn": 20},
       {"id": "lampstand_1", "model": "lampstand", "room": "mariam", "at": [1.203, 18.7436], "wall": "h1910_03", "on_floor": true},
-      {"id": "cloak_pale_1", "model": "cloak_pale", "room": "mariam", "at": [4.0496, 18.977], "wall": "h1910_03", "hook": "peg_row_mariam_1"},
-      {"id": "cloak_2", "model": "cloak", "room": "mariam", "at": [4.0496, 18.977], "wall": "h1910_03", "hook": "peg_row_mariam_2"},
+      {"id": "cloak_pale_1", "model": "cloak_pale", "room": "mariam", "at": [3.9478, 18.9769], "wall": "h1910_03", "hook": "peg_row_mariam_1"},
+      {"id": "cloak_2", "model": "cloak", "room": "mariam", "at": [3.9478, 18.9769], "wall": "h1910_03", "hook": "peg_row_mariam_2"},
       {"id": "stone_table_1", "model": "stone_table", "room": "hall", "at": [9.2257, 17.2996], "turn": 0, "on_floor": true, "jitter": 0},
       {"id": "bronze_jug_1", "model": "bronze_jug", "room": "hall", "at": [-0.2, 0], "over": "stone_table_1", "turn": 0},
       {"id": "cup_a_1", "model": "cup_a", "room": "hall", "at": [0.1, 0.05], "over": "stone_table_1", "turn": 0},

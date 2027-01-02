@@ -131,6 +131,14 @@ def _coat(params, segs, collection, seed, c, outside):
                     e = max(e, e + 0.15 - hit[3])
         return e + 0.012
 
+    # A stair's narrow shaft stays bare (skip: the courtyards without a coat), a little past its outline.
+    leave = []
+    for y in params.get("courtyards", []):
+        if y["id"] in c.get("skip", ()):
+            Q = np.array(y["outline"], float)
+            mid = (Q.min(0) + Q.max(0)) / 2
+            leave.append(Q + np.sign(Q - mid) * 0.3)
+
     def open_side(a, b):                           # a porch's open side: no wall
         v = (b - a) / np.linalg.norm(b - a)
         return "front_beams" in params and abs(_wall_of(a, b, v, segs, outside).project((a + b) / 2)[1]) > 0.06
@@ -174,7 +182,7 @@ def _coat(params, segs, collection, seed, c, outside):
             depth = [half if any(_within(p, R) for R in coated) or
                      (not outside and "outside" in c and not any(_within(p, R) for R in rooms.values())) else c["edge"] for p in across]
             holes = [_reach(tree, edge, h, half, c["splay"]) for h in real]
-            backs = [_reach(tree, edge, h, half, c["splay"], e - 0.03, e == half) for h, e in zip(real, depth)]
+            backs = [_reach(tree, edge, h, half, params["stone_walls"]["plaster"]["splay"] if e == half else c["splay"], e - 0.03, e == half) for h, e in zip(real, depth)]    # both coats feel equally far
             if "reveal" in c:                                  # the coat turns the corner over the jamb stones
                 r = c["reveal"]
                 holes, backs = ([(h[0] + r, h[1] - r, h[2] + r if h[2] > 0 else h[2], h[3] - r) for h in H] for H in (holes, backs))
@@ -208,7 +216,8 @@ def _coat(params, segs, collection, seed, c, outside):
                 for k, off in ((0, abs(s0)), (-1, abs(s1 - L))):    # where the wall runs straight on, the coat is even
                     M[k] = half + (c["corner"] if off > 1e-3 else c["thick"] + 0.008)
             inside = lambda s, z: any(h[0] - 1e-6 < s < h[1] + 1e-6 and h[2] - 1e-6 < z < h[3] + 1e-6 for h in holes)
-            cell = np.array([[not inside((S[x] + S[x + 1]) / 2, (Z[y] + Z[y + 1]) / 2) for y in range(len(Z) - 1)] for x in range(len(S) - 1)])
+            bare = lambda s: outside and any(_within(a + u * s + n * (half + 0.15), Q) for Q in leave)
+            cell = np.array([[not inside((S[x] + S[x + 1]) / 2, (Z[y] + Z[y + 1]) / 2) and not bare((S[x] + S[x + 1]) / 2) for y in range(len(Z) - 1)] for x in range(len(S) - 1)])
             front, back = {}, {}
 
             def splayed(s, z):                                 # the same spot at the back of a splayed opening
@@ -226,6 +235,7 @@ def _coat(params, segs, collection, seed, c, outside):
                     store[key] = m.vert((*p, z), [k * t for k in (c["color"] if band is None else bands[band]["color"])])
                 return store[key]
             for x, end in ((0, ends[0]), (len(S) - 1, ends[1])):
+                end = end and not bare(S[x])
                 for y in range(len(Z) - 1) if end else ():     # the end of the wall, to its middle
                     m.mat = "plaster"
                     f, g = ([m.vert((*(a + u * S[x] + n * o), Z[j]), [k * tone for k in c["color"]]) for j in (y, y + 1)] for o in (M[x, y], 0.0))
@@ -239,6 +249,8 @@ def _coat(params, segs, collection, seed, c, outside):
                     m.face([vert(*q, band=band) for q in ((x + 1, y), (x, y), (x, y + 1), (x + 1, y + 1))], True)
                     if outside and y == 0:                     # the coat's lower edge, over the bare stones
                         m.face([vert(x, y), vert(x + 1, y), vert(x + 1, y, True), vert(x, y, True)])
+                    if outside and y == len(Z) - 2:            # and its top, seen where a stair or a ladder comes up
+                        m.face([vert(x + 1, y + 1), vert(x, y + 1), vert(x, y + 1, True), vert(x + 1, y + 1, True)])
                     if band is not None and bands[band]["z"][0] > 0 and bands[band]["z"][1] - bands[band]["z"][0] < 0.2:    # thin lines stop at the edge of an opening
                         band = None
                         m.mat = "plaster"

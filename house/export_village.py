@@ -706,7 +706,7 @@ def _floor_prisms(params, room, z0, z1):
     from mathutils.geometry import delaunay_2d_cdt
     holes = [np.array(q, float) for q in params.get("furnish", {}).get("floor", {}).get("pits", {}).get(room["id"], [])]
     if (params.get("pool") or {}).get("room") == room["id"]:
-        holes = holes or [np.array(params["pool"]["corners"], float)]
+        holes = [np.array(params["pool"]["corners"], float)]
     if not holes:
         return _prisms(room["outline"], z0, z1)
     P, E = [], []
@@ -792,6 +792,12 @@ def walk(h, params, ex, door, way):
     lad, R = way if way["kind"] == "ladder" else way.get("ladder"), np.empty((0, 3))
     if way["kind"] in ("steps", "level_above"):
         R = up.reach(start, c["radius"], c["height"])
+    if "pool" in params:                                      # down into the bath, and out of it again
+        q = np.array(params["pool"]["corners"], float)
+        low = [*(q[2:].mean(0) * 0.9 + q[:2].mean(0) * 0.1), -params["pool"]["depth"]]
+        say("down into the bath", near(R, low, low[2]) < c["within"], f"gets to within {near(R, low, low[2]) * 100:.0f} cm of its floor")
+        B = up.reach(np.array(low), c["radius"], c["height"])
+        say("out of the bath", near(B, start, 0.0) < 0.5, f"gets back to within {near(B, start, 0.0) * 100:.0f} cm of the street door")
     if "beyond" in c and not high:
         d = near(R, above["checks"]["from"], found[1])
         say("up into the yard above", d < c["within"], f"gets to within {d * 100:.0f} cm of its entrance")

@@ -16,7 +16,8 @@ ahead of it is left open, so the climber walks on without turning
 (roofs.plan_roofs). A stair with a "landing" has a deeper top step instead:
 the climber turns there and steps over the wall it runs along, so the
 parapet is open on that side, and the flight's far end is a stone face too.
-"both_faces" is for a flight beside a wall lower than itself.
+"both_faces" is for a flight beside a wall lower than itself, "end_face" for
+one whose far end stands free of any wall.
 A "guard" ({"margin": extra room beside the landing}) carries the roof's
 parapet on round an open landing, along its outer edge and across its far
 end (roofs._stations); the masonry is built out under it, so it takes
@@ -393,7 +394,7 @@ def build_stairs(params, collection, rng):
         # Face frame: x along the stair (d), y out of the face (o), z up. The
         # face is the region under the treads, a staircase in (s, z).
         SF = np.column_stack([d3, o3, up])
-        if "landing" not in st:
+        if "landing" not in st and not st.get("end_face"):
             face(pt, SF, W, L, n, tread, body_top, [], lambda z0, z1: (0.0, L))
         elif G:
             # The flight's open side up to the landing, and a block of masonry
