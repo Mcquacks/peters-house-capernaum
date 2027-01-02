@@ -1,0 +1,3035 @@
+{
+ "type": "Town",
+ "units": "cm",
+ "up": "Z",
+ "houses": [
+  {
+   "house": "f_1",
+   "title": "Shealtiel, the salt merchant",
+   "household": "Shealtiel, salt merchant, with his wife Mariamme, his mother Tabitha and their maids; his own ritual bath",
+   "mirror_of": null,
+   "plot_cm": [
+    2000.0,
+    2400.0
+   ],
+   "covers_ue_cm": {
+    "min": [
+     -24.2,
+     -2394.2
+    ],
+    "max": [
+     1999.8,
+     1.8
+    ]
+   },
+   "triangles": {
+    "building": 938709,
+    "things": 203706
+   },
+   "manifest": "f_1.json",
+   "street_door": "south",
+   "may_touch": [],
+   "way_to_the_roof": "steps"
+  },
+  {
+   "house": "f_1m",
+   "title": "The salt merchant's house, mirrored",
+   "household": "Shealtiel, salt merchant, with his wife Mariamme, his mother Tabitha and their maids; his own ritual bath",
+   "mirror_of": "f_1",
+   "plot_cm": [
+    2000.0,
+    2400.0
+   ],
+   "covers_ue_cm": {
+    "min": [
+     -1.2,
+     -2393.2
+    ],
+    "max": [
+     2022.8,
+     -1.2
+    ]
+   },
+   "triangles": {
+    "building": 945238,
+    "things": 203628
+   },
+   "manifest": "f_1m.json",
+   "street_door": "south",
+   "may_touch": [],
+   "way_to_the_roof": "steps"
+  },
+  {
+   "house": "f_2",
+   "title": "Mariam of Magdala",
+   "household": "Mariam and her household",
+   "mirror_of": null,
+   "plot_cm": [
+    1900.0,
+    2000.0
+   ],
+   "covers_ue_cm": {
+    "min": [
+     -19.8,
+     -1994.7
+    ],
+    "max": [
+     1908.2,
+     13.3
+    ]
+   },
+   "triangles": {
+    "building": 791046,
+    "things": 166506
+   },
+   "manifest": "f_2.json",
+   "street_door": "south",
+   "may_touch": [],
+   "way_to_the_roof": "steps"
+  },
+  {
+   "house": "f_2m",
+   "title": "Mariam's house, mirrored",
+   "household": "Mariam and her household",
+   "mirror_of": "f_2",
+   "plot_cm": [
+    1900.0,
+    2000.0
+   ],
+   "covers_ue_cm": {
+    "min": [
+     -10.0,
+     -1994.7
+    ],
+    "max": [
+     1918.0,
+     13.3
+    ]
+   },
+   "triangles": {
+    "building": 790144,
+    "things": 166466
+   },
+   "manifest": "f_2m.json",
+   "street_door": "south",
+   "may_touch": [],
+   "way_to_the_roof": "steps"
+  }
+ ],
+ "shared_things": [
+  {
+   "name": "SM_V_balance_a",
+   "file": "SM_V_balance_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 890,
+   "materials": [
+    "M_bronze",
+    "M_lead",
+    "M_twine",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_balance_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "f6ae1c8c00ce2837",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_balance_b",
+   "file": "SM_V_balance_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 890,
+   "materials": [
+    "M_bronze",
+    "M_lead",
+    "M_twine",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_balance_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "5c039534147f0550",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_bale_a",
+   "file": "SM_V_bale_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 828,
+   "materials": [
+    "M_palm_rope",
+    "M_sacking"
+   ],
+   "collision": [
+    "UCX_SM_V_bale_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "85eb9d607556bbfd",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_bale_b",
+   "file": "SM_V_bale_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 828,
+   "materials": [
+    "M_palm_rope",
+    "M_sacking"
+   ],
+   "collision": [
+    "UCX_SM_V_bale_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "9a3d5c3e2f84419f",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_basket_figs_a",
+   "file": "SM_V_basket_figs_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3278,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_produce"
+   ],
+   "collision": [
+    "UCX_SM_V_basket_figs_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "a26d079836bc76ef",
+   "in_houses": [
+    "f_1",
+    "f_1m",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_basket_figs_c",
+   "file": "SM_V_basket_figs_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3278,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_produce"
+   ],
+   "collision": [
+    "UCX_SM_V_basket_figs_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "4911564cb4b49810",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_basket_lentils_a",
+   "file": "SM_V_basket_lentils_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3922,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_produce"
+   ],
+   "collision": [
+    "UCX_SM_V_basket_lentils_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "1a915a7691d43264",
+   "in_houses": [
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_basket_lentils_c",
+   "file": "SM_V_basket_lentils_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3922,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_produce"
+   ],
+   "collision": [
+    "UCX_SM_V_basket_lentils_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "9964ef2f866c3d3b",
+   "in_houses": [
+    "f_1",
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_bed_blue_a",
+   "file": "SM_V_bed_blue_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2404,
+   "materials": [
+    "M_linen_undyed",
+    "M_wood_grey",
+    "M_wool_home"
+   ],
+   "collision": [
+    "UCX_SM_V_bed_blue_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "ca7bb92d7b55cdbe",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_bed_blue_c",
+   "file": "SM_V_bed_blue_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2404,
+   "materials": [
+    "M_linen_undyed",
+    "M_wood_grey",
+    "M_wool_home"
+   ],
+   "collision": [
+    "UCX_SM_V_bed_blue_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "ca7bb92d7b55cdbe",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_bed_c",
+   "file": "SM_V_bed_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2404,
+   "materials": [
+    "M_linen_undyed",
+    "M_wood_grey",
+    "M_wool_home"
+   ],
+   "collision": [
+    "UCX_SM_V_bed_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "2362f8de4016a476",
+   "in_houses": [
+    "f_1",
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_bed_green_c",
+   "file": "SM_V_bed_green_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2404,
+   "materials": [
+    "M_linen_undyed",
+    "M_wood_grey",
+    "M_wool_home"
+   ],
+   "collision": [
+    "UCX_SM_V_bed_green_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "2362f8de4016a476",
+   "in_houses": [
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_bed_mat_a",
+   "file": "SM_V_bed_mat_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 792,
+   "materials": [
+    "M_palm_rope",
+    "M_rush_mat"
+   ],
+   "collision": [],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "5af8977f03a5ec39",
+   "in_houses": [
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_bed_mat_c",
+   "file": "SM_V_bed_mat_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 792,
+   "materials": [
+    "M_palm_rope",
+    "M_rush_mat"
+   ],
+   "collision": [],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "68e9436efad532d6",
+   "in_houses": [
+    "f_1",
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_bed_small_a",
+   "file": "SM_V_bed_small_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2404,
+   "materials": [
+    "M_linen_undyed",
+    "M_wood_grey",
+    "M_wool_home"
+   ],
+   "collision": [
+    "UCX_SM_V_bed_small_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "ca7bb92d7b55cdbe",
+   "in_houses": [
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_bed_small_c",
+   "file": "SM_V_bed_small_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2404,
+   "materials": [
+    "M_linen_undyed",
+    "M_wood_grey",
+    "M_wool_home"
+   ],
+   "collision": [
+    "UCX_SM_V_bed_small_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "ca7bb92d7b55cdbe",
+   "in_houses": [
+    "f_1",
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_blanket_a_a",
+   "file": "SM_V_blanket_a_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3328,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "a6ab30b8b5454424",
+   "in_houses": [
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_blanket_a_b",
+   "file": "SM_V_blanket_a_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3328,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "ff1dde0faf52baab",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_blanket_a_c",
+   "file": "SM_V_blanket_a_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3328,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "c435ad2c514baa1f",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_blanket_b_a",
+   "file": "SM_V_blanket_b_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2496,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "3a27cec7dc8925a7",
+   "in_houses": [
+    "f_1m",
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_blanket_b_b",
+   "file": "SM_V_blanket_b_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2496,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "49ce87b34b098638",
+   "in_houses": [
+    "f_1",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_bowl_a_a",
+   "file": "SM_V_bowl_a_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_bowl_a_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "7dbb962219275c6e",
+   "in_houses": [
+    "f_1m",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_bowl_a_c",
+   "file": "SM_V_bowl_a_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_bowl_a_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "7dbb962219275c6e",
+   "in_houses": [
+    "f_1",
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_bowl_wide_a",
+   "file": "SM_V_bowl_wide_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_bowl_wide_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "99d911053882b095",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_bowl_wide_b",
+   "file": "SM_V_bowl_wide_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_bowl_wide_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "99d911053882b095",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_bowl_wide_c",
+   "file": "SM_V_bowl_wide_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 272,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_bowl_wide_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "99d911053882b095",
+   "in_houses": [
+    "f_1",
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_bronze_jug_a",
+   "file": "SM_V_bronze_jug_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 980,
+   "materials": [
+    "M_bronze"
+   ],
+   "collision": [
+    "UCX_SM_V_bronze_jug_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "23adfe88e743e170",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_bronze_jug_b",
+   "file": "SM_V_bronze_jug_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 980,
+   "materials": [
+    "M_bronze"
+   ],
+   "collision": [
+    "UCX_SM_V_bronze_jug_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "23adfe88e743e170",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_bronze_jug_c",
+   "file": "SM_V_bronze_jug_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 980,
+   "materials": [
+    "M_bronze"
+   ],
+   "collision": [
+    "UCX_SM_V_bronze_jug_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "23adfe88e743e170",
+   "in_houses": [
+    "f_1",
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_bucket_a",
+   "file": "SM_V_bucket_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1004,
+   "materials": [
+    "M_palm_rope",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_bucket_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "3aadceb820adad18",
+   "in_houses": [
+    "f_1",
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_bucket_b",
+   "file": "SM_V_bucket_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1004,
+   "materials": [
+    "M_palm_rope",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_bucket_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "fb20d2745f07f130",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_bucket_c",
+   "file": "SM_V_bucket_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1004,
+   "materials": [
+    "M_palm_rope",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_bucket_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "498299ba5cfd03a6",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_casserole_b",
+   "file": "SM_V_casserole_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 438,
+   "materials": [
+    "M_cookware"
+   ],
+   "collision": [
+    "UCX_SM_V_casserole_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "911ab7610cd08bf1",
+   "in_houses": [
+    "f_1",
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_casserole_c",
+   "file": "SM_V_casserole_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 438,
+   "materials": [
+    "M_cookware"
+   ],
+   "collision": [
+    "UCX_SM_V_casserole_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "911ab7610cd08bf1",
+   "in_houses": [
+    "f_1m",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_chest_a",
+   "file": "SM_V_chest_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 484,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_chest_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "738db447d2bdc769",
+   "in_houses": [
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_chest_b",
+   "file": "SM_V_chest_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 484,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_chest_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "eff2cb02af35d8db",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_chest_c",
+   "file": "SM_V_chest_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 484,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_chest_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "0751cdde1e18ef42",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_cistern_head_a",
+   "file": "SM_V_cistern_head_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1104,
+   "materials": [
+    "M_basalt_worn",
+    "M_twine",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_cistern_head_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "fe69c137a1cc65fd",
+   "in_houses": [
+    "f_1",
+    "f_1m",
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_cistern_head_c",
+   "file": "SM_V_cistern_head_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1104,
+   "materials": [
+    "M_basalt_worn",
+    "M_twine",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_cistern_head_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "fe69c137a1cc65fd",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_cloak_b",
+   "file": "SM_V_cloak_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 10536,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "76b1b0f460954781",
+   "in_houses": [
+    "f_1",
+    "f_1m",
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_cloak_pale_a",
+   "file": "SM_V_cloak_pale_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 10536,
+   "materials": [
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "245a51bb1bd4b776",
+   "in_houses": [
+    "f_1",
+    "f_1m",
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_coin_box_a",
+   "file": "SM_V_coin_box_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2792,
+   "materials": [
+    "M_bronze",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_coin_box_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "27ffe17738cc93dc",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_coin_box_c",
+   "file": "SM_V_coin_box_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2792,
+   "materials": [
+    "M_bronze",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_coin_box_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "ca1d28c00030a04d",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_cooking_pot_a",
+   "file": "SM_V_cooking_pot_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 496,
+   "materials": [
+    "M_cookware"
+   ],
+   "collision": [
+    "UCX_SM_V_cooking_pot_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "c4a4cebde4f15489",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_cooking_pot_b",
+   "file": "SM_V_cooking_pot_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 496,
+   "materials": [
+    "M_cookware"
+   ],
+   "collision": [
+    "UCX_SM_V_cooking_pot_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "0c05cbb9b794b0ba",
+   "in_houses": [
+    "f_1m",
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_cooking_pot_c",
+   "file": "SM_V_cooking_pot_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 496,
+   "materials": [
+    "M_cookware"
+   ],
+   "collision": [
+    "UCX_SM_V_cooking_pot_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "716c1f6b089b8edc",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_couch_ochre_b",
+   "file": "SM_V_couch_ochre_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2404,
+   "materials": [
+    "M_linen_undyed",
+    "M_wood_grey",
+    "M_wool_home"
+   ],
+   "collision": [
+    "UCX_SM_V_couch_ochre_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "7e1380158e3fd8e6",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_couch_ochre_c",
+   "file": "SM_V_couch_ochre_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2404,
+   "materials": [
+    "M_linen_undyed",
+    "M_wood_grey",
+    "M_wool_home"
+   ],
+   "collision": [
+    "UCX_SM_V_couch_ochre_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "7e1380158e3fd8e6",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_cup_a_a",
+   "file": "SM_V_cup_a_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 156,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_cup_a_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "235d970a7ea45b03",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_cup_a_b",
+   "file": "SM_V_cup_a_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 156,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_cup_a_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "235d970a7ea45b03",
+   "in_houses": [
+    "f_1m",
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_firewood_a",
+   "file": "SM_V_firewood_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 384,
+   "materials": [
+    "M_Village_stick"
+   ],
+   "collision": [
+    "UCX_SM_V_firewood_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "13a21a7934d8a654",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_firewood_b",
+   "file": "SM_V_firewood_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 384,
+   "materials": [
+    "M_Village_stick"
+   ],
+   "collision": [
+    "UCX_SM_V_firewood_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "b89201a74df2d574",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_firewood_c",
+   "file": "SM_V_firewood_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 384,
+   "materials": [
+    "M_Village_stick"
+   ],
+   "collision": [
+    "UCX_SM_V_firewood_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "985fdb520f92efe8",
+   "in_houses": [
+    "f_1m",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_floor_mat_small_a",
+   "file": "SM_V_floor_mat_small_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 792,
+   "materials": [
+    "M_palm_rope",
+    "M_rush_mat"
+   ],
+   "collision": [],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "7656fb9d5377ff0b",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_floor_mat_small_b",
+   "file": "SM_V_floor_mat_small_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 792,
+   "materials": [
+    "M_palm_rope",
+    "M_rush_mat"
+   ],
+   "collision": [],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "54487ecf01806128",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_floor_mat_small_c",
+   "file": "SM_V_floor_mat_small_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 792,
+   "materials": [
+    "M_palm_rope",
+    "M_rush_mat"
+   ],
+   "collision": [],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "06d99f3ec0776fba",
+   "in_houses": [
+    "f_1m",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_goat_trough_c",
+   "file": "SM_V_goat_trough_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 436,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_goat_trough_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "b364ab2be11bcb30",
+   "in_houses": [
+    "f_1",
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_hank_blue_a",
+   "file": "SM_V_hank_blue_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3942,
+   "materials": [
+    "M_twine",
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "49930e16242e0880",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_hank_blue_b",
+   "file": "SM_V_hank_blue_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3942,
+   "materials": [
+    "M_twine",
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "34e83ee142c5d5f5",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_hank_gold_b",
+   "file": "SM_V_hank_gold_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3942,
+   "materials": [
+    "M_twine",
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "b65b17b4843637dd",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_hank_gold_c",
+   "file": "SM_V_hank_gold_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3942,
+   "materials": [
+    "M_twine",
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "ad03a5c9aaa7ce2c",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_hank_red_c",
+   "file": "SM_V_hank_red_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3942,
+   "materials": [
+    "M_twine",
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "acc1c5c3d9bde9bd",
+   "in_houses": [
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_hearth_a",
+   "file": "SM_V_hearth_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 514,
+   "materials": [
+    "M_Village_ash",
+    "M_bark",
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_hearth_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "aeee8a61f9909c6a",
+   "in_houses": [
+    "f_1m",
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_hearth_b",
+   "file": "SM_V_hearth_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 514,
+   "materials": [
+    "M_Village_ash",
+    "M_bark",
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_hearth_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "3e22a8d7e475b483",
+   "in_houses": [
+    "f_1",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_hearth_block_a",
+   "file": "SM_V_hearth_block_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2420,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_hearth_block_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "44aa5413a92ca70a",
+   "in_houses": [
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_hearth_block_c",
+   "file": "SM_V_hearth_block_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2420,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_hearth_block_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "58d1be8e7c616655",
+   "in_houses": [
+    "f_1",
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_jar_a_b",
+   "file": "SM_V_jar_a_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_jar_a_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "4360d37384e663be",
+   "in_houses": [
+    "f_1",
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_jar_a_c",
+   "file": "SM_V_jar_a_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_jar_a_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "93192c53eaf7ab33",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_jar_b_a",
+   "file": "SM_V_jar_b_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_jar_b_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "3070912af8f124e3",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_jar_b_c",
+   "file": "SM_V_jar_b_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 642,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_jar_b_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "c0e56fc966c69299",
+   "in_houses": [
+    "f_1",
+    "f_1m",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_jar_lid_a",
+   "file": "SM_V_jar_lid_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 140,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_jar_lid_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "599fffba546e4a92",
+   "in_houses": [
+    "f_1",
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_jar_lid_b",
+   "file": "SM_V_jar_lid_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 140,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_jar_lid_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "599fffba546e4a92",
+   "in_houses": [
+    "f_1m",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_juglet_a",
+   "file": "SM_V_juglet_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 418,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_juglet_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "4f25233ffa800b75",
+   "in_houses": [
+    "f_1m",
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_juglet_c",
+   "file": "SM_V_juglet_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 418,
+   "materials": [
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_juglet_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "4f25233ffa800b75",
+   "in_houses": [
+    "f_1",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_ladle_a",
+   "file": "SM_V_ladle_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 180,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_ladle_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "9f23d597a5c08527",
+   "in_houses": [
+    "f_1m",
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_ladle_b",
+   "file": "SM_V_ladle_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 180,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_ladle_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "9f23d597a5c08527",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_ladle_c",
+   "file": "SM_V_ladle_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 180,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_ladle_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "9f23d597a5c08527",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_lampstand_b",
+   "file": "SM_V_lampstand_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 656,
+   "materials": [
+    "M_terracotta",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_lampstand_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "3a95f00dec6a3ee3",
+   "in_houses": [
+    "f_1",
+    "f_1m",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_lampstand_c",
+   "file": "SM_V_lampstand_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 656,
+   "materials": [
+    "M_terracotta",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_lampstand_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "f6a522c0f9479cba",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_letter_table_a",
+   "file": "SM_V_letter_table_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 408,
+   "materials": [
+    "M_chalkstone"
+   ],
+   "collision": [
+    "UCX_SM_V_letter_table_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "c9e4516a7974360e",
+   "in_houses": [
+    "f_1",
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_patched_mat_a",
+   "file": "SM_V_patched_mat_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2832,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_rush_mat",
+    "M_sackcloth",
+    "M_sacking",
+    "M_twine"
+   ],
+   "collision": [],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "e1c803d26ff59491",
+   "in_houses": [
+    "f_1",
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_plain_table_b",
+   "file": "SM_V_plain_table_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 144,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_plain_table_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "dcbbeb16f5857236",
+   "in_houses": [
+    "f_1",
+    "f_1m",
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_plain_table_c",
+   "file": "SM_V_plain_table_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 144,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_plain_table_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "86e417e240798102",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_round_table_a",
+   "file": "SM_V_round_table_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 864,
+   "materials": [
+    "M_chalkstone",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_round_table_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "fd7c328448d89656",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_round_table_c",
+   "file": "SM_V_round_table_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 864,
+   "materials": [
+    "M_chalkstone",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_round_table_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "14108a8cf112025e",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_sack_a",
+   "file": "SM_V_sack_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": [
+    "UCX_SM_V_sack_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "3649447b763df420",
+   "in_houses": [
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_sack_b_a",
+   "file": "SM_V_sack_b_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": [
+    "UCX_SM_V_sack_b_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "90e2ce1b4664c44c",
+   "in_houses": [
+    "f_1",
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_sack_b_b",
+   "file": "SM_V_sack_b_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": [
+    "UCX_SM_V_sack_b_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "ce82fa6548648cb3",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_sack_b_c",
+   "file": "SM_V_sack_b_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": [
+    "UCX_SM_V_sack_b_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "7017170cac0a8dc3",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_sack_big_a",
+   "file": "SM_V_sack_big_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": [
+    "UCX_SM_V_sack_big_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "8e213e20b9cc5776",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_sack_big_c",
+   "file": "SM_V_sack_big_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": [
+    "UCX_SM_V_sack_big_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "aef8a46b8a91b330",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_sack_c",
+   "file": "SM_V_sack_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": [
+    "UCX_SM_V_sack_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "7e9da4a9432660fa",
+   "in_houses": [
+    "f_1",
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_salt_bowl_a",
+   "file": "SM_V_salt_bowl_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 320,
+   "materials": [
+    "M_salt",
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_salt_bowl_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "c0330a5c633322e6",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_salt_bowl_b",
+   "file": "SM_V_salt_bowl_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 320,
+   "materials": [
+    "M_salt",
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_salt_bowl_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "b9d0af4b68bc99ed",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_salt_bowl_c",
+   "file": "SM_V_salt_bowl_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 320,
+   "materials": [
+    "M_salt",
+    "M_terracotta"
+   ],
+   "collision": [
+    "UCX_SM_V_salt_bowl_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "31b9d82590406d0c",
+   "in_houses": [
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_salt_sack_c",
+   "file": "SM_V_salt_sack_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 748,
+   "materials": [
+    "M_sacking"
+   ],
+   "collision": [
+    "UCX_SM_V_salt_sack_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "cc65915007f67e07",
+   "in_houses": [
+    "f_1",
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_scroll_basket_a",
+   "file": "SM_V_scroll_basket_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3792,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_reed"
+   ],
+   "collision": [
+    "UCX_SM_V_scroll_basket_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "d541600a8b9bd64b",
+   "in_houses": [
+    "f_1",
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_scroll_basket_b",
+   "file": "SM_V_scroll_basket_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3792,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_reed"
+   ],
+   "collision": [
+    "UCX_SM_V_scroll_basket_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "c69d9b36e9c6e288",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_scroll_basket_c",
+   "file": "SM_V_scroll_basket_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 3792,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_reed"
+   ],
+   "collision": [
+    "UCX_SM_V_scroll_basket_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "1e31459900a1f776",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_side_table_c",
+   "file": "SM_V_side_table_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 408,
+   "materials": [
+    "M_chalkstone"
+   ],
+   "collision": [
+    "UCX_SM_V_side_table_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "bb8026b7f61c0603",
+   "in_houses": [
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_silver_cup_a",
+   "file": "SM_V_silver_cup_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1240,
+   "materials": [
+    "M_Village_silver"
+   ],
+   "collision": [
+    "UCX_SM_V_silver_cup_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "e3529a172e66f0b2",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_silver_cup_c",
+   "file": "SM_V_silver_cup_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1240,
+   "materials": [
+    "M_Village_silver"
+   ],
+   "collision": [
+    "UCX_SM_V_silver_cup_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "e3529a172e66f0b2",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_sitting_stone_b",
+   "file": "SM_V_sitting_stone_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 106,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_sitting_stone_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "09f42525d7069480",
+   "in_houses": [
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_small_basket_a",
+   "file": "SM_V_small_basket_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1682,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": [
+    "UCX_SM_V_small_basket_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "20eedbcdbe777b3f",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_small_basket_b",
+   "file": "SM_V_small_basket_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1682,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope"
+   ],
+   "collision": [
+    "UCX_SM_V_small_basket_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "20eedbcdbe777b3f",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_spindle_a",
+   "file": "SM_V_spindle_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 398,
+   "materials": [
+    "M_basalt",
+    "M_wood_grey",
+    "M_wool_home"
+   ],
+   "collision": [],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "311af410d5ecd68f",
+   "in_houses": [
+    "f_1",
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_stone_bench_a",
+   "file": "SM_V_stone_bench_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1728,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_stone_bench_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "620345f5ffa594ed",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_stone_bench_b",
+   "file": "SM_V_stone_bench_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1728,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_stone_bench_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "342b747d95407d73",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_stone_bench_c_a",
+   "file": "SM_V_stone_bench_c_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1364,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_stone_bench_c_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "609a29bd04bc99ef",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_stone_bench_c_c",
+   "file": "SM_V_stone_bench_c_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1364,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_stone_bench_c_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "26193dafa8aba1d6",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_stone_bench_s_a",
+   "file": "SM_V_stone_bench_s_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1304,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_stone_bench_s_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "51e194c01b15d782",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_stone_bench_s_b",
+   "file": "SM_V_stone_bench_s_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1304,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_stone_bench_s_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "80aefd2004880adf",
+   "in_houses": [
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_stone_bench_s_c",
+   "file": "SM_V_stone_bench_s_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1304,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_stone_bench_s_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "9631634c652d4fa1",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_stone_table_a",
+   "file": "SM_V_stone_table_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 408,
+   "materials": [
+    "M_chalkstone"
+   ],
+   "collision": [
+    "UCX_SM_V_stone_table_a_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "550877daec7c75b0",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_stone_table_c",
+   "file": "SM_V_stone_table_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 408,
+   "materials": [
+    "M_chalkstone"
+   ],
+   "collision": [
+    "UCX_SM_V_stone_table_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "550877daec7c75b0",
+   "in_houses": [
+    "f_1",
+    "f_1m",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_stool_a",
+   "file": "SM_V_stool_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 120,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_stool_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "1d603e372069befe",
+   "in_houses": [
+    "f_1",
+    "f_1m",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_stool_c",
+   "file": "SM_V_stool_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 120,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_stool_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "3e8a7620904f6cfa",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_stool_fine_a",
+   "file": "SM_V_stool_fine_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 120,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_stool_fine_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "90bf7a18974dd4e6",
+   "in_houses": [
+    "f_1m",
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_stool_fine_b",
+   "file": "SM_V_stool_fine_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 120,
+   "materials": [
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_stool_fine_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "10e2165f2aa8f7ee",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_strongbox_b",
+   "file": "SM_V_strongbox_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 528,
+   "materials": [
+    "M_iron",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_strongbox_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "5384713654aae252",
+   "in_houses": [
+    "f_1",
+    "f_1m",
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_strongbox_c",
+   "file": "SM_V_strongbox_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 528,
+   "materials": [
+    "M_iron",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_strongbox_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "5384713654aae252",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_upright_loom_b",
+   "file": "SM_V_upright_loom_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 6108,
+   "materials": [
+    "M_terracotta",
+    "M_wood_grey",
+    "M_wool_home"
+   ],
+   "collision": [
+    "UCX_SM_V_upright_loom_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "7af097083a9ab33f",
+   "in_houses": [
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_upright_loom_c",
+   "file": "SM_V_upright_loom_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 6108,
+   "materials": [
+    "M_terracotta",
+    "M_wood_grey",
+    "M_wool_home"
+   ],
+   "collision": [
+    "UCX_SM_V_upright_loom_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "d8e1451f2de71b89",
+   "in_houses": [
+    "f_2"
+   ]
+  },
+  {
+   "name": "SM_V_water_skin_c",
+   "file": "SM_V_water_skin_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1544,
+   "materials": [
+    "M_leather",
+    "M_twine"
+   ],
+   "collision": [
+    "UCX_SM_V_water_skin_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "648aa6da38e47a46",
+   "in_houses": [
+    "f_1",
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_water_trough_b",
+   "file": "SM_V_water_trough_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_water_trough_b_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "56820c784a51abdd",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_water_trough_c",
+   "file": "SM_V_water_trough_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 716,
+   "materials": [
+    "M_basalt"
+   ],
+   "collision": [
+    "UCX_SM_V_water_trough_c_00"
+   ],
+   "vertex_colour": "masks, all zero",
+   "note": "",
+   "digest": "1ed57ccbe0a7d05f",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_wool_basket_a",
+   "file": "SM_V_wool_basket_a.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2926,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_wool_home"
+   ],
+   "collision": [
+    "UCX_SM_V_wool_basket_a_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "839da0034ef75b39",
+   "in_houses": [
+    "f_1"
+   ]
+  },
+  {
+   "name": "SM_V_wool_basket_c",
+   "file": "SM_V_wool_basket_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 2926,
+   "materials": [
+    "M_palm_plait",
+    "M_palm_rope",
+    "M_wool_home"
+   ],
+   "collision": [
+    "UCX_SM_V_wool_basket_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "d145463970ac724a",
+   "in_houses": [
+    "f_1m",
+    "f_2",
+    "f_2m"
+   ]
+  },
+  {
+   "name": "SM_V_writing_things_b",
+   "file": "SM_V_writing_things_b.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1612,
+   "materials": [
+    "M_bronze",
+    "M_leather",
+    "M_reed",
+    "M_terracotta",
+    "M_twine",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_writing_things_b_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "43a66d3874f4ce60",
+   "in_houses": [
+    "f_1m"
+   ]
+  },
+  {
+   "name": "SM_V_writing_things_c",
+   "file": "SM_V_writing_things_c.fbx",
+   "category": "things",
+   "physics": "movable",
+   "triangles": 1612,
+   "materials": [
+    "M_bronze",
+    "M_leather",
+    "M_reed",
+    "M_terracotta",
+    "M_twine",
+    "M_wood_grey"
+   ],
+   "collision": [
+    "UCX_SM_V_writing_things_c_00"
+   ],
+   "vertex_colour": "own colour",
+   "note": "",
+   "digest": "f8ed9c99e04821c8",
+   "in_houses": [
+    "f_1"
+   ]
+  }
+ ],
+ "materials": {
+  "M_F1_Walls_back_rooms": {
+   "BaseColor": "T_F1_Walls_back_rooms_BaseColor.png",
+   "Roughness": "T_F1_Walls_back_rooms_Roughness.png",
+   "Normal": "T_F1_Walls_back_rooms_Normal.png"
+  },
+  "M_F1_Walls_front_rooms": {
+   "BaseColor": "T_F1_Walls_front_rooms_BaseColor.png",
+   "Roughness": "T_F1_Walls_front_rooms_Roughness.png",
+   "Normal": "T_F1_Walls_front_rooms_Normal.png"
+  },
+  "M_F1_Walls_side_rooms": {
+   "BaseColor": "T_F1_Walls_side_rooms_BaseColor.png",
+   "Roughness": "T_F1_Walls_side_rooms_Roughness.png",
+   "Normal": "T_F1_Walls_side_rooms_Normal.png"
+  },
+  "M_F1_Walls_yard_walls": {
+   "BaseColor": "T_F1_Walls_yard_walls_BaseColor.png",
+   "Roughness": "T_F1_Walls_yard_walls_Roughness.png",
+   "Normal": "T_F1_Walls_yard_walls_Normal.png"
+  },
+  "M_F1_bronze": {
+   "BaseColor": "T_F1_bronze_BaseColor.png",
+   "Roughness": "T_F1_bronze_Roughness.png",
+   "Normal": "T_F1_bronze_Normal.png"
+  },
+  "M_F1_mud_joint": {
+   "BaseColor": "T_F1_mud_joint_BaseColor.png",
+   "Roughness": "T_mud_joint_Roughness.png",
+   "Normal": "T_mud_joint_Normal.png"
+  },
+  "M_F1_plaster": {
+   "BaseColor": "T_F1_plaster_BaseColor.png",
+   "Roughness": "T_F1_plaster_Roughness.png",
+   "Normal": "T_F1_plaster_Normal.png"
+  },
+  "M_F1_timber_grey": {
+   "BaseColor": "T_F1_timber_grey_BaseColor.png",
+   "Roughness": "T_timber_grey_Roughness.png",
+   "Normal": "T_timber_grey_Normal.png"
+  },
+  "M_F1_wood_grey": {
+   "BaseColor": "T_F1_wood_grey_BaseColor.png",
+   "Roughness": "T_wood_grey_Roughness.png",
+   "Normal": "T_wood_grey_Normal.png"
+  },
+  "M_F1m_Walls_back_rooms": {
+   "BaseColor": "T_F1m_Walls_back_rooms_BaseColor.png",
+   "Roughness": "T_F1m_Walls_back_rooms_Roughness.png",
+   "Normal": "T_F1m_Walls_back_rooms_Normal.png"
+  },
+  "M_F1m_Walls_front_rooms": {
+   "BaseColor": "T_F1m_Walls_front_rooms_BaseColor.png",
+   "Roughness": "T_F1m_Walls_front_rooms_Roughness.png",
+   "Normal": "T_F1m_Walls_front_rooms_Normal.png"
+  },
+  "M_F1m_Walls_side_rooms": {
+   "BaseColor": "T_F1m_Walls_side_rooms_BaseColor.png",
+   "Roughness": "T_F1m_Walls_side_rooms_Roughness.png",
+   "Normal": "T_F1m_Walls_side_rooms_Normal.png"
+  },
+  "M_F1m_Walls_yard_walls": {
+   "BaseColor": "T_F1m_Walls_yard_walls_BaseColor.png",
+   "Roughness": "T_F1m_Walls_yard_walls_Roughness.png",
+   "Normal": "T_F1m_Walls_yard_walls_Normal.png"
+  },
+  "M_F2_Walls_back_rooms": {
+   "BaseColor": "T_F2_Walls_back_rooms_BaseColor.png",
+   "Roughness": "T_F2_Walls_back_rooms_Roughness.png",
+   "Normal": "T_F2_Walls_back_rooms_Normal.png"
+  },
+  "M_F2_Walls_front_rooms": {
+   "BaseColor": "T_F2_Walls_front_rooms_BaseColor.png",
+   "Roughness": "T_F2_Walls_front_rooms_Roughness.png",
+   "Normal": "T_F2_Walls_front_rooms_Normal.png"
+  },
+  "M_F2_Walls_side_rooms": {
+   "BaseColor": "T_F2_Walls_side_rooms_BaseColor.png",
+   "Roughness": "T_F2_Walls_side_rooms_Roughness.png",
+   "Normal": "T_F2_Walls_side_rooms_Normal.png"
+  },
+  "M_F2m_Walls_back_rooms": {
+   "BaseColor": "T_F2m_Walls_back_rooms_BaseColor.png",
+   "Roughness": "T_F2m_Walls_back_rooms_Roughness.png",
+   "Normal": "T_F2m_Walls_back_rooms_Normal.png"
+  },
+  "M_F2m_Walls_front_rooms": {
+   "BaseColor": "T_F2m_Walls_front_rooms_BaseColor.png",
+   "Roughness": "T_F2m_Walls_front_rooms_Roughness.png",
+   "Normal": "T_F2m_Walls_front_rooms_Normal.png"
+  },
+  "M_F2m_Walls_side_rooms": {
+   "BaseColor": "T_F2m_Walls_side_rooms_BaseColor.png",
+   "Roughness": "T_F2m_Walls_side_rooms_Roughness.png",
+   "Normal": "T_F2m_Walls_side_rooms_Normal.png"
+  },
+  "M_Village_ash": {
+   "BaseColor": "T_Village_ash_BaseColor.png",
+   "Roughness": "T_Village_ash_Roughness.png",
+   "Normal": "T_Village_ash_Normal.png"
+  },
+  "M_Village_paint_black": {
+   "BaseColor": "T_Village_paint_black_BaseColor.png",
+   "Roughness": "T_Village_paint_black_Roughness.png",
+   "Normal": "T_Village_paint_black_Normal.png"
+  },
+  "M_Village_paint_green": {
+   "BaseColor": "T_Village_paint_green_BaseColor.png",
+   "Roughness": "T_Village_paint_green_Roughness.png",
+   "Normal": "T_Village_paint_green_Normal.png"
+  },
+  "M_Village_paint_ochre": {
+   "BaseColor": "T_Village_paint_ochre_BaseColor.png",
+   "Roughness": "T_Village_paint_ochre_Roughness.png",
+   "Normal": "T_Village_paint_ochre_Normal.png"
+  },
+  "M_Village_paint_red": {
+   "BaseColor": "T_Village_paint_red_BaseColor.png",
+   "Roughness": "T_Village_paint_red_Roughness.png",
+   "Normal": "T_Village_paint_red_Normal.png"
+  },
+  "M_Village_silver": {
+   "BaseColor": "T_Village_silver_BaseColor.png",
+   "Roughness": "T_Village_silver_Roughness.png",
+   "Normal": "T_Village_silver_Normal.png"
+  },
+  "M_Village_stick": {
+   "BaseColor": "T_Village_stick_BaseColor.png",
+   "Roughness": "T_Village_stick_Roughness.png",
+   "Normal": "T_Village_stick_Normal.png"
+  },
+  "M_Village_water": {
+   "BaseColor": "T_Village_water_BaseColor.png",
+   "Roughness": "T_Village_water_Roughness.png",
+   "Normal": "T_Village_water_Normal.png"
+  },
+  "M_bark": {
+   "BaseColor": "T_bark_BaseColor.png",
+   "Roughness": "T_bark_Roughness.png",
+   "Normal": "T_bark_Normal.png"
+  },
+  "M_basalt": {
+   "BaseColor": "T_basalt_BaseColor.png",
+   "Roughness": "T_basalt_Roughness.png",
+   "Normal": "T_basalt_Normal.png"
+  },
+  "M_basalt_worn": {
+   "BaseColor": "T_basalt_worn_BaseColor.png",
+   "Roughness": "T_basalt_worn_Roughness.png",
+   "Normal": "T_basalt_worn_Normal.png"
+  },
+  "M_bronze": {
+   "BaseColor": "T_bronze_BaseColor.png",
+   "Roughness": "T_bronze_Roughness.png",
+   "Normal": "T_bronze_Normal.png"
+  },
+  "M_chalkstone": {
+   "BaseColor": "T_chalkstone_BaseColor.png",
+   "Roughness": "T_chalkstone_Roughness.png",
+   "Normal": "T_chalkstone_Normal.png"
+  },
+  "M_clay_tabun": {
+   "BaseColor": "T_clay_tabun_BaseColor.png",
+   "Roughness": "T_clay_tabun_Roughness.png",
+   "Normal": "T_clay_tabun_Normal.png"
+  },
+  "M_cookware": {
+   "BaseColor": "T_cookware_BaseColor.png",
+   "Roughness": "T_cookware_Roughness.png",
+   "Normal": "T_cookware_Normal.png"
+  },
+  "M_earth": {
+   "BaseColor": "T_earth_BaseColor.png",
+   "Roughness": "T_earth_Roughness.png",
+   "Normal": "T_earth_Normal.png"
+  },
+  "M_floor": {
+   "BaseColor": "T_floor_BaseColor.png",
+   "Roughness": "T_floor_Roughness.png",
+   "Normal": "T_floor_Normal.png"
+  },
+  "M_iron": {
+   "BaseColor": "T_iron_BaseColor.png",
+   "Roughness": "T_iron_Roughness.png",
+   "Normal": "T_iron_Normal.png"
+  },
+  "M_lead": {
+   "BaseColor": "T_lead_BaseColor.png",
+   "Roughness": "T_lead_Roughness.png",
+   "Normal": "T_lead_Normal.png"
+  },
+  "M_leather": {
+   "BaseColor": "T_leather_BaseColor.png",
+   "Roughness": "T_leather_Roughness.png",
+   "Normal": "T_leather_Normal.png"
+  },
+  "M_linen_undyed": {
+   "BaseColor": "T_linen_undyed_BaseColor.png",
+   "Roughness": "T_linen_undyed_Roughness.png",
+   "Normal": "T_linen_undyed_Normal.png"
+  },
+  "M_mud_roof": {
+   "BaseColor": "T_mud_roof_BaseColor.png",
+   "Roughness": "T_mud_roof_Roughness.png",
+   "Normal": "T_mud_roof_Normal.png"
+  },
+  "M_palm_plait": {
+   "BaseColor": "T_palm_plait_BaseColor.png",
+   "Roughness": "T_palm_plait_Roughness.png",
+   "Normal": "T_palm_plait_Normal.png"
+  },
+  "M_palm_rope": {
+   "BaseColor": "T_palm_rope_BaseColor.png",
+   "Roughness": "T_palm_rope_Roughness.png",
+   "Normal": "T_palm_rope_Normal.png"
+  },
+  "M_produce": {
+   "BaseColor": "T_produce_BaseColor.png",
+   "Roughness": "T_produce_Roughness.png",
+   "Normal": "T_produce_Normal.png"
+  },
+  "M_reed": {
+   "BaseColor": "T_reed_BaseColor.png",
+   "Roughness": "T_reed_Roughness.png",
+   "Normal": "T_reed_Normal.png"
+  },
+  "M_rush_mat": {
+   "BaseColor": "T_rush_mat_BaseColor.png",
+   "Roughness": "T_rush_mat_Roughness.png",
+   "Normal": "T_rush_mat_Normal.png"
+  },
+  "M_sackcloth": {
+   "BaseColor": "T_sackcloth_BaseColor.png",
+   "Roughness": "T_sackcloth_Roughness.png",
+   "Normal": "T_sackcloth_Normal.png"
+  },
+  "M_sacking": {
+   "BaseColor": "T_sacking_BaseColor.png",
+   "Roughness": "T_sacking_Roughness.png",
+   "Normal": "T_sacking_Normal.png"
+  },
+  "M_salt": {
+   "BaseColor": "T_salt_BaseColor.png",
+   "Roughness": "T_salt_Roughness.png",
+   "Normal": "T_salt_Normal.png"
+  },
+  "M_terracotta": {
+   "BaseColor": "T_terracotta_BaseColor.png",
+   "Roughness": "T_terracotta_Roughness.png",
+   "Normal": "T_terracotta_Normal.png"
+  },
+  "M_twine": {
+   "BaseColor": "T_twine_BaseColor.png",
+   "Roughness": "T_twine_Roughness.png",
+   "Normal": "T_twine_Normal.png"
+  },
+  "M_wood_grey": {
+   "BaseColor": "T_wood_grey_BaseColor.png",
+   "Roughness": "T_wood_grey_Roughness.png",
+   "Normal": "T_wood_grey_Normal.png"
+  },
+  "M_wool_home": {
+   "BaseColor": "T_wool_home_BaseColor.png",
+   "Roughness": "T_wool_home_Roughness.png",
+   "Normal": "T_wool_home_Normal.png"
+  }
+ },
+ "tile_m": {
+  "M_F1_bronze": 1.0,
+  "M_F1_mud_joint": 2.0,
+  "M_F1_plaster": 2.0,
+  "M_F1_timber_grey": 2.0,
+  "M_F1_wood_grey": 2.0,
+  "M_Village_ash": 2.0,
+  "M_Village_paint_black": 2.0,
+  "M_Village_paint_green": 2.0,
+  "M_Village_paint_ochre": 2.0,
+  "M_Village_paint_red": 2.0,
+  "M_Village_silver": 2.0,
+  "M_Village_stick": 2.0,
+  "M_Village_water": 2.0,
+  "M_bark": 2.0,
+  "M_basalt": 2.0,
+  "M_basalt_worn": 2.0,
+  "M_bronze": 1.0,
+  "M_chalkstone": 2.0,
+  "M_clay_tabun": 2.0,
+  "M_cookware": 2.0,
+  "M_earth": 2.0,
+  "M_floor": 2.0,
+  "M_iron": 2.0,
+  "M_lead": 1.0,
+  "M_leather": 2.0,
+  "M_linen_undyed": 2.0,
+  "M_mud_roof": 2.0,
+  "M_palm_plait": 0.5,
+  "M_palm_rope": 0.25,
+  "M_produce": 2.0,
+  "M_reed": 2.0,
+  "M_rush_mat": 1.0,
+  "M_sackcloth": 0.504,
+  "M_sacking": 1.0,
+  "M_salt": 2.0,
+  "M_terracotta": 2.0,
+  "M_twine": 1.0,
+  "M_wood_grey": 2.0,
+  "M_wool_home": 2.0
+ }
+}

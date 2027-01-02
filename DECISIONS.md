@@ -1462,6 +1462,15 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 - **Floors:** paving stones stop at the edge of a stairwell and of the ritual bath. The bath itself was missing from its room until then.
 - Left as they are: the thin slot between a stair landing's parapet and the house's, and the bare basalt walls of the yards.
 
+**D262. Export of the Greek homes and town houses.** Three new sets on 2027-01-01, and type T with two more houses. Each folder is complete by itself.
+- *Type F* (`export/village_f`): 4 models, 458 FBX files and 157 textures, zip 825 MB. The ritual bath reaches 2.3 m below the floor, so the ground needs a hole there.
+- *Type G* (`export/village_g`): 8 models, 756 FBX files and 196 textures, zip 1165 MB.
+- *Type S* (`export/village_s`): 12 models (the wine shop is two, one for each level), 451 FBX files and 244 textures, zip 602 MB.
+- *Type T* (`export/village_t`): 20 models, 950 FBX files and 318 textures, zip 1604 MB. The twelve models of D254 did not change; `t_4` and `t_5` with their mirrors are new.
+- All four folders passed the script's checks and the walk through the collision, also down into the ritual bath and out. Not tested in Unreal.
+- *Neighbor sides:* only the wine shop may touch a neighbor, on the east and the north at its street level, and there its upper room has a window or a spout, so nothing higher than that level. All other houses have windows or spouts on every side, as in the approved plans, and need a gap.
+- Silver and the wall paints have no plain version in the other exports. Things that several houses share now take the first house's version, named `Village_...`.
+
 ## Buildings other than houses
 
 The harbor, wells, ovens, shops, workshops, tombs and field buildings are made by the package `buildings/`. What the sources give for each, and what is a guess, is in [buildings/SOURCES.md](buildings/SOURCES.md). Numbered B, apart from the houses' D.

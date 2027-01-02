@@ -90,7 +90,9 @@ def material_plan(root, ex):
                 continue
             key = r + json.dumps(c, sort_keys=True)
             if key not in known:
-                known[key] = f"{_tag(h)}_{r}"
+                # Not among the plain materials (silver, paints): shared things take the first version.
+                whole = f"Village_{r}"
+                known[key] = whole if r not in plain and r not in elsewhere and whole not in bake else f"{_tag(h)}_{r}"
                 bake[known[key]] = (r, h, r in plain and _uncoloured(c) == _uncoloured(plain[r]))
             use[h][r] = known[key]
     return plain, use, bake
@@ -137,7 +139,12 @@ def _maps(root, ex, tex, plan, name, outtex):
         if not os.path.exists(q):
             tmp = f"{q}.{os.getpid()}"
             shutil.copyfile(p, tmp)
-            os.replace(tmp, q)
+            try:
+                os.replace(tmp, q)
+            except PermissionError:                     # another house, exported at the same time, has just put it there
+                os.remove(tmp)
+                if not os.path.exists(q):
+                    raise
         out[label] = q
     return out
 
