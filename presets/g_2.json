@@ -1,0 +1,820 @@
+{
+  "_comment": "Type G, version 2 (D255): the oil merchant Hegesias at Hippos. After the House on the Hill at Delos: three rooms to the north behind a long porch, a small court with columns.",
+  "base": "village_base",
+  "preset": {"title": "Hegesias, the oil merchant of Hippos", "blend": "house_g_2", "renders": "type_g", "plot": [19, 20], "seed": 712},
+  "walls_default": {"room_height": 2.85, "thickness": 0.5, "court_height": 2.3},
+  "ground": {"x": [-4, 23], "y": [-4, 24]},
+  "plot_sides": {"street_door": "south", "may_touch": []},
+  "walls": [
+    {"id": "v025_106", "group": "yard_walls", "kind": "court", "a": [0.25, 10.55], "b": [0.25, 11.9], "thickness": 0.5},
+    {"id": "h025_02", "group": "front_rooms", "kind": "room", "a": [0.25, 0.25], "b": [18.15, 0.25], "thickness": 0.5},
+    {"id": "h465_02", "group": "front_rooms", "kind": "room", "a": [0.25, 4.65], "b": [18.15, 4.65], "thickness": 0.5},
+    {"id": "h1055_02", "group": "side_rooms", "kind": "room", "a": [0.25, 10.55], "b": [4.35, 10.55], "thickness": 0.5},
+    {"id": "h1055_141", "group": "side_rooms", "kind": "room", "a": [14.05, 10.55], "b": [18.15, 10.55], "thickness": 0.5},
+    {"id": "h1405_02", "group": "back_rooms", "kind": "room", "a": [0.25, 14.05], "b": [18.15, 14.05], "thickness": 0.5},
+    {"id": "h1915_02", "group": "back_rooms", "kind": "room", "a": [0.25, 19.15], "b": [18.15, 19.15], "thickness": 0.5},
+    {"id": "v025_02", "group": "front_rooms", "kind": "room", "a": [0.25, 0.25], "b": [0.25, 10.55], "thickness": 0.5},
+    {"id": "v025_119", "group": "back_rooms", "kind": "room", "a": [0.25, 11.9], "b": [0.25, 19.15], "thickness": 0.5},
+    {"id": "v435_47", "group": "side_rooms", "kind": "room", "a": [4.35, 4.65], "b": [4.35, 10.55], "thickness": 0.5},
+    {"id": "v525_02", "group": "front_rooms", "kind": "room", "a": [5.25, 0.25], "b": [5.25, 4.65], "thickness": 0.5},
+    {"id": "v805_02", "group": "front_rooms", "kind": "room", "a": [8.05, 0.25], "b": [8.05, 4.65], "thickness": 0.5},
+    {"id": "v895_141", "group": "back_rooms", "kind": "room", "a": [8.95, 14.05], "b": [8.95, 19.15], "thickness": 0.5},
+    {"id": "v1055_02", "group": "front_rooms", "kind": "room", "a": [10.55, 0.25], "b": [10.55, 4.65], "thickness": 0.5},
+    {"id": "v1405_47", "group": "side_rooms", "kind": "room", "a": [14.05, 4.65], "b": [14.05, 10.55], "thickness": 0.5},
+    {"id": "v1425_02", "group": "front_rooms", "kind": "room", "a": [14.25, 0.25], "b": [14.25, 4.65], "thickness": 0.5},
+    {"id": "v1455_141", "group": "back_rooms", "kind": "room", "a": [14.55, 14.05], "b": [14.55, 19.15], "thickness": 0.5},
+    {"id": "v1815_02", "group": "side_rooms", "kind": "room", "a": [18.15, 0.25], "b": [18.15, 19.15], "thickness": 0.5}
+  ],
+  "openings": [
+    {
+      "id": "street_door",
+      "wall": "h025_02",
+      "kind": "door",
+      "at": [9.3, 0.25],
+      "width": 1.2,
+      "height": 2.05,
+      "fit": {"closure": "plank", "open_deg": 0, "own_object": true, "threshold": 0.045, "hinge": "lo", "leaves": 2}
+    },
+    {"id": "door_entry", "wall": "h465_02", "kind": "door", "at": [9.3, 4.65], "width": 1.2, "height": 1.95, "fit": {"closure": "none"}, "inside": "entry"},
+    {
+      "id": "door_shop",
+      "wall": "h025_02",
+      "kind": "door",
+      "at": [1.5, 0.25],
+      "width": 1.0,
+      "height": 2.05,
+      "fit": {"closure": "plank", "open_deg": 0, "own_object": true, "threshold": 0.045, "hinge": "lo"}
+    },
+    {"id": "door_bath", "wall": "h465_02", "kind": "door", "at": [6.6, 4.65], "width": 0.8, "height": 1.95, "fit": {"closure": "none"}, "inside": "bath"},
+    {"id": "door_kitchen", "wall": "h465_02", "kind": "door", "at": [12.9, 4.65], "width": 0.9, "height": 1.95, "fit": {"closure": "none"}, "inside": "kitchen"},
+    {
+      "id": "door_load",
+      "wall": "h025_02",
+      "kind": "door",
+      "at": [16.2, 0.25],
+      "width": 1.6,
+      "height": 2.05,
+      "fit": {"closure": "plank", "open_deg": 0, "own_object": true, "threshold": 0.045, "hinge": "lo", "leaves": 2}
+    },
+    {"id": "door_load_jars", "wall": "h465_02", "kind": "door", "at": [16.1, 4.65], "width": 1.2, "height": 1.95, "fit": {"closure": "none"}, "inside": "load"},
+    {"id": "door_jars", "wall": "v1405_47", "kind": "door", "at": [14.05, 7.6], "width": 1.0, "height": 1.95, "fit": {"closure": "none"}, "inside": "jars"},
+    {"id": "door_sons", "wall": "v435_47", "kind": "door", "at": [4.35, 8.4], "width": 0.9, "height": 1.95, "fit": {"closure": "none"}, "inside": "sons"},
+    {"id": "door_hall", "wall": "h1405_02", "kind": "door", "at": [4.6, 14.05], "width": 1.8, "height": 2.05, "fit": {"closure": "none"}, "inside": "hall"},
+    {"id": "door_andron", "wall": "h1405_02", "kind": "door", "at": [11.7, 14.05], "width": 1.2, "height": 1.95, "fit": {"closure": "none"}, "inside": "andron"},
+    {"id": "door_couple", "wall": "h1405_02", "kind": "door", "at": [16.3, 14.05], "width": 0.9, "height": 1.95, "fit": {"closure": "none"}, "inside": "couple"},
+    {"id": "shop_front", "wall": "h025_02", "kind": "window", "at": [3.6, 0.25], "width": 1.5, "sill": 0.9, "height": 0.95, "beam": true},
+    {
+      "id": "win_hall",
+      "wall": "h1405_02",
+      "kind": "window",
+      "at": [2.0, 14.05],
+      "width": 0.7,
+      "height": 0.9,
+      "sill": 1.35,
+      "fit": {"shutter": "open", "leaves": 2, "bars": true},
+      "inside": "hall"
+    },
+    {
+      "id": "win_hall_3",
+      "wall": "h1405_02",
+      "kind": "window",
+      "at": [7.2, 14.05],
+      "width": 0.7,
+      "height": 0.9,
+      "sill": 1.35,
+      "fit": {"shutter": "open", "leaves": 2, "bars": true},
+      "inside": "hall"
+    },
+    {
+      "id": "win_sons",
+      "wall": "v025_02",
+      "kind": "window",
+      "at": [0.25, 7.5],
+      "width": 0.5,
+      "height": 0.7,
+      "sill": 1.35,
+      "fit": {"shutter": "open", "leaves": 2, "bars": true}
+    },
+    {
+      "id": "win_couple",
+      "wall": "v1815_02",
+      "kind": "window",
+      "at": [18.15, 16.5],
+      "width": 0.5,
+      "height": 0.7,
+      "sill": 1.35,
+      "fit": {"shutter": "open", "leaves": 2, "bars": true}
+    },
+    {
+      "id": "win_kitchen",
+      "wall": "h025_02",
+      "kind": "window",
+      "at": [12.4, 0.25],
+      "width": 0.5,
+      "height": 0.7,
+      "sill": 1.35,
+      "fit": {"shutter": "open", "leaves": 2, "bars": true}
+    },
+    {
+      "id": "win_hall_7",
+      "wall": "h1915_02",
+      "kind": "window",
+      "at": [4.6, 19.15],
+      "width": 0.5,
+      "height": 0.7,
+      "sill": 1.35,
+      "fit": {"shutter": "open", "leaves": 2, "bars": true}
+    }
+  ],
+  "labels": [],
+  "courtyards": [
+    {"id": "court", "label": "Court", "outline": [[6.8, 6.3], [11.6, 6.3], [11.6, 10.55], [6.8, 10.55]]},
+    {"id": "slot", "label": "Steps", "outline": [[0.25, 10.55], [4.3, 10.55], [4.3, 11.9], [0.25, 11.9]]}
+  ],
+  "stairs": [
+    {
+      "id": "steps",
+      "roof": "porch_b",
+      "at": [1.18, 11.05],
+      "toward": 1,
+      "width": 0.84,
+      "gap": 0.03,
+      "risers": 14,
+      "tread": 0.21,
+      "parapet_gap": [0.06, 0.06],
+      "end_face": true,
+      "wall": "h1055_02"
+    }
+  ],
+  "ladders": [],
+  "front_beams": [
+    {"id": "b1", "a": [4.35, 6.3], "b": [14.05, 6.3], "thickness": 0.36, "z": [2.55, 2.846], "into": 0.0, "sag": 0.004, "edge": 0.016, "color": [0.2, 0.145, 0.095]},
+    {"id": "b2", "a": [4.35, 10.55], "b": [14.05, 10.55], "thickness": 0.36, "z": [2.55, 2.846], "into": 0.0, "sag": 0.004, "edge": 0.016, "color": [0.2, 0.145, 0.095]},
+    {"id": "b3", "a": [0.25, 11.9], "b": [4.48, 11.9], "thickness": 0.36, "z": [2.55, 2.846], "into": 0.0, "sag": 0.004, "edge": 0.016, "color": [0.2, 0.145, 0.095]},
+    {"id": "b4", "a": [4.3, 10.55], "b": [4.3, 14.05], "thickness": 0.36, "z": [2.55, 2.846], "into": 0.0, "sag": 0.004, "edge": 0.016, "color": [0.2, 0.145, 0.095]},
+    {"id": "b5", "a": [6.8, 6.46], "b": [6.8, 10.39], "thickness": 0.36, "z": [2.55, 2.846], "into": 0.0, "sag": 0.004, "edge": 0.016, "color": [0.2, 0.145, 0.095]},
+    {"id": "b6", "a": [11.6, 6.46], "b": [11.6, 10.39], "thickness": 0.36, "z": [2.55, 2.846], "into": 0.0, "sag": 0.004, "edge": 0.016, "color": [0.2, 0.145, 0.095]}
+  ],
+  "roofs": {
+    "colors": {"mud": [0.47, 0.4, 0.3], "parapet": [0.8, 0.77, 0.69]},
+    "parapet_bend_round": 3.0,
+    "roller": {"roof": "hall", "at": [4.5, 16.6], "angle_deg": 15, "length": 0.58, "diameter": 0.26, "sides": 28, "round": true, "tone": 0.9},
+    "slumps": {"spacing": [6.0, 9.0], "depth": [0.0, 0.004]},
+    "rooms": [
+      {
+        "id": "shop",
+        "label": "Oil Shop",
+        "outline": [[0.25, 0.25], [5.25, 0.25], [5.25, 4.65], [4.35, 4.65], [0.25, 4.65]],
+        "bearing": [[0, 1], [4, 3, 2]],
+        "blind": [0, 1, 2, 3, 4],
+        "spouts": [[4, 0.5]]
+      },
+      {
+        "id": "bath",
+        "label": "Bath, Latrine",
+        "outline": [[5.25, 0.25], [8.05, 0.25], [8.05, 4.65], [5.25, 4.65]],
+        "bearing": [[0, 3], [1, 2]],
+        "blind": [0, 1, 2, 3],
+        "spouts": [[0, 0.5]]
+      },
+      {
+        "id": "entry",
+        "label": "Entry",
+        "outline": [[8.05, 0.25], [10.55, 0.25], [10.55, 4.65], [8.05, 4.65]],
+        "bearing": [[0, 3], [1, 2]],
+        "blind": [0, 1, 2, 3],
+        "spouts": []
+      },
+      {
+        "id": "kitchen",
+        "label": "Kitchen",
+        "outline": [[10.55, 0.25], [14.25, 0.25], [14.25, 4.65], [14.05, 4.65], [10.55, 4.65]],
+        "bearing": [[0, 4], [1, 2]],
+        "blind": [0, 1, 2, 3, 4],
+        "spouts": [[0, 0.141]]
+      },
+      {
+        "id": "load",
+        "label": "Loading",
+        "outline": [[14.25, 0.25], [18.15, 0.25], [18.15, 4.65], [14.25, 4.65]],
+        "bearing": [[0, 3], [1, 2]],
+        "blind": [0, 1, 2, 3],
+        "spouts": [[1, 0.5]]
+      },
+      {
+        "id": "walk_s",
+        "label": "Walkway",
+        "outline": [[4.35, 4.65], [5.25, 4.65], [8.05, 4.65], [10.55, 4.65], [14.05, 4.65], [14.05, 6.3], [11.6, 6.3], [6.8, 6.3], [4.35, 6.3]],
+        "bearing": [[0, 1, 2, 3, 4], [8, 7, 6, 5]],
+        "blind": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+        "eaves": 2.65,
+        "spouts": [[6, 0.256]]
+      },
+      {
+        "id": "walk_w",
+        "label": "Walkway",
+        "outline": [[4.35, 6.3], [6.8, 6.3], [6.8, 10.55], [4.35, 10.55]],
+        "bearing": [[0, 3], [1, 2]],
+        "blind": [0, 1, 2, 3],
+        "eaves": 2.65,
+        "spouts": [[1, 0.264]]
+      },
+      {
+        "id": "walk_e",
+        "label": "Walkway",
+        "outline": [[11.6, 6.3], [14.05, 6.3], [14.05, 10.55], [11.6, 10.55]],
+        "bearing": [[0, 3], [1, 2]],
+        "blind": [0, 1, 2, 3],
+        "eaves": 2.65,
+        "spouts": [[3, 0.736]]
+      },
+      {
+        "id": "sons",
+        "label": "Glaukos, Polemon",
+        "outline": [[0.25, 4.65], [4.35, 4.65], [4.35, 6.3], [4.35, 10.55], [4.3, 10.55], [0.25, 10.55]],
+        "bearing": [[0, 5], [1, 2, 3]],
+        "blind": [0, 1, 2, 3, 4, 5],
+        "spouts": [[5, 0.246]]
+      },
+      {
+        "id": "jars",
+        "label": "Oil Store Big Jars",
+        "outline": [[14.05, 4.65], [14.25, 4.65], [18.15, 4.65], [18.15, 10.55], [14.05, 10.55], [14.05, 6.3]],
+        "bearing": [[0, 5, 4], [2, 3]],
+        "blind": [0, 1, 2, 3, 4, 5],
+        "spouts": [[2, 0.5]]
+      },
+      {
+        "id": "hall",
+        "label": "Great Hall Painted Stucco",
+        "outline": [[0.25, 14.05], [4.3, 14.05], [8.95, 14.05], [8.95, 19.15], [0.25, 19.15]],
+        "bearing": [[0, 1, 2], [4, 3]],
+        "blind": [0, 1, 2, 3, 4],
+        "spouts": [[4, 0.5]]
+      },
+      {
+        "id": "andron",
+        "label": "Dining Room With Couches",
+        "outline": [[8.95, 14.05], [14.55, 14.05], [14.55, 19.15], [8.95, 19.15]],
+        "bearing": [[0, 1], [3, 2]],
+        "blind": [0, 1, 2, 3],
+        "spouts": [[2, 0.5]]
+      },
+      {
+        "id": "couple",
+        "label": "Hegesias, Myrrhine",
+        "outline": [[14.55, 14.05], [18.15, 14.05], [18.15, 19.15], [14.55, 19.15]],
+        "bearing": [[0, 3], [1, 2]],
+        "blind": [0, 1, 2, 3],
+        "spouts": [[2, 0.5]]
+      },
+      {
+        "id": "porch_b",
+        "label": "Long Porch",
+        "outline": [
+          [4.3, 10.55],
+          [4.35, 10.55],
+          [6.8, 10.55],
+          [11.6, 10.55],
+          [14.05, 10.55],
+          [18.15, 10.55],
+          [18.15, 14.05],
+          [14.55, 14.05],
+          [8.95, 14.05],
+          [4.3, 14.05],
+          [4.3, 11.9]
+        ],
+        "bearing": [[0, 1, 2, 3, 4, 5], [9, 8, 7, 6]],
+        "blind": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        "eaves": 2.65,
+        "spouts": [[5, 0.5]]
+      },
+      {
+        "id": "porch_d",
+        "label": "Long Porch",
+        "outline": [[0.25, 11.9], [4.3, 11.9], [4.3, 14.05], [0.25, 14.05]],
+        "bearing": [[0, 1], [3, 2]],
+        "blind": [0, 1, 2, 3],
+        "eaves": 2.65,
+        "spouts": [[3, 0.5]]
+      }
+    ],
+    "parapet_waves": [[0.006, 2.6], [0.004, 0.9], [0.002, 0.3]],
+    "face_lumps": [[0.004, 0.7], [0.003, 0.24]],
+    "face_proud": 0.035,
+    "thick_wave": [0.004, 1.5],
+    "parapet_corner_round": [0.03, 0.05],
+    "parapet_round": 0.03,
+    "hem": {"hang": [0.02, 0.03]},
+    "beam_proud": [0.02, 0.05],
+    "beam_bow": [0.004, 0.015],
+    "beam_cut_deg": [0.0, 5.0],
+    "outline_min_edge": 0.12,
+    "face_mottle": 0.02,
+    "patches": {"spacing": [5.0, 9.0], "tone": 0.02, "worn_tone": -0.02},
+    "mud_bed_drop": 0.01,
+    "parapet_mat": "plaster"
+  },
+  "marks": [
+    {"id": "column_1", "shape": "circle", "at": [6.8, 6.3], "r": 0.27, "h": 2.4, "color": "stone", "block": true},
+    {"id": "column_2", "shape": "circle", "at": [6.8, 10.55], "r": 0.27, "h": 2.4, "color": "stone", "block": true},
+    {"id": "column_3", "shape": "circle", "at": [9.2, 6.3], "r": 0.27, "h": 2.4, "color": "stone", "block": true},
+    {"id": "column_4", "shape": "circle", "at": [9.2, 10.55], "r": 0.27, "h": 2.4, "color": "stone", "block": true},
+    {"id": "column_5", "shape": "circle", "at": [11.6, 6.3], "r": 0.27, "h": 2.4, "color": "stone", "block": true},
+    {"id": "column_6", "shape": "circle", "at": [11.6, 10.55], "r": 0.27, "h": 2.4, "color": "stone", "block": true},
+    {"id": "column_7", "shape": "circle", "at": [6.8, 8.55], "r": 0.27, "h": 2.4, "color": "stone", "block": true},
+    {"id": "column_8", "shape": "circle", "at": [11.6, 8.55], "r": 0.27, "h": 2.4, "color": "stone", "block": true},
+    {"id": "tabun", "shape": "circle", "at": [13.4, 1.1], "r": 0.36, "h": 0.5, "color": "fire", "block": true},
+    {"id": "cistern", "shape": "circle", "at": [8.0, 7.6], "r": 0.38, "h": 0.42, "color": "stone", "block": true}
+  ],
+  "columns": {
+    "at": [[6.8, 6.3], [6.8, 10.55], [9.2, 6.3], [9.2, 10.55], [11.6, 6.3], [11.6, 10.55], [6.8, 8.55], [11.6, 8.55]],
+    "radius": 0.2,
+    "top": 2.55,
+    "mat": "plaster",
+    "color": [0.8, 0.775, 0.7],
+    "flutes": 16,
+    "hollow": 0.012,
+    "smooth_to": 0.36,
+    "foot": {"mat": "paint_red", "height": 0.95, "color": [0.36, 0.07, 0.04]}
+  },
+  "checks": {
+    "from": [9.3, 0.25],
+    "to": {
+      "oil shop": [2.75, 2.45],
+      "bath, latrine": [6.7, 3.2],
+      "entry": [9.3, 3.2],
+      "kitchen": [12.4, 2.45],
+      "loading": [16.2, 2.45],
+      "walkway": [10.4, 6.8],
+      "walk_w": [5.9, 7.6],
+      "walk_e": [12.5, 7.6],
+      "court": [9.7, 8.2],
+      "glaukos, polemon": [2.3, 7.6],
+      "oil store big jars": [16.1, 7.6],
+      "great hall painted stucco": [4.6, 15.6],
+      "dining room with couches": [12.4, 15.6],
+      "hegesias, myrrhine": [16.35, 16.6],
+      "long porch": [9.2, 12.6]
+    },
+    "min_crooked_deg": 0.0,
+    "home": {
+      "ways": [
+        {
+          "from": [9.3, 0.25],
+          "to": {
+            "entry by street_door": [9.3, 1.0],
+            "entry by door_entry": [9.3, 3.9],
+            "court by door_entry": [9.3, 5.4],
+            "shop by door_shop": [1.5, 1.0],
+            "bath by door_bath": [6.6, 3.9],
+            "court by door_bath": [6.6, 5.4],
+            "kitchen by door_kitchen": [12.9, 3.9],
+            "court by door_kitchen": [12.9, 5.4],
+            "load by door_load": [16.2, 1.0],
+            "load by door_load_jars": [16.1, 3.9],
+            "jars by door_load_jars": [16.1, 5.4],
+            "court by door_jars": [13.3, 7.6],
+            "jars by door_jars": [14.8, 7.6],
+            "sons by door_sons": [3.6, 8.4],
+            "court by door_sons": [5.1, 8.4],
+            "porch by door_hall": [4.6, 13.3],
+            "hall by door_hall": [4.6, 14.8],
+            "porch by door_andron": [11.7, 13.3],
+            "andron by door_andron": [11.7, 14.8],
+            "porch by door_couple": [16.3, 13.3],
+            "couple by door_couple": [16.3, 14.8],
+            "steps": [0.8, 11.05]
+          },
+          "reach": 0.14
+        }
+      ],
+      "fires": [
+        {
+          "id": "hearth",
+          "at": [11.14, 1.65],
+          "r": 0.2,
+          "rooms": ["kitchen"],
+          "below": 2.1,
+          "clear": 0.9,
+          "but": ["hearth_1", "hearth_block_1", "casserole_1", "cooking_pot_1", "ladle_1"]
+        },
+        {"id": "oven", "at": [13.4, 1.1], "r": 0.36, "rooms": ["kitchen"], "below": 1.9, "clear": 0.9, "but": []}
+      ],
+      "touching": [
+        ["peg_", "walls"],
+        ["cover_", "cover_"],
+        ["cover_", "peg_cover"],
+        ["jar_", "walls"],
+        ["cloak", "peg_"],
+        ["water_skin", "peg_"],
+        ["onions", "peg_"],
+        ["hank_", "peg_"],
+        ["small_basket", "peg_"],
+        ["wedge_", "roof"],
+        ["cloth_", "cloth_"]
+      ]
+    },
+    "yard": {
+      "touching": [
+        ["yard_earth", ""],
+        ["wall_stones_yard", ""],
+        ["mill_", "mill_"],
+        ["pen_", "pen_"],
+        ["pen_", "walls"],
+        ["tabun", "tabun_ash"],
+        ["water_jar", "walls"],
+        ["pen_straw", "roof and steps"]
+      ]
+    },
+    "roof": {"bearing": 0.14}
+  },
+  "yard": {
+    "ground": {"low_at": [6.8, 6.3], "indoors": 0.042},
+    "paths": {"lines": [[[9.3, 1.0], [9.3, 10.0], [8.0, 12.0]]]},
+    "oven": {"mouth_deg": 130, "radius": 0.36},
+    "brushwood": {"at": [12.5, 0.75], "dir_deg": 0},
+    "cobbles": {"paved": true, "cover": 9, "radius": [0.15, 0.27], "small_radius": [0.04, 0.08], "gap": 0.014}
+  },
+  "stone_walls": {
+    "quoins": {
+      "height": [0.3, 0.3],
+      "long": [0.6, 0.6],
+      "knock": [0.0, 0.02],
+      "round": 16.0,
+      "turn_deg": 0.5,
+      "proud": [0.0, 0.012],
+      "gap": [0.004, 0.01],
+      "bumps": 0,
+      "short": [0.3, 0.32],
+      "cap": [0.6, 0.6],
+      "cut": {
+        "kinds": {"block": 1, "rect": 0, "trapezoid": 0, "polygon": 0},
+        "jitter": 0.008,
+        "face_inset": 0.03,
+        "back_scale": 0.95,
+        "dome": 0.015,
+        "smooth": 0.0,
+        "symmetric": true
+      },
+      "pack": true
+    },
+    "stone_length": [0.24, 0.6],
+    "course_height": [0.2, 0.3],
+    "joint_gap": [0.008, 0.018],
+    "height_shrink": [0.0, 0.0],
+    "z_jitter": 0.002,
+    "bulge": [0.0, 0.008],
+    "roll_deg": 0.5,
+    "tilt_deg": 0.8,
+    "skip_chance": 0.0,
+    "cut_shape": {"kinds": {"block": 1, "rect": 0, "trapezoid": 0, "polygon": 0}, "jitter": 0.018, "face_inset": 0.05, "back_scale": 0.95, "dome": 0.015, "smooth": 0.02},
+    "colors": {"mud": [0.5, 0.44, 0.35], "basalt_variation": 0.3},
+    "waver": {"top": 0.01, "course": 0.006},
+    "styles": {
+      "yard_walls": {"stone_length": [0.24, 0.56], "roll_deg": 1.2, "tilt_deg": 1.5, "bulge": [0.0, 0.014], "joint_gap": [0.01, 0.02], "waver": {"top": 0.02, "course": 0.01}}
+    },
+    "dressed_shape": {"jitter": 0.018, "face_inset": 0.05, "back_scale": 0.95, "dome": 0.015, "smooth": 0.05, "kinds": {"block": 1, "rect": 0, "trapezoid": 0}},
+    "stack_chance": 0.0,
+    "pebble_chance": 0.0,
+    "fill": {
+      "outline_scale": 1.0,
+      "outline_power": 12.0,
+      "small_chance": 0.0,
+      "gap": 0.008,
+      "roll_deg": 1.0,
+      "grow": 1.0,
+      "medium_shape": {"kinds": {"block": 1, "rect": 0, "trapezoid": 0, "polygon": 0}, "jitter": 0.018, "face_inset": 0.05, "back_scale": 0.95, "dome": 0.015, "smooth": 0.05}
+    },
+    "sharp_deg": 30,
+    "lintel": {"window_height": 0.3, "door_height": 0.3},
+    "seat_loose": {"step": 1.06, "most": 1.8},
+    "plaster": {
+      "rooms": ["hall", "andron", "couple", "sons", "walk_s", "walk_w", "walk_e", "porch_b", "porch_d"],
+      "step": 0.12,
+      "smooth": 30,
+      "thick": 0.012,
+      "edge": 0.3,
+      "splay": 0.22,
+      "below_top": 0.003,
+      "tone": [0.98, 1.02],
+      "uneven": 0.02,
+      "color": [0.82, 0.79, 0.71],
+      "bands": [
+        {"rooms": ["hall"], "z": [-1, 0.7], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+        {"rooms": ["hall"], "z": [0.78, 0.81], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+        {"rooms": ["hall"], "z": [2.05, 2.1], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+        {"rooms": ["andron"], "z": [-1, 0.28], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+        {"rooms": ["andron"], "z": [0.28, 0.95], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+        {"rooms": ["andron"], "z": [1.0, 1.03], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+        {"rooms": ["andron"], "z": [2.0, 2.12], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+        {"rooms": ["couple"], "z": [-1, 0.6], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+        {"rooms": ["couple"], "z": [0.66, 0.69], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+        {"rooms": ["couple"], "z": [1.95, 1.99], "mat": "paint_red", "color": [0.36, 0.07, 0.04]}
+      ],
+      "outside": {
+        "foot": 0.6,
+        "corner": 0.03,
+        "thick": 0.014,
+        "smooth": 14,
+        "splay": 0.02,
+        "color": [0.8, 0.77, 0.69],
+        "below_top": 0.003,
+        "reveal": 0.018,
+        "edge": 0.3,
+        "skip": ["slot"]
+      },
+      "reveal": 0.018
+    }
+  },
+  "fittings": {
+    "wood_color": [0.27, 0.2, 0.13],
+    "plank_door": {
+      "plank_width": [0.17, 0.28],
+      "variation": 0.24,
+      "two_leaves": {
+        "_comment": "The wide door: two leaves, the bar of the first sliding into a keeper on the second (catch: how far in from its free edge).",
+        "bar": {"length": 0.7, "socket": 0.2, "retract": 0.03},
+        "catch": 0.1,
+        "strip": [0.09, 0.022]
+      }
+    },
+    "mat": {"color": [0.45, 0.36, 0.19], "wear": {"dirt": 0.55, "ragged": 0.06, "fringe": 70}},
+    "curtain": {"colors": [[0.36, 0.07, 0.045], [0.5, 0.42, 0.3], [0.36, 0.28, 0.18]], "side_gap": 0.035, "tie_gap": 0.045},
+    "window_bars": {"behind": 0.12, "gap": [0.17, 0.2], "radius": 0.009, "flat": [0.024, 0.007], "jitter": 0.007, "into_stone": 0.03, "color": [0.1, 0.09, 0.085]}
+  },
+  "hollows": {
+    "items": [
+      {"id": "niche_1", "wall": "v1055_02", "at": [10.3, 2.6], "z": 1.3, "size": [0.25, 0.26, 0.2], "lamp": {"turn": 12, "back": 0.1, "color": [0.5, 0.34, 0.22]}},
+      {"id": "niche_2", "wall": "v1425_02", "at": [14.0, 2.4], "z": 1.3, "size": [0.25, 0.26, 0.2], "lamp": {"turn": 12, "back": 0.1, "color": [0.5, 0.34, 0.22]}},
+      {"id": "niche_3", "wall": "h465_02", "at": [3.2, 4.9], "z": 1.3, "size": [0.25, 0.26, 0.2], "lamp": {"turn": 12, "back": 0.1, "color": [0.5, 0.34, 0.22]}},
+      {"id": "niche_4", "wall": "h1405_02", "at": [6.2, 14.3], "z": 1.3, "size": [0.25, 0.26, 0.2], "lamp": {"turn": 12, "back": 0.1, "color": [0.5, 0.34, 0.22]}},
+      {"id": "niche_5", "wall": "h1405_02", "at": [10.5, 14.3], "z": 1.3, "size": [0.25, 0.26, 0.2], "lamp": {"turn": 12, "back": 0.1, "color": [0.5, 0.34, 0.22]}},
+      {"id": "niche_6", "wall": "v1455_141", "at": [14.8, 17.5], "z": 1.3, "size": [0.25, 0.26, 0.2], "lamp": {"turn": 12, "back": 0.1, "color": [0.5, 0.34, 0.22]}}
+    ]
+  },
+  "home": {
+    "models": {
+      "amphora_row": {"height": 0.98, "radius": 0.15, "count": 3, "clay": [0.56, 0.4, 0.27], "wood": [0.27, 0.19, 0.115]},
+      "bed_blue": {"as": "couch", "size": [1.85, 0.75, 0.4], "wood": [0.24, 0.165, 0.1], "cloth": [0.55, 0.48, 0.36], "cushion": [0.4, 0.33, 0.22], "cover": [0.08, 0.12, 0.2]},
+      "bed_green": {"as": "couch", "size": [1.95, 0.9, 0.46], "wood": [0.24, 0.165, 0.1], "cloth": [0.55, 0.48, 0.36], "cushion": [0.36, 0.07, 0.045], "cover": [0.1, 0.17, 0.11]},
+      "bed_small": {"size": [1.85, 0.75, 0.4], "wood": [0.24, 0.165, 0.1], "cloth": [0.55, 0.48, 0.36], "cushion": [0.4, 0.33, 0.22], "cover": [0.13, 0.17, 0.13], "as": "couch"},
+      "bronze_jug": {"height": 0.24, "radius": 0.09},
+      "chest": {"size": [0.74, 0.35, 0.37], "board": 0.024, "foot": 0.05, "color": [0.284, 0.21, 0.137]},
+      "cistern_head": {"radius": 0.36, "mouth": 0.22, "height": 0.42, "wood": [0.27, 0.19, 0.115], "color": [0.33, 0.33, 0.335]},
+      "cloak_pale": {"folds": 7, "hem": 0.03, "askew": 0.05, "width": 0.5, "length": 0.95, "depth": 0.07, "thickness": 0.007, "color": [0.34, 0.27, 0.18], "as": "cloak"},
+      "coin_box": {"size": [0.2, 0.14, 0.075], "wood": [0.27, 0.18, 0.1], "coins": 70},
+      "couch": {"size": [1.85, 0.85, 0.42], "wood": [0.24, 0.165, 0.1], "cloth": [0.55, 0.48, 0.36], "cushion": [0.36, 0.07, 0.045], "cover": [0.36, 0.07, 0.045]},
+      "couch_s": {"as": "couch", "size": [1.7, 0.72, 0.42], "wood": [0.24, 0.165, 0.1], "cloth": [0.55, 0.48, 0.36], "cushion": [0.36, 0.07, 0.045], "cover": [0.36, 0.07, 0.045]},
+      "hearth_block": {"as": "cut_block", "size": [1.5, 0.68, 0.64], "bevel": 0.03, "rough": 0.008},
+      "lampstand": {"height": 1.05, "wood": [0.24, 0.165, 0.1]},
+      "pack_saddle": {"size": [0.62, 0.56, 0.24], "pad": 0.035, "color": [0.33, 0.235, 0.145], "cloth": [0.3, 0.21, 0.13]},
+      "pithos": {"radius": 0.36, "height": 0.5, "color": [0.52, 0.33, 0.22], "mat": "basalt_worn", "stone": [0.33, 0.33, 0.335]},
+      "pithos_b": {"as": "pithos", "radius": 0.33, "height": 0.44, "color": [0.56, 0.37, 0.25]},
+      "plain_table": {"size": [0.8, 0.42, 0.74], "top": 0.032, "wood": [0.25, 0.175, 0.11]},
+      "rope_coil": {"rope": 0.011, "radius": 0.21, "turns": 6.6},
+      "round_table_b": {"radius": 0.25, "height": 0.46, "top": 0.04, "color": [0.72, 0.67, 0.56], "wood": [0.24, 0.165, 0.1], "as": "round_table"},
+      "shop_shut": {"size": [1.42, 0.455, 0.026], "color": [0.408, 0.288, 0.18]},
+      "shutter_leaf": {"size": [1.42, 0.455, 0.026], "color": [0.408, 0.288, 0.18]},
+      "shutter_leaf_up": {"size": [1.42, 0.455, 0.026], "color": [0.408, 0.288, 0.18]},
+      "side_table": {"as": "stone_table", "size": [0.8, 0.42, 0.74], "top": 0.075, "color": [0.72, 0.67, 0.56]},
+      "silver_cup": {"height": 0.11, "radius": 0.05},
+      "small_altar": {"size": [0.34, 0.62], "color": [0.4, 0.4, 0.4]},
+      "statue": {"as": "draped_statue", "height": 1.5, "mat": "plaster", "color": [0.8, 0.78, 0.73]},
+      "stone_bench": {"as": "cut_block", "size": [1.6, 0.42, 0.42], "bevel": 0.03, "rough": 0.008},
+      "stone_bench_s": {"as": "cut_block", "size": [1.2, 0.38, 0.42], "bevel": 0.03, "rough": 0.01},
+      "stone_table": {"size": [0.86, 0.46, 0.72], "top": 0.075, "color": [0.72, 0.67, 0.56]},
+      "stool": {"radius": 0.145, "height": 0.27, "top": 0.04, "leg": 0.017, "color": [0.284, 0.21, 0.137]},
+      "strongbox": {"size": [0.8, 0.44, 0.46], "wood": [0.2, 0.135, 0.085]},
+      "water_trough": {"as": "stone_trough", "knock": 0.3, "size": [1.85, 0.55, 0.5], "wall": 0.085, "deep": 0.3}
+    },
+    "pegs": [
+      {
+        "id": "row_sons",
+        "room": "sons",
+        "wall": "h1055_02",
+        "at": [3.2, 10.28],
+        "along": [-0.28, 0.28],
+        "z": 1.6,
+        "loose": true,
+        "iron": true,
+        "color": [0.1, 0.09, 0.085],
+        "radius": 0.008,
+        "deep": 0.06,
+        "out": 0.19,
+        "rise": 14,
+        "hang": 0.62
+      },
+      {
+        "id": "row_couple",
+        "room": "couple",
+        "wall": "v1815_02",
+        "at": [17.88, 15.3],
+        "along": [-0.28, 0.28],
+        "z": 1.6,
+        "loose": true,
+        "iron": true,
+        "color": [0.1, 0.09, 0.085],
+        "radius": 0.008,
+        "deep": 0.06,
+        "out": 0.19,
+        "rise": 14,
+        "hang": 0.62
+      }
+    ],
+    "items": [
+      {"id": "counter", "model": "shutter_leaf", "room": "shop", "at": [3.6, 0.25], "turn": 0, "jitter": 0, "sill": true, "from": 1.35},
+      {"id": "leaf_2", "model": "shutter_leaf_up", "room": "shop", "at": [3.6, 0.7], "wall": "h025_02", "lean": 8, "jitter": 0, "on_floor": true},
+      {"id": "shop_shut", "model": "shop_shut", "room": "shop", "at": [3.6, 0.37], "wall": "h025_02", "jitter": 0, "push": false, "state_of": "counter", "from": 1.0},
+      {"id": "juglet_1", "model": "juglet", "room": "shop", "at": [-0.56, 0.02], "over": "counter", "turn": 0},
+      {"id": "stone_mug_1", "model": "stone_mug", "room": "shop", "at": [-0.28, -0.02], "over": "counter", "turn": 37},
+      {"id": "bowl_small_1", "model": "bowl_small", "room": "shop", "at": [0.0, 0.02], "over": "counter", "turn": 74},
+      {"id": "juglet_2", "model": "juglet", "room": "shop", "at": [0.28, -0.02], "over": "counter", "turn": 111},
+      {"id": "basket_figs_1", "model": "basket_figs", "room": "shop", "at": [0.56, 0.02], "over": "counter", "turn": 148},
+      {"id": "jar_a_1", "model": "jar_a", "room": "shop", "at": [1.0, 4.16], "wall": "h465_02", "turn": 20, "sink": 0.035, "on_floor": true},
+      {"id": "jar_lid_1", "model": "jar_lid", "room": "shop", "at": [0, 0], "over": "jar_a_1", "turn": 0},
+      {"id": "jar_b_1", "model": "jar_b", "room": "shop", "at": [1.5, 4.16], "wall": "h465_02", "turn": 47, "sink": 0.035, "on_floor": true},
+      {"id": "jar_lid_2", "model": "jar_lid", "room": "shop", "at": [0, 0], "over": "jar_b_1", "turn": 31},
+      {"id": "jar_a_2", "model": "jar_a", "room": "shop", "at": [2.0, 4.16], "wall": "h465_02", "turn": 74, "sink": 0.035, "on_floor": true},
+      {"id": "jar_lid_3", "model": "jar_lid", "room": "shop", "at": [0, 0], "over": "jar_a_2", "turn": 62},
+      {"id": "jar_b_2", "model": "jar_b", "room": "shop", "at": [2.5, 4.16], "wall": "h465_02", "turn": 101, "sink": 0.035, "on_floor": true},
+      {"id": "jar_a_3", "model": "jar_a", "room": "shop", "at": [3.0, 4.16], "wall": "h465_02", "turn": 128, "sink": 0.035, "on_floor": true},
+      {"id": "jar_lid_4", "model": "jar_lid", "room": "shop", "at": [0, 0], "over": "jar_a_3", "turn": 124},
+      {"id": "jar_a_4", "model": "jar_a", "room": "shop", "at": [0.74, 1.9], "wall": "v025_02", "turn": 20, "sink": 0.035, "on_floor": true},
+      {"id": "jar_lid_5", "model": "jar_lid", "room": "shop", "at": [0, 0], "over": "jar_a_4", "turn": 0},
+      {"id": "jar_b_3", "model": "jar_b", "room": "shop", "at": [0.74, 2.4], "wall": "v025_02", "turn": 47, "sink": 0.035, "on_floor": true},
+      {"id": "jar_lid_6", "model": "jar_lid", "room": "shop", "at": [0, 0], "over": "jar_b_3", "turn": 31},
+      {"id": "jar_a_5", "model": "jar_a", "room": "shop", "at": [0.74, 2.9], "wall": "v025_02", "turn": 74, "sink": 0.035, "on_floor": true},
+      {"id": "jar_lid_7", "model": "jar_lid", "room": "shop", "at": [0, 0], "over": "jar_a_5", "turn": 62},
+      {"id": "coin_box_1", "model": "coin_box", "room": "shop", "at": [4.8, 3.0], "wall": "v525_02", "on_floor": true},
+      {"id": "stool_1", "model": "stool", "room": "shop", "at": [4.65, 2.2], "wall": "v525_02", "on_floor": true},
+      {"id": "water_trough_1", "model": "water_trough", "room": "bath", "at": [6.6, 0.85], "wall": "h025_02", "jitter": 0, "on_floor": true},
+      {"id": "stone_bench_s_1", "model": "stone_bench_s", "room": "bath", "at": [5.72, 2.6], "wall": "v525_02", "jitter": 0, "on_floor": true},
+      {"id": "bucket_1", "model": "bucket", "room": "bath", "at": [7.55, 2.2], "wall": "v805_02", "on_floor": true},
+      {"id": "stone_bench_s_2", "model": "stone_bench_s", "room": "entry", "at": [8.54, 2.4], "wall": "v805_02", "jitter": 0, "on_floor": true},
+      {"id": "hearth_block_1", "model": "hearth_block", "room": "kitchen", "at": [11.22, 1.9], "wall": "v1055_02", "jitter": 0, "on_floor": true},
+      {"id": "hearth_1", "model": "hearth", "room": "kitchen", "at": [0.25, 0], "over": "hearth_block_1", "turn": 20, "jitter": 0},
+      {"id": "cooking_pot_1", "model": "cooking_pot", "room": "kitchen", "at": [0, 0], "over": "hearth_1", "turn": 25},
+      {"id": "casserole_1", "model": "casserole", "room": "kitchen", "at": [-0.47, 0], "over": "hearth_block_1", "turn": 20},
+      {"id": "ladle_1", "model": "ladle", "room": "kitchen", "at": [0.08, 0.096], "over": "casserole_1", "turn": 50, "aligned": true, "tip": -31},
+      {"id": "plain_table_1", "model": "plain_table", "room": "kitchen", "at": [13.7, 3.4], "wall": "v1425_02", "jitter": 0, "on_floor": true},
+      {"id": "bowl_wide_1", "model": "bowl_wide", "room": "kitchen", "at": [-0.28, 0.0], "over": "plain_table_1", "turn": 0},
+      {"id": "salt_bowl_1", "model": "salt_bowl", "room": "kitchen", "at": [0.0, 0.0], "over": "plain_table_1", "turn": 20},
+      {"id": "juglet_3", "model": "juglet", "room": "kitchen", "at": [0.28, 0.0], "over": "plain_table_1", "turn": 40},
+      {"id": "amphora_row_1", "model": "amphora_row", "room": "load", "at": [17.65, 1.3], "wall": "v1815_02", "jitter": 0, "on_floor": true},
+      {"id": "amphora_row_2", "model": "amphora_row", "room": "load", "at": [17.65, 2.6], "wall": "v1815_02", "jitter": 0, "on_floor": true},
+      {"id": "pack_saddle_1", "model": "pack_saddle", "room": "load", "at": [14.85, 2.4], "wall": "v1425_02", "on_floor": true},
+      {"id": "rope_coil_1", "model": "rope_coil", "room": "load", "at": [14.85, 3.4], "wall": "v1425_02", "on_floor": true},
+      {"id": "pithos_1", "model": "pithos", "room": "jars", "at": [14.85, 5.5], "turn": 55.0, "on_floor": true},
+      {"id": "pithos_2", "model": "pithos", "room": "jars", "at": [14.85, 6.3], "turn": 63.0, "on_floor": true},
+      {"id": "pithos_3", "model": "pithos", "room": "jars", "at": [14.85, 8.9], "turn": 89.0, "on_floor": true},
+      {"id": "pithos_4", "model": "pithos", "room": "jars", "at": [14.85, 9.7], "turn": 97.0, "on_floor": true},
+      {"id": "pithos_b_1", "model": "pithos_b", "room": "jars", "at": [17.4, 5.5], "turn": 110.0, "on_floor": true},
+      {"id": "pithos_b_2", "model": "pithos_b", "room": "jars", "at": [17.4, 6.3], "turn": 126.0, "on_floor": true},
+      {"id": "pithos_b_3", "model": "pithos_b", "room": "jars", "at": [17.4, 7.1], "turn": 142.0, "on_floor": true},
+      {"id": "pithos_b_4", "model": "pithos_b", "room": "jars", "at": [17.4, 7.9], "turn": 158.0, "on_floor": true},
+      {"id": "pithos_b_5", "model": "pithos_b", "room": "jars", "at": [17.4, 8.7], "turn": 174.0, "on_floor": true},
+      {"id": "pithos_b_6", "model": "pithos_b", "room": "jars", "at": [17.4, 9.5], "turn": 190.0, "on_floor": true},
+      {"id": "amphora_row_3", "model": "amphora_row", "room": "jars", "at": [16.1, 10.05], "wall": "h1055_141", "jitter": 0, "on_floor": true},
+      {"id": "cistern_head_1", "model": "cistern_head", "room": "yard", "at": [8.0, 7.6], "turn": 25, "on_floor": true, "jitter": 0, "sink": 0.02},
+      {"id": "bucket_2", "model": "bucket", "room": "yard", "at": [8.58, 7.5], "turn": 40, "on_floor": true},
+      {"id": "small_altar_1", "model": "small_altar", "room": "yard", "at": [9.2, 9.4], "turn": 0, "on_floor": true, "jitter": 0},
+      {"id": "bed_blue_1", "model": "bed_blue", "room": "sons", "at": [1.7, 5.35], "wall": "h465_02", "jitter": 0, "on_floor": true},
+      {"id": "bed_small_1", "model": "bed_small", "room": "sons", "at": [1.7, 9.85], "wall": "h1055_02", "jitter": 0, "on_floor": true},
+      {"id": "chest_1", "model": "chest", "room": "sons", "at": [0.75, 6.6], "wall": "v025_02", "jitter": 0, "on_floor": true},
+      {"id": "chest_2", "model": "chest", "room": "sons", "at": [0.75, 8.6], "wall": "v025_02", "jitter": 0, "on_floor": true},
+      {"id": "cloak_1", "model": "cloak", "room": "sons", "at": [3.2, 10.28], "wall": "h1055_02", "hook": "peg_row_sons_1"},
+      {"id": "cloak_2", "model": "cloak", "room": "sons", "at": [3.2, 10.28], "wall": "h1055_02", "hook": "peg_row_sons_2"},
+      {"id": "stone_bench_1", "model": "stone_bench", "room": "porch_b", "at": [17.6, 12.4], "wall": "v1815_02", "jitter": 0, "on_floor": true},
+      {"id": "couch_1", "model": "couch", "room": "hall", "at": [0.92, 16.6], "wall": "v025_119", "jitter": 0, "on_floor": true},
+      {"id": "couch_2", "model": "couch", "room": "hall", "at": [8.28, 16.6], "wall": "v895_141", "jitter": 0, "on_floor": true},
+      {"id": "stone_table_1", "model": "stone_table", "room": "hall", "at": [4.6, 16.9], "turn": 0, "on_floor": true, "jitter": 0},
+      {"id": "bronze_jug_1", "model": "bronze_jug", "room": "hall", "at": [-0.2, 0], "over": "stone_table_1", "turn": 0},
+      {"id": "silver_cup_1", "model": "silver_cup", "room": "hall", "at": [0.15, 0.05], "over": "stone_table_1", "turn": 0},
+      {"id": "statue_1", "model": "statue", "room": "hall", "at": [2.0, 18.58], "wall": "h1915_02", "jitter": 0, "on_floor": true},
+      {"id": "lampstand_1", "model": "lampstand", "room": "hall", "at": [7.2, 18.65], "wall": "h1915_02", "on_floor": true},
+      {"id": "chest_3", "model": "chest", "room": "hall", "at": [3.4, 18.65], "wall": "h1915_02", "jitter": 0, "on_floor": true},
+      {"id": "couch_s_1", "model": "couch_s", "room": "andron", "at": [10.5, 18.48], "wall": "h1915_02", "jitter": 0, "on_floor": true},
+      {"id": "couch_s_2", "model": "couch_s", "room": "andron", "at": [12.9, 18.48], "wall": "h1915_02", "jitter": 0, "on_floor": true},
+      {"id": "couch_s_3", "model": "couch_s", "room": "andron", "at": [13.88, 16.6], "wall": "v1455_141", "jitter": 0, "on_floor": true},
+      {"id": "couch_s_4", "model": "couch_s", "room": "andron", "at": [9.62, 16.6], "wall": "v895_141", "jitter": 0, "on_floor": true},
+      {"id": "round_table_b_1", "model": "round_table_b", "room": "andron", "at": [11.7, 16.7], "turn": 0, "on_floor": true, "jitter": 0},
+      {"id": "lampstand_2", "model": "lampstand", "room": "andron", "at": [9.7, 14.55], "wall": "h1405_02", "on_floor": true},
+      {"id": "side_table_1", "model": "side_table", "room": "andron", "at": [13.5, 14.6], "wall": "h1405_02", "jitter": 0, "on_floor": true},
+      {"id": "bed_green_1", "model": "bed_green", "room": "couple", "at": [15.9, 18.45], "wall": "h1915_02", "jitter": 0, "on_floor": true},
+      {"id": "chest_4", "model": "chest", "room": "couple", "at": [15.05, 16.6], "wall": "v1455_141", "jitter": 0, "on_floor": true},
+      {"id": "strongbox_1", "model": "strongbox", "room": "couple", "at": [15.1, 15.3], "wall": "v1455_141", "jitter": 0, "on_floor": true},
+      {"id": "lampstand_3", "model": "lampstand", "room": "couple", "at": [17.5, 18.65], "wall": "h1915_02", "on_floor": true},
+      {"id": "cloak_pale_1", "model": "cloak_pale", "room": "couple", "at": [17.88, 15.3], "wall": "v1815_02", "hook": "peg_row_couple_1"},
+      {"id": "cloak_3", "model": "cloak", "room": "couple", "at": [17.88, 15.3], "wall": "v1815_02", "hook": "peg_row_couple_2"}
+    ]
+  },
+  "materials": {
+    "recipes": {
+      "plaster": {
+        "base": {"scale": 4.0, "colors": [[0.66, 0.63, 0.56], [0.8, 0.775, 0.71]]},
+        "patches": [{"scale": 2.5, "threshold": 0.62, "soft": 0.12, "amount": 0.35, "color": [0.6, 0.55, 0.46]}],
+        "cracks": [{"scale": 5.0, "width": 0.004, "amount": 0.3, "color": [0.42, 0.37, 0.3], "depth": 0.3}],
+        "specks": [{"scale": 90.0, "share": 0.06, "radius": 0.2, "color": [0.55, 0.5, 0.42], "depth": 0.1}]
+      },
+      "paint_red": {
+        "vertex": 0.45,
+        "warp": [2.0, 0.1],
+        "base": {"scale": 5.0, "colors": [[0.28, 0.055, 0.032], [0.4, 0.085, 0.05]]},
+        "patches": [{"scale": 4.0, "threshold": 0.66, "soft": 0.1, "amount": 0.35, "color": [0.47, 0.2, 0.14]}],
+        "cracks": [{"scale": 5.0, "width": 0.004, "amount": 0.3, "color": [0.2, 0.05, 0.03], "depth": 0.3}],
+        "specks": [{"scale": 80.0, "share": 0.05, "radius": 0.22, "color": [0.6, 0.42, 0.34], "depth": 0.1}],
+        "fibre": [40.0, 0.25],
+        "rough": 0.85,
+        "bump": 0.003
+      },
+      "silver": {
+        "base": {"scale": 25.0, "colors": [[0.55, 0.54, 0.51], [0.72, 0.71, 0.68]]},
+        "patches": [{"scale": 14.0, "threshold": 0.62, "soft": 0.14, "amount": 0.4, "color": [0.3, 0.28, 0.25]}],
+        "fibre": [80.0, 0.2],
+        "rough": 0.3,
+        "bump": 0.0003,
+        "bsdf": {"Metallic": 0.95}
+      },
+      "mail": {
+        "base": {"scale": 30.0, "colors": [[0.13, 0.13, 0.135], [0.24, 0.24, 0.245]]},
+        "patches": [{"scale": 12.0, "threshold": 0.66, "soft": 0.1, "amount": 0.4, "color": [0.17, 0.1, 0.06]}],
+        "fibre": [80.0, 0.2],
+        "rough": 0.5,
+        "bump": 0.003,
+        "bsdf": {"Metallic": 0.8},
+        "specks": [{"scale": 170.0, "share": 0.85, "radius": 0.42, "color": [0.4, 0.4, 0.41], "depth": 1.0}]
+      },
+      "mud_joint": {"base": {"scale": 3.0, "colors": [[0.31, 0.25, 0.18], [0.48, 0.388, 0.279]]}},
+      "wood_grey": {
+        "base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.108, 0.08, 0.052], [0.2, 0.148, 0.096]]},
+        "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.7, "color": [0.162, 0.12, 0.078]}]
+      },
+      "timber_grey": {
+        "base": {"scale": 6.0, "detail": 8.0, "distortion": 1.5, "colors": [[0.073, 0.054, 0.035], [0.149, 0.11, 0.072]]},
+        "patches": [{"scale": 3.0, "threshold": 0.5, "soft": 0.14, "amount": 0.65, "color": [0.108, 0.08, 0.052]}]
+      },
+      "bronze": {
+        "tile": 1.0,
+        "base": {"scale": 20.0, "colors": [[0.33, 0.2, 0.075], [0.46, 0.3, 0.12]]},
+        "patches": [{"scale": 9.0, "threshold": 0.6, "soft": 0.16, "amount": 0.45, "color": [0.17, 0.105, 0.05], "rough": 0.5}],
+        "rough": 0.34,
+        "bump": 0.0004,
+        "bsdf": {"Metallic": 0.8}
+      },
+      "paint_ochre": {
+        "vertex": 0.45,
+        "warp": [2.0, 0.1],
+        "base": {"scale": 5.0, "colors": [[0.4, 0.24, 0.07], [0.55, 0.35, 0.11]]},
+        "patches": [{"scale": 4.0, "threshold": 0.66, "soft": 0.1, "amount": 0.35, "color": [0.62, 0.46, 0.24]}],
+        "cracks": [{"scale": 5.0, "width": 0.004, "amount": 0.3, "color": [0.24, 0.144, 0.042], "depth": 0.3}],
+        "specks": [{"scale": 80.0, "share": 0.05, "radius": 0.22, "color": [0.6, 0.42, 0.34], "depth": 0.1}],
+        "fibre": [40.0, 0.25],
+        "rough": 0.85,
+        "bump": 0.003
+      },
+      "paint_black": {
+        "vertex": 0.45,
+        "warp": [2.0, 0.1],
+        "base": {"scale": 5.0, "colors": [[0.035, 0.032, 0.032], [0.07, 0.063, 0.06]]},
+        "patches": [{"scale": 4.0, "threshold": 0.66, "soft": 0.1, "amount": 0.35, "color": [0.2, 0.18, 0.16]}],
+        "cracks": [{"scale": 5.0, "width": 0.004, "amount": 0.3, "color": [0.021, 0.0192, 0.0192], "depth": 0.3}],
+        "specks": [{"scale": 80.0, "share": 0.05, "radius": 0.22, "color": [0.6, 0.42, 0.34], "depth": 0.1}],
+        "fibre": [40.0, 0.25],
+        "rough": 0.85,
+        "bump": 0.003
+      },
+      "paint_green": {
+        "vertex": 0.45,
+        "warp": [2.0, 0.1],
+        "base": {"scale": 5.0, "colors": [[0.07, 0.13, 0.09], [0.13, 0.2, 0.14]]},
+        "patches": [{"scale": 4.0, "threshold": 0.66, "soft": 0.1, "amount": 0.35, "color": [0.3, 0.34, 0.26]}],
+        "cracks": [{"scale": 5.0, "width": 0.004, "amount": 0.3, "color": [0.042, 0.078, 0.054], "depth": 0.3}],
+        "specks": [{"scale": 80.0, "share": 0.05, "radius": 0.22, "color": [0.6, 0.42, 0.34], "depth": 0.1}],
+        "fibre": [40.0, 0.25],
+        "rough": 0.85,
+        "bump": 0.003
+      },
+      "water": {"vertex": 1.0, "base": {"scale": 2.0, "colors": [[0.05, 0.09, 0.09], [0.06, 0.1, 0.1]]}, "rough": 0.06, "bump": 0.002}
+    },
+    "grime": {"make": {"soot_stays_in": 1.6}}
+  },
+  "stair_stones": {"large_share": 1.0, "tread_large": [0.4, 0.6], "tread_height": [0.94, 0.99], "joint_chink": 0.0},
+  "furnish": {
+    "floor": {
+      "rooms": {
+        "bath": "cobbles",
+        "kitchen": "cobbles",
+        "entry": "cobbles",
+        "load": "cobbles",
+        "jars": "cobbles",
+        "shop": "cobbles",
+        "walk_s": "cobbles",
+        "walk_w": "cobbles",
+        "walk_e": "cobbles",
+        "porch_b": "cobbles",
+        "porch_d": "cobbles"
+      }
+    }
+  }
+}

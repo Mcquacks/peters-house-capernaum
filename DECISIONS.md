@@ -1423,6 +1423,55 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 - Both folders passed the script's checks and the walk through the collision. Not tested in Unreal.
 - *Published* on 2026-12-27 with Matt's go-ahead, as `village-houses-t.zip` and `village-houses-e.zip` in a release of their own (`export-2026-12-27-terraced`). The other releases did not change.
 
+**D255. Plans of the large town houses (F) and the Greek homes.** Drawn for Matt's approval on 2027-01-01 with `presets/sheets/type_fg_plans.py`: two for Magdala, four large and five small Greek houses, two Greek houses on two levels for Tiberias, a mirror of each.
+
+*Found:*
+- *Magdala:* building E1 had a courtyard of about 50 m² with a basalt floor and a ritual bath in its north-east corner. Read only in search extracts of the report ('Atiqot 90, 2018); the pages themselves could not be opened. Our two paved courts are 51 to 52 m².
+- *Ritual bath:* a pool in a house at Magdala measures 2.2 x 2.3 m and is 2.0 m deep, with seven steps down from the south over its whole width, unplastered, in a small flagstone-paved room, filled by ground water. [Bonnie, catalogue of stepped pools, no. 30](https://zenodo.org/records/1482679/files/Being%20Jewish%20in%20Galilee_app_B_SteppedPools.pdf). Shealtiel's bath takes this size.
+- *Gamla's mansion* (Area K): a front of squared stone, almost no right angles, doorways of 1.5 and 1.65 m, no plaster found. [New Encyclopedia](https://library.biblicalarchaeology.org/book/the-new-encyclopedia-of-archaeological-excavations-in-the-holy-land/gamala/). So the two F houses stand slightly out of square.
+- *Delos, House on the Hill:* 18.6 x 18.9 m; north rooms 5.1 m deep and 8.15, 5.06 and 3.08 m long; an open court of 4.2 x 4.45 m with three columns a side about 2.4 to 2.5 m apart; a cistern under the court; red and black painted stucco. [Martienssen](https://wiredspace.wits.ac.za/server/api/core/bitstreams/247315ae-f494-4812-9031-4ee7735063fa/content). G2 follows it.
+- *Delos in general:* blank walls to the street, shops opening on it, columns only in the richest houses, most houses of one storey. [French School at Athens](https://www.efa.gr/delos-la-ville-et-l-habitat-3/). The smallest ordinary houses cover about 65 m² (Trümper 1998, as quoted in search extracts); our small ones cover 58. Upper rooms could be let separately. [Zarmakoupi](https://research-bulletin.chs.harvard.edu/2013/10/25/the-city-of-late-hellenistic-delos/)
+- *Near the lake:* a villa with columns and painted stucco at Tel Anafa, late 2nd century BC. [Image caption](https://library.biblicalarchaeology.org/images/bsba250605000ljpg/)
+
+*Not found:* any first-century house at Hippos or a private one at Tiberias.
+
+*Guessed:* every plan; that Greek families there lived in houses like those of Delos; the porch on three columns; who has which room. Flat roofs as in D248.
+
+**D256. Columns, porches and open courts.** Matt approved the plans of D255 on 2027-01-01 and asked for mirrors of all.
+- **Columns** (`house/columns.py`): stuccoed stone with a plain Doric head on a square block, 29 to 40 cm thick; painted red at the foot in G2; plain basalt ones at the sculptor's. Heights, thickness and the red foot are guesses after the look of Delos.
+- **Porch roofs** lie on one thick timber beam from column to column (`front_beams`). They are flat mud roofs like the rest and a little lower at the eaves.
+- **The steps** go up inside the ring of porches, in a slot between two roofs with a parapet on each side. In S3 the court is too short for steps, so a ladder stands on the kitchen wall.
+- **Walls** of the Greek houses are straight and square, of basalt in level courses, white lime outside above a bare foot. The two F houses stand slightly out of square (D255).
+
+**D257. The ritual bath** (`house/pool.py`) has the size of the one in D255: 2.2 x 2.3 m, 2.0 m deep, seven steps over the whole width, unplastered stone. The water stands 72 cm below the floor; that height is a guess. The pool lies 50 cm further from the door than on the plan, so one can walk round to the rest of the room without stepping into it. The level above needs nothing; the ground under it needs a hole.
+
+**D258. Who lives there and what they own.** The families are those of the plan doc. All placing of things is a guess, and so are these models in `house/greek.py`: cistern mouth with a wooden lid, racked shipping jars, store jars sunk in the floor, a draped statue, a grave slab with an empty field, a column head waiting for its cart, a knee-high court altar, the physician's case, the architect's whitened board. The statues and altars stand only in the Greek houses, none at Magdala.
+
+**D259. The mirrors** have a seed, mud and paint of their own. Two belong to other families: G3's to Menandros, wine merchant (shipping jars instead of grain sacks), T5's to Herakleides, architect (drawing board and chest instead of the physician's things).
+
+**D260. What the walk test found.** A player 1.8 m tall and 60 cm wide reaches every room and roof of all 32 models, after these corrections:
+- Plaster hung into a doorway where the door spans the corner of two rooms' outlines; now cut clean.
+- A slit of up to 30 cm in the collision between the top step and the roof; the top step's collision now runs on under the roof's edge.
+- The upper floor of T4 was closed over the steps in the collision; now open.
+
+**D261. What the look from all sides found** in these houses, corrected in the builder, so every later house gets it too:
+- **Lime coats:** two coats meet exactly in the middle of a doorway; the outer coat covers the free end of a wall and has a top, so no dark slit shows between two storeys or under a ladder's way in; the narrow stairwells stay bare stone.
+- **Stones:** corner stones, step sides and the free back of a stair have faces of their own instead of bare mud.
+- **Roofs:** round a corner with no parapet on either side none stands on the corner either; the mud roofs of the two F houses cover the corner stones.
+- **Porch windows** have shutters and bars like the others.
+- **Floors:** paving stones stop at the edge of a stairwell and of the ritual bath. The bath itself was missing from its room until then.
+- Left as they are: the thin slot between a stair landing's parapet and the house's, and the bare basalt walls of the yards.
+
+**D262. Export of the Greek homes and town houses.** Three new sets on 2027-01-01, and type T with two more houses. Each folder is complete by itself.
+- *Type F* (`export/village_f`): 4 models, 458 FBX files and 157 textures, zip 825 MB. The ritual bath reaches 2.3 m below the floor, so the ground needs a hole there.
+- *Type G* (`export/village_g`): 8 models, 756 FBX files and 196 textures, zip 1165 MB.
+- *Type S* (`export/village_s`): 12 models (the wine shop is two, one for each level), 451 FBX files and 244 textures, zip 602 MB.
+- *Type T* (`export/village_t`): 20 models, 950 FBX files and 318 textures, zip 1604 MB. The twelve models of D254 did not change; `t_4` and `t_5` with their mirrors are new.
+- All four folders passed the script's checks and the walk through the collision, also down into the ritual bath and out. Not tested in Unreal.
+- *Neighbor sides:* only the wine shop may touch a neighbor, on the east and the north at its street level, and there its upper room has a window or a spout, so nothing higher than that level. All other houses have windows or spouts on every side, as in the approved plans, and need a gap.
+- Silver and the wall paints have no plain version in the other exports. Things that several houses share now take the first house's version, named `Village_...`.
+- *Published* with Matt's go-ahead (Yes on 2027-01-02, 04:23 UTC) in a release of their own (`export-2027-01-01-greek`). Its `village-houses-t.zip` replaces the one of 2026-12-27; the other releases did not change.
+
 ## Buildings other than houses
 
 The harbor, wells, ovens, shops, workshops, tombs and field buildings are made by the package `buildings/`. What the sources give for each, and what is a guess, is in [buildings/SOURCES.md](buildings/SOURCES.md). Numbered B, apart from the houses' D.

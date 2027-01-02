@@ -27,8 +27,11 @@ Every random offset comes from --seed.
 """
 
 import math
+import hashlib
+import json
 import os
 import random
+import types
 
 import bpy
 import numpy as np
@@ -356,6 +359,62 @@ def _local(nb, g):
     return pos
 
 
+def _stain_group(s, g):
+    """One stain as a node group, which all materials share: a house has many
+    stains, and a material holding all their nodes takes minutes to make."""
+    key = "stain " + hashlib.md5(json.dumps([s, g.get("origin", (0, 0))], sort_keys=True).encode()).hexdigest()[:16]
+    if key in bpy.data.node_groups:
+        return bpy.data.node_groups[key]
+    tree = bpy.data.node_groups.new(key, "ShaderNodeTree")
+    for io in ("INPUT", "OUTPUT"):
+        tree.interface.new_socket("Color", in_out=io, socket_type="NodeSocketColor")
+        tree.interface.new_socket("Roughness", in_out=io, socket_type="NodeSocketFloat")
+    tree.interface.new_socket("Vector", in_out="INPUT", socket_type="NodeSocketVector")
+    tree.interface.new_socket("W", in_out="INPUT", socket_type="NodeSocketFloat")
+    nb = _NB(types.SimpleNamespace(node_tree=tree), types.SimpleNamespace(uniform=lambda a, b: 0.0))   # W comes in with its own offset
+    give = nb.node("NodeGroupInput")
+    col, rough, vec, w = (give.outputs[k] for k in ("Color", "Roughness", "Vector", "W"))
+    M = nb.math
+    p = nb.xyz(_local(nb, g))
+    if "line" in s:
+        d = None
+        for a, b in zip(s["line"], s["line"][1:]):
+            ex, ey = b[0] - a[0], b[1] - a[1]
+            rx, ry = M("SUBTRACT", p[0], a[0]), M("SUBTRACT", p[1], a[1])
+            t = M("DIVIDE", M("ADD", M("MULTIPLY", rx, ex), M("MULTIPLY", ry, ey)), ex * ex + ey * ey, clamp=True)
+            qx, qy = M("SUBTRACT", rx, M("MULTIPLY", t, ex)), M("SUBTRACT", ry, M("MULTIPLY", t, ey))
+            k = M("SQRT", M("ADD", M("MULTIPLY", qx, qx), M("MULTIPLY", qy, qy)))
+            d = k if d is None else M("MINIMUM", d, k)
+    else:
+        dx, dy = M("SUBTRACT", p[0], s["at"][0]), M("SUBTRACT", p[1], s["at"][1])
+        d = M("SQRT", M("ADD", M("MULTIPLY", dx, dx), M("MULTIPLY", dy, dy)))
+    n = nb.noise(vec, w, s.get("scale", 4.0), 3.0)
+    # A ragged edge: the distance itself is shaken by the noise.
+    d = M("ADD", d, M("MULTIPLY", M("SUBTRACT", n, 0.5), s.get("ragged", 0.5) * s["radius"]))
+    if "ring" in s:
+        d = M("ABSOLUTE", M("SUBTRACT", d, s["ring"]))
+    z0, z1 = s["z"]
+    reach = M("ADD", s["radius"], M("MULTIPLY", M("SUBTRACT", p[2], z0, clamp=True), s.get("spread", 0.0)))
+    m = nb.smooth(M("DIVIDE", d, reach), 1.0, s.get("core", 0.3))
+    m = M("MULTIPLY", m, nb.smooth(p[2], z0 - 0.02, z0 + 0.01))
+    m = M("MULTIPLY", m, nb.smooth(p[2], z1, z1 - s.get("fade", 0.1)))
+    if "box" in s:
+        for i, (lo, hi) in ((0, s["box"][:2]), (1, s["box"][2:])):
+            m = M("MULTIPLY", m, M("MULTIPLY", M("GREATER_THAN", p[i], lo), M("LESS_THAN", p[i], hi)))
+    m = M("MULTIPLY", m, M("ADD", 1.0 - s.get("patchy", 0.4), M("MULTIPLY", nb.smooth(n, 0.35, 0.65), s.get("patchy", 0.4))))
+    m = M("MULTIPLY", m, s["strength"])
+    m = _on_sides(nb, p, s.get("sides", ()), m)
+    if "tint" in s:
+        col = nb.scale_col(col, M("SUBTRACT", 1.0, M("MULTIPLY", m, 1.0 - s["tint"])))
+    else:
+        col = nb.mix(m, col, s["color"])
+    rough = nb.mixf(m, rough, s["rough"])
+    out = nb.node("NodeGroupOutput")
+    nb._set(out.inputs["Color"], col)
+    nb._set(out.inputs["Roughness"], rough)
+    return tree
+
+
 def _stains(nb, g, col, rough, vec, w):
     """Marks left in known places (scene mode only). Each stain spreads from
     'at', from a 'line' of points, or lies as a ring ('ring' = its radius),
@@ -363,42 +422,12 @@ def _stains(nb, g, col, rough, vec, w):
     fades out over the top 'fade' metres below 'z'[1], keeps inside the
     'box' [x0, x1, y0, y1], and is broken up by noise. It mixes in 'color',
     or with 'tint' darkens what is there, and moves the roughness."""
-    M = nb.math
-    p = nb.xyz(_local(nb, g))
     for s in g["stains"]:
-        if "line" in s:
-            d = None
-            for a, b in zip(s["line"], s["line"][1:]):
-                ex, ey = b[0] - a[0], b[1] - a[1]
-                rx, ry = M("SUBTRACT", p[0], a[0]), M("SUBTRACT", p[1], a[1])
-                t = M("DIVIDE", M("ADD", M("MULTIPLY", rx, ex), M("MULTIPLY", ry, ey)), ex * ex + ey * ey, clamp=True)
-                qx, qy = M("SUBTRACT", rx, M("MULTIPLY", t, ex)), M("SUBTRACT", ry, M("MULTIPLY", t, ey))
-                k = M("SQRT", M("ADD", M("MULTIPLY", qx, qx), M("MULTIPLY", qy, qy)))
-                d = k if d is None else M("MINIMUM", d, k)
-        else:
-            dx, dy = M("SUBTRACT", p[0], s["at"][0]), M("SUBTRACT", p[1], s["at"][1])
-            d = M("SQRT", M("ADD", M("MULTIPLY", dx, dx), M("MULTIPLY", dy, dy)))
-        n = nb.noise(vec, w, s.get("scale", 4.0), 3.0)
-        # A ragged edge: the distance itself is shaken by the noise.
-        d = M("ADD", d, M("MULTIPLY", M("SUBTRACT", n, 0.5), s.get("ragged", 0.5) * s["radius"]))
-        if "ring" in s:
-            d = M("ABSOLUTE", M("SUBTRACT", d, s["ring"]))
-        z0, z1 = s["z"]
-        reach = M("ADD", s["radius"], M("MULTIPLY", M("SUBTRACT", p[2], z0, clamp=True), s.get("spread", 0.0)))
-        m = nb.smooth(M("DIVIDE", d, reach), 1.0, s.get("core", 0.3))
-        m = M("MULTIPLY", m, nb.smooth(p[2], z0 - 0.02, z0 + 0.01))
-        m = M("MULTIPLY", m, nb.smooth(p[2], z1, z1 - s.get("fade", 0.1)))
-        if "box" in s:
-            for i, (lo, hi) in ((0, s["box"][:2]), (1, s["box"][2:])):
-                m = M("MULTIPLY", m, M("MULTIPLY", M("GREATER_THAN", p[i], lo), M("LESS_THAN", p[i], hi)))
-        m = M("MULTIPLY", m, M("ADD", 1.0 - s.get("patchy", 0.4), M("MULTIPLY", nb.smooth(n, 0.35, 0.65), s.get("patchy", 0.4))))
-        m = M("MULTIPLY", m, s["strength"])
-        m = _on_sides(nb, p, s.get("sides", ()), m)
-        if "tint" in s:
-            col = nb.scale_col(col, M("SUBTRACT", 1.0, M("MULTIPLY", m, 1.0 - s["tint"])))
-        else:
-            col = nb.mix(m, col, s["color"])
-        rough = nb.mixf(m, rough, s["rough"])
+        n = nb.node("ShaderNodeGroup")
+        n.node_tree = _stain_group(s, g)
+        for k, v in (("Color", col), ("Roughness", rough), ("Vector", vec), ("W", nb._w(w))):
+            nb._set(n.inputs[k], v)
+        col, rough = n.outputs["Color"], n.outputs["Roughness"]
     return col, rough
 
 

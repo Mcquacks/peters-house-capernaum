@@ -1,0 +1,24 @@
+{
+  "_comment": "The mirror of s_3: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "s_3",
+  "preset": {"title": "Small Greek house with a porch, mirrored", "blend": "house_s_3m", "seed": 823},
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "colors": {"mud": [0.53, 0.466, 0.371]},
+        "plaster": {
+          "bands": [
+            {"rooms": ["hall"], "z": [-1, 0.28], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+            {"rooms": ["hall"], "z": [0.28, 0.95], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["hall"], "z": [1.0, 1.03], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+            {"rooms": ["hall"], "z": [2.0, 2.12], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]}
+          ],
+          "outside": {"color": [0.74, 0.69, 0.58]}
+        }
+      },
+      "fittings": {"wood_color": [0.284, 0.19, 0.114]},
+      "roofs": {"colors": {"mud": [0.493, 0.42, 0.315], "parapet": [0.74, 0.69, 0.58]}, "roller": null}
+    },
+    "things": {}
+  }
+}

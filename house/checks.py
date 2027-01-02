@@ -105,7 +105,7 @@ def obstacle_distance(params, walls, X, Y, skip=()):
 
 
 def _grid(params, step, margin=1.0):
-    pts = np.array([p for w in params["walls"] for p in (w["a"], w["b"])])
+    pts = np.array([p for w in params["walls"] for p in (w["a"], w["b"])] + [params["checks"]["from"], *params["checks"]["to"].values()])
     lo, hi = pts.min(0) - margin, pts.max(0) + margin
     i0, i1 = np.floor(lo / step).astype(int), np.ceil(hi / step).astype(int)
     return np.arange(i0[0], i1[0] + 1) * step, np.arange(i0[1], i1[1] + 1) * step

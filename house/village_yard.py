@@ -117,6 +117,8 @@ def _earth(y):
     jars = [np.array(s.marks["water_jar"]["at"]) for s in y.sets if "water_jar" in s.marks] or [np.array([99.0, 99.0])]
 
     def mask(P):
+        if q.get("paved"):                       # a paved court: stones all over
+            return np.ones(len(P), bool)
         near = np.min([np.linalg.norm(P - jar, axis=1) for jar in jars], axis=0) < q["jar_reach"]
         return ((y.worn(P) > 0.5) | near) & (np.array([thin(p) for p in P]) < q["cover"])
     sm = _StoneMesh()
@@ -127,7 +129,8 @@ def _earth(y):
             yard._ring(s, sm, protos)
         if "water_jar" in s.marks:
             yard._chocks(s, sm, protos, s.rng("pebbles"))
-    sm.to_object("wall_stones_yard", y.params["court"]["basalt"], y.col)
+    if sm.verts:                                     # a bare terrace has none
+        sm.to_object("wall_stones_yard", y.params["court"]["basalt"], y.col)
     return n
 
 
@@ -288,6 +291,33 @@ def _on_slabs(slabs, step=0.02):
     return [P for P in ([p for p in P if steps.ray_cast(p, Vector((0, 0, -1)), 1.5)[0]] for P in out) if P]
 
 
+def _near_part(mesh, bm, flat, spots, ring):
+    """The faces round the doorsteps and their neighbours, and all the others,
+    as two meshes."""
+    hit = {flat.ray_cast(p + Vector((dx, dy, 0)), Vector((0, 0, -1)), 1.5)[2] for slab in spots for p in slab for dx, dy in ((0, 0), *ring[-12:])} - {None}
+    near = {f.index for i in hit for v in bm.faces[i].verts for f in v.link_faces}
+    bm.free()
+    parts = []
+    for keep in (True, False):
+        b = bmesh.new()
+        b.from_mesh(mesh)
+        bmesh.ops.delete(b, geom=[f for f in b.faces if (f.index in near) != keep], context="FACES")
+        b.faces.ensure_lookup_table()
+        parts.append(b)
+    return parts
+
+
+def _joined(bm, rest):
+    """The two parts sewn together again along their common edge."""
+    me = bpy.data.meshes.new("near_part")
+    bm.to_mesh(me)
+    bm.free()
+    rest.from_mesh(me)
+    bpy.data.meshes.remove(me)
+    bmesh.ops.remove_doubles(rest, verts=[v for v in rest.verts if v.is_boundary], dist=1e-6)
+    return rest
+
+
 def clear_steps(c):
     """Beaten earth and room floor are pressed down under the doorsteps, so
     neither shows through a slab. Close around a slab ("rim": how wide, how
@@ -305,6 +335,10 @@ def clear_steps(c):
         bm.from_mesh(o.data)
         bm.faces.ensure_lookup_table()
         flat = BVHTree.FromBMesh(bm)
+        rest = None
+        if len(bm.faces) > 60000:                    # every cut walks the whole mesh: lay the far part aside
+            bm, rest = _near_part(o.data, bm, flat, spots, ring)
+            flat = BVHTree.FromBMesh(bm)
         for slab in spots:                           # a square grid of cuts through every face under this slab
             hit = {flat.ray_cast(p + Vector((dx, dy, 0)), Vector((0, 0, -1)), 1.5)[2] for p in slab for dx, dy in ((0, 0), *ring[-12:])} - {None}
             if not hit:
@@ -319,6 +353,8 @@ def clear_steps(c):
             bm.faces.ensure_lookup_table()
             flat = BVHTree.FromBMesh(bm)
         bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+        if rest:
+            bm = _joined(bm, rest)
         bm.to_mesh(o.data)
         bm.free()
         for v in o.data.vertices:
