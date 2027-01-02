@@ -1470,6 +1470,7 @@ The Mishnah was written down about AD 200, so its rules are later than our date.
 - All four folders passed the script's checks and the walk through the collision, also down into the ritual bath and out. Not tested in Unreal.
 - *Neighbor sides:* only the wine shop may touch a neighbor, on the east and the north at its street level, and there its upper room has a window or a spout, so nothing higher than that level. All other houses have windows or spouts on every side, as in the approved plans, and need a gap.
 - Silver and the wall paints have no plain version in the other exports. Things that several houses share now take the first house's version, named `Village_...`.
+- *Published* with Matt's go-ahead (Yes on 2027-01-02, 04:23 UTC) in a release of their own (`export-2027-01-01-greek`). Its `village-houses-t.zip` replaces the one of 2026-12-27; the other releases did not change.
 
 ## Buildings other than houses
 
