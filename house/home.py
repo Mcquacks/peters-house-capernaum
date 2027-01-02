@@ -15,7 +15,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import delaunay_2d_cdt
 
-from . import checks, floors, hollows, household, objects, callings, crafts, roman, trades  # noqa: F401 (callings, crafts and trades add their models to household.MODELS)
+from . import checks, floors, hollows, household, objects, callings, crafts, greek, pool, roman, trades  # noqa: F401 (callings, crafts, greek, roman and trades add their models to household.MODELS)
 from .layout import _merge
 from .roofs import _Mesh, _ccw, _inside, _shade, _wave, heights, tube
 from .yard_checks import _Say, _nearest, _points, mesh_of, tree_of
@@ -465,6 +465,8 @@ def build(params, segs, collection, seed, other=None):
         P, Q = _pit(home, st)
         at = np.array(st["at"], float)
         cfg["pits"] = {st["room"]: [Q + at]}
+    if "pool" in params:                                 # the floor stops under the pool's kerb
+        cfg.setdefault("pits", {})[params["pool"]["room"]] = [pool.grown(params["pool"], pool.KERB - 0.02)]
     plan = {}
     for it in c["items"]:
         if it.get("on_floor") and it["room"] in {r["id"] for r in params["roofs"]["rooms"]}:
@@ -485,6 +487,9 @@ def build(params, segs, collection, seed, other=None):
     if st:
         base += _floor_stone(home, st, float(laid[st["room"]].height((Q + at).copy()).mean()))
         _open_ground(Q + at)
+    if "pool" in params:
+        base.append(pool.build(params["pool"], collection, seed))
+        _open_ground(pool.grown(params["pool"], 0.1))
     for o in base:
         V, F = mesh_of(o)
         home.trees.append((BVHTree.FromPolygons(V.tolist(), F), V.min(0), V.max(0), V))

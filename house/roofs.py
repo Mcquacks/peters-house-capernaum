@@ -1499,7 +1499,9 @@ def plan_roofs(params):
             on = (b - a) / np.linalg.norm(b - a) * 0.12          # past a bend, where the outer face's corner lies further on
             beside = [np.array(r["outline"][k % len(r["outline"])], float) for r in cfg["rooms"] if r is not spec for j in r.get("open_edges", ()) for k in (j, j + 1)]
             near = [any(np.linalg.norm(q - x) < 0.05 for x in beside) for q in (a, b)]
-            cfg["_parapet_gaps"].append((a - on * near[0], b + on * near[1]))
+            n, all_ = len(P), spec["open_edges"]                 # round an outer corner with no parapet on either side: none on the corner
+            past = [3.0 if k % n in all_ else float(q) for k, q in zip((i - 1, i + 1), near)]
+            cfg["_parapet_gaps"].append((a - on * past[0], b + on * past[1]))
         for i, a, b in spec.get("open_spans", ()):              # the way in from there, as metres along one edge
             P = np.array(spec["outline"], float)
             u = P[(i + 1) % len(P)] - P[i]

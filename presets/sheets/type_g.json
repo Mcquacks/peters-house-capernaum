@@ -1,0 +1,87 @@
+{
+ "_comment": "The four larger Greek houses (build_house.py --sheet type_g --stage 7).",
+ "renders": "type_g",
+ "houses": [
+  "g_1",
+  "g_2",
+  "g_3",
+  "g_4"
+ ],
+ "titles": {
+  "g_1": "Aristion, councillor",
+  "g_2": "Hegesias, oil merchant",
+  "g_3": "Demetrios, grain merchant",
+  "g_4": "Pamphilos, sculptor"
+ },
+ "numbers": false,
+ "tiles": {
+  "_comment": "Pictures of the built houses: each house alone from the same camera, set side by side. 'target' is from the middle of its plot.",
+  "columns": 2,
+  "gap": 12,
+  "label_size": 0.042,
+  "heading_size": 0.036
+ },
+ "stage3": {
+  "roofs": {
+   "kind": "iso",
+   "distance": 70.0,
+   "ortho_scale": 28,
+   "resolution": [
+    1200,
+    1000
+   ],
+   "tilt_deg": 48,
+   "heading_deg": 30,
+   "target": [
+    0,
+    0,
+    1.5
+   ],
+   "heading": "The four larger Greek houses: walls and roofs",
+   "exposure": 0.2
+  }
+ },
+ "stage7": {
+  "finished": {
+   "kind": "iso",
+   "distance": 70.0,
+   "ortho_scale": 28,
+   "resolution": [
+    1200,
+    1000
+   ],
+   "tilt_deg": 48,
+   "heading_deg": 30,
+   "target": [
+    0,
+    0,
+    1.5
+   ],
+   "heading": "The four larger Greek houses, finished",
+   "exposure": 0.2
+  },
+  "rooms": {
+   "kind": "iso",
+   "distance": 70.0,
+   "ortho_scale": 28,
+   "resolution": [
+    1200,
+    1000
+   ],
+   "tilt_deg": 36,
+   "heading_deg": 14,
+   "target": [
+    0,
+    0,
+    1.5
+   ],
+   "heading": "The four larger Greek houses (roofs taken off)",
+   "exposure": 0.6,
+   "hide": [
+    "roof",
+    "parapet",
+    "ladder"
+   ]
+  }
+ }
+}

@@ -90,7 +90,9 @@ def material_plan(root, ex):
                 continue
             key = r + json.dumps(c, sort_keys=True)
             if key not in known:
-                known[key] = f"{_tag(h)}_{r}"
+                # Not among the plain materials (silver, paints): shared things take the first version.
+                whole = f"Village_{r}"
+                known[key] = whole if r not in plain and r not in elsewhere and whole not in bake else f"{_tag(h)}_{r}"
                 bake[known[key]] = (r, h, r in plain and _uncoloured(c) == _uncoloured(plain[r]))
             use[h][r] = known[key]
     return plain, use, bake
@@ -137,7 +139,12 @@ def _maps(root, ex, tex, plan, name, outtex):
         if not os.path.exists(q):
             tmp = f"{q}.{os.getpid()}"
             shutil.copyfile(p, tmp)
-            os.replace(tmp, q)
+            try:
+                os.replace(tmp, q)
+            except PermissionError:                     # another house, exported at the same time, has just put it there
+                os.remove(tmp)
+                if not os.path.exists(q):
+                    raise
         out[label] = q
     return out
 
@@ -224,7 +231,7 @@ class VillageHouse(House):
         for r in self.params["roofs"]["rooms"]:
             me = self.join(["room_floors"], [roofs._inside(np.array(r["outline"]), cent)])
             z = fl[f"level_{r['id']}"]
-            self.add(f"Floor_{r['id']}", me, "rooms", "static", _prisms(r["outline"], z - self.ex["slab_depth"], z), note="beaten earth")
+            self.add(f"Floor_{r['id']}", me, "rooms", "static", _floor_prisms(self.params, r, z - self.ex["slab_depth"], z), note="beaten earth")
 
     def _ladder_gaps(self):
         w = self.params["roofs"]["ladder"]["gap"]
@@ -248,14 +255,11 @@ class VillageHouse(House):
                 gaps.append((a + e * m0, a + e * m1))
                 over.append((r["id"], a + e * m0, a + e * m1))
             over += [(r["id"], P[i], P[(i + 1) % len(P)]) for i in r.get("open_edges", [])]
-        for st in self.params["stairs"]:                    # the slab laps over the top step, so no slit is left between them
+        for st in self.params["stairs"]:
             if st.get("to_level"):
                 continue
             a, b = stairs.gap_segment(st, h["mud_top"])
-            n = np.array([b[1] - a[1], a[0] - b[0]]) / np.linalg.norm(b - a)
-            if any(roofs._inside(np.array(r["outline"]), ((a + b) / 2 + n * 0.6)[None])[0] for r in rc["rooms"]):
-                n = -n
-            gaps.append((a + n * ex["lap"], b + n * ex["lap"]))
+            gaps.append((a, b))
         for r in rc["rooms"]:
             obj = bpy.data.objects[f"roof_{r['id']}"]
             me = self.join([obj.name])
@@ -278,6 +282,21 @@ class VillageHouse(House):
             self.add(f"Roof_{r['id']}", me, "roofs", "static", ucx)
 
     def _collide(self, how, names, me):
+        if how == "pool":
+            return _pool_hulls(self.params["pool"])
+        if how == "core":                                   # the top step runs on under the roof's edge, so no slit is left between them
+            H = super()._collide(how, names, me)
+            from . import stairs
+            for st in self.params["stairs"]:
+                foot, d, _, n, _, tread = stairs.plan(st, roof_heights(self.params)["mud_top"])
+                end = np.asarray(foot) + np.asarray(d) * n * tread
+                top = [P for P in H if np.linalg.norm(P[:, :2].mean(0) - end) < st["width"]]
+                if top:
+                    P = max(top, key=lambda P: P[:, 2].max())
+                    P = P[P[:, 2] > P[:, 2].max() - 0.06]
+                    Q = P + [*(np.asarray(d) * 0.35), 0]
+                    H.append(hull_points(np.vstack([P, Q, P - [0, 0, 0.1], Q - [0, 0, 0.1]]), self.ex["ucx_max_points"]))
+            return H
         if how == "yard":
             z = float(np.median(np.array([v.co.z for v in bpy.data.objects[names[0]].data.vertices])))
             return [p for c in self.params["courtyards"] for p in _prisms(c["outline"], z - self.ex["slab_depth"], z)]
@@ -687,6 +706,50 @@ def roof_way(h, ladder=False):
     return roof_way_steps(h)
 
 
+def _floor_prisms(params, room, z0, z1):
+    """A room's floor as convex prisms, open where steps come up through it or
+    a bath is sunk into it."""
+    from mathutils import Vector
+    from mathutils.geometry import delaunay_2d_cdt
+    holes = [np.array(q, float) for q in params.get("furnish", {}).get("floor", {}).get("pits", {}).get(room["id"], [])]
+    if (params.get("pool") or {}).get("room") == room["id"]:
+        holes = [np.array(params["pool"]["corners"], float)]
+    if not holes:
+        return _prisms(room["outline"], z0, z1)
+    P, E = [], []
+    for L in [room["outline"], *holes]:
+        E += [(len(P) + i, len(P) + (i + 1) % len(L)) for i in range(len(L))]
+        P += [Vector(p) for p in L]
+    co, _, faces, *_ = delaunay_2d_cdt(P, E, [], 0, 1e-6)
+    out, O = [], np.array(room["outline"], float)
+    for f in faces:
+        T = np.array([co[i][:] for i in f])
+        m = T.mean(0)[None]
+        if roofs._inside(O, m)[0] and not any(roofs._inside(q, m)[0] for q in holes):
+            out.append(np.array([(*p, z) for z in (z0, z1) for p in T]))
+    return out
+
+
+def _pool_hulls(c):
+    """A sunken bath: a block for every step (the last one is its floor) and
+    one for each of the four sides, so that nobody slips behind the stones."""
+    A, B, C, D = (np.array(p, float) for p in c["corners"])
+    n, long = c["steps"], np.linalg.norm(D - A)
+    run, low = (long - c["bottom"]) / n / long, -c["depth"] - 0.25
+    box = lambda P, z0, z1: np.array([(*p, z) for z in (z0, z1) for p in P])
+    at = lambda u, v: (A * (1 - u) + B * u) * (1 - v) + (D * (1 - u) + C * u) * v
+    out = []
+    for k in range(n):
+        v0, v1 = k * run, (k + 1) * run if k < n - 1 else 1.0
+        out.append(box([at(0, v0), at(1, v0), at(1, v1), at(0, v1)], low, -c["depth"] * (k + 1) / n))
+    mid = (A + B + C + D) / 4
+    for P, Q in ((A, B), (B, C), (C, D), (D, A)):
+        o = np.array([P[1] - Q[1], Q[0] - P[0]]) / np.linalg.norm(Q - P)
+        o = o if (P - mid) @ o > 0 else -o
+        out.append(box([P, Q, Q + o * 0.2, P + o * 0.2], low, 0.04))
+    return out
+
+
 def roof_way_steps(h):
     st = h.params["stairs"][0]
     return {"kind": "level_above" if st.get("to_level") else "steps", "part": f"SM_{h.tag}_Steps", "steps": st["risers"], "rise_cm": round(h.mud_top / st["risers"] * CM, 1), "tread_cm": round(st["tread"] * CM, 1)}
@@ -699,7 +762,7 @@ def walk(h, params, ex, door, way):
     yard and up to every roof; and with the door shut it stays outside."""
     c = {**ex["walk"], "leaves": [[q["name"], q["name"] + "_bar"] for q in h.placements if "hinge" in q and q["name"].startswith("door_")]}
     W = params["preset"]["plot"]
-    c["area"] = [-2.0, W[0] + 2.0, -2.0, W[1] + 2.0]
+    c["area"] = [-2.013, W[0] + 2.0, -2.017, W[1] + 2.0]      # off the round numbers: a probe down a seam between two slabs falls through
     if door:
         start = np.array([*(np.array(door[2]) + door[1] * 1.0), door[3]])
     else:                                                     # the upper level: one comes up the steps into its yard
@@ -710,7 +773,7 @@ def walk(h, params, ex, door, way):
         c["beyond"] = [np.array([(x, y, z) for x in c["area"][:2] for y in (y0, c["area"][3]) for z in (door[3] - 0.3, door[3])])]
     elif found and "level" not in params:                     # the upper level's yard, at the head of the steps
         above = load_params(h.root, found[0])
-        c["beyond"] = [p for q in above["courtyards"] for p in _prisms(q["outline"], found[1] - 0.1, found[1])]
+        c["beyond"] = [p for q in [*above["courtyards"], *(r for r in above["roofs"]["rooms"] if "eaves" in r)] for p in _floor_prisms(above, q, found[1] - 0.1, found[1])]
     P_ = {**params, "export": {**params["export"], "walk": c}}
     bad, preset = [], h.preset
 
@@ -736,6 +799,16 @@ def walk(h, params, ex, door, way):
     lad, R = way if way["kind"] == "ladder" else way.get("ladder"), np.empty((0, 3))
     if way["kind"] in ("steps", "level_above"):
         R = up.reach(start, c["radius"], c["height"])
+    if "pool" in params:                                      # down into the bath, and out of it again
+        q, k = np.array(params["pool"]["corners"], float), params["pool"]
+        low = [*(q[2:].mean(0) * 0.85 + q[:2].mean(0) * 0.15), -k["depth"]]
+        # as on a stair (see "_walk" in the export settings): past the edge of the second step behind, and the kerb (4 cm)
+        wet = Walk(h, {**P_, "export": {**P_["export"], "walk": {**c, "step": 2 * k["depth"] / k["steps"] + 0.06}}})
+        say("steps of the bath", k["depth"] / k["steps"] < 0.45, f"{k['depth'] / k['steps'] * 100:.0f} cm each")
+        d = near(wet.reach(start, c["radius"], c["height"]), low, low[2])
+        say("down into the bath", d < c["within"], f"gets to within {d * 100:.0f} cm of its floor")
+        d = near(wet.reach(np.array(low), c["radius"], c["height"]), start, start[2])
+        say("out of the bath", d < 0.5, f"gets back to within {d * 100:.0f} cm of the street door")
     if "beyond" in c and not high:
         d = near(R, above["checks"]["from"], found[1])
         say("up into the yard above", d < c["within"], f"gets to within {d * 100:.0f} cm of its entrance")

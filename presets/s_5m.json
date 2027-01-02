@@ -1,0 +1,26 @@
+{
+  "_comment": "The mirror of s_5: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "s_5",
+  "preset": {"title": "Wine shop, street level, mirrored", "blend": "house_s_5m", "seed": 845},
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "colors": {"mud": [0.53, 0.466, 0.371]},
+        "plaster": {
+          "bands": [
+            {"rooms": ["back"], "z": [-1, 0.6], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+            {"rooms": ["back"], "z": [0.66, 0.69], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["back"], "z": [1.95, 1.99], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["shop"], "z": [-1, 0.6], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+            {"rooms": ["shop"], "z": [0.66, 0.69], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["shop"], "z": [1.95, 1.99], "mat": "paint_red", "color": [0.36, 0.07, 0.04]}
+          ],
+          "outside": {"color": [0.8, 0.76, 0.68]}
+        }
+      },
+      "fittings": {"wood_color": [0.27, 0.19, 0.12]},
+      "roofs": {"colors": {"mud": [0.493, 0.42, 0.315], "parapet": [0.8, 0.76, 0.68]}, "roller": null}
+    },
+    "things": {"stool_1": {"turn": 210}, "stool_2": {"turn": 235}, "stool_3": {"turn": 260}, "stool_4": {"turn": 285}}
+  }
+}

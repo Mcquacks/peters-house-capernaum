@@ -1,0 +1,89 @@
+{
+ "_comment": "The five small Greek houses (build_house.py --sheet type_s --stage 7).",
+ "renders": "type_s",
+ "houses": [
+  "s_1",
+  "s_2",
+  "s_3",
+  "s_4",
+  "s_5"
+ ],
+ "titles": {
+  "s_1": "Plain house",
+  "s_2": "Shop on the street",
+  "s_3": "Porch with two columns",
+  "s_4": "Workshop",
+  "s_5": "Wine shop, room above"
+ },
+ "numbers": false,
+ "tiles": {
+  "_comment": "Pictures of the built houses: each house alone from the same camera, set side by side. 'target' is from the middle of its plot.",
+  "columns": 3,
+  "gap": 12,
+  "label_size": 0.042,
+  "heading_size": 0.036
+ },
+ "stage3": {
+  "roofs": {
+   "kind": "iso",
+   "distance": 70.0,
+   "ortho_scale": 13.5,
+   "resolution": [
+    900,
+    800
+   ],
+   "tilt_deg": 48,
+   "heading_deg": 30,
+   "target": [
+    0,
+    0,
+    1.5
+   ],
+   "heading": "The five small Greek houses: walls and roofs",
+   "exposure": 0.2
+  }
+ },
+ "stage7": {
+  "finished": {
+   "kind": "iso",
+   "distance": 70.0,
+   "ortho_scale": 13.5,
+   "resolution": [
+    900,
+    800
+   ],
+   "tilt_deg": 48,
+   "heading_deg": 30,
+   "target": [
+    0,
+    0,
+    1.5
+   ],
+   "heading": "The five small Greek houses, finished",
+   "exposure": 0.2
+  },
+  "rooms": {
+   "kind": "iso",
+   "distance": 70.0,
+   "ortho_scale": 13.5,
+   "resolution": [
+    900,
+    800
+   ],
+   "tilt_deg": 36,
+   "heading_deg": 14,
+   "target": [
+    0,
+    0,
+    1.5
+   ],
+   "heading": "The five small Greek houses (roofs taken off)",
+   "exposure": 0.6,
+   "hide": [
+    "roof",
+    "parapet",
+    "ladder"
+   ]
+  }
+ }
+}

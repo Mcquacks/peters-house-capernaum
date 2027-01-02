@@ -24,7 +24,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from house import walkthrough as walk  # noqa: E402
-from house import checks, courtyard, crooked, export, export_checks, export_preset, hollows, home, layout, look_round, marks, materials, objects, openings, plaster, render, roof_checks, roofs, setting, shade, sheet, stairs, stone_checks, village, village_yard, walls, yard, yard_checks  # noqa: E402
+from house import checks, columns, courtyard, crooked, export, export_checks, export_preset, hollows, home, layout, look_round, marks, materials, objects, openings, plaster, render, roof_checks, roofs, setting, shade, sheet, stairs, stone_checks, village, village_yard, walls, yard, yard_checks  # noqa: E402
 
 MAX_STAGE = 9   # stages implemented so far
 OUT = os.path.join(ROOT, "renders")
@@ -199,6 +199,8 @@ def build_preset_stage2(params, scene, segs, rng, seed, splay=False, hollow=Fals
     if "party_walls" in params:
         print(f"[stage2] {village.flatten_party(params, col.objects)} points pressed flat against the neighbour's wall")
     cuts = hollows.cut(params, plan, col, seed) if hollow and "hollows" in params else {}
+    if cuts and "seat_loose" in sw:                  # a niche can leave a chip of a stone hanging free
+        print(f"[stage2] {stone_checks.seat_loose(col, sw['seat_loose']['step'], 4.0)} chips beside the niches made to fit")
     if "prop" in sw:
         crooked.build_post(params, col, seed)
     low = bpy.data.collections["walls_lowpoly"]
@@ -244,6 +246,8 @@ def build_preset_stage3(params, scene, segs, seed):
     st = stairs.build_stairs(params, access, random.Random(f"{seed}:stairs"))
     for c in params.get("front_beams", []):
         objs[f"front_{c['id']}"] = village.build_front(c, col, seed)
+    if "columns" in params:
+        objs.update(columns.build(params, col, seed))
     shaded = new_collection(scene, "shade")
     cover, facts = (shade.build(params, segs, [o for o in stones if o.name in params["shade"]["rests_on"]], shaded, seed)
                     if "shade" in params else (None, {}))

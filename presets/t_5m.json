@@ -1,0 +1,41 @@
+{
+  "_comment": "The mirror of t_5: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "t_5",
+  "preset": {"title": "Herakleides, the architect of Tiberias, street level", "blend": "house_t_5m", "seed": 833},
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "colors": {"mud": [0.53, 0.466, 0.371]},
+        "plaster": {
+          "bands": [
+            {"rooms": ["cons"], "z": [-1, 0.6], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+            {"rooms": ["cons"], "z": [0.66, 0.7], "mat": "paint_green", "color": [0.1, 0.17, 0.12]},
+            {"rooms": ["cons"], "z": [1.95, 2.02], "mat": "paint_green", "color": [0.1, 0.17, 0.12]}
+          ],
+          "outside": {"color": [0.74, 0.69, 0.58]}
+        }
+      },
+      "fittings": {"wood_color": [0.284, 0.19, 0.114]},
+      "roofs": {"colors": {"mud": [0.493, 0.42, 0.315], "parapet": [0.74, 0.69, 0.58]}, "roller": null},
+      "home": {
+        "models": {
+          "drawing_board": {"size": [0.56, 0.42], "wood": [0.27, 0.19, 0.115]},
+          "scroll_basket": {"basket": {"height": 0.24, "radius": 0.15, "base": 0.12, "wall": 0.011, "segments": 28, "course": 0.03125}, "rolls": 13},
+          "cubit_rod": {"as": "rod", "length": 0.52, "radius": 0.009, "bend": 0.001, "color": [0.476, 0.336, 0.21]},
+          "chest": {"size": [0.74, 0.35, 0.37], "board": 0.024, "foot": 0.05, "color": [0.284, 0.21, 0.137]}
+        }
+      }
+    },
+    "things": {
+      "stool_1": {"turn": 170},
+      "couch_s_1": {"model": "chest"},
+      "medicine_case_1": {"model": "drawing_board", "at": [-0.05, 0.06], "turn": 0},
+      "bowl_small_1": null,
+      "juglet_1": null,
+      "juglet_2": null,
+      "cup_b_1": null,
+      "bowl_small_2": null,
+      "onions_1": null
+    }
+  }
+}

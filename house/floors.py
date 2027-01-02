@@ -265,8 +265,14 @@ class RoomFloor:
                     s = (p, rr)
                     sites.append(s)
                     grid.setdefault((int(p[0] // cell), int(p[1] // cell)), []).append(s)
-        # Walls as rectangles: a stone stops at the face it lies in front of.
+        sites = [s for s in sites if not any(_inside(q, s[0][None])[0] for q in self.pits)]
+        # Walls as rectangles: a stone stops at the face it lies in front of,
+        # and at the edge of an opening in the floor.
         rects = []
+        for q in self.pits:
+            e = np.roll(q, -1, 0) - q
+            nn = np.stack([e[:, 1], -e[:, 0]], 1) / np.linalg.norm(e, axis=1)[:, None]
+            rects.append([(n, a @ n) for n, a in zip(nn, q)])
         for w in self.walls:
             a, b, u = np.array(w.a), np.array(w.b), np.array(w.u)
             nn = np.array([-u[1], u[0]])

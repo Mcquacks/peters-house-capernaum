@@ -1,0 +1,33 @@
+{
+  "_comment": "The mirror of g_1: the same plan with left and right changed over (house/mirror.py), built from its own seed so that its stones, roof and repairs are not a reflection.",
+  "mirror_of": "g_1",
+  "preset": {"title": "The councillor's house, mirrored", "blend": "house_g_1m", "seed": 818},
+  "tweak": {
+    "set": {
+      "stone_walls": {
+        "colors": {"mud": [0.53, 0.466, 0.371]},
+        "plaster": {
+          "bands": [
+            {"rooms": ["hall"], "z": [-1, 0.7], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["hall"], "z": [0.78, 0.81], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["hall"], "z": [2.05, 2.1], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["andron"], "z": [-1, 0.6], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+            {"rooms": ["andron"], "z": [0.66, 0.69], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["andron"], "z": [1.95, 1.99], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["couple"], "z": [-1, 0.28], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+            {"rooms": ["couple"], "z": [0.28, 0.95], "mat": "paint_red", "color": [0.36, 0.07, 0.04]},
+            {"rooms": ["couple"], "z": [1.0, 1.03], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+            {"rooms": ["couple"], "z": [2.0, 2.12], "mat": "paint_ochre", "color": [0.5, 0.32, 0.1]},
+            {"rooms": ["kleon"], "z": [-1, 0.6], "mat": "paint_black", "color": [0.05, 0.045, 0.045]},
+            {"rooms": ["kleon"], "z": [0.66, 0.7], "mat": "paint_green", "color": [0.1, 0.17, 0.12]},
+            {"rooms": ["kleon"], "z": [1.95, 2.02], "mat": "paint_green", "color": [0.1, 0.17, 0.12]}
+          ],
+          "outside": {"color": [0.74, 0.69, 0.58]}
+        }
+      },
+      "fittings": {"wood_color": [0.284, 0.19, 0.114]},
+      "roofs": {"colors": {"mud": [0.493, 0.42, 0.315], "parapet": [0.74, 0.69, 0.58]}, "roller": null}
+    },
+    "things": {"stool_1": {"turn": 165}, "wool_basket_1": {"turn": 190}, "small_basket_1": {"turn": 215}}
+  }
+}

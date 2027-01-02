@@ -52,11 +52,12 @@ def report(params, segs, R, cfg, col_walls, roof_objs, stair_objs, shade, facts,
     leaks = []
     for r in R.values():
         G = _poly(r.inner, 0.5, 0.35)
+        eye = r.spec.get("eaves", 2.25)          # a porch is open below its beams
         for g in G:
             for _ in range(c["rays"]):
                 a, t = rng.uniform(0, 2 * math.pi), rng.uniform(0.02, 1.4)
                 d = Vector((math.cos(a) * math.cos(t), math.sin(a) * math.cos(t), math.sin(t)))
-                if solid.ray_cast(Vector((*g, 2.25)), d, 30.0)[0] is None:
+                if solid.ray_cast(Vector((*g, eye)), d, 30.0)[0] is None:
                     leaks.append((r.id, *np.round(g, 1).tolist(), round(math.degrees(a)), round(math.degrees(t))))
     say("gaps", not leaks, f"{len(leaks)} sight lines out between walls and roof {leaks[:5]}")
 

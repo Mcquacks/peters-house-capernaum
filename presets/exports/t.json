@@ -7,15 +7,16 @@
  "zip": "village-houses-t.zip",
  "readme": {
   "title": "Terraced houses on two levels, type T",
-  "release": "export-2026-12-27-terraced",
-  "intro": "Three houses built into a slope 3 m high, and each of them mirrored: shops, stores and stables at the street, the family's yard and rooms above, with stone steps between. Each of these houses is two models, one for each level: `t_1` and `t_1u`. Put both at the same x and y, the upper one higher by `other_level.higher_by_cm` in the manifest (299 cm).",
+  "release": "export-2027-01-01-greek",
+  "intro": "Five houses built into a slope 3 m high, and each of them mirrored: shops, stores and stables at the street, the family's yard and rooms above, with stone steps between. `t_1` to `t_3` are village houses; `t_4` and `t_5` are Greek houses for Tiberias, white outside, with columns round the upper court. Each of these houses is two models, one for each level: `t_1` and `t_1u`. Put both at the same x and y, the upper one higher by `other_level.higher_by_cm` in the manifest (about 3 m).",
   "beside": [
    "The back and side walls of the lower level hold the hill: solid stone from the lower floor up, with no door or window. Bring the earth right up against them.",
    "The shops of `t_1` and `t_3` open onto the street through a wide window with a counter: keep the ground in front of it free."
   ],
   "ladder": " The upper levels have a ladder to the roof.",
   "moves": [
-   "**Shop front** (`t_1`, `t_3`): the counter board (open) and `shop_shut` (closed) are two states of one thing, as with the window cloths."
+   "**Shop front** (`t_1`, `t_3`): the counter board (open) and `shop_shut` (closed) are two states of one thing, as with the window cloths.",
+   "**Window shutters** `SM_<house>_shutter_<window>` and `..._leaf_2`: two leaves for each window, placed as they hang by default (`hinge.default_state`); `closes_yaw_ue_deg` shuts a leaf, `opens_yaw_ue_deg` opens it wide, both from where it hangs."
   ]
  },
  "houses": [
@@ -30,7 +31,15 @@
   "t_3",
   "t_3u",
   "t_3m",
-  "t_3um"
+  "t_3um",
+  "t_4",
+  "t_4u",
+  "t_4m",
+  "t_4um",
+  "t_5",
+  "t_5u",
+  "t_5m",
+  "t_5um"
  ],
  "households": {
   "t_1": "a grain dealer: shop, grain store and ox stable at the street",
@@ -38,7 +47,13 @@
   "t_2": "a hill farmer: walled yard, stores for oil and grain, an open stall for two oxen",
   "t_2u": "the farmer's family: yard and three rooms",
   "t_3": "an oil seller: shop, oil store and a small yard",
-  "t_3u": "the oil seller's family: yard, two rooms and a store"
+  "t_3u": "the oil seller's family: yard, two rooms and a store",
+  "t_4": "Theron, a rich buyer: rooms of the slaves and the porter at the street",
+  "t_4u": "Theron's rooms round a court with columns",
+  "t_5": "Asklepiades, physician: consulting room and medicines",
+  "t_5u": "the physician's rooms above",
+  "t_5m": "Herakleides, architect: his drawing room",
+  "t_5um": "the architect's rooms above"
  },
  "_plain_from": "Whose export already holds each plain material's maps, under the same name.",
  "plain_from": {
@@ -170,15 +185,6 @@
     "note": "poles and reeds over the yard's corner"
    },
    {
-    "name": "FrontBeams",
-    "from": [
-     "front_beam_shed"
-    ],
-    "group": "roofs",
-    "collision": "hull",
-    "note": "carries the open net shed's roof"
-   },
-   {
     "name": "NetPosts",
     "from": [
      "net_post_1",
@@ -231,6 +237,195 @@
     "group": "yard",
     "collision": "none",
     "note": "flat stalks; two-sided material"
+   },
+   {
+    "name": "WallPlaster",
+    "from": [
+     "wall_plaster"
+    ],
+    "group": "rooms",
+    "collision": "none",
+    "note": "lime plaster on the walls of the better rooms, a thin layer in front of the wall"
+   },
+   {
+    "name": "OuterPlaster",
+    "from": [
+     "wall_plaster_outside"
+    ],
+    "group": "rooms",
+    "collision": "none",
+    "note": "white lime plaster round the outside, a thin layer in front of the wall"
+   },
+   {
+    "name": "Column_1",
+    "from": [
+     "column_1"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_2",
+    "from": [
+     "column_2"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_3",
+    "from": [
+     "column_3"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_4",
+    "from": [
+     "column_4"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_5",
+    "from": [
+     "column_5"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_6",
+    "from": [
+     "column_6"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_7",
+    "from": [
+     "column_7"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_8",
+    "from": [
+     "column_8"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_9",
+    "from": [
+     "column_9"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_10",
+    "from": [
+     "column_10"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_11",
+    "from": [
+     "column_11"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_12",
+    "from": [
+     "column_12"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_13",
+    "from": [
+     "column_13"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_14",
+    "from": [
+     "column_14"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_15",
+    "from": [
+     "column_15"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "Column_16",
+    "from": [
+     "column_16"
+    ],
+    "group": "roofs",
+    "collision": "hull",
+    "note": "stuccoed stone column; carries a porch beam"
+   },
+   {
+    "name": "FrontBeams",
+    "from": [
+     "front_beam_*"
+    ],
+    "group": "roofs",
+    "collision": "sources",
+    "note": "the porches' beams on the columns"
+   },
+   {
+    "name": "WindowBars",
+    "from": [
+     "window_bars"
+    ],
+    "group": "rooms",
+    "collision": "pieces",
+    "note": "iron bars of all windows"
+   },
+   {
+    "name": "ShutterStops",
+    "from": [
+     "window_stops"
+    ],
+    "group": "rooms",
+    "collision": "none",
+    "note": "the laths the shutters close against, all windows"
    }
   ],
   "in_walls": [
@@ -250,36 +445,41 @@
    "door_",
    "ladder_",
    "lamp_",
-   "cover_"
+   "cover_",
+   "shutter_"
   ],
   "fixed_things": [
    "peg_",
    "cover_"
   ],
   "no_collision": [
-   "peg_",
-   "cover_",
-   "cloak",
-   "blanket_",
-   "bed_mat",
-   "patched_mat",
-   "floor_mat",
-   "dyed_cloth",
-   "sandals",
-   "mill_mat",
-   "mill_flour",
-   "tether",
-   "hank_",
    "barley_heap",
-   "rag_ball",
+   "bed_mat",
+   "blanket_",
    "buzz_disc",
-   "spindle",
-   "shavings",
+   "cloak",
+   "coin_handful",
+   "cover_",
+   "dyed_cloth",
+   "floor_mat",
+   "hank",
+   "hank_",
+   "marble_chips",
+   "mat_",
+   "mill_flour",
+   "mill_mat",
+   "patched_mat",
+   "peg_",
+   "rag_ball",
    "rope_coil",
+   "sandals",
+   "shavings",
    "sickle",
+   "spindle",
    "stone_chips",
+   "straw_",
    "straw_heap_low",
-   "hank"
+   "tether"
   ],
   "names": {
    "door_street_door": "StreetDoor_leaf",

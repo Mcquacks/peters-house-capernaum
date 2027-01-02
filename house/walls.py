@@ -872,6 +872,16 @@ def build_stone_walls(walls, params, collection, rng, splay=False, plan=None):
                         stop[sd][1] = w.length - l
                     cap_a = max(legs_a.values(), default=a)
                     cap_b = w.length - max(legs_b.values()) if legs_b else b
+                if plan and plan.styles[w.id]["quoins"].get("pack"):
+                    # Corner stones and courses out of step: a flat stone
+                    # fills the notch over or under the shorter corner stone.
+                    for i, legs in ((0, legs_a), (1, legs_b)):
+                        for sd, far in legs.items():
+                            for q0, q1, l in plan.corner[w.id, i][sd]:
+                                n0, n1 = max(q0, z0), min(q1, z1)
+                                if far - l > 0.08 and n1 - n0 > 0.03:
+                                    ends = (l, far) if i == 0 else (w.length - far, w.length - l)
+                                    place(*ends, n0, n1, sd, pebble=False)
                 if ci == top_k and sw["top_course_through"]:
                     # Bond course: caps the wall top.
                     run(cap_a, cap_b, z0, z1, 0, top=True)

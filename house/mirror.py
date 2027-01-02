@@ -78,6 +78,8 @@ def mirrored(params, lengths):
             d["parapet_gap"] = d["parapet_gap"][::-1]
     for d in c.get("ladders", []):
         move(d, "at", "label_at")
+    if "pool" in c:                          # its steps still come down from the side between the first two corners
+        c["pool"]["corners"] = [pt(c["pool"]["corners"][i]) for i in (1, 0, 3, 2)]
     for d in c["marks"]:
         move(d, "at", "label_at", "from", "to")
         turn(d, "turn", "rot")
@@ -158,6 +160,8 @@ def mirrored(params, lengths):
     if c.get("roof_post"):
         move(c["roof_post"], "at")
         aim(c["roof_post"], "along_deg")
+    if "columns" in c:
+        c["columns"]["at"] = pts(c["columns"]["at"])[::-1]
     for b in c.get("front_beams", []):
         b["a"], b["b"] = pt(b["b"]), pt(b["a"])
     if c.get("fallen_roof"):
