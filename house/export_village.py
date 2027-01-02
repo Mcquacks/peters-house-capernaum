@@ -793,11 +793,15 @@ def walk(h, params, ex, door, way):
     if way["kind"] in ("steps", "level_above"):
         R = up.reach(start, c["radius"], c["height"])
     if "pool" in params:                                      # down into the bath, and out of it again
-        q = np.array(params["pool"]["corners"], float)
-        low = [*(q[2:].mean(0) * 0.9 + q[:2].mean(0) * 0.1), -params["pool"]["depth"]]
-        say("down into the bath", near(R, low, low[2]) < c["within"], f"gets to within {near(R, low, low[2]) * 100:.0f} cm of its floor")
-        B = up.reach(np.array(low), c["radius"], c["height"])
-        say("out of the bath", near(B, start, 0.0) < 0.5, f"gets back to within {near(B, start, 0.0) * 100:.0f} cm of the street door")
+        q, k = np.array(params["pool"]["corners"], float), params["pool"]
+        low = [*(q[2:].mean(0) * 0.85 + q[:2].mean(0) * 0.15), -k["depth"]]
+        # as on a stair (see "_walk" in the export settings): past the edge of the second step behind, and the kerb (4 cm)
+        wet = Walk(h, {**P_, "export": {**P_["export"], "walk": {**c, "step": 2 * k["depth"] / k["steps"] + 0.06}}})
+        say("steps of the bath", k["depth"] / k["steps"] < 0.45, f"{k['depth'] / k['steps'] * 100:.0f} cm each")
+        d = near(wet.reach(start, c["radius"], c["height"]), low, low[2])
+        say("down into the bath", d < c["within"], f"gets to within {d * 100:.0f} cm of its floor")
+        d = near(wet.reach(np.array(low), c["radius"], c["height"]), start, start[2])
+        say("out of the bath", d < 0.5, f"gets back to within {d * 100:.0f} cm of the street door")
     if "beyond" in c and not high:
         d = near(R, above["checks"]["from"], found[1])
         say("up into the yard above", d < c["within"], f"gets to within {d * 100:.0f} cm of its entrance")
